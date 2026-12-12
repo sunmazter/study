@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การชั่ง</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.1 หน่วยที่ 7 การชั่งน้ำหนักเป็นกิโลกรัมและขีด ตาชั่งสองแขนเอียงไปทางที่หนักกว่า ชั่งผลไม้ด้วยลูกบาศก์จนสมดุล เปรียบเทียบหนักกว่า เบากว่า เครื่องชั่งสปริงเข็มหมุนตามของที่วาง ตาชั่งห้ากิโลกรัมและตาชั่งหนึ่งกิโลกรัมอ่านเป็นขีด ชั่งของรวมกัน และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e8590c,#ff922b);--no:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#fff4e6,#241a10);--table:light-dark(#e9d8c4,#3d3020);--metal:light-dark(#868e96,#adb5bd);--shelf:light-dark(#d9b38c,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}.table{fill:var(--table)}.shelf{fill:var(--shelf)}
+.metal{fill:var(--metal)}.str{stroke:var(--metal);stroke-width:2.5}
+.lab{font:700 22px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.sm{font-size:17px}.lab.soft{fill:var(--soft)}.lab.acc{fill:var(--accent)}
+.dn{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.dn.on{fill:#c92a2a;font-size:19px}
+.du{font:700 15px Mali,sans-serif;text-anchor:middle;fill:#fff}
+.tag text{fill:#fff;font:700 13px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .r{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.row>b{min-width:3.2em}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:30px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.1</a>
+    <h1>การชั่ง</h1>
+    <p class="lead">ประถมศึกษาปีที่ 1 · หน่วยที่ 7 · ของที่หนักกว่าจะกดตาชั่งลงมากกว่า เราบอกน้ำหนักเป็น <b>กิโลกรัม</b> สำหรับของหนัก และเป็น <b>ขีด</b> สำหรับของเบา</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ตาชั่งสองแขน: หนักกว่า เบากว่า</h2>
+    <p>ฝั่งที่หนักกว่าจะลงต่ำ ฝั่งที่เบากว่าจะยกสูง ถ้าหนักเท่ากัน คานจะตั้งตรง เรียกว่า <b>สมดุล</b> ลองชั่งผลไม้ด้วยลูกบาศก์ หรือวางผลไม้สองอย่างเทียบกัน</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 330" role="img" aria-label="ตาชั่งสองแขน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row" role="group" aria-label="ของบนจานซ้าย"><b>ซ้าย</b><span id="left1" class="row" style="margin:0"></span></div>
+    <div class="row" role="group" aria-label="ของบนจานขวา"><b>ขวา</b><button id="bm" aria-label="เอาลูกบาศก์ออก 1 ก้อน">− ลูกบาศก์</button><button id="bp" aria-label="ใส่ลูกบาศก์ 1 ก้อน">+ ลูกบาศก์</button><button class="main" id="bal">ใส่จนสมดุล</button><span id="right1" class="row" style="margin:0"></span></div>
+    <div class="row"><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เครื่องชั่งสปริง: กิโลกรัม และ ขีด</h2>
+    <p>แตะของเพื่อวางบนจานหรือยกลง เข็มจะหมุนไปชี้น้ำหนัก ตาชั่ง 5 กิโลกรัมใช้กับของหนัก ตาชั่ง 1 กิโลกรัมแบ่งเป็น 10 ขีด ใช้กับของเบา</p>
+    <div class="row" role="group" aria-label="เลือกตาชั่ง"><button id="mk" aria-pressed="true">ตาชั่ง 5 กิโลกรัม</button><button id="mh" aria-pressed="false">ตาชั่ง 1 กิโลกรัม (ขีด)</button></div>
+    <div class="scene" style="margin-top:14px"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="เครื่องชั่งสปริง และชั้นวางของ"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row" id="items2" role="group" aria-label="ของที่วางบนตาชั่ง"></div>
+    <div class="row"><button id="clr2">ยกลงทั้งหมด</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ฝึกคิด 8 ข้อ</h2>
+    <p>ดูตาชั่งแล้วตอบ มีทั้งหนักกว่าเบากว่า นับลูกบาศก์ อ่านหน้าปัด ชั่งรวม และหนักกว่ากันเท่าไร</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 340" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.1/1</b> วัดและเปรียบเทียบน้ำหนัก เป็นกิโลกรัม เป็นขีด</li>
+          <li><b>ค 2.1 ป.1/2</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาการบวก การลบเกี่ยวกับน้ำหนักที่มีหน่วยเดียวกัน</li>
+          <li>การชั่งด้วยลูกบาศก์ (หน่วยที่ไม่ใช่หน่วยมาตรฐาน) ปูทางไปสู่กิโลกรัมและขีด</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ของใหญ่หนักกว่าของเล็กเสมอไหม ลองให้เด็กถือลูกโป่งกับก้อนหิน</li>
+          <li>ก่อนชั่งให้ดูว่าเข็มชี้ 0 หรือยัง เหมือนไม้บรรทัดต้องเริ่มที่ 0</li>
+          <li>ทำไมตาชั่ง 1 กิโลกรัมจึงใช้ชั่งแตงโมไม่ได้ แล้วทำไมชั่งขนมปังด้วยตาชั่ง 5 กิโลกรัมจึงอ่านยาก</li>
+          <li>ตอบน้ำหนักต้องมีหน่วยเสมอ “หนัก 3” ไม่พอ ต้องบอกว่า 3 กิโลกรัม หรือ 3 ขีด</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ทำตาชั่งจากไม้แขวนเสื้อกับถุงพลาสติกสองใบ ชั่งของเล่นด้วยดินสอหรือยางลบ</li>
+          <li>พาไปตลาด ให้เด็กดูแม่ค้าชั่งผักผลไม้ และอ่านหน้าปัดเอง</li>
+          <li>ยืนบนเครื่องชั่งในบ้าน เทียบน้ำหนักของคนในครอบครัวว่าใครหนักกว่ากันกี่กิโลกรัม</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="06-length.html">← หน่วยที่ 6 การวัดความยาว</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.1</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ','สิบเอ็ด','สิบสอง','สิบสาม','สิบสี่','สิบห้า','สิบหก','สิบเจ็ด','สิบแปด','สิบเก้า','ยี่สิบ'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+
+/* ----- pictures: bottom of each picture sits at y=0 ----- */
+const DRAW={
+  apple:'<g transform="translate(0 -16)"><circle r="15" fill="#e5383b"/><path d="M0 -13q2 -8 8 -9" stroke="#8a5a2c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="9" cy="-17" rx="6" ry="3" fill="#40c057"/><ellipse cx="-6" cy="-5" rx="4" ry="6" fill="#fff" opacity=".4"/></g>',
+  orange:'<g transform="translate(0 -16)"><circle r="15" fill="#ff922b"/><path d="M0 -14q4 -6 10 -5q-4 5 -10 5z" fill="#40c057"/><circle cx="-5" cy="-3" r="1.2" fill="#e8590c"/><circle cx="4" cy="3" r="1.2" fill="#e8590c"/><ellipse cx="-6" cy="-6" rx="3.5" ry="5" fill="#fff" opacity=".35"/></g>',
+  banana:'<g transform="translate(0 -14)"><path d="M-20 -8Q-8 18 20 -4Q18 8 4 12Q-12 16 -22 -4Z" fill="#ffd43b" stroke="#e8a200" stroke-width="2"/><path d="M-18 -14Q-6 10 18 -10Q16 2 4 6Q-10 10 -20 -10Z" fill="#ffe066" stroke="#e8a200" stroke-width="2"/><path d="M18 -10l4 -6M20 -4l4 -5" stroke="#5c3d1e" stroke-width="3" stroke-linecap="round"/></g>',
+  mango:'<g transform="translate(0 -15)"><ellipse rx="20" ry="14" fill="#fcc419" transform="rotate(-18)"/><ellipse cx="8" cy="-3" rx="9" ry="7" fill="#ff922b" opacity=".6"/><path d="M-16 -6q-4 -8 2 -10" stroke="#5c3d1e" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>',
+  melon:'<g transform="translate(0 -30)"><ellipse rx="40" ry="30" fill="#2f9e44"/><path d="M-30 -18Q-34 0 -30 18M-15 -27Q-20 0 -15 27M0 -30Q-4 0 0 30M15 -27Q11 0 15 27M30 -18Q26 0 30 18" stroke="#1b5e20" stroke-width="5" fill="none"/><ellipse cx="-14" cy="-14" rx="9" ry="5" fill="#fff" opacity=".2"/></g>',
+  pumpkin:'<g transform="translate(0 -24)"><ellipse cx="-14" rx="16" ry="22" fill="#e8590c"/><ellipse cx="14" rx="16" ry="22" fill="#e8590c"/><ellipse rx="16" ry="24" fill="#fd7e14"/><path d="M0 -22q2 -10 8 -12" stroke="#5c940d" stroke-width="5" fill="none" stroke-linecap="round"/></g>',
+  rice:'<path d="M-28 0Q-34 -30 -24 -52L-20 -60Q0 -54 20 -60L24 -52Q34 -30 28 0Z" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/><rect x="-24" y="-38" width="48" height="18" fill="#1971c2"/><text x="0" y="-24" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Mali,sans-serif">ข้าว</text>',
+  bread:'<path d="M-30 0V-22Q-30 -36 -16 -36Q-10 -44 0 -44Q10 -44 16 -36Q30 -36 30 -22V0Z" fill="#d9a35b" stroke="#a0662a" stroke-width="2"/><path d="M-14 -30q4 6 0 12M0 -36q4 6 0 12M14 -30q4 6 0 12" stroke="#a0662a" stroke-width="2" fill="none"/>',
+  block:'<rect x="-13" y="-26" width="26" height="26" rx="3" fill="#ffa94d" stroke="#d9480f" stroke-width="2"/><rect x="-9" y="-22" width="8" height="5" rx="2" fill="#fff" opacity=".4"/>'
+};
+const NAME={apple:'แอปเปิ้ล',orange:'ส้ม',banana:'กล้วย',mango:'มะม่วง',melon:'แตงโม',pumpkin:'ฟักทอง',rice:'ถุงข้าวสาร',bread:'ขนมปัง'};
+function mkI(parent,html,x,y,s=1){const g=document.createElementNS(NS,'g');g.innerHTML=html;parent.append(g);const m={g,x,y,s};putI(m);return m}
+const putI=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(3)})`);
+function moveI(m,tx,ty,ts,dur,alive,lift=50){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putI(m)})}
+const tagAt=(layer,x,y,n,color='#e8590c')=>layer.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="tag pop"><circle r="11" fill="${color}"/><text>${n}</text></g></g>`);
+const nums3=c=>{const s=new Set([c]);for(const v of shuffle([c-1,c+1,c-2,c+2]))if(s.size<3&&v>0&&v<=20)s.add(v);return[...s].sort((x,y)=>x-y)};
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+
+/* ----- balance: two pans hanging from a beam that tilts ----- */
+function balance(parent,cx,top,B,s=1){
+  const root=el(parent,'g');
+  root.innerHTML=`<path class="metal" d="M${cx-46*s} ${top+190*s}h${92*s}l${-20*s} ${-14*s}h${-52*s}z"/><rect class="metal" x="${cx-6*s}" y="${top}" width="${12*s}" height="${180*s}" rx="${4*s}"/>`;
+  const beam=el(root,'g');beam.innerHTML=`<rect x="${cx-B}" y="${top-6*s}" width="${2*B}" height="${12*s}" rx="${6*s}" fill="#495057"/>`;
+  el(root,'circle',{cx,cy:top,r:9*s,fill:'#fab005'});
+  const pan=()=>{const g=el(root,'g');g.innerHTML=`<line class="str" x1="0" y1="0" x2="${-42*s}" y2="${86*s}"/><line class="str" x1="0" y1="0" x2="${42*s}" y2="${86*s}"/><ellipse cx="0" cy="${92*s}" rx="${52*s}" ry="${11*s}" fill="#adb5bd"/><ellipse cx="0" cy="${88*s}" rx="${50*s}" ry="${8*s}" fill="#ced4da"/>`;const c=el(g,'g',{transform:`translate(0 ${88*s}) scale(${s})`});return{g,c}};
+  const L=pan(),R=pan();
+  const B$={L:L.c,R:R.c,th:0,
+    set(th){B$.th=th;const r=th*Math.PI/180,dx=B*Math.cos(r),dy=B*Math.sin(r);
+      beam.setAttribute('transform',`rotate(${th.toFixed(2)} ${cx} ${top})`);
+      L.g.setAttribute('transform',`translate(${(cx-dx).toFixed(1)} ${(top-dy).toFixed(1)})`);
+      R.g.setAttribute('transform',`translate(${(cx+dx).toFixed(1)} ${(top+dy).toFixed(1)})`)},
+    to(th,alive=()=>true){const f=B$.th;return anim(700,t=>{if(!alive())return false;const k=t>=1?0:Math.exp(-4*t)*Math.cos(9*t);B$.set(th+(f-th)*k)})}
+  };
+  B$.set(0);return B$;
+}
+const tiltFor=(l,r)=>Math.max(-13,Math.min(13,(r-l)*3));
+const blockPos=i=>[((i%3)-1)*27,-Math.floor(i/3)*27];
+
+/* ----- spring scale: pan top at local (0,0), dial below ----- */
+function springScale(parent,x,y,s,{max,minor,unit,kid}){
+  const g=el(parent,'g',{transform:`translate(${x} ${y}) scale(${s})`});
+  const ang=v=>v/max*330;
+  let ticks='';
+  for(let k=0;k<=max*minor;k++){const a=ang(k/minor)*Math.PI/180,maj=k%minor===0,r1=74,r2=maj?60:67;
+    ticks+=`<line x1="${Math.sin(a)*r1}" y1="${150-Math.cos(a)*r1}" x2="${Math.sin(a)*r2}" y2="${150-Math.cos(a)*r2}" stroke="#2a2013" stroke-width="${maj?2.5:1.2}"/>`;
+    if(maj){const v=k/minor,txt=kid&&v===max?'1กก.':v;ticks+=`<text class="dn" data-v="${v}" x="${Math.sin(a)*47}" y="${150-Math.cos(a)*47}"${kid&&v===max?' style="font-size:11px"':''}>${txt}</text>`}}
+  g.innerHTML=`<rect x="-8" y="8" width="16" height="36" class="metal"/><ellipse cx="0" cy="6" rx="112" ry="13" fill="#adb5bd"/><ellipse cx="0" cy="2" rx="110" ry="10" fill="#dee2e6"/>
+  <rect x="-104" y="40" width="208" height="220" rx="28" fill="#e03131"/><rect x="-104" y="40" width="208" height="20" rx="10" fill="#c92a2a"/>
+  <circle cx="0" cy="150" r="84" fill="#fff" stroke="#495057" stroke-width="5"/>${ticks}<text class="du" x="0" y="249">${unit}</text>
+  <g class="nd"><path d="M-3 150L0 86L3 150Z" fill="#c92a2a"/><circle cx="0" cy="150" r="7" fill="#c92a2a"/></g>`;
+  const nd=g.querySelector('.nd');
+  const S={v:0,x,y,s,
+    set(v){S.v=v;nd.setAttribute('transform',`rotate(${ang(v).toFixed(2)} 0 150)`)},
+    hi(v){g.querySelectorAll('.dn').forEach(t=>t.classList.toggle('on',v!=null&&+t.dataset.v===v))},
+    to(v,alive=()=>true){const f=S.v;return anim(1100,t=>{if(!alive())return false;const k=t>=1?0:Math.exp(-4.5*t)*Math.cos(11*t);S.set(v+(f-v)*k)}).then(()=>{if(alive())S.v=v})}
+  };
+  S.set(0);return S;
+}
+
+/* ---------- part 1: two-pan balance ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const FR=[['apple',5],['orange',4],['banana',3],['mango',7]];
+const FS=V?1.5:1.8;
+let leftK=0,right={type:'blocks',n:0},tok1=0,B1;
+s1.setAttribute('viewBox',`0 0 ${VW} 330`);
+s1.innerHTML=`<rect class="stage" width="${VW}" height="330"/><rect class="table" y="300" width="${VW}" height="30"/>`;
+B1=balance(s1,VW/2,86,V?130:200,V?.95:1.1);
+$('left1').innerHTML=FR.map(([k],i)=>`<button data-l="${i}">${NAME[k]}</button>`).join('');
+$('right1').innerHTML=FR.map(([k],i)=>`<button data-r="${i}">${NAME[k]}</button>`).join('');
+const wR=()=>right.type==='blocks'?right.n:FR[right.k][1];
+function drawPans(){
+  B1.L.innerHTML='';mkI(B1.L,DRAW[FR[leftK][0]],0,0,FS);
+  B1.R.innerHTML='';
+  if(right.type==='blocks')for(let i=0;i<right.n;i++)mkI(B1.R,DRAW.block,...blockPos(i));
+  else mkI(B1.R,DRAW[FR[right.k][0]],0,0,FS);
+  for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',+b.dataset.l===leftK);
+  for(const b of document.querySelectorAll('[data-r]'))b.setAttribute('aria-pressed',right.type==='item'&&+b.dataset.r===right.k);
+  $('bm').disabled=right.type!=='blocks'||right.n<=0;$('bp').disabled=right.type==='blocks'&&right.n>=12;
+}
+function explain1(){
+  const L=FR[leftK],l=L[1],r=wR(),ln=NAME[L[0]];
+  if(right.type==='blocks'){
+    const n=right.n;
+    if(n===l){say1.innerHTML=`สมดุล! ${ln}หนักเท่ากับลูกบาศก์ <span class="c">${n}</span> ก้อน`;sub1.textContent='คานตั้งตรง แปลว่าสองฝั่งหนักเท่ากัน'}
+    else if(n<l){say1.innerHTML=`ฝั่ง${ln}ลงต่ำ ${ln}หนักกว่าลูกบาศก์ ${n} ก้อน`;sub1.textContent='ใส่ลูกบาศก์เพิ่มจนคานตั้งตรง'}
+    else{say1.innerHTML=`ฝั่งลูกบาศก์ลงต่ำ ลูกบาศก์ ${n} ก้อนหนักกว่า${ln}`;sub1.textContent='ใส่ลูกบาศก์มากไป ลองเอาออก'}
+  }else{
+    const rn=NAME[FR[right.k][0]];
+    if(l===r){say1.innerHTML=`${ln}กับ${rn} หนักเท่ากัน`;sub1.textContent='วางของอย่างเดียวกันสองฝั่ง คานจึงตั้งตรง'}
+    else{const hv=l>r?ln:rn,lt=l>r?rn:ln;say1.innerHTML=`<span class="c">${hv}</span>หนักกว่า${lt}`;sub1.textContent=`ฝั่ง${hv}ลงต่ำ · พูดได้อีกแบบว่า ${lt}เบากว่า${hv} (${hv} ${Math.max(l,r)} ก้อน ${lt} ${Math.min(l,r)} ก้อน)`}
+  }
+}
+async function update1(speak=true){const me=++tok1;drawPans();explain1();if(speak)say(say1.textContent);await B1.to(tiltFor(FR[leftK][1],wR()),()=>me===tok1)}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{leftK=+b.dataset.l;if(right.type==='blocks')right.n=0;update1()}));
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{right={type:'item',k:+b.dataset.r};update1()}));
+$('bp').addEventListener('click',()=>{if(right.type!=='blocks')right={type:'blocks',n:0};right.n++;update1()});
+$('bm').addEventListener('click',()=>{right.n--;update1()});
+$('bal').addEventListener('click',async()=>{
+  if(right.type!=='blocks')right={type:'blocks',n:0};
+  const me=++tok1,alive=()=>me===tok1,l=FR[leftK][1];
+  if(right.n>l)right.n=0;
+  drawPans();
+  while(right.n<l&&alive()){
+    right.n++;drawPans();const[x,y]=blockPos(right.n-1);B1.R.lastChild.classList.add('pop');
+    say1.innerHTML=`ลูกบาศก์ ${right.n} ก้อน`;say(W[right.n]);
+    B1.to(tiltFor(l,right.n),alive);await sleep(550);
+  }
+  if(!alive())return;tok1++;explain1();say(say1.textContent);await B1.to(0);
+});
+update1(false);
+
+/* ---------- part 2: spring scale ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),items2=$('items2');
+const MODES={
+  kg:{max:5,minor:10,unit:'กิโลกรัม',kid:false,items:[['pumpkin',1],['rice',2],['melon',2]]},
+  hd:{max:10,minor:1,unit:'ขีด',kid:true,items:[['orange',2],['banana',3],['bread',4]]}
+};
+let mode2='kg',on2=[],S2,P2=[],tok2=0;
+const H2=V?520:360,SX=V?VW/2:210,SY=V?110:96,SS=V?.95:1;
+const shelfPos=i=>V?[VW/2+(i-1)*120,470]:[450+i*90,226];
+const panPos=i=>[SX+(i-1)*62*SS,SY-2];
+function draw2(){
+  tok2++;const M=MODES[mode2];on2=M.items.map(()=>false);
+  $('mk').setAttribute('aria-pressed',mode2==='kg');$('mh').setAttribute('aria-pressed',mode2==='hd');
+  s2.setAttribute('viewBox',`0 0 ${VW} ${H2}`);
+  s2.innerHTML=`<rect class="stage" width="${VW}" height="${H2}"/><rect class="table" y="${SY+254*SS}" width="${VW}" height="${H2}"/>
+  ${V?`<rect class="shelf" x="20" y="${470}" width="${VW-40}" height="12" rx="4"/>`:`<rect class="shelf" x="390" y="226" width="270" height="12" rx="4"/><text class="lab sm soft" x="525" y="270">ชั้นวางของ</text>`}`;
+  S2=springScale(s2,SX,SY,SS,M);
+  const lay=el(s2,'g');
+  P2=M.items.map(([k],i)=>mkI(lay,DRAW[k],...shelfPos(i),k==='melon'||k==='pumpkin'||k==='rice'?1:1.5));
+  items2.innerHTML=M.items.map(([k,w],i)=>`<button data-i="${i}" aria-pressed="false">${NAME[k]}</button>`).join('');
+  say2.textContent=`เข็มชี้ 0 ยังไม่มีของบนตาชั่ง`;
+  sub2.textContent=mode2==='kg'?'ตัวเลขใหญ่บอกกิโลกรัม ช่องเล็กระหว่างตัวเลขมี 10 ช่อง แต่ละช่องคือ 1 ขีด':'ตาชั่งนี้ชั่งได้ถึง 1 กิโลกรัม ตัวเลขแต่ละตัวคือขีด 10 ขีดเท่ากับ 1 กิโลกรัม';
+}
+async function toggle2(i){
+  const me=++tok2,alive=()=>me===tok2,M=MODES[mode2];on2[i]=!on2[i];
+  items2.children[i].setAttribute('aria-pressed',on2[i]);
+  const m=P2[i],[tx,ty]=on2[i]?panPos(i):shelfPos(i);
+  await moveI(m,tx,ty,m.s,600,alive,60);if(!alive())return;
+  const ws=M.items.map(([,w])=>w),tot=on2.reduce((s,o,k)=>s+(o?ws[k]:0),0),names=M.items.filter((_,k)=>on2[k]);
+  S2.hi(null);await S2.to(tot,alive);if(!alive())return;S2.hi(tot);
+  if(!names.length){say2.textContent='เข็มกลับมาชี้ 0 ไม่มีของบนตาชั่ง';sub2.textContent='';}
+  else if(names.length===1){say2.innerHTML=`${NAME[names[0][0]]}หนัก <span class="c">${tot}</span> ${M.unit}`;sub2.textContent=`เข็มชี้ที่ ${tot} บนหน้าปัด`}
+  else{say2.innerHTML=`ชั่งรวมกันหนัก <span class="c">${tot}</span> ${M.unit}`;sub2.textContent=names.map(([k,w])=>`${NAME[k]} ${w}`).join(' + ')+` = ${tot} ${M.unit}`}
+  say(say2.textContent);
+}
+items2.addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle2(+b.dataset.i)});
+$('clr2').addEventListener('click',()=>draw2());
+$('mk').addEventListener('click',()=>{mode2='kg';draw2()});
+$('mh').addEventListener('click',()=>{mode2='hd';draw2()});
+draw2();
+
+/* ---------- part 3: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['heavier','readkg','blocks','readhd','sum','lighter','diff','readkg'];
+const HEAVY=['melon','pumpkin','rice'];
+let q=0,score=0,cur=null,gtok=0;
+const GH=V?420:340;
+function sceneG(){g.setAttribute('viewBox',`0 0 ${VW} ${GH}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${GH}"/><rect class="table" y="${GH-30}" width="${VW}" height="30"/>`;}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  sceneG();let btns;
+  if(t==='heavier'||t==='lighter'){
+    const[a,b]=shuffle([0,1,2,3]).map(i=>FR[i]);cur.a=a;cur.b=b;
+    const B=balance(g,VW/2,100,V?130:190,V?.95:1.1);cur.B=B;mkI(B.L,DRAW[a[0]],0,0,FS);mkI(B.R,DRAW[b[0]],0,0,FS);B.set(tiltFor(a[1],b[1]));
+    const heavy=a[1]>b[1]?a:b,light=heavy===a?b:a;cur.right=(t==='heavier'?heavy:light)[0];
+    ask.textContent=t==='heavier'?'ผลไม้อะไรหนักกว่า':'ผลไม้อะไรเบากว่า';
+    btns=[a,b].map(([k])=>`<button data-v="${k}">${NAME[k]}</button>`).join('');
+  }else if(t==='blocks'){
+    const f=FR[rnd(0,3)],n=f[1]+rnd(-1,2);const w=Math.max(2,n);cur.n=w;cur.f=f;
+    const B=balance(g,VW/2,100,V?130:190,V?.95:1.1);cur.B=B;mkI(B.L,DRAW[f[0]],0,0,FS);for(let i=0;i<w;i++)mkI(B.R,DRAW.block,...blockPos(i));
+    cur.right=String(w);ask.textContent=`${NAME[f[0]]}หนักเท่ากับลูกบาศก์กี่ก้อน`;btns=nums3(w);
+  }else if(t==='readkg'||t==='readhd'){
+    const kid=t==='readhd',M=kid?{max:10,minor:1,unit:'ขีด',kid:true}:{max:10,minor:2,unit:'กิโลกรัม'},n=rnd(2,9),k=kid?['orange','banana','bread'][rnd(0,2)]:HEAVY[rnd(0,2)];
+    const S=springScale(g,VW/2,70,1,M);S.set(n);cur.S=S;cur.n=n;cur.unit=M.unit;cur.k=k;mkI(g,DRAW[k],VW/2,68,kid?1.5:1.1);
+    cur.right=String(n);ask.textContent=`${NAME[k]}หนักกี่${M.unit}`;btns=nums3(n);
+  }else if(t==='sum'){
+    const a=rnd(2,5),b=rnd(1,4),[ka,kb]=shuffle([...HEAVY]).slice(0,2);Object.assign(cur,{a,b,ka,kb});
+    const S=springScale(g,V?VW/2:230,V?150:70,V?.9:1,{max:10,minor:2,unit:'กิโลกรัม'});cur.S=S;
+    const sp=V?[[VW/2-80,110],[VW/2+80,110]]:[[470,200],[600,200]];
+    if(!V)g.insertAdjacentHTML('beforeend','<rect class="shelf" x="400" y="200" width="260" height="12" rx="4"/>');
+    cur.ma=mkI(g,DRAW[ka],...sp[0],1);cur.mb=mkI(g,DRAW[kb],...sp[1],1);
+    g.insertAdjacentHTML('beforeend',`<text class="lab sm" x="${sp[0][0]}" y="${sp[0][1]+30}">${a} กก.</text><text class="lab sm" x="${sp[1][0]}" y="${sp[1][1]+30}">${b} กก.</text>`);
+    cur.right=String(a+b);ask.textContent=`${NAME[ka]}หนัก ${a} กิโลกรัม ${NAME[kb]}หนัก ${b} กิโลกรัม วางบนตาชั่งพร้อมกันจะหนักกี่กิโลกรัม`;btns=nums3(a+b);
+  }else{
+    let a=rnd(3,9),b=rnd(1,8);while(a===b)b=rnd(1,8);const[ka,kb]=shuffle([...HEAVY]).slice(0,2);Object.assign(cur,{a,b,ka,kb});
+    const s=V?.82:.95,x1=V?VW*.26:VW*.3,x2=V?VW*.74:VW*.7;
+    cur.SA=springScale(g,x1,96,s,{max:10,minor:2,unit:'กิโลกรัม'});cur.SB=springScale(g,x2,96,s,{max:10,minor:2,unit:'กิโลกรัม'});
+    cur.SA.set(a);cur.SB.set(b);mkI(g,DRAW[ka],x1,94,s);mkI(g,DRAW[kb],x2,94,s);
+    const hv=a>b?ka:kb,lt=a>b?kb:ka;cur.right=String(Math.abs(a-b));
+    ask.textContent=`${NAME[hv]}หนักกว่า${NAME[lt]}กี่กิโลกรัม`;btns=nums3(Math.abs(a-b));
+  }
+  choices.innerHTML=typeof btns==='string'?btns:btns.map(v=>`<button data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const fx=el(g,'g');
+  if(t==='heavier'||t==='lighter'){
+    const{a,b,B}=cur,hv=a[1]>b[1]?a:b,lt=hv===a?b:a;
+    end(ok,`ฝั่ง${NAME[hv[0]]}ลงต่ำ จึงหนักกว่า · ${NAME[lt[0]]}ยกสูง จึงเบากว่า`);
+    await B.to(0,alive);if(!alive())return;await sleep(300);await B.to(tiltFor(a[1],b[1]),alive);
+  }else if(t==='blocks'){
+    const{n,f,B}=cur;end(ok,`คานตั้งตรง ${NAME[f[0]]}หนักเท่ากับลูกบาศก์ ${n} ก้อน`);
+    for(let i=0;i<n;i++){if(!alive())return;const[x,y]=blockPos(i);tagAt(B.R,x,y-13,i+1);await sleep(220)}
+  }else if(t==='readkg'||t==='readhd'){
+    const{S,n,unit,k}=cur;end(ok,`เข็มชี้ที่ ${n} ${NAME[k]}หนัก ${n} ${unit}`);
+    S.set(0);await sleep(200);await S.to(n,alive);if(alive())S.hi(n);
+  }else if(t==='sum'){
+    const{a,b,S,ma,mb}=cur,px=S.x,py=S.y;end(ok,`วาง${NAME[cur.ka]}ก่อน เข็มชี้ ${a} แล้ววาง${NAME[cur.kb]} เข็มชี้ ${a+b} · ${a} + ${b} = ${a+b} กิโลกรัม`);
+    await moveI(ma,px-40*S.s,py,ma.s,600,alive,60);if(!alive())return;await S.to(a,alive);if(!alive())return;S.hi(a);await sleep(300);
+    await moveI(mb,px+40*S.s,py,mb.s,600,alive,60);if(!alive())return;S.hi(null);await S.to(a+b,alive);if(alive())S.hi(a+b);
+  }else{
+    const{a,b,SA,SB}=cur,hi=Math.max(a,b),lo=Math.min(a,b);
+    end(ok,`${NAME[a>b?cur.ka:cur.kb]} ${hi} กิโลกรัม ${NAME[a>b?cur.kb:cur.ka]} ${lo} กิโลกรัม · ${hi} − ${lo} = ${hi-lo}`);
+    SA.hi(a);SB.hi(b);const big=a>b?SA:SB;
+    big.hi(null);big.set(lo);big.hi(lo);await sleep(500);
+    for(let v=lo+1;v<=hi;v++){if(!alive())return;await big.to(v,alive);big.hi(v);await sleep(120)}
+  }
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
