@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนภูมิรูปภาพ</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.1 หน่วยที่ 5 แผนภูมิรูปภาพ นักเรียนเลือกผลไม้ที่ชอบ รูปผลไม้บินเข้าแถวทีละรูปจนเป็นแผนภูมิ กำหนดให้หนึ่งรูปแทนหนึ่งคน อ่านแผนภูมิแนวนอนและแนวตั้ง หาว่าอะไรมากที่สุด น้อยที่สุด มากกว่ากันกี่คน รวมกันกี่คน โดยจับคู่รูปทีละรูป และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#0c9b74,#20c997);--no:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#eefbf5,#0f2219);--row:light-dark(#fff,#1b2a22);--row2:light-dark(#f4fbf8,#16241d);--rl:light-dark(#c3eadb,#2c4a3d);--hi:light-dark(#fff3bf,#4a3f10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.rb{fill:var(--row);stroke:var(--rl);stroke-width:2}.rb.alt{fill:var(--row2)}.rb.hi{fill:var(--hi);stroke:var(--accent);stroke-width:4}
+.sep{stroke:var(--rl);stroke-width:3}
+.ttl{font:700 24px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.nm{font:700 20px Mali,sans-serif;text-anchor:middle;fill:var(--ink);dominant-baseline:central}.nm.sm{font-size:16px}
+.key{font:600 17px Mali,sans-serif;text-anchor:middle;fill:var(--soft)}
+.cnt{font:700 26px Mali,sans-serif;text-anchor:middle;fill:var(--accent);dominant-baseline:central}
+.rw{transition:opacity .35s}
+.link{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:4 4}
+.extra{fill:none;stroke:var(--no);stroke-width:4;stroke-dasharray:8 6}
+.tag text{fill:#fff;font:700 14px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.kid{transition:opacity .3s}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .r{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.qs button{border-radius:18px;text-align:left;line-height:1.35;padding:10px 16px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:30px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.1</a>
+    <h1>แผนภูมิรูปภาพ</h1>
+    <p class="lead">ประถมศึกษาปีที่ 1 · หน่วยที่ 5 · ถามเพื่อน ๆ แล้วเอาคำตอบมาเรียงเป็นแถวรูปภาพ ดูแวบเดียวก็รู้ว่าอะไรมากที่สุด น้อยที่สุด และมากกว่ากันกี่คน</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เก็บข้อมูลแล้วเรียงเป็นแผนภูมิ</h2>
+    <p>ครูถามว่า “ชอบผลไม้อะไรที่สุด” นักเรียนแต่ละคนถือผลไม้ที่ตัวเองชอบ แล้วนำรูปไปวางในแถวของผลไม้นั้น <b>หนึ่งรูปแทนหนึ่งคน</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 420" role="img" aria-label="นักเรียนถือผลไม้ที่ชอบ และแผนภูมิรูปภาพที่ยังว่าง"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="play1">เล่น</button>
+      <button id="one1">ทีละคน</button>
+      <button id="re1">เริ่มใหม่</button>
+      <button id="new1">ห้องเรียนใหม่</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">อ่านแผนภูมิ</h2>
+    <p>แตะคำถามแล้วดูภาพ แผนภูมิวางได้ทั้งแนวนอนและแนวตั้ง ข้อมูลเหมือนเดิม อ่านแบบเดียวกัน</p>
+    <div class="row" role="group" aria-label="แนวของแผนภูมิ"><button id="oh" aria-pressed="true">แนวนอน</button><button id="ov" aria-pressed="false">แนวตั้ง</button><button id="new2">ข้อมูลใหม่</button></div>
+    <div class="scene" style="margin-top:14px"><svg id="s2" viewBox="0 0 680 380" role="img" aria-label="แผนภูมิรูปภาพ"></svg></div>
+    <div class="qs" id="qs"></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านแผนภูมิแล้วตอบ มีทั้งนับจำนวน มากที่สุด น้อยที่สุด มากกว่ากันกี่คน และรวมกันกี่คน</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 380" role="img" aria-label="แผนภูมิรูปภาพของคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 3.1 ป.1/1</b> ใช้ข้อมูลในรูปแผนภูมิรูปภาพในการหาคำตอบของโจทย์ปัญหา เมื่อกำหนดรูป 1 รูปแทน 1 หน่วย</li>
+          <li>ใช้การบวกและการลบไม่เกิน 20 จากหน่วยที่ 2–4 ตอบคำถามจากแผนภูมิ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไมรูปทุกรูปต้องวางเรียงเท่า ๆ กันและเริ่มตรงกัน ถ้ารูปห่างไม่เท่ากันจะดูผิดไหม</li>
+          <li>ให้อ่านชื่อแผนภูมิและคำว่า “1 รูป แทน 1 คน” ก่อนทุกครั้ง</li>
+          <li>“มากกว่ากันกี่คน” ใช้การจับคู่หรือการลบ ให้เด็กลองทั้งสองวิธีแล้วดูว่าได้เท่ากัน</li>
+          <li>ถามคำถามที่ตอบไม่ได้จากแผนภูมิ เช่น “ใครชอบกล้วย” ให้เด็กรู้ว่าแผนภูมิบอกจำนวน ไม่ได้บอกชื่อ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>สำรวจสีที่ชอบของคนในบ้าน ให้เด็กวาดวงกลมระบายสีคนละหนึ่งวงเรียงเป็นแผนภูมิ</li>
+          <li>ใช้กระดาษโน้ตแปะบนกระดาน คนละหนึ่งแผ่นในแถวของตัวเอง</li>
+          <li>นับรถสีต่าง ๆ ที่ผ่านหน้าบ้าน 5 นาที แล้วทำแผนภูมิ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="04-add-sub-20.html">← หน่วยที่ 4 บวกลบไม่เกิน 20</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.1</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ','สิบเอ็ด','สิบสอง','สิบสาม','สิบสี่','สิบห้า','สิบหก','สิบเจ็ด','สิบแปด','สิบเก้า','ยี่สิบ'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* ----- pictures ----- */
+const PIC={
+  apple:['แอปเปิ้ล','<circle r="15" fill="#e5383b"/><path d="M0 -13q2 -8 8 -9" stroke="#8a5a2c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="9" cy="-17" rx="6" ry="3" fill="#40c057"/><ellipse cx="-6" cy="-5" rx="4" ry="6" fill="#fff" opacity=".4"/>'],
+  banana:['กล้วย','<path d="M-17 -10Q-8 18 17 -6Q15 6 3 11Q-12 15 -19 -6Z" fill="#ffd43b" stroke="#e8a200" stroke-width="2" stroke-linejoin="round"/><path d="M16 -6l3 -6" stroke="#5c3d1e" stroke-width="3.5" stroke-linecap="round"/><path d="M-19 -6l-2 -4" stroke="#5c3d1e" stroke-width="3" stroke-linecap="round"/>'],
+  orange:['ส้ม','<circle r="15" fill="#ff922b"/><circle r="15" fill="none" stroke="#e8590c" stroke-width="1.5"/><path d="M0 -14q4 -6 10 -5q-4 5 -10 5z" fill="#40c057"/><circle cx="-5" cy="-3" r="1.2" fill="#e8590c"/><circle cx="4" cy="3" r="1.2" fill="#e8590c"/><circle cx="-2" cy="7" r="1.2" fill="#e8590c"/><ellipse cx="-6" cy="-6" rx="3.5" ry="5" fill="#fff" opacity=".35"/>'],
+  grape:['องุ่น','<path d="M0 -15q2 -6 7 -7" stroke="#5c3d1e" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="8" cy="-17" rx="6" ry="3" fill="#40c057"/><g fill="#9c36b5" stroke="#6a1b8a" stroke-width="1.2"><circle cx="-8" cy="-8" r="6"/><circle cx="0" cy="-9" r="6"/><circle cx="8" cy="-8" r="6"/><circle cx="-4" cy="1" r="6"/><circle cx="4" cy="1" r="6"/><circle cx="0" cy="10" r="6"/></g>'],
+  melon:['แตงโม','<path d="M-19 -7A19 19 0 0 0 19 -7Z" fill="#2f9e44"/><path d="M-16 -7A16 16 0 0 0 16 -7Z" fill="#ff6b6b"/><g fill="#2a2013"><ellipse cx="-7" cy="-1" rx="1.4" ry="2.2"/><ellipse cx="0" cy="3" rx="1.4" ry="2.2"/><ellipse cx="7" cy="-1" rx="1.4" ry="2.2"/></g>'],
+  fish:['ปลา','<path d="M-17 0Q-4 -14 11 0Q-4 14 -17 0Z" fill="#4dabf7"/><path d="M9 0L20 -9V9Z" fill="#1c7ed6"/><circle cx="-9" cy="-2" r="2.2" fill="#2a2013"/>'],
+  rabbit:['กระต่าย','<g transform="translate(0 6) scale(.8)"><ellipse cx="-7" cy="-24" rx="5.5" ry="13" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/><ellipse cx="7" cy="-24" rx="5.5" ry="13" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/><ellipse cx="-7" cy="-24" rx="2.2" ry="8" fill="#ffc9c9"/><ellipse cx="7" cy="-24" rx="2.2" ry="8" fill="#ffc9c9"/><circle r="15" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/><circle cx="-5" cy="-3" r="2.2" fill="#2a2013"/><circle cx="5" cy="-3" r="2.2" fill="#2a2013"/><path d="M-2 3h4l-2 2.5z" fill="#f06595"/></g>'],
+  cat:['แมว','<path d="M-14 -6L-13 -19L-4 -12ZM14 -6L13 -19L4 -12Z" fill="#f59f00"/><circle cy="1" r="14" fill="#f59f00"/><path d="M-12 -4h5M-12 2h4M12 -4h-5M12 2h-4" stroke="#d9480f" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="-5" cy="-1" r="2.2" fill="#2a2013"/><circle cx="5" cy="-1" r="2.2" fill="#2a2013"/><path d="M-1.5 4h3l-1.5 2z" fill="#e64980"/><path d="M-6 8l-10 -1M6 8l10 -1" stroke="#495057" stroke-width="1" /> '],
+  bird:['นก','<ellipse cy="2" rx="15" ry="12" fill="#fcc419"/><circle cx="7" cy="-7" r="8" fill="#fcc419"/><path d="M14 -8l8 2l-8 2z" fill="#e8590c"/><circle cx="9" cy="-9" r="2" fill="#2a2013"/><path d="M-10 0q6 -8 12 0q-6 6 -12 0z" fill="#f08c00"/><path d="M-14 2l-7 -5v10z" fill="#f08c00"/>']
+};
+const THEMES=[
+  {title:'ผลไม้ที่นักเรียนชอบ',cats:['apple','banana','orange','grape','melon'],verb:'ชอบ'},
+  {title:'สัตว์ที่นักเรียนอยากเลี้ยง',cats:['fish','rabbit','cat','bird'],verb:'อยากเลี้ยง'}
+];
+const nm=k=>PIC[k][0];
+const HAIR=['#2a2013','#5c3d1e','#2a2013','#7a4a1c'],SHIRT=['#4dabf7','#ff8787','#69db7c','#ffd43b','#b197fc','#ffa94d'];
+const kidSvg=i=>`<path d="M-13 32Q-13 15 0 15Q13 15 13 32Z" fill="${SHIRT[i%6]}"/><circle r="13" fill="#f1c27d"/><path d="M-13 -1Q-13 -15 0 -15Q13 -15 13 -1Q8 -9 0 -8Q-8 -9 -13 -1Z" fill="${HAIR[i%4]}"/><circle cx="-4.5" cy="1" r="1.7" fill="#2a2013"/><circle cx="4.5" cy="1" r="1.7" fill="#2a2013"/><path d="M-4 6Q0 9 4 6" stroke="#2a2013" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+function mkI(parent,html,x,y,s=1){const g=document.createElementNS(NS,'g');g.innerHTML=html;parent.append(g);const m={g,x,y,s};putI(m);return m}
+const putI=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(3)})`);
+function moveI(m,tx,ty,ts,dur,alive,lift=50){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putI(m)})}
+const tagAt=(layer,x,y,n,color='#0c9b74')=>layer.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="tag pop"><circle r="11" fill="${color}"/><text>${n}</text></g></g>`);
+const nums3=c=>{const s=new Set([c]);for(const v of shuffle([c-1,c+1,c-2,c+2]))if(s.size<3&&v>=0&&v<=20)s.add(v);return[...s].sort((x,y)=>x-y)};
+/* distinct counts 1..maxEach, total within [lo,hi] */
+function gen(R,lo,hi,maxEach=8){for(;;){const c=shuffle([...Array(maxEach)].map((_,i)=>i+1)).slice(0,R),s=c.reduce((a,b)=>a+b,0);if(s>=lo&&s<=hi)return c}}
+
+/* ----- chart: rows (horizontal) or columns (vertical), max 8 pictures each ----- */
+const MAX=8;
+/* phones get a narrower drawing so the pictures stay big */
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680,S=V?.78:1;
+function chart(svg,{cats,title,vertical=false,top0=0,fill=true,counts}){
+  const R=cats.length,M=VW/2,nmc=V?'nm sm':'nm';let H,pos,box,lab,cntAt,step;
+  if(!vertical){
+    const top=top0+62,rh=V?50:62,x0=V?120:198,sx=V?96:160;step=V?36:54;H=top+R*rh+44;
+    pos=(r,i)=>[x0+i*step,top+r*rh+rh/2-3];
+    box=r=>[8,top+r*rh,VW-16,rh-6];
+    lab=r=>{const[,y]=pos(r,0);return (V?'':`<g transform="translate(44 ${y})">${PIC[cats[r]][1]}</g>`)+`<text class="${nmc}" x="${V?52:114}" y="${y}">${nm(cats[r])}</text>`};
+    cntAt=r=>[VW-(V?22:40),pos(r,0)[1]];
+    svg._sepl=`<line class="sep" x1="${sx}" y1="${top-4}" x2="${sx}" y2="${top+R*rh-6}"/>`;
+  }else{
+    const top=top0+84;step=V?36:44;const base=top+MAX*step,cw=Math.min(V?92:150,(VW-80)/R),x0=M-cw*(R-1)/2;H=base+124;
+    pos=(r,i)=>[x0+r*cw,base-step/2-i*step];
+    box=r=>[x0+r*cw-cw/2+6,top-6,cw-12,MAX*step+12];
+    lab=r=>{const x=x0+r*cw;return `<g transform="translate(${x} ${base+32}) scale(${S})">${PIC[cats[r]][1]}</g><text class="${nmc}" x="${x}" y="${base+74}">${nm(cats[r])}</text>`};
+    cntAt=r=>[x0+r*cw,top-26];
+
+    svg._sepl=`<line class="sep" x1="${x0-cw/2}" y1="${base+8}" x2="${x0+cw*(R-.5)}" y2="${base+8}"/>`;
+  }
+  svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/><g class="pre"></g>
+  <text class="ttl" x="${M}" y="${top0+34}">${title}</text>
+  ${cats.map((_,r)=>{const[x,y,w,h]=box(r);return `<rect class="rb${r%2?' alt':''}" data-r="${r}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>`}).join('')}
+  ${svg._sepl}${cats.map((_,r)=>`<g class="rw" data-r="${r}">${lab(r)}</g>`).join('')}
+  <g class="lk"></g><g class="fx"></g><g class="fly"></g>
+  ${cats.map((_,r)=>{const[x,y]=cntAt(r);return `<text class="cnt" data-c="${r}" x="${x}" y="${y}"></text>`}).join('')}
+  <text class="key" x="${M}" y="${H-14}">กำหนดให้ 1 รูป แทน 1 คน</text>`;
+  const rw=r=>svg.querySelector(`.rw[data-r="${r}"]`);
+  if(fill&&counts)counts.forEach((n,r)=>{for(let i=0;i<n;i++)mkI(rw(r),PIC[cats[r]][1],...pos(r,i),S)});
+  const C={svg,cats,counts,vertical,pos,rw,
+    fx:svg.querySelector('.fx'),lk:svg.querySelector('.lk'),fly:svg.querySelector('.fly'),pre:svg.querySelector('.pre'),
+    setCount(r,v){svg.querySelector(`[data-c="${r}"]`).textContent=v},
+    focus(rs){cats.forEach((_,r)=>{const on=!rs||rs.includes(r);rw(r).style.opacity=on?1:.25;svg.querySelector(`.rb[data-r="${r}"]`).classList.toggle('hi',!!rs&&on)})},
+    clear(){C.fx.innerHTML='';C.lk.innerHTML='';C.focus(null);cats.forEach((_,r)=>C.setCount(r,''))},
+    cellsBox(r,from,to){const[ax,ay]=pos(r,from),[bx,by]=pos(r,to-1);const h=step/2;return vertical?[ax-26*S,by-h,52*S,ay-by+step]:[ax-h,ay-28*S,bx-ax+step,56*S]}
+  };
+  return C;
+}
+/* chart animations shared by part 2 and the game */
+async function countRows(C,rs,alive,color){let n=0;for(const r of rs){for(let i=0;i<C.counts[r];i++){if(!alive())return false;n++;const[x,y]=C.pos(r,i);tagAt(C.fx,x+17*S,y-19*S,n,color);await sleep(170)}C.setCount(r,C.counts[r])}return alive()}
+async function matchRows(C,a,b,alive){
+  const m=Math.min(C.counts[a],C.counts[b]);C.focus([a,b]);
+  for(let i=0;i<m;i++){if(!alive())return false;const[x1,y1]=C.pos(a,i),[x2,y2]=C.pos(b,i),d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d;
+    C.lk.insertAdjacentHTML('beforeend',`<line class="link" x1="${x1+ux*22*S}" y1="${y1+uy*22*S}" x2="${x2-ux*22*S}" y2="${y2-uy*22*S}"/>`);await sleep(130)}
+  if(!alive())return false;
+  const big=C.counts[a]>C.counts[b]?a:b;
+  if(C.counts[a]!==C.counts[b]){const[x,y,w,h]=C.cellsBox(big,m,C.counts[big]);C.lk.insertAdjacentHTML('beforeend',`<g class="pop"><rect class="extra" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/></g>`)}
+  C.setCount(a,C.counts[a]);C.setCount(b,C.counts[b]);
+  return true;
+}
+const argmax=c=>c.indexOf(Math.max(...c)),argmin=c=>c.indexOf(Math.min(...c));
+
+/* ---------- part 1: collect votes ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),play1=$('play1'),one1=$('one1');
+let cats1,votes,C1,kids,done1=0,tok1=0,playing=false,busy1=false;
+function newClass(){
+  cats1=shuffle([...THEMES[0].cats]).slice(0,4);
+  const counts=gen(4,12,16,6);
+  votes=shuffle(counts.flatMap((n,r)=>Array(n).fill(r)));
+  setup1();
+}
+function setup1(){
+  tok1++;playing=false;busy1=false;done1=0;play1.textContent='เล่น';
+  C1=chart(s1,{cats:cats1,title:'ผลไม้ที่นักเรียนชอบ',top0:84,fill:false,counts:[0,0,0,0]});
+  const n=votes.length,gap=Math.min(42,(VW-40)/n),ks=Math.min(.9,gap/30);
+  kids=votes.map((r,k)=>{const x=VW/2+(k-(n-1)/2)*gap,g=document.createElementNS(NS,'g');g.setAttribute('class','kid');
+    g.innerHTML=`<g transform="translate(${x} 58) scale(${ks})">${kidSvg(k)}</g>`;C1.pre.append(g);
+    const f=mkI(C1.fly,PIC[cats1[r]][1],x,24,.7);return{g,f,r}});
+  cats1.forEach((_,r)=>C1.setCount(r,0));
+  say1.textContent=`นักเรียน ${n} คน แต่ละคนเลือกผลไม้ที่ชอบที่สุด 1 อย่าง`;
+  sub1.textContent='กด “เล่น” หรือ “ทีละคน” ให้นักเรียนนำรูปไปวางในแถว';
+  play1.disabled=false;one1.disabled=false;
+}
+async function step1(){
+  if(busy1||done1>=votes.length)return false;busy1=true;
+  const me=tok1,alive=()=>me===tok1,k=done1,{g,f,r}=kids[k],i=C1.counts[r];
+  const[x,y]=C1.pos(r,i);
+  say1.innerHTML=`คนที่ ${k+1} ชอบ<span class="c">${nm(cats1[r])}</span>`;
+  await moveI(f,x,y,S,650,alive,40);if(!alive())return false;
+  C1.rw(r).append(f.g);g.style.opacity=.3;C1.counts[r]++;C1.setCount(r,C1.counts[r]);
+  say(nm(cats1[r]));
+  done1++;busy1=false;
+  if(done1===votes.length)finish1();
+  return true;
+}
+function finish1(){
+  playing=false;play1.textContent='เล่น';play1.disabled=true;one1.disabled=true;
+  const c=C1.counts,hi=argmax(c),lo=argmin(c);
+  C1.focus([hi]);
+  say1.innerHTML=`นักเรียนชอบ<span class="c">${nm(cats1[hi])}</span>มากที่สุด ${c[hi]} คน`;
+  sub1.textContent=`ชอบ${nm(cats1[lo])}น้อยที่สุด ${c[lo]} คน · รวมทั้งหมด ${votes.length} คน เท่ากับจำนวนนักเรียน`;
+  say(say1.textContent);
+}
+play1.addEventListener('click',async()=>{
+  if(playing){playing=false;play1.textContent='เล่น';return}
+  playing=true;play1.textContent='หยุด';const me=tok1;
+  while(playing&&me===tok1&&done1<votes.length){if(busy1){await sleep(100);continue}if(!await step1())break;await sleep(160)}
+  if(me===tok1&&done1<votes.length){playing=false;play1.textContent='เล่น'}
+});
+one1.addEventListener('click',()=>{if(!playing)step1()});
+$('re1').addEventListener('click',setup1);
+$('new1').addEventListener('click',newClass);
+newClass();
+
+/* ---------- part 2: read the chart ---------- */
+const s2=$('s2'),qs=$('qs'),say2=$('say2'),sub2=$('sub2');
+let vert2=false,D2,C2,tok2=0;
+function newData2(){const th=THEMES[rnd(0,1)],cats=shuffle([...th.cats]).slice(0,4);D2={th,cats,counts:gen(4,10,20,8)};
+  const[a,b]=shuffle([0,1,2,3]);D2.a=a;D2.b=b;const[c,d]=shuffle([0,1,2,3]);D2.c=c;D2.d=d;draw2()}
+function draw2(){
+  tok2++;$('oh').setAttribute('aria-pressed',!vert2);$('ov').setAttribute('aria-pressed',vert2);
+  C2=chart(s2,{cats:D2.cats,title:D2.th.title,vertical:vert2,counts:D2.counts});
+  const v=D2.th.verb,N=k=>nm(D2.cats[k]);
+  const Q=[`${v}อะไรมากที่สุด`,`${v}อะไรน้อยที่สุด`,`${v}${N(D2.a)}กี่คน`,`${v}${N(D2.c)}กับ${N(D2.d)} ต่างกันกี่คน`,`${v}${N(D2.c)}และ${N(D2.d)} รวมกันกี่คน`,`มีนักเรียนทั้งหมดกี่คน`];
+  qs.innerHTML=Q.map((q,i)=>`<button data-q="${i}" aria-pressed="false">${q}</button>`).join('');
+  say2.textContent='แตะคำถามด้านบนเพื่อดูวิธีอ่าน';sub2.textContent='';
+}
+qs.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const q=+b.dataset.q,me=++tok2,alive=()=>me===tok2,c=D2.counts,N=k=>nm(D2.cats[k]),v=D2.th.verb;
+  for(const x of qs.children)x.setAttribute('aria-pressed',x===b);
+  C2.clear();say2.textContent=b.textContent;sub2.textContent='';
+  if(q<2){
+    const k=q===0?argmax(c):argmin(c);
+    c.forEach((n,r)=>C2.setCount(r,n));C2.focus([k]);
+    say2.innerHTML=`${v}<span class="c">${N(k)}</span>${q===0?'มาก':'น้อย'}ที่สุด ${c[k]} คน`;
+    sub2.textContent=q===0?`แถวที่${vert2?'สูง':'ยาว'}ที่สุดมีรูปมากที่สุด`:`แถวที่${vert2?'เตี้ย':'สั้น'}ที่สุดมีรูปน้อยที่สุด`;
+  }else if(q===2){
+    C2.focus([D2.a]);if(!await countRows(C2,[D2.a],alive))return;
+    say2.innerHTML=`${v}${N(D2.a)} <span class="c">${c[D2.a]}</span> คน`;sub2.textContent=`นับรูปในแถว${N(D2.a)} 1 รูปแทน 1 คน`;
+  }else if(q===3){
+    if(!await matchRows(C2,D2.c,D2.d,alive))return;
+    const x=c[D2.c],y=c[D2.d],big=x>y?D2.c:D2.d,sm=x>y?D2.d:D2.c,d=Math.abs(x-y);
+    say2.innerHTML=`${v}${N(big)}มากกว่า${N(sm)} <span class="r">${d}</span> คน`;
+    sub2.textContent=`จับคู่ทีละรูป แล้วนับรูปที่ไม่มีคู่ · ${Math.max(x,y)} − ${Math.min(x,y)} = ${d}`;
+  }else if(q===4){
+    C2.focus([D2.c,D2.d]);if(!await countRows(C2,[D2.c,D2.d],alive))return;
+    say2.innerHTML=`รวมกัน <span class="c">${c[D2.c]+c[D2.d]}</span> คน`;sub2.textContent=`${c[D2.c]} + ${c[D2.d]} = ${c[D2.c]+c[D2.d]}`;
+  }else{
+    if(!await countRows(C2,[0,1,2,3],alive))return;
+    const t=c.reduce((a,b)=>a+b,0);
+    say2.innerHTML=`นักเรียนทั้งหมด <span class="c">${t}</span> คน`;sub2.textContent=`${c.join(' + ')} = ${t} · แต่ละคนเลือกได้อย่างเดียว`;
+  }
+  say(say2.textContent);
+});
+$('oh').addEventListener('click',()=>{vert2=false;draw2()});
+$('ov').addEventListener('click',()=>{vert2=true;draw2()});
+$('new2').addEventListener('click',newData2);
+newData2();
+
+/* ---------- part 3: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['count','most','diff','sum','least','count','diff','total'];
+let q=0,score=0,cur=null,gtok=0;
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q],th=THEMES[rnd(0,1)],R=t==='total'?3:4,cats=shuffle([...th.cats]).slice(0,R),counts=gen(R,R*2,t==='total'?15:20,8),v=th.verb,N=k=>nm(cats[k]);
+  const[a,b]=shuffle([...Array(R).keys()]);
+  cur={t,a,b,counts,cats,v,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  cur.C=chart(g,{cats,title:th.title,vertical:q%2===1,counts});
+  const nb=n=>nums3(n).map(x=>`<button data-v="${x}">${x}</button>`).join('');
+  const names=()=>cats.map((k,i)=>`<button data-v="${i}">${nm(k)}</button>`).join('');
+  if(t==='count'){cur.right=String(counts[a]);ask.textContent=`${v}${N(a)}กี่คน`;choices.innerHTML=nb(counts[a])}
+  else if(t==='most'){cur.right=String(argmax(counts));ask.textContent=`นักเรียน${v}อะไรมากที่สุด`;choices.innerHTML=names()}
+  else if(t==='least'){cur.right=String(argmin(counts));ask.textContent=`นักเรียน${v}อะไรน้อยที่สุด`;choices.innerHTML=names()}
+  else if(t==='diff'){const d=Math.abs(counts[a]-counts[b]),big=counts[a]>counts[b]?a:b,sm=big===a?b:a;cur.right=String(d);ask.textContent=`${v}${N(big)}มากกว่า${N(sm)}กี่คน`;choices.innerHTML=nb(d)}
+  else if(t==='sum'){cur.right=String(counts[a]+counts[b]);ask.textContent=`${v}${N(a)}และ${N(b)} รวมกันกี่คน`;choices.innerHTML=nb(counts[a]+counts[b])}
+  else{const s=counts.reduce((x,y)=>x+y,0);cur.right=String(s);ask.textContent='มีนักเรียนทั้งหมดกี่คน';choices.innerHTML=nb(s)}
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,{t,a,b,counts:c,cats,C,v}=cur,N=k=>nm(cats[k]);
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='count'){end(ok,`แถว${N(a)}มี ${c[a]} รูป จึง${v} ${c[a]} คน`);C.focus([a]);await countRows(C,[a],alive)}
+  else if(t==='most'||t==='least'){const k=+cur.right;end(ok,`แถว${N(k)}${t==='most'?(C.vertical?'สูง':'ยาว'):(C.vertical?'เตี้ย':'สั้น')}ที่สุด มี ${c[k]} รูป`);c.forEach((n,r)=>C.setCount(r,n));C.focus([k])}
+  else if(t==='diff'){const d=Math.abs(c[a]-c[b]);end(ok,`จับคู่แล้วเหลือ ${d} รูป · ${Math.max(c[a],c[b])} − ${Math.min(c[a],c[b])} = ${d}`);await matchRows(C,a,b,alive)}
+  else if(t==='sum'){end(ok,`${c[a]} + ${c[b]} = ${c[a]+c[b]}`);C.focus([a,b]);await countRows(C,[a,b],alive)}
+  else{const s=c.reduce((x,y)=>x+y,0);end(ok,`${c.join(' + ')} = ${s}`);await countRows(C,c.map((_,i)=>i),alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
