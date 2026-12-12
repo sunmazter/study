@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การตวง</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.1 หน่วยที่ 8 การตวง ตักน้ำจากถังด้วยถ้วยเล็กและถ้วยใหญ่ เทลงโหลจนเต็ม นับจำนวนถ้วย ถ้วยใหญ่ใช้น้อยครั้งกว่า เปรียบเทียบภาชนะทรงสูงผอมกับทรงเตี้ยกว้างว่าใบไหนจุมากกว่า โดยตวงด้วยถ้วยเดียวกัน หน่วยที่ไม่ใช่หน่วยมาตรฐาน และเกมแปดข้อ พร้อมคำแนะนำสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e8590c,#ff922b);--no:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#fff4e6,#241a10);--table:light-dark(#e9d8c4,#3d3020);--glass:light-dark(rgba(231,245,255,.75),rgba(40,70,100,.45));--gl:light-dark(#74c0fc,#4dabf7);--water:light-dark(#4dabf7,#1c7ed6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}.table{fill:var(--table)}
+.glass{fill:var(--glass)}.gl{fill:none;stroke:var(--gl);stroke-width:4;stroke-linejoin:round}
+.water{fill:var(--water);opacity:.85}
+.mark{stroke:var(--gl);stroke-width:2;stroke-dasharray:5 4}
+.link{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:4 4}
+.extra{fill:none;stroke:var(--no);stroke-width:3.5;stroke-dasharray:7 5}
+.lab{font:700 22px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.sm{font-size:17px}.lab.soft{fill:var(--soft)}.lab.acc{fill:var(--accent)}
+.tag text{fill:#fff;font:700 12px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .r{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.row>b{min-width:2.4em}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:30px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.1</a>
+    <h1>การตวง</h1>
+    <p class="lead">ประถมศึกษาปีที่ 1 · หน่วยที่ 8 · ภาชนะใบไหนจุน้ำได้มากกว่า ดูความสูงอย่างเดียวไม่พอ ต้องตักน้ำด้วยถ้วยใบเดียวกันเทจนเต็ม แล้วนับจำนวนถ้วย</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ตักน้ำเทลงโหลจนเต็ม</h2>
+    <p>ตักน้ำจากถังให้เต็มถ้วย เทลงโหล ทำซ้ำจนโหลเต็ม แล้วนับว่าเทไปกี่ถ้วย ลองทั้งถ้วยเล็กและถ้วยใหญ่</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 380" role="img" aria-label="ถังน้ำ ถ้วย และโหลเปล่า"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row" role="group" aria-label="เลือกถ้วย"><button id="cs" aria-pressed="true">ถ้วยเล็ก</button><button id="cb" aria-pressed="false">ถ้วยใหญ่</button></div>
+    <div class="row">
+      <button class="main" id="play1">เล่น</button>
+      <button id="one1">ทีละถ้วย</button>
+      <button id="re1">เทน้ำทิ้ง เริ่มใหม่</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ใบไหนจุมากกว่า</h2>
+    <p>ภาชนะที่สูงกว่าไม่ได้จุมากกว่าเสมอไป เลือกภาชนะสองใบ ทายก่อนว่าใบไหนจุมากกว่า แล้วตวงด้วยถ้วยเล็กใบเดียวกัน</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 380" role="img" aria-label="ภาชนะสองใบ"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row" role="group" aria-label="ภาชนะใบแรก"><b>ใบแรก</b><span id="pa" class="row" style="margin:0"></span></div>
+    <div class="row" role="group" aria-label="ภาชนะใบที่สอง"><b>ใบที่สอง</b><span id="pb" class="row" style="margin:0"></span></div>
+    <div class="row"><button class="main" id="go2">ตวงด้วยถ้วยเดียวกัน</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ฝึกคิด 8 ข้อ</h2>
+    <p>นับถ้วย เปรียบเทียบว่าใบไหนจุมากกว่า ต้องเทอีกกี่ถ้วย และถ้วยไหนตักน้อยครั้งกว่า</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 360" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li>สาระการวัด (ค 2.1) เปรียบเทียบปริมาตรและความจุด้วยหน่วยที่ไม่ใช่หน่วยมาตรฐาน คือ ถ้วย</li>
+          <li>เป็นพื้นฐานของการตวงเป็นลิตรในชั้นถัดไป</li>
+          <li>ใช้การบวกลบไม่เกิน 20 ตอบโจทย์ “รวมกี่ถ้วย” “ต้องเทอีกกี่ถ้วย” “มากกว่ากี่ถ้วย”</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ก่อนตวง ให้เด็กทายว่าแจกันสูง ๆ กับชามกว้าง ๆ ใบไหนจุมากกว่า แล้วตวงพิสูจน์</li>
+          <li>ทำไมต้องตักน้ำเต็มถ้วยทุกครั้ง ถ้าตักครึ่งถ้วยบ้าง เต็มถ้วยบ้าง จะนับได้ถูกไหม</li>
+          <li>ทำไมเทียบภาชนะต้องใช้ถ้วยใบเดียวกัน ถ้าใบหนึ่งใช้ถ้วยใหญ่ อีกใบใช้ถ้วยเล็ก ผลจะเป็นอย่างไร</li>
+          <li>ถ้วยใหญ่ตักน้อยครั้งกว่า แต่น้ำในโหลเท่าเดิม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้แก้วน้ำตวงน้ำใส่ขวด หม้อ และชามในครัว จดว่าใช้กี่แก้ว</li>
+          <li>ตวงข้าวสารใส่หม้อหุงข้าวด้วยถ้วยตวง ให้เด็กนับเอง</li>
+          <li>เทน้ำจากขวดสูงลงชามกว้าง ดูว่าน้ำล้นหรือไม่เต็ม แล้วสรุปว่าใบไหนจุมากกว่า</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="07-weight.html">← หน่วยที่ 7 การชั่ง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.1</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ','สิบเอ็ด','สิบสอง','สิบสาม','สิบสี่','สิบห้า','สิบหก','สิบเจ็ด','สิบแปด','สิบเก้า','ยี่สิบ'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const tagAt=(layer,x,y,n,color='#e8590c')=>layer.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="tag pop"><circle r="10" fill="${color}"/><text>${n}</text></g></g>`);
+const nums3=c=>{const s=new Set([c]);for(const v of shuffle([c-1,c+1,c-2,c+2]))if(s.size<3&&v>0&&v<=20)s.add(v);return[...s].sort((x,y)=>x-y)};
+
+/* ----- containers: drawn in absolute coordinates (clip-path must not sit under a transform) ----- */
+const SHAPE={
+  jar:{name:'โหล',w:150,h:170,d:(x0,x1,t,b)=>`M${x0} ${t}H${x1}V${b-26}Q${x1} ${b} ${x1-26} ${b}H${x0+26}Q${x0} ${b} ${x0} ${b-26}Z`,rim:true},
+  vase:{name:'แจกัน',w:62,h:210,d:(x0,x1,t,b)=>`M${x0} ${t}H${x1}V${b-14}Q${x1} ${b} ${x1-14} ${b}H${x0+14}Q${x0} ${b} ${x0} ${b-14}Z`,rim:true},
+  bowl:{name:'ชาม',w:210,h:84,d:(x0,x1,t,b)=>`M${x0} ${t}H${x1}Q${x1} ${b} ${(x0+x1)/2} ${b}Q${x0} ${b} ${x0} ${t}Z`},
+  bottle:{name:'ขวด',w:78,h:170,d:(x0,x1,t,b)=>{const c=(x0+x1)/2;return `M${c-14} ${t}H${c+14}V${t+30}Q${x1} ${t+40} ${x1} ${t+64}V${b-12}Q${x1} ${b} ${x1-12} ${b}H${x0+12}Q${x0} ${b} ${x0} ${b-12}V${t+64}Q${x0} ${t+40} ${c-14} ${t+30}Z`}},
+  pot:{name:'หม้อ',w:180,h:120,d:(x0,x1,t,b)=>`M${x0} ${t}H${x1}V${b-20}Q${x1} ${b} ${x1-20} ${b}H${x0+20}Q${x0} ${b} ${x0} ${b-20}Z`,handles:true},
+  glass:{name:'แก้ว',w:70,h:100,d:(x0,x1,t,b)=>`M${x0} ${t}H${x1}L${x1-8} ${b}H${x0+8}Z`}
+};
+let cid=0;
+function container(svg,kind,cx,by,s=1){
+  const S=SHAPE[kind],w=S.w*s,h=S.h*s,x0=cx-w/2,x1=cx+w/2,t=by-h,d=S.d(x0,x1,t,by),id='c'+(++cid);
+  const g=el(svg,'g');
+  g.innerHTML=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+  ${S.handles?`<path class="gl" d="M${x0} ${t+24}h-18v28h18M${x1} ${t+24}h18v28h-18"/>`:''}
+  <path class="glass" d="${d}"/><g clip-path="url(#${id})"><rect class="water" x="${x0-2}" y="${by}" width="${w+4}" height="${h+4}"/></g><g class="mk"></g>
+  <path class="gl" d="${d}"/>${S.rim?`<rect x="${x0-6}" y="${t-6}" width="${w+12}" height="10" rx="5" fill="var(--gl)"/>`:''}`;
+  const water=g.querySelector('.water');
+  const C={kind,name:S.name,cx,by,top:t,h,w,f:0,g,mk:g.querySelector('.mk'),
+    set(f){C.f=f;water.setAttribute('y',(by-h*f).toFixed(1))},
+    level(f=C.f){return by-h*f},
+    to(f,dur=450,alive=()=>true){const a=C.f;return anim(dur,k=>{if(!alive())return false;C.set(a+(f-a)*k)})},
+    marks(n){let m='';for(let i=1;i<n;i++){const y=by-h*i/n;m+=`<line class="mark" x1="${x0+4}" y1="${y}" x2="${x1-4}" y2="${y}"/>`}C.mk.innerHTML=m}
+  };
+  C.set(0);return C;
+}
+/* cup: bottom at local y=0, pivot for pouring at its centre */
+const CUP={small:{w:34,h:38,name:'ถ้วยเล็ก'},big:{w:48,h:54,name:'ถ้วยใหญ่'}};
+const cupSvg=(k,full=true)=>{const{w,h}=CUP[k];return `<path d="M${-w/2} ${-h}H${w/2}L${w/2-5} 0H${-w/2+5}Z" fill="#fff" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/><path class="cw" d="M${-w/2+3} ${-h+7}H${w/2-3}L${w/2-7} -3H${-w/2+7}Z" fill="#4dabf7" opacity="${full?.85:0}"/><path d="M${w/2-2} ${-h*.75}q12 2 10 ${h*.35}q-2 8 -12 6" fill="none" stroke="#e8590c" stroke-width="3"/>`};
+function mkCup(parent,k,x,y,s=1){const g=el(parent,'g');g.innerHTML=cupSvg(k);const c={g,k,x,y,a:0,s,cw:g.querySelector('.cw')};putC(c);return c}
+const putC=c=>c.g.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) scale(${c.s}) rotate(${c.a.toFixed(1)} 0 ${-CUP[c.k].h/2})`);
+function moveC(c,tx,ty,ta,dur,alive,lift=30){const fx=c.x,fy=c.y,fa=c.a;return anim(dur,t=>{if(!alive())return false;const e=ease(t);c.x=fx+(tx-fx)*e;c.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;c.a=fa+(ta-fa)*e;putC(c)})}
+function bucket(svg,cx,by,s=1){const w=120*s,h=86*s;el(svg,'g').innerHTML=`<path d="M${cx-w/2} ${by-h}H${cx+w/2}L${cx+w/2-12*s} ${by}H${cx-w/2+12*s}Z" fill="#91a7ff" stroke="#4263eb" stroke-width="3"/><ellipse cx="${cx}" cy="${by-h}" rx="${w/2}" ry="${9*s}" fill="#4dabf7" stroke="#4263eb" stroke-width="3"/><path d="M${cx-w/2+4} ${by-h}Q${cx} ${by-h-60*s} ${cx+w/2-4} ${by-h}" fill="none" stroke="#868e96" stroke-width="3"/><text class="lab sm" x="${cx}" y="${by-h/2+12}" style="fill:#fff">ถังน้ำ</text>`;return{cx,top:by-h}}
+/* one scoop-and-pour: returns false if cancelled */
+async function pour(cup,home,C,toF,fx,alive,fast){
+  const sp=fast?.55:1,{h}=CUP[cup.k];
+  cup.cw.setAttribute('opacity',.85);
+  if(!alive())return false;
+  await moveC(cup,C.cx-h*.9*cup.s,C.top-24,0,520*sp,alive,40);if(!alive())return false;
+  await moveC(cup,cup.x,cup.y,105,260*sp,alive,0);if(!alive())return false;
+  const st=el(fx,'rect',{x:C.cx-5,y:C.top-20,width:10,height:Math.max(0,C.level(toF)-C.top+20),fill:'#4dabf7',opacity:.8});
+  cup.cw.setAttribute('opacity',0);
+  await C.to(toF,420*sp,alive);st.remove();if(!alive())return false;
+  await moveC(cup,cup.x,cup.y,0,220*sp,alive,0);if(!alive())return false;
+  await moveC(cup,home[0],home[1],0,460*sp,alive,40);
+  return alive();
+}
+/* tally: one small cup picture per pour */
+const tallyIcon=(layer,k,x,y,s,n)=>{const g=el(layer,'g',{transform:`translate(${x} ${y}) scale(${s})`,class:'pop'});g.innerHTML=cupSvg(k);tagAt(layer,x+14*s,y-CUP[k].h*s-6,n)};
+
+/* ---------- part 1: fill the jar ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),play1=$('play1'),one1=$('one1');
+const H1=V?400:380,CAP={small:8,big:4};
+let cupK='small',n1=0,tok1=0,busy1=false,playing=false,J1,C1,F1,T1,home1;const res1={};
+function setup1(){
+  tok1++;busy1=false;playing=false;n1=0;play1.textContent='เล่น';play1.disabled=false;one1.disabled=false;
+  $('cs').setAttribute('aria-pressed',cupK==='small');$('cb').setAttribute('aria-pressed',cupK==='big');
+  s1.setAttribute('viewBox',`0 0 ${VW} ${H1}`);
+  s1.innerHTML=`<rect class="stage" width="${VW}" height="${H1}"/><rect class="table" y="${V?300:300}" width="${VW}" height="${H1}"/>`;
+  const B=bucket(s1,V?72:110,300,V?.85:1);
+  J1=container(s1,'jar',V?262:420,300,V?.95:1.1);
+  T1=el(s1,'g');F1=el(s1,'g');
+  home1=[B.cx,B.top-8];C1=mkCup(s1,cupK,...home1,V?1:1.15);
+  say1.textContent=`โหลใบนี้จุน้ำได้กี่${CUP[cupK].name}?`;
+  sub1.textContent='กด “เล่น” หรือ “ทีละถ้วย” แล้วนับจำนวนถ้วยที่เทลงไป';
+}
+async function step1(){
+  if(busy1||n1>=CAP[cupK])return false;busy1=true;
+  const me=tok1,alive=()=>me===tok1,cap=CAP[cupK];
+  if(!await pour(C1,home1,J1,(n1+1)/cap,F1,alive,playing))return false;
+  n1++;
+  const st=V?30:36,x=(V?20:40)+n1*st;tallyIcon(T1,cupK,x,V?372:362,.7,n1);say(W[n1]);
+  say1.innerHTML=`เทไปแล้ว <span class="c">${n1}</span> ${CUP[cupK].name}`;
+  busy1=false;
+  if(n1===cap){
+    res1[cupK]=cap;play1.disabled=true;one1.disabled=true;playing=false;play1.textContent='เล่น';
+    say1.innerHTML=`โหลเต็มแล้ว! โหลจุน้ำ <span class="c">${cap}</span> ${CUP[cupK].name}`;
+    sub1.textContent=res1.small&&res1.big?`ถ้วยเล็ก ${res1.small} ถ้วย ถ้วยใหญ่ ${res1.big} ถ้วย · ถ้วยใหญ่จุมากกว่า จึงเทน้อยครั้งกว่า แต่น้ำในโหลเท่าเดิม`:`ลองเปลี่ยนเป็น${cupK==='small'?'ถ้วยใหญ่':'ถ้วยเล็ก'} แล้วดูว่าต้องเทกี่ถ้วย`;
+    say(say1.textContent);
+  }
+  return true;
+}
+play1.addEventListener('click',async()=>{
+  if(playing){playing=false;play1.textContent='เล่น';return}
+  playing=true;play1.textContent='หยุด';const me=tok1;
+  while(playing&&me===tok1&&n1<CAP[cupK]){if(busy1){await sleep(80);continue}if(!await step1())break}
+  if(me===tok1){playing=false;play1.textContent='เล่น'}
+});
+one1.addEventListener('click',()=>{if(!playing)step1()});
+$('re1').addEventListener('click',setup1);
+$('cs').addEventListener('click',()=>{cupK='small';setup1()});
+$('cb').addEventListener('click',()=>{cupK='big';setup1()});
+setup1();
+
+/* ---------- part 2: which holds more ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const KINDS=['vase','bowl','bottle','pot','jar'],CAPS={vase:5,bowl:6,bottle:4,pot:9,jar:8};
+let A2='vase',B2='bowl',tok2=0;
+const H2=V?370:380;
+$('pa').innerHTML=KINDS.map(k=>`<button data-a="${k}">${SHAPE[k].name}</button>`).join('');
+$('pb').innerHTML=KINDS.map(k=>`<button data-b="${k}">${SHAPE[k].name}</button>`).join('');
+let X2;
+const sc2=k=>(V?.75:.9)*Math.min(1,(V?150:210)/SHAPE[k].h,(V?150:210)/SHAPE[k].w);
+function draw2(){
+  tok2++;
+  document.querySelectorAll('[data-a]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.a===A2);b.disabled=b.dataset.a===B2});
+  document.querySelectorAll('[data-b]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.b===B2);b.disabled=b.dataset.b===A2});
+  s2.setAttribute('viewBox',`0 0 ${VW} ${H2}`);
+  const by=V?250:270;
+  s2.innerHTML=`<rect class="stage" width="${VW}" height="${H2}"/><rect class="table" y="${by}" width="${VW}" height="${H2}"/>`;
+  const Bk=bucket(s2,V?42:90,by,V?.55:.9);
+  const xa=V?165:330,xb=V?315:540;
+  const CA=container(s2,A2,xa,by,sc2(A2)),CB=container(s2,B2,xb,by,sc2(B2));
+  s2.insertAdjacentHTML('beforeend',`<text class="lab" x="${xa}" y="${CA.top-18}">${CA.name}</text><text class="lab" x="${xb}" y="${CB.top-18}">${CB.name}</text>`);
+  const T=el(s2,'g'),F=el(s2,'g'),home=[Bk.cx,Bk.top-6],cup=mkCup(s2,'small',...home,V?.75:1);
+  X2={CA,CB,T,F,home,cup,by,xa,xb};
+  say2.textContent=`${CA.name}กับ${CB.name} ทายก่อนว่าใบไหนจุน้ำมากกว่า`;sub2.textContent='';
+}
+const tallyPos=(cx,i,by)=>{const st=V?22:28,per=5,row=Math.floor(i/per),col=i%per;return[cx+(col-2)*st,by+(V?52:44)+row*(V?46:40)]};
+$('go2').addEventListener('click',async()=>{
+  draw2();const me=tok2,alive=()=>me===tok2,{CA,CB,T,F,home,cup,by}=X2,ts=V?.5:.6;
+  for(const [C,k] of [[CA,A2],[CB,B2]]){
+    const cap=CAPS[k];
+    for(let i=0;i<cap;i++){if(!await pour(cup,home,C,(i+1)/cap,F,alive,true))return;tallyIcon(T,'small',...tallyPos(C.cx,i,by),ts,i+1);say2.innerHTML=`${C.name} ${i+1} ถ้วย`}
+    await sleep(300);if(!alive())return;
+  }
+  const a=CAPS[A2],b=CAPS[B2],big=a>b?CA:CB,sm=a>b?CB:CA,d=Math.abs(a-b);
+  say2.innerHTML=`${CA.name} ${a} ถ้วย ${CB.name} ${b} ถ้วย · <span class="c">${big.name}</span>จุมากกว่า ${d} ถ้วย`;
+  const tall=CA.h>CB.h?CA:CB;
+  sub2.textContent=(tall===sm?`${tall.name}สูงกว่า แต่จุน้อยกว่า เพราะแคบกว่า · `:'')+`${Math.max(a,b)} − ${Math.min(a,b)} = ${d}`;
+  say(say2.textContent);
+});
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{A2=b.dataset.a;draw2()}));
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{B2=b.dataset.b;draw2()}));
+draw2();
+
+/* ---------- part 3: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?380:360,GB=V?250:260;
+const PLAN=['count','more','fewer','need','count','diff','sum','less'];
+let q=0,score=0,cur=null,gtok=0;
+function sceneG(){g.setAttribute('viewBox',`0 0 ${VW} ${GH}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${GH}"/><rect class="table" y="${GB}" width="${VW}" height="${GH}"/>`}
+const rowX=i=>(V?88:150)+i*(V?33:48),rowY=r=>GB+(V?44:42)+r*(V?50:52);
+function twoConts(){
+  const[ka,kb]=shuffle([...KINDS]).slice(0,2),a=CAPS[ka],b=CAPS[kb];
+  const xa=VW*.3,xb=VW*.72,CA=container(g,ka,xa,GB,sc2(ka)),CB=container(g,kb,xb,GB,sc2(kb));CA.set(1);CB.set(1);
+  g.insertAdjacentHTML('beforeend',`<text class="lab" x="${xa}" y="${CA.top-16}">${CA.name}</text><text class="lab" x="${xb}" y="${CB.top-16}">${CB.name}</text>`);
+  const T=el(g,'g');[[CA,a,0],[CB,b,1]].forEach(([C,n,r])=>{T.insertAdjacentHTML('beforeend',`<text class="lab sm" x="${V?36:70}" y="${rowY(r)-8}">${C.name}</text>`);for(let i=0;i<n;i++){const gg=el(T,'g',{transform:`translate(${rowX(i)} ${rowY(r)}) scale(${V?.55:.65})`});gg.innerHTML=cupSvg('small')}});
+  return{CA,CB,a,b,T};
+}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  sceneG();let btns;
+  if(t==='count'||t==='need'||t==='sum'){
+    const n=t==='sum'?rnd(6,10):rnd(4,10),C=container(g,'jar',VW/2,GB,V?1:1.1);C.marks(n);Object.assign(cur,{n,C});
+    const F=el(g,'g');cur.F=F;
+    g.insertAdjacentHTML('beforeend',`<g transform="translate(${VW/2+(V?110:140)} ${GB-10})">${cupSvg('small')}</g><text class="lab sm soft" x="${VW/2+(V?110:140)}" y="${GB+28}">1 ถ้วย</text>`);
+    if(t==='count'){cur.right=String(n);ask.textContent='เส้นประแบ่งโหลเป็นช่อง ช่องละ 1 ถ้วย โหลนี้จุน้ำกี่ถ้วย';btns=nums3(n)}
+    else if(t==='need'){const k=rnd(1,n-2);cur.k=k;C.set(k/n);cur.right=String(n-k);ask.textContent=`เทน้ำลงไปแล้ว ${k} ถ้วย ต้องเทอีกกี่ถ้วยโหลจึงจะเต็ม`;btns=nums3(n-k)}
+    else{const a=rnd(2,n-2),b=n-a;Object.assign(cur,{a,b});cur.right=String(n);ask.textContent=`พี่เทน้ำ ${a} ถ้วย น้องเทอีก ${b} ถ้วย โหลเต็มพอดี โหลจุน้ำกี่ถ้วย`;btns=nums3(n)}
+  }else if(t==='more'||t==='less'||t==='diff'){
+    const X=twoConts();Object.assign(cur,X);const{CA,CB,a,b}=X;
+    const big=a>b?CA:CB,sm=big===CA?CB:CA;
+    if(t==='diff'){cur.right=String(Math.abs(a-b));ask.textContent=`ตวงด้วยถ้วยเดียวกัน ${big.name}จุมากกว่า${sm.name}กี่ถ้วย`;btns=nums3(Math.abs(a-b))}
+    else{const ans=t==='more'?big:sm;cur.right=ans.kind;ask.textContent=`ตวงด้วยถ้วยเดียวกัน ภาชนะใบไหนจุน้ำ${t==='more'?'มาก':'น้อย'}กว่า`;btns=[CA,CB].map(C=>`<button data-v="${C.kind}">${C.name}</button>`).join('')}
+  }else{
+    const n=rnd(2,5);cur.n=n;cur.right='big';
+    const C=container(g,'jar',VW/2,GB,V?.9:1);
+    g.insertAdjacentHTML('beforeend',`<g transform="translate(${V?60:150} ${GB-10}) scale(1.2)">${cupSvg('small')}</g><text class="lab sm" x="${V?60:150}" y="${GB+30}">ถ้วยเล็ก</text><g transform="translate(${VW-(V?60:150)} ${GB-10}) scale(1.2)">${cupSvg('big')}</g><text class="lab sm" x="${VW-(V?60:150)}" y="${GB+30}">ถ้วยใหญ่</text>`);
+    ask.textContent='เติมน้ำให้เต็มโหล ใช้ถ้วยไหนจะตักน้อยครั้งกว่า';btns=['small','big'].map(k=>`<button data-v="${k}">${CUP[k].name}</button>`).join('');
+  }
+  choices.innerHTML=typeof btns==='string'?btns:btns.map(v=>`<button data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+async function fillSeg(C,from,to,n,F,alive,start=1,color){for(let i=from;i<to;i++){if(!alive())return false;await C.to((i+1)/n,260,alive);tagAt(F,C.cx+C.w/2+16,C.level((i+.5)/n),start+i-from,color);await sleep(90)}return alive()}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='count'){const{n,C,F}=cur;end(ok,`เททีละถ้วยจนเต็ม นับได้ ${n} ถ้วย`);await fillSeg(C,0,n,n,F,alive)}
+  else if(t==='need'){const{n,k,C,F}=cur;end(ok,`โหลจุ ${n} ถ้วย เทแล้ว ${k} ถ้วย · ${n} − ${k} = ${n-k}`);await fillSeg(C,k,n,n,F,alive)}
+  else if(t==='sum'){const{n,a,b,C,F}=cur;end(ok,`${a} + ${b} = ${n} ถ้วย`);if(!await fillSeg(C,0,a,n,F,alive))return;await sleep(200);await fillSeg(C,a,n,n,F,alive,1,'#1971c2')}
+  else if(t==='more'||t==='less'||t==='diff'){
+    const{CA,CB,a,b,T}=cur,big=a>b?CA:CB,sm=big===CA?CB:CA,d=Math.abs(a-b),m=Math.min(a,b);
+    end(ok,t==='diff'?`${big.name} ${Math.max(a,b)} ถ้วย ${sm.name} ${m} ถ้วย · ${Math.max(a,b)} − ${m} = ${d}`:`${big.name}ใช้ ${Math.max(a,b)} ถ้วย ${sm.name}ใช้ ${m} ถ้วย `+(t==='less'?`${sm.name}จึงจุน้อยกว่า`:`${big.name}จึงจุมากกว่า`));
+    for(let i=0;i<m;i++){if(!alive())return;T.insertAdjacentHTML('beforeend',`<line class="link" x1="${rowX(i)}" y1="${rowY(0)+4}" x2="${rowX(i)}" y2="${rowY(1)-30}"/>`);await sleep(120)}
+    if(!alive())return;
+    const bigN=Math.max(a,b),r=big===CA?0:1,h=V?36:42;T.insertAdjacentHTML('beforeend',`<g class="pop"><rect class="extra" x="${rowX(m)-16}" y="${rowY(r)-h}" width="${(bigN-m)*(V?33:48)}" height="${h+6}" rx="10"/></g>`);
+  }else{
+    const{n}=cur;end(ok,`ถ้วยใหญ่จุมากกว่า โหลเดียวกันใช้ถ้วยใหญ่ ${n} ถ้วย แต่ใช้ถ้วยเล็ก ${n*2} ถ้วย`);
+    sceneG();
+    const s=V?.68:.85,xa=VW*.28,xb=VW*.72,CA=container(g,'jar',xa,GB,s),CB=container(g,'jar',xb,GB,s);
+    g.insertAdjacentHTML('beforeend',`<text class="lab sm" x="${xa}" y="${CA.top-16}">ถ้วยเล็ก</text><text class="lab sm" x="${xb}" y="${CB.top-16}">ถ้วยใหญ่</text>`);
+    const F=el(g,'g');const ps=[];
+    ps.push(fillSeg(CA,0,n*2,n*2,F,alive));
+    ps.push((async()=>{for(let i=0;i<n;i++){if(!alive())return;await CB.to((i+1)/n,260*2+90,alive);tagAt(F,CB.cx+CB.w/2+16,CB.level((i+.5)/n),i+1,'#1971c2');await sleep(90)}})());
+    await Promise.all(ps);
+  }
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
