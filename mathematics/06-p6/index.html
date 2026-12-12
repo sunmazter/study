@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์ ป.6</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนคณิตศาสตร์ประถมศึกษาปีที่ 6 จำนวน 12 หน่วย ตามหลักสูตรแกนกลาง ห.ร.ม. และ ค.ร.น. เศษส่วน ทศนิยม อัตราส่วน ร้อยละ รูปสามเหลี่ยม รูปหลายเหลี่ยม วงกลม รูปเรขาคณิตสามมิติและรูปคลี่ ปริมาตร แผนภูมิรูปวงกลม แบบรูปและความสัมพันธ์ ทุกหน่วยมีภาพเคลื่อนไหวและเกม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์</a>
+      <h1>คณิตศาสตร์ ป.6</h1>
+      <p class="lead">12 หน่วยสำหรับประถมศึกษาปีที่ 6 ห.ร.ม. ค.ร.น. อัตราส่วน ร้อยละ รูปสามเหลี่ยม วงกลม รูปคลี่ ปริมาตร และแผนภูมิรูปวงกลม ทุกหน่วยมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <span class="go">กำลังเตรียมหน่วยที่ 1: ห.ร.ม. และ ค.ร.น.</span>
+      <div class="facts">
+        <div><b>12</b>หน่วย</div>
+        <div><b>21</b>ตัวชี้วัด</div>
+        <div><b>π</b>วงกลม</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 330" role="img" aria-label="แผนภูมิรูปวงกลม ส้มร้อยละ 40 มะม่วง 25 กล้วย 20 และอื่น ๆ 15"><circle cx="230" cy="165" r="140" fill="#fff" stroke="#efe3c6" stroke-width="2"/><circle class="sec" style="animation-delay:0.0s" cx="230" cy="165" r="70" fill="none" stroke="#2f6fdf" stroke-width="140" stroke-dasharray="175.9 439.8" stroke-dashoffset="-0.0" transform="rotate(-90 230 165)"/><circle class="sec" style="animation-delay:0.35s" cx="230" cy="165" r="70" fill="none" stroke="#e8590c" stroke-width="140" stroke-dasharray="110.0 439.8" stroke-dashoffset="-175.9" transform="rotate(-90 230 165)"/><circle class="sec" style="animation-delay:0.7s" cx="230" cy="165" r="70" fill="none" stroke="#0c9b74" stroke-width="140" stroke-dasharray="88.0 439.8" stroke-dashoffset="-285.9" transform="rotate(-90 230 165)"/><circle class="sec" style="animation-delay:1.0499999999999998s" cx="230" cy="165" r="70" fill="none" stroke="#e5383b" stroke-width="140" stroke-dasharray="66.0 439.8" stroke-dashoffset="-373.8" transform="rotate(-90 230 165)"/><rect x="430" y="70" width="26" height="26" rx="6" fill="#2f6fdf"/><text class="lbl" x="468" y="91" style="text-anchor:start">ส้ม 40%</text><rect x="430" y="122" width="26" height="26" rx="6" fill="#e8590c"/><text class="lbl" x="468" y="143" style="text-anchor:start">มะม่วง 25%</text><rect x="430" y="174" width="26" height="26" rx="6" fill="#0c9b74"/><text class="lbl" x="468" y="195" style="text-anchor:start">กล้วย 20%</text><rect x="430" y="226" width="26" height="26" rx="6" fill="#e5383b"/><text class="lbl" x="468" y="247" style="text-anchor:start">อื่น ๆ 15%</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 12 หน่วย</h2>
+    <p>เรียงตามตัวชี้วัดของหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560) ชั้นสุดท้ายของประถม รวบยอดเศษส่วน ทศนิยม ร้อยละ และเตรียมพร้อมสำหรับมัธยม ชุดนี้กำลังทำ หน่วยที่เสร็จแล้วจะมีปุ่ม “เข้าเรียน”</p>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">ค 1.1 ป.6/4–6</span></div>
+        <h3><small>หน่วยที่ 1</small>ห.ร.ม. และ ค.ร.น.</h3>
+        <p>ตัวประกอบ จำนวนเฉพาะ ห.ร.ม. ค.ร.น. และโจทย์</p>
+        <p class="an">ภาพเคลื่อนไหว: ตัดกระดาษเป็นจัตุรัสใหญ่ที่สุด และไฟสองดวงกะพริบพร้อมกัน</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">ค 1.1 ป.6/1, ป.6/7–8</span></div>
+        <h3><small>หน่วยที่ 2</small>เศษส่วน</h3>
+        <p>เปรียบเทียบ เรียงลำดับ บวก ลบ คูณ หารระคน และโจทย์หลายขั้นตอน</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบเศษส่วนเรียงบนเส้นจำนวน</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">ค 1.1 ป.6/9–10</span></div>
+        <h3><small>หน่วยที่ 3</small>ทศนิยม</h3>
+        <p>หารด้วยทศนิยม และโจทย์สามขั้นตอน</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดของตัวตั้งและตัวหารเลื่อนพร้อมกัน คำตอบเท่าเดิม</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">ค 1.1 ป.6/2–3, ป.6/11</span></div>
+        <h3><small>หน่วยที่ 4</small>อัตราส่วน</h3>
+        <p>เขียนอัตราส่วน หาอัตราส่วนที่เท่ากัน และโจทย์</p>
+        <p class="an">ภาพเคลื่อนไหว: ขยายสูตรน้ำหวาน สีน้ำยังเท่าเดิม</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">ค 1.1 ป.6/12</span></div>
+        <h3><small>หน่วยที่ 5</small>ร้อยละ</h3>
+        <p>กำไร ขาดทุน ลดราคา ดอกเบี้ย และโจทย์สองถึงสามขั้นตอน</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบราคาเทียบกับทุน 100%</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">รูปทรง</span><span class="lv">ค 2.2 ป.6/1–2</span></div>
+        <h3><small>หน่วยที่ 6</small>รูปสามเหลี่ยม</h3>
+        <p>จำแนกรูปสามเหลี่ยมตามด้านและมุม และสร้างรูปสามเหลี่ยม</p>
+        <p class="an">ภาพเคลื่อนไหว: ลากจุดยอดแล้วชื่อรูปเปลี่ยน ฉีกมุมมาต่อกันได้ 180°</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units" start="7">
+      <li>
+        <div class="top"><span class="k mea">การวัด</span><span class="lv">ค 2.1 ป.6/2</span></div>
+        <h3><small>หน่วยที่ 7</small>รูปหลายเหลี่ยม</h3>
+        <p>ความยาวรอบรูปและพื้นที่ของรูปสามเหลี่ยมและรูปหลายเหลี่ยม</p>
+        <p class="an">ภาพเคลื่อนไหว: สามเหลี่ยมสองชิ้นต่อเป็นสี่เหลี่ยมด้านขนาน</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">การวัด</span><span class="lv">ค 2.1 ป.6/3</span></div>
+        <h3><small>หน่วยที่ 8</small>วงกลม</h3>
+        <p>ความยาวรอบวงและพื้นที่ของวงกลม</p>
+        <p class="an">ภาพเคลื่อนไหว: กลิ้งวงกลมหนึ่งรอบ และตัดเป็นกลีบเรียงเป็นสี่เหลี่ยม</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">รูปทรง</span><span class="lv">ค 2.2 ป.6/3–4</span></div>
+        <h3><small>หน่วยที่ 9</small>รูปเรขาคณิตสามมิติและรูปคลี่</h3>
+        <p>ลักษณะของรูปสามมิติ และรูปคลี่ของรูปสามมิติ</p>
+        <p class="an">ภาพเคลื่อนไหว: รูปคลี่พับขึ้นเป็นกล่องทีละหน้า</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">การวัด</span><span class="lv">ค 2.1 ป.6/1</span></div>
+        <h3><small>หน่วยที่ 10</small>ปริมาตร</h3>
+        <p>ปริมาตรของรูปที่ประกอบด้วยทรงสี่เหลี่ยมมุมฉาก</p>
+        <p class="an">ภาพเคลื่อนไหว: แยกรูปเป็นก้อน หรือเติมให้เต็มแล้วลบส่วนเกิน</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k pat">ข้อมูล</span><span class="lv">ค 3.1 ป.6/1</span></div>
+        <h3><small>หน่วยที่ 11</small>แผนภูมิรูปวงกลม</h3>
+        <p>อ่านแผนภูมิรูปวงกลม แล้วใช้ตอบโจทย์</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบร้อยละม้วนเป็นวงกลม</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k pat">แบบรูป</span><span class="lv">ค 1.2 ป.6/1</span></div>
+        <h3><small>หน่วยที่ 12</small>แบบรูปและความสัมพันธ์</h3>
+        <p>หาความสัมพันธ์ของแบบรูป และให้เหตุผล</p>
+        <p class="an">ภาพเคลื่อนไหว: ต่อไม้ขีดทีละรูป ตารางทำให้เห็นกฎ</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 20–30 นาที</h3><p>ลองกดเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วค่อยเล่นเกมท้ายหน่วย ผิดแล้วดูเฉลยที่เคลื่อนไหว แล้วเล่นอีกรอบ</p></div>
+      <div><h3>ให้เด็กอธิบาย</h3><p>เมื่อเด็กตอบ ให้ถามต่อว่า “รู้ได้อย่างไร” ให้ชี้ในภาพ เช่น ชี้ว่ากลีบของวงกลมเรียงเป็นสี่เหลี่ยมได้อย่างไร</p></div>
+      <div><h3>ใช้คู่กับหนังสือเรียน</h3><p>ลำดับหน่วยใกล้เคียงกับหนังสือเรียน สสวท. ใช้ทบทวนหลังเรียนในห้อง หรือเปิดให้ดูบนจอหน้าชั้น</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามตัวชี้วัดคณิตศาสตร์ ป.6 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../05-p5/" style="color:inherit;font-weight:700">ดูชุด ป.5</a></div></footer>
+</body>
+</html>
