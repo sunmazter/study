@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เวลา</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 7 เวลา อ่านนาฬิกาเข็มเป็นนาฬิกาและนาที ช่วงละ 5 นาที ลากเข็มยาวแล้วเข็มสั้นเดินตาม อ่านทีละขั้น เข็มสั้นบอกนาฬิกา เข็มยาวนับทีละ 5 นาที เขียนเวลาแบบ 8.25 น. 1 ชั่วโมงเท่ากับ 60 นาที หาระยะเวลา เวลาก่อนเที่ยงและหลังเที่ยงบวก 12 และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);
+--stage:light-dark(#e7f5ff,#122030);--hlc:light-dark(rgba(255,212,59,.45),rgba(255,212,59,.3));--blk:light-dark(#fff,#2a2218);--blkon:light-dark(#ffd8a8,#7a4a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.ck-ring{fill:#ff922b}.ck-face{fill:#fff}
+.ck-t{stroke:#495057;stroke-width:1.2}.ck-t.M{stroke-width:3}
+.ck-n{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#212529}
+.ck-m{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--cb)}
+.ck-hh{fill:#1971c2}.ck-mh{fill:#e8590c}
+.ck-sec{fill:var(--hlc)}
+.ck-arc{fill:none;stroke:#ff922b;stroke-width:10;opacity:.45;stroke-linecap:round}
+.drag{cursor:grab;touch-action:none}.drag:active{cursor:grabbing}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.s{font-size:15px;fill:var(--soft)}
+.lab.c{fill:var(--accent)}
+.dig{fill:var(--blk);stroke:var(--line);stroke-width:3}
+.digt{font:700 50px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.blk{fill:var(--blk);stroke:var(--line);stroke-width:1.5}.blk.on{fill:var(--blkon);stroke:#e8590c}
+.tl{font:600 12px Mali,sans-serif;text-anchor:middle;fill:var(--soft)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .h{color:var(--ca)}.say1 .m{color:var(--cb)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 20px}
+.choices button svg{width:110px;height:110px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>เวลา</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 7 · <b>เข็มสั้น</b>บอกนาฬิกา <b>เข็มยาว</b>บอกนาที นับทีละ 5 นาที เขียนเวลาแบบ 8.25 น. รู้ว่า 1 ชั่วโมงมี 60 นาที และบอกเวลาตอนบ่ายได้</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">หมุนเข็มนาฬิกา</h2>
+    <p>ลากเข็มยาว หรือกดปุ่มเลื่อนทีละ 5 นาที เข็มสั้นจะค่อย ๆ เดินตาม กด “อ่านทีละขั้น” เพื่อดูวิธีอ่าน</p>
+    <div class="scene"><svg id="s1" class="drag" viewBox="0 0 680 330" role="img" aria-label="นาฬิกาเข็ม ลากเข็มยาวเพื่อเปลี่ยนเวลา"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button id="mh">−1 ชั่วโมง</button><button id="m5">−5 นาที</button><button id="p5">+5 นาที</button><button id="ph">+1 ชั่วโมง</button></div>
+    <div class="row"><button class="main" id="read1">อ่านทีละขั้น</button><button id="rand1">สุ่มเวลา</button><button id="mins1" aria-pressed="true">นาทีรอบหน้าปัด</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ใช้เวลานานเท่าไร</h2>
+    <p>ดูเข็มเดินจากเวลาเริ่มไปถึงเวลาเสร็จ ช่องหนึ่งช่องคือ 5 นาที ครบ 12 ช่องคือ 60 นาที เท่ากับ 1 ชั่วโมง</p>
+    <p class="say1" id="task2" aria-live="polite"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 320" role="img" aria-label="นาฬิกาเดินจากเวลาเริ่มถึงเวลาเสร็จ กับช่องนับทีละห้านาที"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="go2">ให้เข็มเดิน</button><button id="new2">โจทย์ใหม่</button><button id="hr2">เดิน 1 ชั่วโมง</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">หนึ่งวันของฉัน</h2>
+    <p>หนึ่งวันมี 24 ชั่วโมง เข็มสั้นเดินรอบหน้าปัด 2 รอบ เวลาหลังเที่ยงวัน ให้บวก 12 เข้ากับเลขที่เข็มสั้นชี้ เช่น บ่าย 3 โมง เขียนเป็น 15.00 น.</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 320" role="img" aria-label="เส้นเวลาหนึ่งวันกับนาฬิกา"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row" id="ev3"></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านนาฬิกา เลือกนาฬิกา เขียนและอ่านเวลา เวลาตอนบ่าย เวลาที่ผ่านไป และระยะเวลา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 290" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.2/1</b> บอกเวลาเป็นนาฬิกาและนาที (ช่วง 5 นาที)</li>
+          <li>เนื้อหาเสริม: 1 ชั่วโมง = 60 นาที และระยะเวลาสั้น ๆ เป็นนาทีหรือชั่วโมง เพื่อปูพื้นสำหรับ ป.3</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ตอน 8.55 น. เข็มสั้นอยู่ใกล้เลข 9 แล้ว ทำไมยังอ่านว่า 8 นาฬิกา</li>
+          <li>เข็มยาวชี้เลข 4 ทำไมอ่านว่า 20 นาที ไม่ใช่ 4 นาที</li>
+          <li>10.05 น. กับ 10.50 น. ต่างกันอย่างไร เข็มยาวชี้ที่ไหน</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ทำนาฬิกากระดาษจากจานกระดาษ ให้เด็กหมุนเข็มตามเวลาที่บอก</li>
+          <li>จดเวลาที่ทำกิจวัตรแต่ละอย่างในวันหยุด แล้วเขียนแบบ 15.30 น.</li>
+          <li>จับเวลาทำการบ้านหรือแปรงฟัน แล้วบอกว่าใช้เวลากี่นาที</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="06-multiplication.html">← หน่วยที่ 6 การคูณ</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a><a href="08-division.html">หน่วยที่ 8 การหาร →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const WD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=WD[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=WD[o];return s};
+/* time t = minutes after midnight */
+const HH=t=>Math.floor(t/60)%24,MM=t=>((t%60)+60)%60,HF=t=>HH(t)%12||12;
+const ts=t=>`${HH(t)}.${String(MM(t)).padStart(2,'0')} น.`;
+const tw=t=>`${rd(HH(t))}นาฬิกา${MM(t)?rd(MM(t))+'นาที':'ตรง'}`;
+const dw=d=>{const h=Math.floor(d/60),m=d%60;return h&&m?`${h} ชั่วโมง ${m} นาที`:h?`${h} ชั่วโมง`:`${m} นาที`};
+const period=t=>{const h=HH(t);return h<6?'กลางคืน':h<12?'ตอนเช้า':h===12&&MM(t)===0?'เที่ยงวัน':h<18?'ตอนบ่าย':'ตอนค่ำ'};
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(\d+)\.(\d\d) น\./g,(_,h,m)=>`${rd(+h)}นาฬิกา${+m?rd(+m)+'นาที':'ตรง'}`).replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const sunMoon=(x,y,day,s=1)=>day?`<g transform="translate(${x} ${y}) scale(${s})"><circle r="11" fill="#fcc419"/>${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return`<line x1="${(15*Math.cos(a)).toFixed(1)}" y1="${(15*Math.sin(a)).toFixed(1)}" x2="${(20*Math.cos(a)).toFixed(1)}" y2="${(20*Math.sin(a)).toFixed(1)}" stroke="#fcc419" stroke-width="3" stroke-linecap="round"/>`}).join('')}</g>`:`<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 -14A14 14 0 1 0 14 6A11 11 0 1 1 4 -14Z" fill="#748ffc"/></g>`;
+
+/* ----- analog clock ----- */
+const P=(cx,cy,a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+function faceStr(cx,cy,R,mins){
+  let h=`<circle class="ck-ring" cx="${cx}" cy="${cy}" r="${R+8}"/><circle class="ck-face" cx="${cx}" cy="${cy}" r="${R}"/><g class="ck-under"></g>`;
+  for(let i=0;i<60;i++){const M=i%5===0,[x1,y1]=P(cx,cy,i*6,R-3),[x2,y2]=P(cx,cy,i*6,R-(M?13:7));h+=`<line class="ck-t${M?' M':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
+  for(let n=1;n<=12;n++){const[x,y]=P(cx,cy,n*30,R*.74);h+=`<text class="ck-n" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${(R*.19).toFixed(1)}px">${n}</text>`}
+  if(mins)for(let n=0;n<12;n++){const[x,y]=P(cx,cy,n*30,R+22);h+=`<text class="ck-m" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${R<90?10:12}px">${n?n*5:'00'}</text>`}
+  return h;
+}
+const handsStr=(cx,cy,R,t)=>{const ha=((t/60)%12)*30,ma=MM(t)*6;return`<g transform="rotate(${ha} ${cx} ${cy})"><rect class="ck-hh" x="${cx-4}" y="${cy-R*.5}" width="8" height="${R*.5+8}" rx="4"/></g><g transform="rotate(${ma} ${cx} ${cy})"><rect class="ck-mh" x="${cx-2.5}" y="${cy-R*.84}" width="5" height="${R*.84+10}" rx="2.5"/></g><circle cx="${cx}" cy="${cy}" r="6" fill="#343a40"/>`};
+const miniClock=(t,s=110)=>`<svg viewBox="0 0 110 110" width="${s}" height="${s}" aria-hidden="true">${faceStr(55,55,44,false)}${handsStr(55,55,44,t)}</svg>`;
+function clock(layer,c,mins=false){
+  const{cx,cy,R}=c,g=el(layer,'g');g.innerHTML=faceStr(cx,cy,R,mins);
+  const under=g.querySelector('.ck-under'),minG=el(g,'g'),hh=el(g,'g'),mh=el(g,'g');
+  hh.innerHTML=`<rect class="ck-hh" x="${cx-4.5}" y="${cy-R*.5}" width="9" height="${R*.5+10}" rx="4.5"/>`;
+  mh.innerHTML=`<rect class="ck-mh" x="${cx-3}" y="${cy-R*.84}" width="6" height="${R*.84+12}" rx="3"/>`;
+  el(g,'circle',{cx,cy,r:7,fill:'#343a40'});
+  let cur=0;
+  const set=t=>{cur=t;hh.setAttribute('transform',`rotate(${(((t/60)%12)*30).toFixed(2)} ${cx} ${cy})`);mh.setAttribute('transform',`rotate(${((((t%60)+60)%60)*6).toFixed(2)} ${cx} ${cy})`)};
+  const arcD=(m0,m1,r)=>{if(m1-m0>=60)return`M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx} ${cy+r}A${r} ${r} 0 1 1 ${cx} ${cy-r}`;const[x0,y0]=P(cx,cy,m0*6,r),[x1,y1]=P(cx,cy,m1*6,r);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${(m1-m0)>30?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+  return{g,c,get cur(){return cur},set,
+    async go(t1,alive,dur){const t0=cur;dur=dur??Math.min(1800,300+Math.abs(t1-t0)*12);await anim(dur,t=>{if(!alive())return false;set(t0+(t1-t0)*ease(t))});if(alive())set(t1);return alive()},
+    sector(t){const a=HF(t)%12*30,r=R-2,[x0,y0]=P(cx,cy,a,r),[x1,y1]=P(cx,cy,a+30,r);under.innerHTML=`<path class="ck-sec pop" d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z"/>`},
+    clear(){under.innerHTML='';minG.innerHTML=''},
+    arc(m0,m1){let p=minG.querySelector('.ck-arc');if(!p)p=el(minG,'path',{class:'ck-arc'});if(m1>m0)p.setAttribute('d',arcD(m0,m1,R-10))},
+    tag(m,txt){const[x,y]=P(cx,cy,m*6,R+22);minG.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="pop"><circle r="${R<90?10:12}" fill="#e8590c"/><text class="ck-n" style="font-size:${R<90?9:11}px;fill:#fff">${txt}</text></g></g>`)},
+    async sweep(m0,m1,alive,dur,tags=true){let last=m0;await anim(dur??Math.max(400,(m1-m0)*40),t=>{if(!alive())return false;const m=m0+(m1-m0)*t;minG.querySelector('.ck-arc')||el(minG,'path',{class:'ck-arc'});minG.querySelector('.ck-arc').setAttribute('d',arcD(m0,Math.max(m0+.01,m),R-10));
+      if(tags)while(last+5<=m+1e-6&&last+5<=m1){last+=5;const[x,y]=P(cx,cy,last*6,R+22);minG.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="pop"><circle r="${R<90?10:12}" fill="#e8590c"/><text class="ck-n" style="font-size:${R<90?9:11}px;fill:#fff">${last-m0}</text></g></g>`)}});return alive()}};
+}
+
+/* ---------- part 1: set and read the clock ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const C1=V?{cx:VW/2,cy:160,R:110}:{cx:210,cy:168,R:124},H1=V?408:336;
+let t1=8*60+25,tok1=0,K1,mins1=true,dig1;
+function draw1(){
+  s1.setAttribute('viewBox',`0 0 ${VW} ${H1}`);s1.innerHTML=`<rect class="stage" width="${VW}" height="${H1}"/>`;
+  K1=clock(el(s1,'g'),C1,mins1);dig1=el(s1,'g');K1.set(t1);show1();
+}
+function show1(){
+  const day=HH(t1)>=6&&HH(t1)<18,x=V?VW/2:520,y=V?C1.cy+C1.R+64:120;
+  dig1.innerHTML=`<rect class="dig" x="${x-(V?96:120)}" y="${y-(V?28:44)}" width="${V?192:240}" height="${V?56:88}" rx="16"/><text class="digt" x="${x+(V?-6:-8)}" y="${y}" style="font-size:${V?34:50}px">${ts(t1)}</text>${sunMoon(x+(V?118:150),y,day,V?.8:1)}`+(V?'':`<text class="lab s" x="${x}" y="${y+74}">${period(t1)}</text>`);
+  say1.innerHTML=`<span class="c">${ts(t1)}</span> อ่านว่า ${tw(t1)}`;sub1.textContent=`${period(t1)} · เข็มสั้นสีน้ำเงินบอกนาฬิกา เข็มยาวสีส้มบอกนาที`;
+}
+const norm=t=>((t%1440)+1440)%1440;
+let tgt=t1;
+async function stepTo(nt,rel=true){const me=++tok1,alive=()=>me===tok1;K1.clear();tgt=rel?tgt+nt:nt;t1=norm(tgt);if(!await K1.go(tgt,alive))return;show1()}
+$('p5').addEventListener('click',()=>stepTo(5));$('m5').addEventListener('click',()=>stepTo(-5));
+$('ph').addEventListener('click',()=>stepTo(60));$('mh').addEventListener('click',()=>stepTo(-60));
+$('rand1').addEventListener('click',()=>stepTo(rnd(6,20)*60+rnd(0,11)*5,false));
+$('mins1').addEventListener('click',()=>{mins1=!mins1;$('mins1').setAttribute('aria-pressed',mins1);tok1++;tgt=t1;draw1()});
+$('read1').addEventListener('click',async()=>{
+  const me=++tok1,alive=()=>me===tok1,t=t1,h=HH(t),m=MM(t),hf=HF(t);K1.clear();tgt=t;K1.set(t);
+  K1.sector(t);
+  say1.innerHTML=m?`ขั้นที่ 1 เข็มสั้นเลยเลข <span class="h">${hf}</span> แต่ยังไม่ถึง ${hf%12+1}`:`ขั้นที่ 1 เข็มสั้นชี้ที่เลข <span class="h">${hf}</span>`;
+  sub1.textContent=h>12?`ตอนบ่าย ${hf} + 12 = ${h} จึงเป็น ${h} นาฬิกา`:h===0?'เที่ยงคืน เป็น 0 นาฬิกา':`จึงเป็น ${h} นาฬิกา`;
+  say(say1.textContent+' '+sub1.textContent);
+  await sleep(1800);if(!alive())return;
+  say1.innerHTML=m?`ขั้นที่ 2 เข็มยาวเริ่มนับจากเลข 12 ทีละ 5 นาที`:'ขั้นที่ 2 เข็มยาวชี้ที่เลข 12 คือ 0 นาที (ตรง)';
+  if(m&&!await K1.sweep(0,m,alive,m*45))return;
+  sub1.textContent=m?`เข็มยาวชี้เลข ${m/5} นับได้ ${m} นาที`:'';
+  await sleep(1200);if(!alive())return;
+  say1.innerHTML=`ขั้นที่ 3 <span class="h">${h} นาฬิกา</span> <span class="m">${m} นาที</span> เขียนเป็น <span class="c">${ts(t)}</span>`;
+  sub1.textContent=`อ่านว่า ${tw(t)}`;say(`${tw(t)}`);
+});
+/* drag the minute hand */
+let dragBase=null;
+const angOf=e=>{const r=s1.getBoundingClientRect(),sx=VW/r.width,x=(e.clientX-r.left)*sx-C1.cx,y=(e.clientY-r.top)*sx-C1.cy;return{a:(Math.atan2(x,-y)*180/Math.PI+360)%360,d:Math.hypot(x,y)}};
+s1.addEventListener('pointerdown',e=>{const{d}=angOf(e);if(d>C1.R+10)return;tok1++;K1.clear();tgt=t1;K1.set(t1);dragBase={h:Math.floor(t1/60),m:MM(t1)};s1.setPointerCapture(e.pointerId)});
+s1.addEventListener('pointermove',e=>{if(!dragBase)return;const{a}=angOf(e);let m=Math.round(a/30)*5%60;if(dragBase.m>=45&&m<=15)dragBase.h++;else if(dragBase.m<=15&&m>=45)dragBase.h--;dragBase.m=m;const nt=norm(dragBase.h*60+m);if(nt!==t1){t1=tgt=nt;K1.set(t1);show1()}});
+const endDrag=()=>{if(dragBase){dragBase=null;say(ts(t1))}};
+s1.addEventListener('pointerup',endDrag);s1.addEventListener('pointercancel',endDrag);
+draw1();
+
+/* ---------- part 2: elapsed time ---------- */
+const s2=$('s2'),task2=$('task2'),say2=$('say2'),sub2=$('sub2');
+const C2=V?{cx:VW/2,cy:132,R:96,bx:32,by:266,bw:26,rh:46}:{cx:170,cy:160,R:118,bx:330,by:132,bw:26,rh:50};
+const TASK=['ทำการบ้าน','ดูการ์ตูน','อ่านหนังสือ','เล่นฟุตบอล','ช่วยแม่ทำกับข้าว','นั่งรถไปบ้านยาย'];
+let P2,tok2=0,K2;
+function gen2(dur){const d=dur??[15,20,25,30,35,40,45,50,55,60,75,90,120][rnd(0,12)];let s;do s=rnd(7,18)*60+rnd(0,11)*5;while(!dur&&MM(s)+d%60===60&&Math.random()<.5);return{task:TASK[rnd(0,TASK.length-1)],s,d}}
+function draw2(){
+  tok2++;const rows=Math.ceil(P2.d/60),H=V?C2.by+Math.max(1,rows)*C2.rh+24:Math.max(320,C2.by+rows*C2.rh+30);
+  s2.setAttribute('viewBox',`0 0 ${VW} ${H}`);s2.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  K2=clock(el(s2,'g'),C2,false);K2.set(P2.s);
+  let h='';for(let r=0;r<rows;r++)for(let i=0;i<12;i++)h+=`<rect class="blk" data-i="${r*12+i}" x="${C2.bx+i*(C2.bw+2)}" y="${C2.by+r*C2.rh}" width="${C2.bw}" height="${C2.bw}" rx="5"/>`;
+  s2.insertAdjacentHTML('beforeend',h+(V?'':`<text class="lab s" x="${C2.bx}" y="${C2.by-56}" style="text-anchor:start">เริ่ม ${ts(P2.s)}</text><text class="lab s" x="${C2.bx}" y="${C2.by-28}" style="text-anchor:start">เสร็จ ${ts(P2.s+P2.d)}</text>`)+`<g class="rl"></g>`);
+  task2.textContent=`${P2.task} เริ่ม ${ts(P2.s)} เสร็จ ${ts(P2.s+P2.d)} ใช้เวลานานเท่าไร`;
+  say2.textContent='';sub2.textContent='กด “ให้เข็มเดิน”';$('go2').disabled=false;
+}
+$('go2').addEventListener('click',async()=>{
+  draw2();const me=tok2,alive=()=>me===tok2,{s,d}=P2,rl=s2.querySelector('.rl');$('go2').disabled=true;let lit=0;
+  await anim(Math.min(5200,600+d*45),t=>{if(!alive())return false;const e=d*t;K2.set(s+e);const n=Math.floor(e/5+1e-6);while(lit<n){const b=s2.querySelector(`.blk[data-i="${lit}"]`);b.classList.add('on');popE(b);lit++;
+      if(lit%12===0){const r=lit/12-1;rl.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${C2.bx+12*(C2.bw+2)/2}" y="${C2.by+r*C2.rh+C2.bw+17}" style="font-size:14px">60 นาที = 1 ชั่วโมง</text>`)}}
+    say2.innerHTML=`ผ่านไป <span class="m">${Math.round(e/5)*5} นาที</span>`});
+  if(!alive())return;K2.set(s+d);
+  say2.innerHTML=`ใช้เวลา <span class="c">${dw(d)}</span>`;
+  sub2.textContent=`นับได้ ${d/5} ช่อง ช่องละ 5 นาที = ${d} นาที`+(d>=60?` · ${d} นาที = ${dw(d)}`:'');
+  say(`${P2.task} ใช้เวลา ${dw(d)}`);$('go2').disabled=false;
+});
+$('new2').addEventListener('click',()=>{P2=gen2();draw2()});
+$('hr2').addEventListener('click',()=>{P2={task:'เข็มยาวเดินครบหนึ่งรอบ',s:rnd(7,16)*60,d:60};draw2();$('go2').click()});
+P2={task:'ทำการบ้าน',s:18*60+15,d:45};draw2();
+
+/* ---------- part 3: a day, 24 hours ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const EV=[['ตื่นนอน',6*60+30],['เข้าแถวเคารพธงชาติ',8*60],['กินข้าวกลางวัน',12*60],['เลิกเรียน',15*60+30],['กินข้าวเย็น',18*60+15],['เข้านอน',20*60+30]];
+const C3=V?{x0:16,x1:VW-16,ty:34,th:22,cx:VW/2,cy:200,R:86}:{x0:30,x1:VW-30,ty:36,th:26,cx:200,cy:196,R:96},H3=V?310:320;
+const tx3=t=>C3.x0+(C3.x1-C3.x0)*t/1440;
+let K3,mk3,info3,tok3=0,cur3=EV[0][1];
+function draw3(){
+  s3.setAttribute('viewBox',`0 0 ${VW} ${H3}`);
+  let h=`<rect class="stage" width="${VW}" height="${H3}"/><defs><linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#233a6b"/><stop offset=".22" stop-color="#233a6b"/><stop offset=".28" stop-color="#ffd8a8"/><stop offset=".5" stop-color="#a5d8ff"/><stop offset=".72" stop-color="#ffc078"/><stop offset=".78" stop-color="#233a6b"/><stop offset="1" stop-color="#233a6b"/></linearGradient></defs><rect x="${C3.x0}" y="${C3.ty}" width="${C3.x1-C3.x0}" height="${C3.th}" rx="8" fill="url(#sky)"/>`;
+  for(let k=0;k<=24;k+=V?6:3){const x=tx3(k*60);h+=`<line x1="${x}" y1="${C3.ty+C3.th}" x2="${x}" y2="${C3.ty+C3.th+6}" stroke="var(--soft)" stroke-width="2"/><text class="tl" x="${x}" y="${C3.ty+C3.th+20}">${k}.00</text>`}
+  h+=`<text class="tl" x="${tx3(12*60)}" y="${C3.ty-8}" style="font-weight:700;fill:var(--ink)">เที่ยงวัน</text>`;
+  EV.forEach(([,t])=>{h+=`<circle cx="${tx3(t)}" cy="${C3.ty+C3.th/2}" r="4" fill="#fff" stroke="#495057"/>`});
+  s3.innerHTML=h;mk3=el(s3,'g');K3=clock(el(s3,'g'),C3,false);info3=el(s3,'g');
+}
+function mark3(t){mk3.innerHTML=`<path d="M${tx3(t)-8} ${C3.ty-4}l8 10l8 -10z" fill="#e5383b"/><line x1="${tx3(t)}" y1="${C3.ty}" x2="${tx3(t)}" y2="${C3.ty+C3.th}" stroke="#e5383b" stroke-width="3"/>`}
+async function ev3(i){
+  const me=++tok3,alive=()=>me===tok3,[name,t]=EV[i],from=cur3;
+  document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===i));
+  info3.innerHTML='';
+  await anim(Math.min(1800,300+Math.abs(t-from)*2),p=>{if(!alive())return false;const v=from+(t-from)*ease(p);K3.set(v);mark3(v)});if(!alive())return;
+  cur3=t;K3.set(t);mark3(t);
+  const h=HH(t),hf=HF(t),day=h>=6&&h<18;
+  if(!V)info3.innerHTML=`<g class="pop"><text class="lab" x="490" y="${C3.cy-40}" style="font-size:22px">${name}</text><text class="digt" x="470" y="${C3.cy+8}" style="font-size:44px">${ts(t)}</text>${sunMoon(600,C3.cy+6,day)}<text class="lab s" x="490" y="${C3.cy+56}">${period(t)}</text></g>`;
+  say3.innerHTML=`${name} <span class="c">${ts(t)}</span>`;
+  sub3.textContent=h<12?`ก่อนเที่ยง เข็มสั้นชี้ ${hf} จึงเขียน ${h} นาฬิกา`:h===12?'เที่ยงวัน เข็มทั้งสองชี้เลข 12 เขียน 12.00 น.':`หลังเที่ยง เข็มสั้นชี้ ${hf} ให้บวก 12: ${hf} + 12 = ${h} จึงเขียน ${ts(t)}`;
+  say(`${name} ${ts(t)} ${sub3.textContent}`);
+}
+$('ev3').innerHTML=EV.map((e,i)=>`<button data-e="${i}" aria-pressed="false">${e[0]}</button>`).join('');
+document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>ev3(+b.dataset.e)));
+draw3();K3.set(cur3);mark3(cur3);ev3(0);
+
+/* ---------- part 4: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?270:290,GC={cx:VW/2,cy:V?140:148,R:V?104:112};
+const PLAN=['readH','read5','set','write','pm','after','dur','hour60'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=(h=GH)=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const tclock=(t,mins=false)=>{const K=clock(el(g,'g'),GC,mins);K.set(t);return K};
+const uniq=(arr,n=3)=>{const s=[];for(const v of arr)if(!s.includes(v)&&s.length<n)s.push(v);return s};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns,labels;
+  if(t==='readH'||t==='read5'){
+    const h=rnd(1,11),m=t==='readH'?(Math.random()<.5?0:30):[5,10,15,20,25,35,40,45,50,55][rnd(0,9)],tm=h*60+m;cur.tm=tm;cur.K=tclock(tm);
+    ask.textContent='นาฬิกาบอกเวลาเท่าไร (ตอนเช้า)';cur.right=ts(tm);
+    const w=m===0?[(h)*60+12,((h%11)+1)*60]:m===30?[(h%11+1)*60+30,h*60+6]:[h*60+m/5,(m>=30?(h%11+1):(h>1?h-1:12))*60+m];
+    btns=shuffle(uniq([tm,...w]));labels=btns.map(ts);btns=btns.map(ts);
+  }else if(t==='set'){
+    const h=rnd(1,10),m=[10,20,40,50][rnd(0,3)],tm=h*60+m;cur.tm=tm;
+    g.insertAdjacentHTML('beforeend',`<text class="digt" x="${VW/2}" y="${GH/2}" style="font-size:${V?48:60}px">${ts(tm)}</text>`);
+    ask.textContent=`นาฬิกาเรือนใดบอกเวลา ${ts(tm)}`;const opp=(60-m)%60;
+    btns=shuffle(uniq([tm,h*60+opp,(h+1)*60+m]));labels=btns.map(v=>miniClock(v));cur.right=String(tm);
+  }else if(t==='write'){
+    const h=rnd(6,11),m=[5,10,15,20,40,45,50,55][rnd(0,7)],tm=h*60+m;cur.tm=tm;
+    g.insertAdjacentHTML('beforeend',`<text class="digt" x="${VW/2}" y="${GH/2}" style="font-size:${V?48:60}px">${ts(tm)}</text>`);
+    ask.textContent=`${ts(tm)} อ่านว่าอย่างไร`;const sw=m%10===0?(m/10):m<10?m*10:null;
+    const opts=[tw(tm),sw&&sw<60&&sw!==m?`${rd(h)}นาฬิกา${rd(sw)}นาที`:`${rd(h)}นาฬิกา${rd(m===55?50:m+5)}นาที`,m<24&&m!==h?`${rd(m)}นาฬิกา${rd(h)}นาที`:`${rd(h+1)}นาฬิกา${rd(m)}นาที`];
+    btns=shuffle(uniq(opts));labels=btns;cur.right=tw(tm);
+  }else if(t==='pm'){
+    const hf=rnd(1,6),m=rnd(1,11)*5,tm=(hf+12)*60+m;cur.tm=tm;cur.K=tclock(tm);
+    g.insertAdjacentHTML('beforeend',sunMoon(V?44:120,44,true)+`<text class="lab" x="${V?44:120}" y="84">ตอนบ่าย</text>`);
+    ask.textContent='ตอนบ่าย นาฬิกาบอกเวลาเท่าไร';btns=shuffle(uniq([tm,tm-720,tm-120]));labels=btns.map(ts);btns=btns.map(ts);cur.right=ts(tm);
+  }else if(t==='after'){
+    const h=rnd(7,10),m=rnd(1,10)*5,d=rnd(2,6)*5,tm=h*60+m;Object.assign(cur,{tm,d});cur.K=tclock(tm,false);
+    ask.textContent=`ตอนนี้ ${ts(tm)} อีก ${d} นาที จะเป็นเวลาเท่าไร`;const r=tm+d;
+    btns=shuffle(uniq([r,m+d>=60?h*60+(m+d-60):tm-d,r+60]));labels=btns.map(ts);btns=btns.map(ts);cur.right=ts(r);
+  }else if(t==='dur'){
+    const s=rnd(7,15)*60+rnd(0,6)*5,d=rnd(3,9)*5;Object.assign(cur,{s,d});cur.K=tclock(s,false);
+    ask.textContent=`เริ่ม ${ts(s)} เสร็จ ${ts(s+d)} ใช้เวลากี่นาที`;btns=uniq([d,d+10,d>10?d-5:d+5,60-d]).sort((a,b)=>a-b);labels=btns.map(v=>v+' นาที');btns=btns.map(String);cur.right=String(d);
+  }else{
+    const kind=rnd(0,3),Q=[['1 ชั่วโมง',60,['60 นาที','100 นาที','12 นาที']],['ครึ่งชั่วโมง',30,['30 นาที','50 นาที','6 นาที']],['2 ชั่วโมง',120,['120 นาที','200 นาที','24 นาที']],['90 นาที',90,['1 ชั่วโมง 30 นาที','9 ชั่วโมง','1 ชั่วโมง 90 นาที']]][kind];cur.Q=Q;
+    stage(GH+34);cur.K=tclock(9*60,true);ask.textContent=kind===3?`${Q[0]} เท่ากับเท่าไร`:`${Q[0]} เท่ากับกี่นาที`;btns=shuffle([...Q[2]]);labels=btns;cur.right=Q[2][0];
+  }
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}" aria-label="${t==='set'?ts(+v):labels[i]}">${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='readH'||t==='read5'||t==='pm'){const{tm,K}=cur,m=MM(tm),hf=HF(tm),h=HH(tm);
+    end(ok,`เข็มสั้นเลยเลข ${hf}${h>12?` ตอนบ่ายบวก 12 ได้ ${h}`:''} เข็มยาวชี้เลข ${m?m/5:12} คือ ${m} นาที จึงเป็น ${ts(tm)}`);
+    K.sector(tm);await sleep(600);if(!alive())return;if(m)await K.sweep(0,m,alive,m*30)}
+  else if(t==='set'){const{tm}=cur,m=MM(tm);end(ok,`${ts(tm)}: เข็มสั้นเลยเลข ${HF(tm)} ไปเล็กน้อย เข็มยาวชี้เลข ${m/5} (นับทีละ 5 ได้ ${m} นาที)`);
+    stage();const K=tclock(tm,true);K.sector(tm);await sleep(500);if(!alive())return;await K.sweep(0,m,alive,m*30)}
+  else if(t==='write'){const{tm}=cur;end(ok,`${ts(tm)} คือ ${HH(tm)} นาฬิกา ${MM(tm)} นาที อ่านว่า ${tw(tm)}`);
+    stage();const K=tclock(tm,true);await sleep(300);if(!alive())return;await K.sweep(0,MM(tm),alive,MM(tm)*30)}
+  else if(t==='after'){const{tm,d,K}=cur;end(ok,`เข็มยาวเดินต่อไปอีก ${d} นาที (${d/5} ช่องตัวเลข) จาก ${ts(tm)} ถึง ${ts(tm+d)}`);
+    const m0=MM(tm),p=K.go(tm+d,alive,d*60);await K.sweep(m0,m0+d,alive,d*60);await p}
+  else if(t==='dur'){const{s,d,K}=cur;end(ok,`เข็มยาวเดินจาก ${ts(s)} ถึง ${ts(s+d)} นับทีละ 5 ได้ ${d} นาที`);
+    const m0=MM(s),p=K.go(s+d,alive,d*50);await K.sweep(m0,m0+d,alive,d*50);await p}
+  else{const{Q,K}=cur;end(ok,`เข็มยาวเดินครบ 1 รอบ = 60 นาที = 1 ชั่วโมง · ${Q[0]} = ${Q[2][0]}`);
+    const p=K.go(10*60,alive,2400);await K.sweep(0,60,alive,2400,false);await p;if(!alive())return;
+    g.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${VW/2}" y="${GH+22}">ครบ 1 รอบ = 60 นาที</text>`)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

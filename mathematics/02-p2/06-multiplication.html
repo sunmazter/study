@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การคูณ</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 6 การคูณ ความหมายของการคูณจากของเป็นกลุ่มเท่า ๆ กัน การบวกซ้ำ ประโยคการคูณ จำนวนกลุ่มคูณจำนวนในแต่ละกลุ่ม แถวลำดับหมุนได้แสดงการสลับที่การคูณ การคูณด้วย 0 และ 1 สูตรคูณแม่ 2 ถึงแม่ 9 บนตาราง การคูณจำนวนสองหลักกับจำนวนหนึ่งหลักด้วยบล็อกฐานสิบและวิธีตั้งหลักมีตัวทด และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);
+--stage:light-dark(#fff0f6,#2a1520);--plate:light-dark(#fff,#2a2218);--cell:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630);
+--hit:light-dark(#ffd8a8,#7a4a1a);--hlc:light-dark(rgba(255,212,59,.3),rgba(255,212,59,.16))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.plate{fill:var(--plate);stroke:#ced4da;stroke-width:3}.plate.on{stroke:var(--accent);stroke-width:4}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.s{font-size:15px;fill:var(--soft)}
+.lab.c{fill:var(--accent)}
+.cell{fill:var(--cell);stroke:var(--cl);stroke-width:1}.cell.on{fill:var(--hit);stroke:#e8590c;stroke-width:2}
+.cn{font:600 11px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--soft)}.cn.on{fill:var(--ink);font-weight:700}
+.tr{font:700 17px Mali,sans-serif;fill:var(--ink)}.tr.c{fill:var(--accent)}
+.bin{fill:var(--plate);stroke:var(--cl);stroke-width:2.5}
+.gbox{fill:var(--plate);stroke:#ced4da;stroke-width:2}
+.dw{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.dw.t{fill:var(--ca)}.dw.o{fill:var(--cb)}.dw.h{fill:var(--cc)}
+.cy{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--accent)}
+.wl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.hlc{fill:var(--hlc)}
+.eq{font:700 24px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.hop{fill:none;stroke:#e8590c;stroke-width:2.5}
+.sbox{fill:var(--plate);stroke:#e8590c;stroke-width:2.5}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .t{color:var(--ca)}.say1 .o{color:var(--cb)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.stp{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.stp button{min-width:52px;padding:0 10px}
+.stp output{font-size:26px;font-weight:700;min-width:1.4em;text-align:center}
+.tabs button{min-width:56px;padding:0 12px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:28px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 20px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>การคูณ</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 6 · ของที่จัดเป็นกลุ่ม กลุ่มละเท่า ๆ กัน หาจำนวนทั้งหมดได้ด้วยการบวกซ้ำ และเขียนให้สั้นลงเป็น <b>ประโยคการคูณ</b> แล้วฝึกสูตรคูณและการคูณจำนวนสองหลัก</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">กลุ่มละเท่า ๆ กัน</h2>
+    <p>เลือกจำนวนจานและจำนวนส้มในแต่ละจาน แล้วกด “นับทีละจาน” การบวกจำนวนเดิมซ้ำ ๆ เขียนเป็นการคูณได้ <b>จำนวนกลุ่ม × จำนวนในแต่ละกลุ่ม</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 180" role="img" aria-label="จานส้ม จานละเท่า ๆ กัน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <span class="stp">จำนวนจาน <button id="n-">−</button><output id="nv">4</output><button id="n+">+</button></span>
+      <span class="stp">จานละ <button id="k-">−</button><output id="kv">3</output><button id="k+">+</button> ผล</span>
+    </div>
+    <div class="row"><button class="main" id="cnt1">นับทีละจาน</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">หมุนแถว สลับที่การคูณ</h2>
+    <p>จุดเรียงเป็นแถว แถวละเท่า ๆ กัน กด “หมุน” แถวจะกลายเป็นหลัก จำนวนแถวกับจำนวนในแถวสลับกัน แต่จำนวนจุดทั้งหมดยังเท่าเดิม</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="img" aria-label="จุดเรียงเป็นแถวลำดับที่หมุนได้"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row">
+      <span class="stp">แถว <button id="r-">−</button><output id="rv">3</output><button id="r+">+</button></span>
+      <span class="stp">แถวละ <button id="c-">−</button><output id="cv">5</output><button id="c+">+</button></span>
+      <button class="main" id="rot">หมุน</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สูตรคูณ</h2>
+    <p>เลือกแม่สูตรคูณ ทุกครั้งที่คูณเพิ่มอีก 1 ผลคูณจะเพิ่มขึ้นเท่าแม่นั้น ช่องที่ระบายบนตารางคือผลคูณ ดูว่าเรียงกันเป็นแบบไหน</p>
+    <div class="row tabs" id="tabs3"></div>
+    <div class="scene" style="margin-top:12px"><svg id="s3" viewBox="0 0 680 340" role="img" aria-label="ตารางตัวเลข 1 ถึง 120 กับสูตรคูณ"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละข้อ</button><button id="all3">ทั้งแม่</button><button id="re3">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">คูณจำนวนสองหลัก</h2>
+    <p>แต่ละกล่องคือหนึ่งกลุ่ม คูณหลักหน่วยก่อน ถ้าได้ครบสิบให้รวมเป็นแท่งสิบแล้วทดไปหลักสิบ จากนั้นคูณหลักสิบแล้วบวกตัวทด</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 332" role="img" aria-label="บล็อกฐานสิบหลายกลุ่ม กับการคูณแบบตั้งหลัก"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="re4">เริ่มใหม่</button><button id="k40">ไม่มีทด</button><button id="k41">มีทด</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>นับเป็นกลุ่ม เขียนประโยคการคูณ สูตรคูณ คูณด้วย 0 และ 1 สลับที่ คูณสองหลัก และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.2/4</b> หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์แสดงการคูณของจำนวน 1 หลักกับจำนวนไม่เกิน 2 หลัก</li>
+          <li><b>ค 1.1 ป.2/7</b> แสดงวิธีหาคำตอบของโจทย์ปัญหา (ส่วนที่เป็นการคูณ)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>4 × 3 กับ 3 × 4 หมายถึงภาพเดียวกันหรือไม่ แล้วทำไมได้ผลคูณเท่ากัน</li>
+          <li>ถ้ามี 5 จาน แต่ไม่มีส้มเลยสักผล จะมีส้มทั้งหมดกี่ผล</li>
+          <li>ในสูตรคูณแม่ 5 หลักหน่วยของผลคูณเป็นเลขอะไรบ้าง</li>
+          <li>16 × 4 ทำไมต้องเขียน 4 ไว้ในหลักหน่วยแล้วทด 2</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>จัดขนมใส่ถุง ถุงละเท่า ๆ กัน แล้วให้เด็กพูดเป็นประโยคการคูณ</li>
+          <li>หาของที่เรียงเป็นแถวในบ้าน เช่น ไข่ในแผง กระเบื้อง แล้วนับด้วยการคูณ</li>
+          <li>ท่องสูตรคูณทีละแม่ แล้วลองท่องถอยหลัง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="05-weight.html">← หน่วยที่ 5 การชั่ง กิโลกรัม กรัม ขีด</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a><a href="07-time.html">หน่วยที่ 7 เวลา →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const WD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;let s='';if(h)s+=WD[h]+'ร้อย';if(t===1)s+='สิบ';else if(t===2)s+='ยี่สิบ';else if(t)s+=WD[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=WD[o];return s};
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/□/g,' อะไร '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+function mkB(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s};putB(m);return m}
+const putB=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(4)})`);
+function moveB(m,tx,ty,ts,dur,alive,lift=0){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putB(m)})}
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const sumStr=(n,k)=>Array(n).fill(k).join(' + ');
+
+/* ----- plates of oranges ----- */
+const dot=`<circle r="7.5" fill="#4dabf7" stroke="#1864ab" stroke-width="1.5"/>`;
+const orange=`<circle r="8" fill="#ff922b" stroke="#e8590c" stroke-width="1.5"/><path d="M0 -8q3 -6 8 -4q-3 4 -8 4z" fill="#40c057"/>`;
+function plateScene(layer,n,k,c,item=orange){
+  const P=[];
+  for(let i=0;i<n;i++){
+    const row=Math.floor(i/c.per),col=i%c.per,inRow=Math.min(c.per,n-row*c.per),x=VW/2+(col-(inRow-1)/2)*c.sp,y=c.y0+row*c.dy;
+    const g=el(layer,'g'),pl=el(g,'ellipse',{class:'plate',cx:x,cy:y,rx:c.P,ry:c.P*.82}),items=[],rows=Math.ceil(k/3);
+    for(let j=0;j<k;j++){const r=Math.floor(j/3),cc=j%3,inR=Math.min(3,k-r*3),ix=x+(cc-(inR-1)/2)*c.is,iy=y+(r-(rows-1)/2)*c.is*.85;
+      g.insertAdjacentHTML('beforeend',`<g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)})"><g class="it">${item}</g></g>`);items.push(g.lastChild.firstChild)}
+    const lab=el(g,'text',{class:'lab c',x,y:y+c.P*.82+24});P.push({x,y,pl,items,lab});
+  }
+  return{P,async count(alive,onPlate,fast){let tot=0;
+    for(let i=0;i<n;i++){const p=P[i];p.pl.classList.add('on');for(const it of p.items){popE(it);await sleep(fast?40:90);if(!alive())return false}
+      tot+=k;p.lab.textContent=tot;popE(p.lab);onPlate&&onPlate(i,tot);await sleep(fast?280:520);if(!alive())return false;p.pl.classList.remove('on')}
+    return true}};
+}
+const PC1=V?{per:3,P:40,sp:126,is:17,y0:58,dy:122}:{per:6,P:44,sp:108,is:19,y0:66,dy:0};
+
+/* ---------- part 1: equal groups ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+let n1=4,k1=3,tok1=0,S1;
+const note01=(n,k)=>k===0?' · จานละ 0 ผล ไม่มีส้มเลย จำนวนใดคูณด้วย 0 ได้ 0':k===1?` · จานละ 1 ผล ได้เท่ากับจำนวนจาน จำนวนใดคูณด้วย 1 ได้จำนวนนั้น`:n===1?' · มีจานเดียว 1 × จำนวนใดก็ได้จำนวนนั้น':'';
+function draw1(){
+  tok1++;$('nv').textContent=n1;$('kv').textContent=k1;$('n-').disabled=n1<=1;$('n+').disabled=n1>=6;$('k-').disabled=k1<=0;$('k+').disabled=k1>=9;$('cnt1').disabled=false;
+  const rows=Math.ceil(n1/PC1.per),H=PC1.y0+(rows-1)*PC1.dy+PC1.P+48;
+  s1.setAttribute('viewBox',`0 0 ${VW} ${H}`);s1.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;S1=plateScene(el(s1,'g'),n1,k1,PC1);
+  say1.textContent=`${n1} จาน จานละ ${k1} ผล มีส้มทั้งหมดกี่ผล`;sub1.textContent='กด “นับทีละจาน”';
+}
+$('cnt1').addEventListener('click',async()=>{
+  draw1();const me=tok1,alive=()=>me===tok1;$('cnt1').disabled=true;
+  if(!await S1.count(alive,(i,tot)=>{say1.innerHTML=`${sumStr(i+1,k1)} = <span class="c">${tot}</span>`})||!alive())return;
+  const r=n1*k1;say1.innerHTML=`${n1>1?sumStr(n1,k1)+' = '+r+' · ':''}<span class="c">${n1} × ${k1} = ${r}</span>`;
+  sub1.textContent=`${n1} กลุ่ม กลุ่มละ ${k1} เขียนเป็น ${n1} × ${k1} = ${r} อ่านว่า ${rd(n1)}คูณ${rd(k1)}เท่ากับ${rd(r)}`+note01(n1,k1);
+  say(`${n1} คูณ ${k1} เท่ากับ ${r}`);$('cnt1').disabled=false;
+});
+for(const[id,dn,dk]of[['n-',-1,0],['n+',1,0],['k-',0,-1],['k+',0,1]])$(id).addEventListener('click',()=>{n1=Math.max(1,Math.min(6,n1+dn));k1=Math.max(0,Math.min(9,k1+dk));draw1()});
+draw1();
+
+/* ----- dot array that can rotate ----- */
+const RC=['#4dabf7','#ff922b'];
+function arrayScene(layer,r,c,cfg){
+  const{cx,cy,S}=cfg,g=el(layer,'g');let h='';
+  for(let i=0;i<r;i++)for(let j=0;j<c;j++)h+=`<circle cx="${cx+(j-(c-1)/2)*S}" cy="${cy+(i-(r-1)/2)*S}" r="${S*.34}" fill="${RC[i%2]}"/>`;
+  g.innerHTML=h;let rot=0;
+  return{g,get rot(){return rot},async rotate(to,alive,dur=900){const from=rot;await anim(dur,t=>{if(!alive())return false;rot=from+(to-from)*ease(t);g.setAttribute('transform',`rotate(${rot} ${cx} ${cy})`)});if(alive()){rot=to;g.setAttribute('transform',`rotate(${to} ${cx} ${cy})`)}return alive()}};
+}
+function arrayLabels(layer,R,C,cfg){
+  const{cx,cy,S}=cfg,w=C*S,h=R*S;
+  layer.innerHTML=`<path d="M${cx-w/2-12} ${cy-h/2+4}h-6V${cy+h/2-4}h6" fill="none" stroke="var(--soft)" stroke-width="2"/><text class="lab" x="${cx-w/2-26}" y="${cy+6}" style="text-anchor:end">${R} แถว</text>`+
+    `<path d="M${cx-w/2+4} ${cy-h/2-12}v-6H${cx+w/2-4}v6" fill="none" stroke="var(--soft)" stroke-width="2"/><text class="lab" x="${cx}" y="${cy-h/2-26}">แถวละ ${C}</text>`;
+}
+
+/* ---------- part 2: commutative ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const C2={cx:V?VW/2+30:VW/2,cy:V?168:166,S:V?24:26},H2=V?320:320;
+let r2=3,c2=5,tok2=0,A2,lab2,turned=false,busy2=false;
+function draw2(){
+  tok2++;turned=false;busy2=false;$('rv').textContent=r2;$('cv').textContent=c2;$('r-').disabled=r2<=1;$('r+').disabled=r2>=9;$('c-').disabled=c2<=1;$('c+').disabled=c2>=9;$('rot').disabled=false;
+  s2.setAttribute('viewBox',`0 0 ${VW} ${H2}`);s2.innerHTML=`<rect class="stage" width="${VW}" height="${H2}"/>`;
+  lab2=el(s2,'g');A2=arrayScene(el(s2,'g'),r2,c2,C2);arrayLabels(lab2,r2,c2,C2);
+  say2.innerHTML=`${r2} แถว แถวละ ${c2} · <span class="c">${r2} × ${c2} = ${r2*c2}</span>`;sub2.textContent='กด “หมุน” เพื่อหมุนภาพไป 90 องศา';
+}
+$('rot').addEventListener('click',async()=>{
+  if(busy2)return;busy2=true;const me=tok2,alive=()=>me===tok2;$('rot').disabled=true;lab2.innerHTML='';
+  if(!await A2.rotate(turned?0:90,alive))return;turned=!turned;const R=turned?c2:r2,C=turned?r2:c2;arrayLabels(lab2,R,C,C2);
+  say2.innerHTML=`${R} แถว แถวละ ${C} · <span class="c">${R} × ${C} = ${R*C}</span>`;
+  sub2.textContent=r2===c2?`แถวกับจำนวนในแถวเท่ากัน หมุนแล้วหน้าตาเหมือนเดิม`:`จุดเท่าเดิม จึงได้ว่า ${r2} × ${c2} = ${c2} × ${r2} = ${r2*c2} สลับที่ตัวตั้งกับตัวคูณ ผลคูณเท่าเดิม`;
+  say(say2.textContent+' '+sub2.textContent);busy2=false;$('rot').disabled=false;
+});
+for(const[id,dr,dc]of[['r-',-1,0],['r+',1,0],['c-',0,-1],['c+',0,1]])$(id).addEventListener('click',()=>{r2=Math.max(1,Math.min(9,r2+dr));c2=Math.max(1,Math.min(9,c2+dc));draw2()});
+draw2();
+
+/* ---------- part 3: times tables on a 1–120 chart ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const C3=V?{x0:8,y0:10,cs:21,tx:236,ty:10,rh:21}:{x0:20,y0:12,cs:26,tx:330,ty:12,rh:26},H3=C3.y0+12*C3.cs+12;
+let m3=2,i3=0,tok3=0,cells3=[],rows3;
+$('tabs3').innerHTML=[2,3,4,5,6,7,8,9].map(m=>`<button data-m="${m}" aria-pressed="${m===2}">แม่ ${m}</button>`).join('');
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m3=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw3()}));
+function draw3(){
+  tok3++;i3=0;s3.setAttribute('viewBox',`0 0 ${VW} ${H3}`);
+  let h=`<rect class="stage" width="${VW}" height="${H3}"/>`;
+  for(let v=1;v<=120;v++){const r=Math.floor((v-1)/10),c=(v-1)%10,x=C3.x0+c*C3.cs,y=C3.y0+r*C3.cs;h+=`<rect class="cell" data-v="${v}" x="${x}" y="${y}" width="${C3.cs}" height="${C3.cs}"/><text class="cn" data-v="${v}" x="${x+C3.cs/2}" y="${y+C3.cs/2}"${V?' style="font-size:9.5px"':''}>${v}</text>`}
+  s3.innerHTML=h;rows3=el(s3,'g');
+  say3.textContent=`สูตรคูณแม่ ${m3}`;sub3.textContent='กด “ทีละข้อ” หรือ “ทั้งแม่”';$('st3').disabled=false;$('all3').disabled=false;
+}
+function row3(){
+  i3++;const v=m3*i3;
+  s3.querySelectorAll(`[data-v="${v}"]`).forEach(e=>{e.classList.add('on');popE(e)});
+  const t=el(rows3,'text',{class:'tr pop'+(i3===12?'':''),x:C3.tx,y:C3.ty+(i3-.5)*C3.rh+6,style:V?'font-size:14px':''});t.textContent=`${m3} × ${i3} = ${v}`;
+  say3.innerHTML=`${m3} × ${i3} = <span class="c">${v}</span>`;sub3.textContent=i3>1?`มากกว่าข้อที่แล้วอยู่ ${m3} (${m3*(i3-1)} + ${m3} = ${v})`:`${m3} หนึ่งครั้ง ได้ ${m3}`;
+  if(i3>=12){$('st3').disabled=true;$('all3').disabled=true;sub3.textContent=pattern3(m3)}
+}
+const pattern3=m=>({2:'ผลคูณของแม่ 2 เป็นจำนวนคู่ทั้งหมด เรียงเป็นแถบตั้งห้าแถบ',5:'หลักหน่วยของผลคูณแม่ 5 เป็น 5 หรือ 0 สลับกัน',9:'แม่ 9: หลักสิบเพิ่มทีละ 1 หลักหน่วยลดทีละ 1 ช่องเรียงเฉียงลงทางซ้าย',4:'ผลคูณของแม่ 4 เป็นจำนวนคู่ทั้งหมด'}[m]||`ผลคูณของแม่ ${m} เพิ่มขึ้นครั้งละ ${m}`);
+$('st3').addEventListener('click',()=>{if(i3<12){row3();say(say3.textContent)}});
+$('all3').addEventListener('click',async()=>{const me=++tok3,alive=()=>me===tok3;$('all3').disabled=true;while(i3<12){row3();await sleep(260);if(!alive())return}say(`สูตรคูณแม่ ${m3}`)});
+$('re3').addEventListener('click',draw3);
+draw3();
+
+/* ----- base-ten blocks, rods lie flat ----- */
+const RL=V?44:54,RT=8,CU=10;
+const rodSvg=`<rect width="${RL}" height="${RT}" rx="1.5" fill="#4dabf7" stroke="#1864ab" stroke-width="1.2"/><path d="${Array.from({length:9},(_,k)=>`M${((k+1)*RL/10).toFixed(1)} 0V${RT}`).join('')}" stroke="#1864ab" stroke-width=".7"/>`;
+const cubeSvg=`<rect width="${CU}" height="${CU}" rx="2" fill="#ff922b" stroke="#c2410c" stroke-width="1.2"/>`;
+
+/* ----- written form: two-digit × one-digit ----- */
+function vmul(layer,a,b,X,Y,fs){
+  const g=el(layer,'g'),F={g},t=(x,y,s,cls,sz=fs)=>{const e=el(g,'text',{x,y,class:cls,style:`font-size:${sz}px`});e.textContent=s;return e};
+  t(X.t,Y.a,Math.floor(a/10),'dw t');t(X.o,Y.a,a%10,'dw o');t(X.o,Y.b,b,'dw o');t(X.sign,Y.b,'×','dw');
+  el(g,'line',{x1:X.sign-fs*.4,x2:X.o+fs*.45,y1:Y.line,y2:Y.line,class:'wl'});
+  F.r={h:t(X.h,Y.r,'','dw h'),t:t(X.t,Y.r,'','dw t'),o:t(X.o,Y.r,'','dw o')};
+  F.carry=v=>{const e=t(X.t,Y.c,v,'cy pop',fs*.52);return e};
+  F.set=(k,v)=>{F.r[k].textContent=v;popE(F.r[k])};
+  F.hl=k=>{layer.querySelector('.vhl')?.remove();if(!k)return;const x=X[k];layer.insertAdjacentHTML('afterbegin',`<rect class="hlc vhl" x="${x-fs*.45}" y="${Y.c-fs*.45}" width="${fs*.9}" height="${Y.r-Y.c+fs*.9}" rx="8"/>`)};
+  return F;
+}
+
+/* ---------- part 4: two-digit × one-digit with blocks ---------- */
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4');
+const G4=V?{x0:8,bw:122,bh:64,gap:6,y0:34,binY:188,tb:{x:8,w:110},ob:{x:126,w:266},X:{sign:VW/2-62,h:VW/2-28,t:VW/2+6,o:VW/2+40},fs:34}
+          :{x0:16,bw:124,bh:64,gap:8,y0:34,binY:188,tb:{x:16,w:118},ob:{x:146,w:262},X:{sign:470,h:512,t:554,o:596},fs:40};
+const binH=132,TB4=G4.binY+binH;
+const Y4=V?{c:TB4+28,a:TB4+64,b:TB4+106,line:TB4+128,r:TB4+162}:{c:76,a:116,b:166,line:192,r:234},H4=V?TB4+184:TB4+14;
+function genMul(carry){for(;;){const a=rnd(11,49),m=rnd(2,6);if(a*m>99||a%10===0)continue;if((a%10*m>=10)===carry)return[a,m]}}
+let a4,m4,Q4,q4=0,tok4=0,L4;
+const gpos=i=>[G4.x0+(i%3)*(G4.bw+G4.gap),G4.y0+Math.floor(i/3)*(G4.bh+12)];
+const tslot=j=>[G4.tb.x+12,G4.binY+28+j*11],oslot=j=>[G4.ob.x+12+(j%10)*12,G4.binY+28+Math.floor(j/10)*12];
+function draw4(){
+  tok4++;q4=0;const t=Math.floor(a4/10),o=a4%10;Q4=['o',...(o*m4>=10?['co']:[]),'t','ans'];
+  s4.setAttribute('viewBox',`0 0 ${VW} ${H4}`);
+  let h=`<rect class="stage" width="${VW}" height="${H4}"/><text class="lab s" x="${G4.x0}" y="${G4.y0-12}" style="text-anchor:start">${m4} กลุ่ม กลุ่มละ ${a4}</text>`;
+  for(let i=0;i<m4;i++){const[x,y]=gpos(i);h+=`<rect class="gbox" x="${x}" y="${y}" width="${G4.bw}" height="${G4.bh}" rx="10"/><text class="lab s" x="${x+G4.bw-8}" y="${y+G4.bh-8}" style="text-anchor:end;font-size:13px">${a4}</text>`}
+  h+=`<rect class="bin" x="${G4.tb.x}" y="${G4.binY}" width="${G4.tb.w}" height="${binH}" rx="12"/><text class="lab s" x="${G4.tb.x+G4.tb.w/2}" y="${G4.binY+18}" style="font-size:14px;fill:var(--ca)">สิบ</text><rect class="bin" x="${G4.ob.x}" y="${G4.binY}" width="${G4.ob.w}" height="${binH}" rx="12"/><text class="lab s" x="${G4.ob.x+G4.ob.w/2}" y="${G4.binY+18}" style="font-size:14px;fill:var(--cb)">หน่วย</text>`;
+  s4.innerHTML=h;const items=el(s4,'g'),wf=el(s4,'g');
+  L4={items,rods:[],cubes:[],tens:[],ones:[]};
+  for(let i=0;i<m4;i++){const[x,y]=gpos(i);for(let j=0;j<t;j++)L4.rods.push(mkB(items,rodSvg,x+8,y+8+j*11));for(let j=0;j<o;j++)L4.cubes.push(mkB(items,cubeSvg,x+16+RL+(j%3)*12,y+10+Math.floor(j/3)*12))}
+  L4.F=vmul(wf,a4,m4,G4.X,Y4,G4.fs);
+  say4.textContent=`${m4} × ${a4} = ?`;sub4.textContent=`${a4} มี ${t} สิบ กับ ${o} หน่วย · กด “ทีละขั้น” เริ่มคูณหลักหน่วยก่อน`;$('st4').disabled=false;$('st4').textContent='ทีละขั้น';
+}
+$('st4').addEventListener('click',async()=>{
+  if(q4>=Q4.length)return;const me=tok4,alive=()=>me===tok4,s=Q4[q4],t=Math.floor(a4/10),o=a4%10,F=L4.F,r=a4*m4,on=o*m4,c=Math.floor(on/10);$('st4').disabled=true;
+  if(s==='o'){F.hl('o');const cs=L4.cubes;L4.cubes=[];L4.ones=cs;
+    await Promise.all(cs.map((m,j)=>{const[x,y]=oslot(j);return sleep(j*25).then(()=>moveB(m,x,y,1,520,alive,16))}));if(!alive())return;
+    say4.innerHTML=`หลักหน่วย: <span class="o">${m4} × ${o} = ${on}</span> หน่วย`;
+    if(on<10){F.set('o',on);sub4.textContent=`เขียน ${on} ในหลักหน่วย`}else sub4.textContent=`ครบสิบแล้ว ${on} หน่วย = ${c} สิบ กับ ${on%10} หน่วย กด “ทีละขั้น” เพื่อรวมเป็นแท่งสิบ`}
+  else if(s==='co'){
+    const groups=[];for(let q=0;q<c;q++)groups.push(L4.ones.slice(q*10,q*10+10));const rest=L4.ones.slice(c*10);
+    await Promise.all(groups.map(gs=>{const cx=gs.reduce((s,m)=>s+m.x,0)/10,cy=gs.reduce((s,m)=>s+m.y,0)/10;return Promise.all(gs.map(m=>moveB(m,cx,cy,.5,420,alive)))}));if(!alive())return;
+    const news=groups.map(gs=>{const x=gs[0].x,y=gs[0].y;gs.forEach(m=>m.g.remove());return mkB(L4.items,rodSvg,x-RL/2+5,y)});
+    await sleep(250);if(!alive())return;
+    await Promise.all([...news.map((m,q)=>{const[x,y]=tslot(q);return moveB(m,x,y,1,650,alive,30)}),...rest.map((m,j)=>{const[x,y]=oslot(j);return moveB(m,x,y,1,420,alive)})]);if(!alive())return;
+    L4.tens=news;L4.ones=rest;F.set('o',on%10);F.carry(c);
+    say4.innerHTML=`<span class="o">${on} หน่วย</span> = <span class="t">${c} สิบ</span> กับ <span class="o">${on%10} หน่วย</span>`;sub4.textContent=`เขียน ${on%10} ในหลักหน่วย แล้วทด ${c} ไว้บนหลักสิบ`}
+  else if(s==='t'){F.hl('t');const rs=L4.rods;L4.rods=[];const base=L4.tens.length;
+    await Promise.all(rs.map((m,j)=>{const[x,y]=tslot(base+j);return sleep(j*40).then(()=>moveB(m,x,y,1,560,alive,16))}));if(!alive())return;
+    const tv=t*m4+c;F.set('t',tv%10);if(tv>=10)F.set('h',Math.floor(tv/10));
+    say4.innerHTML=`หลักสิบ: <span class="t">${m4} × ${t} = ${t*m4}</span>${c?` บวกตัวทด ${c} ได้ ${tv}`:''} สิบ`;sub4.textContent=`เขียน ${tv} ในหลักสิบ`}
+  else{F.hl(null);say4.innerHTML=`<span class="c">${m4} × ${a4} = ${r}</span>`;sub4.textContent=`ตรวจด้วยการบวกซ้ำ: ${sumStr(m4,a4)} = ${r}`}
+  say(say4.textContent);q4++;if(alive()){$('st4').disabled=q4>=Q4.length;if(q4>=Q4.length)$('st4').textContent='เสร็จแล้ว'}
+});
+$('re4').addEventListener('click',draw4);
+$('k40').addEventListener('click',()=>{[a4,m4]=genMul(false);draw4()});
+$('k41').addEventListener('click',()=>{[a4,m4]=genMul(true);draw4()});
+a4=16;m4=4;draw4();
+
+/* ---------- part 5: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?260:260;
+const PLAN=['groups','repeat','table','array','zero','swap','twodig','story'];
+const GP=V?{per:3,P:36,sp:122,is:16,y0:56,dy:112}:{per:5,P:42,sp:124,is:18,y0:86,dy:0};
+const STORY=[
+  {t:(n,k)=>`แม่ซื้อไข่ ${n} แผง แผงละ ${k} ฟอง แม่ซื้อไข่ทั้งหมดกี่ฟอง`,u:'ฟอง'},
+  {t:(n,k)=>`มีรถสามล้อ ${n} คัน คันละ 3 ล้อ มีล้อทั้งหมดกี่ล้อ`,u:'ล้อ',k:3},
+  {t:(n,k)=>`ครูแจกดินสอให้นักเรียน ${n} คน คนละ ${k} แท่ง ครูแจกดินสอไปทั้งหมดกี่แท่ง`,u:'แท่ง'},
+  {t:(n,k)=>`ในสวนมีแปลงผัก ${n} แปลง แปลงละ ${k} ต้น มีผักทั้งหมดกี่ต้น`,u:'ต้น'},
+];
+let q=0,score=0,cur=null,gtok=0;
+const stage=(h=GH)=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const near=(r,c,lo=0)=>{const s=new Set([r]);for(const v of c)if(s.size<3&&v>=lo&&v!==r)s.add(v);for(let d=1;s.size<3;d++){s.add(r+d);if(s.size<3&&r-d>=lo)s.add(r-d)}return[...s].sort((x,y)=>x-y)};
+const plateH=n=>GP.y0+(Math.ceil(n/GP.per)-1)*GP.dy+GP.P+44;
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns,labels;
+  if(t==='groups'||t==='story'){
+    const S=t==='story'?STORY[rnd(0,STORY.length-1)]:null,n=rnd(2,5),k=S&&S.k?S.k:rnd(2,8);Object.assign(cur,{n,k,S});
+    if(t==='groups'){stage(plateH(n));cur.PS=plateScene(el(g,'g'),n,k,GP);ask.textContent='มีส้มทั้งหมดกี่ผล'}
+    else{ask.textContent=S.t(n,k);g.insertAdjacentHTML('beforeend',`<text class="lab s" x="${VW/2}" y="${GH/2}" style="font-size:20px">${n} กลุ่ม กลุ่มละ ${k}</text>`)}
+    cur.right=String(n*k);btns=near(n*k,[n+k,n*k+k,n*k-k],1);labels=btns.map(String);
+  }else if(t==='repeat'){
+    const n=rnd(3,6),k=rnd(2,9);Object.assign(cur,{n,k});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="${GH/2}" style="font-size:${V?24:32}px">${sumStr(n,k)}</text>`);
+    ask.textContent=`${sumStr(n,k)} เขียนเป็นประโยคการคูณได้ข้อใด`;
+    const opts=shuffle([`${n} × ${k} = ${n*k}`,`${n} + ${k} = ${n+k}`,`${k} × ${k} = ${k*k}`]);if(k===n)opts[opts.indexOf(`${k} × ${k} = ${k*k}`)]=`${n+1} × ${k} = ${(n+1)*k}`;
+    cur.right=`${n} × ${k} = ${n*k}`;btns=opts;labels=opts;
+  }else if(t==='table'){
+    const m=rnd(2,9),i=rnd(3,9);Object.assign(cur,{m,i});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="${V?40:44}" style="font-size:${V?30:36}px">${m} × ${i} = ?</text>`);cur.fx=el(g,'g');
+    ask.textContent=`${m} × ${i} เท่ากับเท่าไร`;cur.right=String(m*i);btns=near(m*i,[m*i+m,m*i-m,m*(i+1)+1],1);labels=btns.map(String);
+  }else if(t==='array'){
+    const r=rnd(2,6),c=rnd(3,8);Object.assign(cur,{r,c});const cfg={cx:VW/2,cy:GH/2+6,S:V?26:28};cur.cfg=cfg;
+    cur.A=arrayScene(el(g,'g'),r,c,cfg);cur.fx=el(g,'g');ask.textContent='มีจุดทั้งหมดกี่จุด';cur.right=String(r*c);btns=near(r*c,[r+c,r*c+c,r*c-r],1);labels=btns.map(String);
+  }else if(t==='zero'){
+    const kind=rnd(0,3),x=rnd(2,9),[a,b]=[[x,0],[0,x],[1,x],[x,1]][kind];Object.assign(cur,{a,b});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="${V?40:44}" style="font-size:${V?30:36}px">${a} × ${b} = ?</text>`);cur.fx=el(g,'g');
+    ask.textContent=`${a} × ${b} เท่ากับเท่าไร`;cur.right=String(a*b);btns=[...new Set([0,1,x,x+1])].slice(0,3).sort((p,q)=>p-q);if(!btns.includes(a*b))btns[2]=a*b;btns.sort((p,q)=>p-q);labels=btns.map(String);
+  }else if(t==='swap'){
+    let a=rnd(2,7),b=rnd(3,8);if(a===b)b++;Object.assign(cur,{a,b});const cfg={cx:VW/2,cy:GH/2+12,S:V?22:24};cur.cfg=cfg;
+    cur.A=arrayScene(el(g,'g'),a,b,cfg);cur.lab=el(g,'g');
+    ask.textContent=`${a} × ${b} = ${b} × □  ตัวที่หายไปคือเท่าไร`;cur.right=String(a);btns=[...new Set([a,b,a*b])].sort((p,q)=>p-q);labels=btns.map(String);
+  }else{
+    let a,m;do{a=rnd(12,48);m=rnd(2,9)}while(a%10===0||a*m>400||Math.random()<.3&&a%10*m<10);Object.assign(cur,{a,m});
+    const X=V?{sign:VW/2-62,h:VW/2-28,t:VW/2+6,o:VW/2+40}:{sign:VW/2-70,h:VW/2-30,t:VW/2+10,o:VW/2+50},Y=V?{c:40,a:78,b:124,line:148,r:188}:{c:42,a:84,b:134,line:162,r:206};
+    if(!V)stage(286);cur.F=vmul(g,a,m,X,Y,V?36:42);cur.lab=el(g,'text',{class:'lab',x:VW/2,y:V?GH-20:270});
+    ask.textContent=`${a} × ${m} เท่ากับเท่าไร`;const nc=Math.floor(a/10)*m*10+(a%10*m)%10;cur.right=String(a*m);btns=near(a*m,[nc,a+m,a*m+10],1);labels=btns.map(String);
+  }
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}">${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='groups'||t==='story'||t==='repeat'){
+    const{n,k,S}=cur;end(ok,`${n} กลุ่ม กลุ่มละ ${k}: ${sumStr(n,k)} = ${n*k} เขียนเป็น ${n} × ${k} = ${n*k}`+(S?` ${S.u}`:''));
+    let PS=cur.PS;if(!PS){stage(plateH(n));PS=plateScene(el(g,'g'),n,k,GP,S?dot:orange)}
+    await PS.count(alive,null,true)}
+  else if(t==='table'){const{m,i,fx}=cur;end(ok,`นับเพิ่มทีละ ${m} ไป ${i} ครั้ง ได้ ${m*i} · ${m} × ${i} = ${m*i}`);
+    const per=V?5:9,sp=V?74:70,bw=V?54:56;
+    for(let j=1;j<=i;j++){const r=Math.floor((j-1)/per),c=(j-1)%per,inRow=Math.min(per,i-r*per),x=VW/2+(c-(inRow-1)/2)*sp,y=(V?104:120)+r*86;
+      if(c>0)fx.insertAdjacentHTML('beforeend',`<path class="hop pop" d="M${x-sp+bw/2-4} ${y-18}Q${x-sp/2} ${y-44} ${x-bw/2+4} ${y-18}"/><text class="lab pop" x="${x-sp/2}" y="${y-40}" style="font-size:13px;fill:#e8590c">+${m}</text>`);
+      fx.insertAdjacentHTML('beforeend',`<g class="pop"><rect class="sbox" x="${x-bw/2}" y="${y-18}" width="${bw}" height="36" rx="10"/><text class="lab" x="${x}" y="${y+7}">${m*j}</text></g>`);await sleep(220);if(!alive())return}}
+  else if(t==='array'){const{r,c,cfg,fx}=cur;end(ok,`${r} แถว แถวละ ${c} · ${r} × ${c} = ${r*c}`);
+    for(let i=0;i<r;i++){const y=cfg.cy+(i-(r-1)/2)*cfg.S;fx.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${cfg.cx+(c/2)*cfg.S+14}" y="${y+6}" style="text-anchor:start;font-size:16px">${c*(i+1)}</text>`);await sleep(260);if(!alive())return}}
+  else if(t==='zero'){const{a,b,fx}=cur;
+    end(ok,b===0?`${a} กลุ่ม กลุ่มละ 0 ไม่มีของเลย จำนวนใดคูณด้วย 0 ได้ 0`:a===0?`0 กลุ่ม คือไม่มีกลุ่มเลย จึงได้ 0`:a===1?`1 กลุ่ม กลุ่มละ ${b} ได้ ${b} · 1 คูณจำนวนใดได้จำนวนนั้น`:`${a} กลุ่ม กลุ่มละ 1 ได้ ${a} · จำนวนใดคูณด้วย 1 ได้จำนวนนั้น`);
+    if(a===0){fx.insertAdjacentHTML('beforeend',`<text class="lab s pop" x="${VW/2}" y="${GH/2+30}" style="font-size:20px">ไม่มีจานเลยสักใบ → 0</text>`)}
+    else{const c={...GP,y0:GP.y0+(V?40:30),dy:V?100:0};g.setAttribute('viewBox',`0 0 ${VW} ${Math.max(GH,c.y0+(Math.ceil(a/c.per)-1)*c.dy+c.P+44)}`);g.querySelector('.stage').setAttribute('height',2000);
+      const PS=plateScene(fx,a,b,c);await PS.count(alive,null,true)}}
+  else if(t==='swap'){const{a,b,A,cfg,lab}=cur;end(ok,`หมุนภาพ ${a} แถว แถวละ ${b} จะได้ ${b} แถว แถวละ ${a} · ${a} × ${b} = ${b} × ${a} = ${a*b}`);
+    arrayLabels(lab,a,b,cfg);await sleep(700);if(!alive())return;lab.innerHTML='';if(!await A.rotate(90,alive))return;arrayLabels(lab,b,a,cfg)}
+  else{const{a,m,F,lab}=cur,o=a%10,tn=Math.floor(a/10),on=o*m,c=Math.floor(on/10),tv=tn*m+c;
+    end(ok,`หน่วย: ${m} × ${o} = ${on}${c?` เขียน ${on%10} ทด ${c}`:''} · สิบ: ${m} × ${tn} = ${tn*m}${c?` + ${c} = ${tv}`:''} · ${a} × ${m} = ${a*m}`);
+    F.hl('o');lab.textContent=`หลักหน่วย: ${m} × ${o} = ${on}`;await sleep(700);if(!alive())return;F.set('o',on%10);if(c)F.carry(c);await sleep(900);if(!alive())return;
+    F.hl('t');lab.textContent=`หลักสิบ: ${m} × ${tn} = ${tn*m}${c?` + ${c} = ${tv}`:''}`;await sleep(700);if(!alive())return;F.set('t',tv%10);if(tv>=10)F.set('h',Math.floor(tv/10));await sleep(600);if(!alive())return;F.hl(null);lab.textContent=`${a} × ${m} = ${a*m}`}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

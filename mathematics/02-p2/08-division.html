@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การหาร</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 8 การหาร แบ่งเท่า ๆ กันด้วยการแจกคุกกี้ลงจานทีละรอบ จัดเป็นกลุ่ม กลุ่มละเท่า ๆ กันและการลบออกทีละเท่า ๆ กัน หารลงตัวและหารไม่ลงตัวมีเศษ ประโยคการหาร ตัวตั้ง ตัวหาร ผลหาร ความสัมพันธ์ของการคูณและการหารด้วยจุดแถวลำดับ ใช้สูตรคูณหาผลหารบนเส้นจำนวน และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);
+--stage:light-dark(#f3f0ff,#1d1830);--tray:light-dark(#fff,#2a2218);--tl:light-dark(#ced4da,#5c5040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.tray{fill:var(--tray);stroke:var(--tl);stroke-width:3}
+.box{fill:var(--tray);stroke-width:2.5}
+.rest{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.s{font-size:15px;fill:var(--soft)}
+.lab.c{fill:var(--accent)}
+.fam{font:700 22px Mali,sans-serif;text-anchor:middle;fill:var(--soft)}.fam.on{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:2.5}
+.tk{stroke:var(--ink);stroke-width:2}
+.tv{font:700 14px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.hop{fill:none;stroke:#e8590c;stroke-width:3}.hop.x{stroke:var(--soft);stroke-dasharray:6 5}
+.hn{font:700 12px Mali,sans-serif;text-anchor:middle;fill:#e8590c}
+.eq{font:700 24px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.stp{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.stp button{min-width:52px;padding:0 10px}
+.stp output{font-size:26px;font-weight:700;min-width:1.4em;text-align:center}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 20px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>การหาร</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 8 · แบ่งของให้เท่า ๆ กัน หรือจัดเป็นกลุ่ม กลุ่มละเท่า ๆ กัน เขียนเป็น <b>ประโยคการหาร</b> บางครั้งแบ่งแล้วมี <b>เศษ</b> เหลือ และใช้สูตรคูณช่วยหาผลหารได้</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">แบ่งเท่า ๆ กัน</h2>
+    <p>แจกคุกกี้ลงจาน รอบละ 1 ชิ้นทุกจาน ถ้าเหลือไม่พอแจกครบทุกจาน ให้หยุด ชิ้นที่เหลือคือ <b>เศษ</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 240" role="img" aria-label="คุกกี้กองหนึ่งกับจานเปล่า แจกทีละรอบ"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <span class="stp">คุกกี้ <button id="n-">−</button><output id="nv">12</output><button id="n+">+</button> ชิ้น</span>
+      <span class="stp">จาน <button id="p-">−</button><output id="pv">3</output><button id="p+">+</button> ใบ</span>
+    </div>
+    <div class="row"><button class="main" id="st1">แจกทีละรอบ</button><button id="all1">แจกจนหมด</button><button id="re1">เริ่มใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">จัดเป็นกลุ่ม กลุ่มละเท่า ๆ กัน</h2>
+    <p>หยิบลูกบอลใส่กล่อง กล่องละเท่า ๆ กัน นับว่าได้กี่กล่อง การหยิบออกครั้งละเท่า ๆ กัน คือการลบออกทีละเท่า ๆ กัน</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 240" role="img" aria-label="ลูกบอลกองหนึ่ง หยิบใส่กล่องทีละกลุ่ม"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row">
+      <span class="stp">ลูกบอล <button id="m-">−</button><output id="mv">18</output><button id="m+">+</button> ลูก</span>
+      <span class="stp">กล่องละ <button id="k-">−</button><output id="kv">3</output><button id="k+">+</button> ลูก</span>
+    </div>
+    <div class="row"><button class="main" id="st2">หยิบทีละกลุ่ม</button><button id="all2">หยิบจนหมด</button><button id="re2">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">การคูณกับการหาร</h2>
+    <p>จุดชุดเดียวกัน เขียนได้ทั้งประโยคการคูณและประโยคการหาร กด “แบ่งเป็นแถว” หรือ “แบ่งเป็นหลัก” แล้วดูว่าประโยคไหนสว่างขึ้น</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="จุดเรียงเป็นแถว แยกเป็นแถวหรือหลักได้ พร้อมประโยคการคูณและการหาร"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row">
+      <span class="stp">แถว <button id="r-">−</button><output id="rv">3</output><button id="r+">+</button></span>
+      <span class="stp">แถวละ <button id="c-">−</button><output id="cv">4</output><button id="c+">+</button></span>
+    </div>
+    <div class="row"><button class="main" id="rows3">แบ่งเป็นแถว</button><button class="main" id="cols3">แบ่งเป็นหลัก</button><button id="join3">รวมกัน</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ใช้สูตรคูณช่วยหาร</h2>
+    <p>นับเพิ่มทีละเท่าตัวหารบนเส้นจำนวน ไปให้ใกล้ตัวตั้งที่สุดแต่ไม่เกิน จำนวนครั้งที่กระโดดคือผลหาร ส่วนที่ยังไปไม่ถึงคือเศษ</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 210" role="img" aria-label="เส้นจำนวน กระโดดทีละเท่าตัวหาร"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="all4">ทำจนจบ</button><button id="k40">โจทย์หารลงตัว</button><button id="k41">โจทย์มีเศษ</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>แบ่งเท่า ๆ กัน จัดกลุ่ม หาผลหาร ใช้การคูณช่วย หารมีเศษ เลือกประโยคจากภาพ และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 270" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.2/5</b> หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์แสดงการหารที่ตัวตั้งไม่เกินสองหลัก ตัวหารและผลหารเป็นจำนวนหนึ่งหลัก</li>
+          <li><b>ค 1.1 ป.2/7</b> แสดงวิธีหาคำตอบของโจทย์ปัญหา (ส่วนที่เป็นการหาร)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>การแจกของให้เพื่อน กับการจัดของใส่ถุงถุงละเท่า ๆ กัน ต่างกันอย่างไร แต่ทำไมใช้การหารเหมือนกัน</li>
+          <li>ถ้าแบ่งให้ 4 คน แล้วเหลือ 5 ชิ้น แบ่งต่อได้อีกไหม เศษควรน้อยกว่าเท่าไร</li>
+          <li>รู้ว่า 6 × 4 = 24 จะบอกผลของ 24 ÷ 4 และ 24 ÷ 6 ได้อย่างไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ให้เด็กแจกขนมหรือลูกอมให้ตุ๊กตาทีละรอบ แล้วพูดเป็นประโยคการหาร</li>
+          <li>จัดถุงเท้าเป็นคู่ จัดดินสอใส่กล่องกล่องละ 5 แท่ง แล้วนับกลุ่ม</li>
+          <li>ทายกันว่าของ 20 ชิ้น แบ่งให้ 3 คน จะเหลือเศษกี่ชิ้น แล้วลองแบ่งจริง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="07-time.html">← หน่วยที่ 7 เวลา</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a><a href="09-volume.html">หน่วยที่ 9 การตวง →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const WD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=WD[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=WD[o];return s};
+const dv=(n,d)=>{const q=Math.floor(n/d),r=n%d;return`${n} ÷ ${d} = ${q}${r?` เศษ ${r}`:''}`};
+const dvw=(n,d)=>{const q=Math.floor(n/d),r=n%d;return`${rd(n)}หารด้วย${rd(d)}เท่ากับ${rd(q)}${r?`เศษ${rd(r)}`:''}`};
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/□/g,' อะไร '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+function mkB(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s};putB(m);return m}
+const putB=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(4)})`);
+function moveB(m,tx,ty,ts,dur,alive,lift=0){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putB(m)})}
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+
+/* ----- items ----- */
+const cookie=`<circle r="8" fill="#e0a458" stroke="#a0612b" stroke-width="1.5"/><circle cx="-3" cy="-2" r="1.6" fill="#5c3a1e"/><circle cx="3" cy="1" r="1.6" fill="#5c3a1e"/><circle cx="-1" cy="4" r="1.4" fill="#5c3a1e"/>`;
+const ball=`<circle r="8" fill="#4dabf7" stroke="#1864ab" stroke-width="1.5"/><circle cx="-2.5" cy="-2.5" r="2.2" fill="#fff" opacity=".7"/>`;
+const GC=['#e8590c','#1971c2','#2f9e44','#ae3ec9','#f08c00','#0c8599'];
+const pileXY=(i,n,c)=>{const row=Math.floor(i/c.pr),col=i%c.pr,inRow=Math.min(c.pr,n-row*c.pr);return[VW/2+(col-(inRow-1)/2)*c.ps,c.py+row*c.ps]};
+function mkPile(layer,n,c,item){const P=[];for(let i=0;i<n;i++){const[x,y]=pileXY(i,n,c);P.push(mkB(layer,item,x,y))}return P}
+function markRest(layer,rest,c){if(!rest.length)return;let h='';for(const m of rest)h+=`<circle class="rest pop" cx="${m.x}" cy="${m.y}" r="11"/>`;
+  const last=rest.reduce((a,m)=>m.x>a.x?m:a,rest[0]);h+=`<text class="lab c pop" x="${last.x+18}" y="${last.y+6}" style="text-anchor:start;font-size:16px">เศษ ${rest.length}</text>`;layer.insertAdjacentHTML('beforeend',h)}
+
+/* ----- share: deal one per plate per round ----- */
+const trayXY=(i,p,c)=>{const row=Math.floor(i/c.tr),col=i%c.tr,inRow=Math.min(c.tr,p-row*c.tr);return[VW/2+(col-(inRow-1)/2)*(c.tw+c.tgap),c.ty+row*c.tdy]};
+const shareH=(p,c)=>c.ty+(Math.ceil(p/c.tr)-1)*c.tdy+c.th/2+34;
+function shareScene(layer,n,p,c,item=cookie){
+  const g=el(layer,'g'),T=[];
+  for(let i=0;i<p;i++){const[x,y]=trayXY(i,p,c);g.insertAdjacentHTML('beforeend',`<rect class="tray" x="${x-c.tw/2}" y="${y-c.th/2}" width="${c.tw}" height="${c.th}" rx="16"/>`);T.push({x,y,k:0,lab:el(g,'text',{class:'lab c',x,y:y+c.th/2+22})})}
+  const items=el(layer,'g'),fx=el(layer,'g'),pile=mkPile(items,n,c,item);let round=0;
+  return{get left(){return pile.length},get round(){return round},
+    async deal(alive,fast){if(pile.length<p)return false;round++;
+      await Promise.all(T.map((t,i)=>{const m=pile.pop(),k=t.k++,sx=t.x+((k%4)-1.5)*16,sy=t.y-c.th/2+15+Math.floor(k/4)*17;
+        return sleep(i*(fast?50:110)).then(()=>moveB(m,sx,sy,1,fast?260:420,alive,24)).then(()=>{if(alive()){t.lab.textContent=t.k;popE(t.lab)}})}));
+      return alive()},
+    async all(alive,fast,each){while(pile.length>=p){if(!await this.deal(alive,fast))return false;each&&each();await sleep(fast?80:200);if(!alive())return false}return true},
+    rest(){markRest(fx,pile,c)}};
+}
+
+/* ----- group: take k at a time into boxes ----- */
+const boxXY=(i,c)=>{const row=Math.floor(i/c.br),col=i%c.br;return[VW/2+(col-(c.br-1)/2)*(c.bw+c.bgap)-c.bw/2,c.by+row*c.bdy]};
+const groupH=(g,c)=>c.by+(Math.ceil(g/c.br)-1)*c.bdy+c.bh+30;
+function groupScene(layer,n,k,c,item=ball){
+  const bx=el(layer,'g'),items=el(layer,'g'),fx=el(layer,'g'),pile=mkPile(items,n,c,item);let gi=0;
+  return{get left(){return pile.length},get groups(){return gi},
+    async take(alive,fast){if(pile.length<k)return false;const[x,y]=boxXY(gi,c),col=GC[gi%GC.length];gi++;
+      bx.insertAdjacentHTML('beforeend',`<g class="pop"><rect class="box" x="${x}" y="${y}" width="${c.bw}" height="${c.bh}" rx="10" style="stroke:${col}"/><text class="lab" x="${x+c.bw/2}" y="${y+c.bh+16}" style="font-size:14px;fill:${col}">${gi}</text></g>`);
+      const ms=pile.splice(pile.length-k,k);
+      await Promise.all(ms.map((m,j)=>sleep(j*(fast?30:70)).then(()=>moveB(m,x+c.bw/2+((j%3)-1)*18,y+14+Math.floor(j/3)*18,1,fast?260:440,alive,20))));
+      return alive()},
+    async all(alive,fast,each){while(pile.length>=k){if(!await this.take(alive,fast))return false;each&&each();await sleep(fast?60:160);if(!alive())return false}return true},
+    rest(){markRest(fx,pile,c)}};
+}
+
+/* ----- dot array that splits into rows or columns ----- */
+function dotArray(layer,r,c,cfg){
+  const{cx,cy,S,G}=cfg,g=el(layer,'g'),lab=el(layer,'g'),D=[];let gx=0,gy=0;
+  for(let i=0;i<r;i++)for(let j=0;j<c;j++)D.push({i,j,e:el(g,'circle',{r:S*.34,fill:'#4dabf7'})});
+  const place=()=>{for(const d of D){d.e.setAttribute('cx',(cx+(d.j-(c-1)/2)*(S+gx)).toFixed(1));d.e.setAttribute('cy',(cy+(d.i-(r-1)/2)*(S+gy)).toFixed(1))}};place();
+  return{async split(mode,alive,dur=700){lab.innerHTML='';
+      for(const d of D)d.e.setAttribute('fill',mode==='rows'?['#4dabf7','#ff922b'][d.i%2]:mode==='cols'?['#4dabf7','#ff922b'][d.j%2]:'#4dabf7');
+      const tx=mode==='cols'?G:0,ty=mode==='rows'?G:0,fx=gx,fy=gy;
+      await anim(dur,t=>{if(!alive())return false;const e=ease(t);gx=fx+(tx-fx)*e;gy=fy+(ty-fy)*e;place()});if(!alive())return false;gx=tx;gy=ty;place();
+      let h='';
+      if(mode==='rows')for(let i=0;i<r;i++)h+=`<text class="lab c pop" x="${cx+(c-1)/2*S+S/2+12}" y="${cy+(i-(r-1)/2)*(S+G)+6}" style="text-anchor:start;font-size:16px">${c}</text>`;
+      if(mode==='cols')for(let j=0;j<c;j++)h+=`<text class="lab c pop" x="${cx+(j-(c-1)/2)*(S+G)}" y="${cy+(r-1)/2*S+S/2+20}" style="font-size:16px">${r}</text>`;
+      lab.innerHTML=h;return true}};
+}
+
+/* ----- number line: hop by the divisor ----- */
+function lineScene(layer,n,d,c){
+  const q=Math.floor(n/d),r=n%d,M=r?(q+1)*d:n,sc=(c.x1-c.x0)/M,X=v=>c.x0+v*sc,g=el(layer,'g');
+  let h=`<line class="nl" x1="${X(0)-6}" y1="${c.y}" x2="${X(M)+6}" y2="${c.y}"/>`;
+  if(sc>=5)for(let v=0;v<=M;v++)h+=`<line class="tk" x1="${X(v)}" y1="${c.y-4}" x2="${X(v)}" y2="${c.y+4}" style="stroke-width:1;opacity:.5"/>`;
+  h+=`<line class="tk" x1="${X(0)}" y1="${c.y-9}" x2="${X(0)}" y2="${c.y+9}"/><text class="tv" x="${X(0)}" y="${c.y+26}">0</text>`;
+  h+=`<line x1="${X(n)}" y1="${c.top+8}" x2="${X(n)}" y2="${c.y}" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="5 4"/><text class="lab c" x="${X(n)}" y="${c.top}" style="font-size:17px">${n}</text>`;
+  g.innerHTML=h;const hops=el(layer,'g');
+  const arc=(a,b,hh,t=1)=>{const x0=X(a),x1=X(b),xm=(x0+x1)/2,pts=[];for(let k=0;k<=24*t;k++){const u=k/24,x=(1-u)*(1-u)*x0+2*u*(1-u)*xm+u*u*x1,y=(1-u)*(1-u)*c.y+2*u*(1-u)*(c.y-hh*2)+u*u*c.y;pts.push(x.toFixed(1)+','+y.toFixed(1))}return pts.join(' ')};
+  const hh=Math.min(40,d*sc*.42+6);
+  return{q,r,
+    async hop(i,alive,fast,over=false){const p=el(hops,'polyline',{class:'hop'+(over?' x':'')});
+      await anim(fast?260:520,t=>{if(!alive())return false;p.setAttribute('points',arc((i-1)*d,i*d,hh,t))});if(!alive())return false;p.setAttribute('points',arc((i-1)*d,i*d,hh));
+      const x=X(i*d);
+      hops.insertAdjacentHTML('beforeend',over?`<text class="hn pop" x="${(X((i-1)*d)+x)/2}" y="${c.y-hh-6}" style="fill:var(--soft)">เกิน</text>`:`<line class="tk" x1="${x}" y1="${c.y-9}" x2="${x}" y2="${c.y+9}"/><text class="tv pop" x="${x}" y="${c.y+26}">${i*d}</text><text class="hn pop" x="${(X((i-1)*d)+x)/2}" y="${c.y-hh-6}">${i}</text>`);
+      return true},
+    rest(){if(!r)return;const a=X(q*d),b=X(n),y=c.y+38;hops.insertAdjacentHTML('beforeend',`<g class="pop"><path d="M${a} ${y-6}v6H${b}v-6" fill="none" stroke="#e5383b" stroke-width="2.5"/><text class="lab c" x="${(a+b)/2}" y="${y+18}" style="font-size:15px">เศษ ${r}</text></g>`)}};
+}
+
+/* ---------- part 1: share equally ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const C1=V?{pr:10,ps:20,py:26,tr:3,tw:100,th:66,tgap:20,ty:140,tdy:104}:{pr:12,ps:20,py:30,tr:6,tw:84,th:66,tgap:18,ty:150,tdy:0};
+let n1=12,p1=3,tok1=0,S1,busy1=false;
+function draw1(){
+  tok1++;busy1=false;$('nv').textContent=n1;$('pv').textContent=p1;$('n-').disabled=n1<=2;$('n+').disabled=n1>=24;$('p-').disabled=p1<=2;$('p+').disabled=p1>=6;
+  const H=shareH(p1,C1);s1.setAttribute('viewBox',`0 0 ${VW} ${H}`);s1.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  S1=shareScene(el(s1,'g'),n1,p1,C1);$('st1').disabled=false;$('all1').disabled=false;
+  say1.textContent=`แบ่งคุกกี้ ${n1} ชิ้น ใส่จาน ${p1} ใบ ใบละเท่า ๆ กัน`;sub1.textContent='กด “แจกทีละรอบ”';
+}
+function fin1(){
+  const q=Math.floor(n1/p1),r=n1%p1;$('st1').disabled=true;$('all1').disabled=true;S1.rest();
+  say1.innerHTML=`<span class="c">${dv(n1,p1)}</span>`;
+  sub1.textContent=`ได้จานละ ${q} ชิ้น`+(r?` เหลือ ${r} ชิ้น ไม่พอแจกครบ ${p1} จาน จึงเป็นเศษ (หารไม่ลงตัว)`:` ไม่มีเหลือ (หารลงตัว)`)+` · ${n1} คือตัวตั้ง ${p1} คือตัวหาร ${q} คือผลหาร`;
+  say(dvw(n1,p1));
+}
+const prog1=()=>{say1.textContent=`แจกรอบที่ ${S1.round} ได้จานละ ${S1.round} ชิ้น`;sub1.textContent=`เหลือ ${S1.left} ชิ้น`+(S1.left>=p1?' แจกต่อได้อีก':'')};
+$('st1').addEventListener('click',async()=>{if(busy1)return;busy1=true;const me=tok1,alive=()=>me===tok1;
+  if(!await S1.deal(alive))return;busy1=false;prog1();if(S1.left<p1)fin1()});
+$('all1').addEventListener('click',async()=>{if(busy1)return;busy1=true;const me=tok1,alive=()=>me===tok1;$('st1').disabled=true;
+  if(!await S1.all(alive,false,prog1))return;busy1=false;fin1()});
+$('re1').addEventListener('click',draw1);
+for(const[id,dn,dp]of[['n-',-1,0],['n+',1,0],['p-',0,-1],['p+',0,1]])$(id).addEventListener('click',()=>{n1=Math.max(2,Math.min(24,n1+dn));p1=Math.max(2,Math.min(6,p1+dp));draw1()});
+draw1();
+
+/* ---------- part 2: equal groups / repeated subtraction ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const C2=V?{pr:10,ps:20,py:26,br:5,bw:64,bh:46,bgap:10,by:100,bdy:72}:{pr:15,ps:20,py:30,br:8,bw:64,bh:46,bgap:10,by:96,bdy:72};
+let n2=18,k2=3,tok2=0,S2,busy2=false;
+function draw2(){
+  tok2++;busy2=false;$('mv').textContent=n2;$('kv').textContent=k2;$('m-').disabled=n2<=2;$('m+').disabled=n2>=30;$('k-').disabled=k2<=2;$('k+').disabled=k2>=6;
+  const H=groupH(Math.max(1,Math.floor(n2/k2)),C2);s2.setAttribute('viewBox',`0 0 ${VW} ${H}`);s2.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  S2=groupScene(el(s2,'g'),n2,k2,C2);$('st2').disabled=false;$('all2').disabled=false;
+  say2.textContent=`ลูกบอล ${n2} ลูก ใส่กล่อง กล่องละ ${k2} ลูก ได้กี่กล่อง`;sub2.textContent='กด “หยิบทีละกลุ่ม”';
+}
+const chain2=()=>{const g=S2.groups;return g<=6?`${n2} − ${Array(g).fill(k2).join(' − ')} = ${S2.left}`:`หยิบออกทีละ ${k2} ไปแล้ว ${g} ครั้ง เหลือ ${S2.left}`};
+const prog2=()=>{say2.textContent=chain2();sub2.textContent=`ได้ ${S2.groups} กล่อง เหลือ ${S2.left} ลูก`};
+function fin2(){
+  const q=Math.floor(n2/k2),r=n2%k2;$('st2').disabled=true;$('all2').disabled=true;S2.rest();
+  say2.innerHTML=`${chain2()} · <span class="c">${dv(n2,k2)}</span>`;
+  sub2.textContent=`ลบออกทีละ ${k2} ได้ ${q} ครั้ง จึงได้ ${q} กล่อง`+(r?` เหลือ ${r} ลูก ไม่ครบ ${k2} ลูก จึงเป็นเศษ`:' ไม่มีเหลือ');
+  say(dvw(n2,k2));
+}
+$('st2').addEventListener('click',async()=>{if(busy2)return;busy2=true;const me=tok2,alive=()=>me===tok2;
+  if(!await S2.take(alive))return;busy2=false;prog2();if(S2.left<k2)fin2()});
+$('all2').addEventListener('click',async()=>{if(busy2)return;busy2=true;const me=tok2,alive=()=>me===tok2;$('st2').disabled=true;
+  if(!await S2.all(alive,false,prog2))return;busy2=false;fin2()});
+$('re2').addEventListener('click',draw2);
+for(const[id,dn,dk]of[['m-',-1,0],['m+',1,0],['k-',0,-1],['k+',0,1]])$(id).addEventListener('click',()=>{n2=Math.max(2,Math.min(30,n2+dn));k2=Math.max(2,Math.min(6,k2+dk));draw2()});
+draw2();
+
+/* ---------- part 3: fact family with an array ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const C3=V?{cx:VW/2-6,cy:126,S:22,G:12}:{cx:230,cy:150,S:26,G:12},H3=V?330:300;
+const FP=V?[[VW/4,280],[VW*3/4,280],[VW/4,314],[VW*3/4,314]]:[[540,92],[540,132],[540,192],[540,232]];
+let r3=3,c3=4,tok3=0,A3,F3;
+function draw3(mode){
+  tok3++;$('rv').textContent=r3;$('cv').textContent=c3;$('r-').disabled=r3<=2;$('r+').disabled=r3>=6;$('c-').disabled=c3<=2;$('c+').disabled=c3>=8;
+  s3.setAttribute('viewBox',`0 0 ${VW} ${H3}`);s3.innerHTML=`<rect class="stage" width="${VW}" height="${H3}"/>`+(V?'':`<line x1="440" y1="162" x2="640" y2="162" stroke="var(--line)" stroke-width="2"/>`);
+  A3=dotArray(el(s3,'g'),r3,c3,C3);const n=r3*c3,L=[`${r3} × ${c3} = ${n}`,`${c3} × ${r3} = ${n}`,`${n} ÷ ${r3} = ${c3}`,`${n} ÷ ${c3} = ${r3}`];
+  F3=L.map((t,i)=>{const e=el(s3,'text',{class:'fam',x:FP[i][0],y:FP[i][1]});e.textContent=t;return e});
+  fam3([0]);say3.innerHTML=`${r3} แถว แถวละ ${c3} · <span class="c">${L[0]}</span>`;sub3.textContent='กด “แบ่งเป็นแถว” หรือ “แบ่งเป็นหลัก”';
+}
+const fam3=on=>F3.forEach((e,i)=>e.classList.toggle('on',on.includes(i)));
+async function split3(mode){const me=++tok3,alive=()=>me===tok3,n=r3*c3;if(!await A3.split(mode,alive))return;
+  if(mode==='rows'){fam3([0,2]);say3.innerHTML=`แบ่ง ${n} จุดเป็น ${r3} แถว ได้แถวละ ${c3} · <span class="c">${n} ÷ ${r3} = ${c3}</span>`;sub3.textContent=`เพราะ ${r3} × ${c3} = ${n} จึงได้ ${n} ÷ ${r3} = ${c3}`}
+  else if(mode==='cols'){fam3([1,3]);say3.innerHTML=`แบ่ง ${n} จุดเป็น ${c3} หลัก ได้หลักละ ${r3} · <span class="c">${n} ÷ ${c3} = ${r3}</span>`;sub3.textContent=`เพราะ ${c3} × ${r3} = ${n} จึงได้ ${n} ÷ ${c3} = ${r3}`}
+  else{fam3([0]);say3.innerHTML=`${r3} แถว แถวละ ${c3} · <span class="c">${r3} × ${c3} = ${n}</span>`;sub3.textContent='การหารเป็นการกลับกันของการคูณ'}
+  say(say3.textContent);
+}
+$('rows3').addEventListener('click',()=>split3('rows'));$('cols3').addEventListener('click',()=>split3('cols'));$('join3').addEventListener('click',()=>split3('none'));
+for(const[id,dr,dc]of[['r-',-1,0],['r+',1,0],['c-',0,-1],['c+',0,1]])$(id).addEventListener('click',()=>{r3=Math.max(2,Math.min(6,r3+dr));c3=Math.max(2,Math.min(8,c3+dc));draw3()});
+draw3();
+
+/* ---------- part 4: times tables on a number line ---------- */
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4');
+const C4=V?{x0:24,x1:VW-24,y:124,top:30}:{x0:44,x1:VW-44,y:124,top:30},H4=192;
+let n4=27,d4=6,tok4=0,L4,Q4,q4=0,busy4=false;
+function gen4(rem){for(;;){const d=rnd(2,9),q=rnd(2,9),r=rem?rnd(1,d-1):0,n=d*q+r;if(n<=60&&n>=8)return[n,d]}}
+function draw4(){
+  tok4++;busy4=false;q4=0;s4.setAttribute('viewBox',`0 0 ${VW} ${H4}`);s4.innerHTML=`<rect class="stage" width="${VW}" height="${H4}"/>`;
+  L4=lineScene(el(s4,'g'),n4,d4,C4);Q4=[...Array.from({length:L4.q},(_,i)=>i+1),...(L4.r?['over']:[]),'ans'];
+  say4.textContent=`${n4} ÷ ${d4} = ?`;sub4.textContent=`นับเพิ่มทีละ ${d4} จาก 0 ไปให้ใกล้ ${n4} ที่สุดแต่ไม่เกิน`;$('st4').disabled=false;$('all4').disabled=false;
+}
+async function step4(fast){
+  const me=tok4,alive=()=>me===tok4,s=Q4[q4],{q,r}=L4;
+  if(typeof s==='number'){if(!await L4.hop(s,alive,fast))return false;say4.innerHTML=`${d4} × ${s} = <span class="c">${d4*s}</span>`;sub4.textContent=d4*s===n4?`ถึง ${n4} พอดี`:`ยังไม่ถึง ${n4}`}
+  else if(s==='over'){if(!await L4.hop(q+1,alive,fast,true))return false;say4.innerHTML=`${d4} × ${q+1} = ${d4*(q+1)} เกิน ${n4} แล้ว`;sub4.textContent=`จึงกระโดดได้แค่ ${q} ครั้ง`}
+  else{L4.rest();say4.innerHTML=`<span class="c">${dv(n4,d4)}</span>`;sub4.textContent=r?`${d4} × ${q} = ${d4*q} ใกล้ ${n4} ที่สุด ขาดอีก ${r} ซึ่งน้อยกว่า ${d4} จึงเป็นเศษ`:`${d4} × ${q} = ${n4} พอดี จึงได้ ${n4} ÷ ${d4} = ${q} หารลงตัว`;say(dvw(n4,d4))}
+  q4++;if(q4>=Q4.length){$('st4').disabled=true;$('all4').disabled=true}return true;
+}
+$('st4').addEventListener('click',async()=>{if(busy4||q4>=Q4.length)return;busy4=true;if(await step4(false))busy4=false});
+$('all4').addEventListener('click',async()=>{if(busy4)return;busy4=true;const me=tok4;$('st4').disabled=true;while(q4<Q4.length&&me===tok4){if(!await step4(false))return;await sleep(250)}busy4=false});
+$('k40').addEventListener('click',()=>{[n4,d4]=gen4(false);draw4()});
+$('k41').addEventListener('click',()=>{[n4,d4]=gen4(true);draw4()});
+draw4();
+
+/* ---------- part 5: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?270:270;
+const PLAN=['share','group','table','fact','rem','sentence','story','storyR'];
+const GS=V?{pr:10,ps:20,py:26,tr:3,tw:100,th:66,tgap:20,ty:130,tdy:100}:{pr:13,ps:20,py:30,tr:5,tw:90,th:66,tgap:22,ty:150,tdy:0};
+const GG=V?{pr:10,ps:20,py:26,br:5,bw:64,bh:46,bgap:10,by:100,bdy:72}:{pr:15,ps:20,py:30,br:8,bw:64,bh:46,bgap:10,by:96,bdy:72};
+const GL=V?{x0:24,x1:VW-24,y:170,top:76}:{x0:44,x1:VW-44,y:170,top:76};
+const GA=V?{cx:VW/2,cy:GH/2,S:24,G:12}:{cx:VW/2,cy:GH/2,S:26,G:12};
+const SH=[[(n,p)=>`แม่มีขนม ${n} ชิ้น แบ่งให้ลูก ${p} คน คนละเท่า ๆ กัน ได้คนละกี่ชิ้น`,'ชิ้น'],[(n,p)=>`ครูมีดินสอ ${n} แท่ง แจกนักเรียน ${p} คน คนละเท่า ๆ กัน ได้คนละกี่แท่ง`,'แท่ง']];
+const GR=[[(n,k)=>`มีไข่ ${n} ฟอง ใส่กล่อง กล่องละ ${k} ฟอง ได้กี่กล่อง`,'กล่อง'],[(n,k)=>`มีนักเรียน ${n} คน แบ่งเป็นกลุ่ม กลุ่มละ ${k} คน ได้กี่กลุ่ม`,'กลุ่ม']];
+const RM=[[(n,p)=>`มีลูกอม ${n} เม็ด แจกเด็ก ${p} คน คนละเท่า ๆ กัน ได้คนละกี่เม็ด เหลือกี่เม็ด`,'เม็ด'],[(n,p)=>`มีส้ม ${n} ผล แบ่งใส่ถุง ${p} ใบ ใบละเท่า ๆ กัน ได้ใบละกี่ผล เหลือกี่ผล`,'ผล']];
+let q=0,score=0,cur=null,gtok=0;
+const stage=(h=GH)=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const near=(r,c,lo=1)=>{const s=new Set([r]);for(const v of c)if(s.size<3&&v>=lo&&v!==r)s.add(v);for(let d=1;s.size<3;d++){s.add(r+d);if(s.size<3&&r-d>=lo)s.add(r-d)}return[...s].sort((x,y)=>x-y)};
+const remOpts=(q,r,d)=>{const o=[[q,r]];const add=(a,b)=>{if(a>=0&&b>=0&&o.length<3&&!o.some(x=>x[0]===a&&x[1]===b))o.push([a,b])};
+  if(q>1)add(q-1,r+d);add(q+1,r);add(q,r+1<d?r+1:r-1);add(q-1,r);return shuffle(o)};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns,labels;
+  if(t==='share'){const p=rnd(2,5),k=rnd(2,5),n=p*k;Object.assign(cur,{n,p});stage(shareH(p,GS));cur.S=shareScene(el(g,'g'),n,p,GS);
+    ask.textContent=`แบ่งคุกกี้ ${n} ชิ้น ใส่จาน ${p} ใบ ใบละเท่า ๆ กัน ได้ใบละกี่ชิ้น`;cur.right=String(k);btns=near(k,[p===k?k+2:p,n-p,k+1]);labels=btns.map(String)}
+  else if(t==='group'){const k=rnd(2,5),gg=rnd(2,6),n=k*gg;Object.assign(cur,{n,k});stage(groupH(gg,GG));cur.S=groupScene(el(g,'g'),n,k,GG);
+    ask.textContent=`มีลูกบอล ${n} ลูก ใส่กล่อง กล่องละ ${k} ลูก ได้กี่กล่อง`;cur.right=String(gg);btns=near(gg,[k===gg?gg+2:k,n-k,gg+1]);labels=btns.map(String)}
+  else if(t==='table'){const d=rnd(2,9),qq=rnd(2,9),n=d*qq;Object.assign(cur,{n,d});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="44" style="font-size:${V?30:36}px">${n} ÷ ${d} = ?</text>`);cur.fx=el(g,'g');
+    ask.textContent=`${n} ÷ ${d} เท่ากับเท่าไร`;cur.right=String(qq);btns=near(qq,[qq+1,qq-1,d===qq?qq+2:d]);labels=btns.map(String)}
+  else if(t==='fact'){let a=rnd(2,6),b=rnd(2,8);if(a===b)b++;const n=a*b;Object.assign(cur,{a,b,n});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="${V?36:40}" style="font-size:${V?26:30}px">${a} × ${b} = ${n}</text>`);cur.fx=el(g,'g');
+    ask.textContent=`รู้ว่า ${a} × ${b} = ${n} แล้ว ${n} ÷ ${b} = ?`;cur.right=String(a);btns=[...new Set([a,b,n])].sort((x,y)=>x-y);labels=btns.map(String)}
+  else if(t==='rem'){const d=rnd(2,6),qq=rnd(2,7),r=rnd(1,d-1),n=d*qq+r;Object.assign(cur,{n,d});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="40" style="font-size:${V?30:36}px">${n} ÷ ${d} = ?</text>`);cur.fx=el(g,'g');
+    ask.textContent=`${n} ÷ ${d} ได้เท่าไร`;const o=remOpts(qq,r,d);cur.right=`${qq}|${r}`;btns=o.map(x=>x.join('|'));labels=o.map(x=>`${x[0]} เศษ ${x[1]}`)}
+  else if(t==='sentence'){const r=rnd(2,5),c=rnd(3,7),n=r*c;Object.assign(cur,{r,c,n});cur.A=dotArray(el(g,'g'),r,c,GA);
+    ask.textContent=`จุด ${n} จุด แบ่งเป็น ${r} แถว แถวละเท่า ๆ กัน ข้อใดถูก`;const o=shuffle([`${n} ÷ ${r} = ${c}`,`${n} ÷ ${r} = ${c+1}`,`${n} − ${r} = ${n-r}`]);cur.right=`${n} ÷ ${r} = ${c}`;btns=o;labels=o}
+  else if(t==='story'){const sh=Math.random()<.5;cur.sh=sh;
+    if(sh){const p=rnd(2,5),k=rnd(2,5),n=p*k,T=SH[rnd(0,1)];Object.assign(cur,{n,p,u:T[1]});ask.textContent=T[0](n,p);cur.right=String(k);btns=near(k,[p===k?k+2:p,n-p,k+1])}
+    else{const k=rnd(2,5),gg=rnd(2,6),n=k*gg,T=GR[rnd(0,1)];Object.assign(cur,{n,k,u:T[1]});ask.textContent=T[0](n,k);cur.right=String(gg);btns=near(gg,[k===gg?gg+2:k,n-k,gg+1])}
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="${GH/2}" style="font-size:${V?40:48}px;fill:var(--soft)">?</text>`);labels=btns.map(String)}
+  else{const p=rnd(2,5),qq=rnd(2,5),r=rnd(1,p-1),n=p*qq+r,T=RM[rnd(0,1)];Object.assign(cur,{n,p,u:T[1]});
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="${GH/2}" style="font-size:${V?40:48}px;fill:var(--soft)">?</text>`);
+    ask.textContent=T[0](n,p);const o=remOpts(qq,r,p);cur.right=`${qq}|${r}`;btns=o.map(x=>x.join('|'));labels=o.map(x=>`ได้ ${x[0]} เหลือ ${x[1]}`)}
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}">${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+async function hopAll(n,d,alive){stage();g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="34" style="font-size:${V?26:30}px">${n} ÷ ${d}</text>`);
+  const L=lineScene(el(g,'g'),n,d,GL);for(let i=1;i<=L.q;i++){if(!await L.hop(i,alive,true))return;await sleep(120)}if(L.r){await L.hop(L.q+1,alive,true,true);if(!alive())return;L.rest()}}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='share'){const{n,p,S}=cur;end(ok,`แจกรอบละ 1 ชิ้นทุกจาน ได้ ${n/p} รอบ · ${n} ÷ ${p} = ${n/p}`);await S.all(alive,true)}
+  else if(t==='group'){const{n,k,S}=cur;end(ok,`หยิบออกทีละ ${k} ได้ ${n/k} ครั้ง · ${n} ÷ ${k} = ${n/k}`);await S.all(alive,true)}
+  else if(t==='table'){const{n,d}=cur;end(ok,`นับเพิ่มทีละ ${d} ถึง ${n} ได้ ${n/d} ครั้ง เพราะ ${d} × ${n/d} = ${n} · ${n} ÷ ${d} = ${n/d}`);await hopAll(n,d,alive)}
+  else if(t==='fact'){const{a,b,n}=cur;end(ok,`${a} × ${b} = ${n} คือ ${b} หลัก หลักละ ${a} จึงได้ ${n} ÷ ${b} = ${a}`);
+    const A=dotArray(cur.fx,a,b,{...GA,cy:GH/2+20,S:V?22:24});await sleep(400);if(!alive())return;await A.split('cols',alive)}
+  else if(t==='rem'){const{n,d}=cur;const qq=Math.floor(n/d),r=n%d;end(ok,`${d} × ${qq} = ${d*qq} ใกล้ ${n} ที่สุด เหลืออีก ${r} · ${dv(n,d)} (เศษต้องน้อยกว่า ${d})`);await hopAll(n,d,alive)}
+  else if(t==='sentence'){const{r,c,n,A}=cur;end(ok,`แบ่ง ${n} เป็น ${r} แถว ได้แถวละ ${c} · ${n} ÷ ${r} = ${c}`);await A.split('rows',alive)}
+  else if(t==='story'){const{n,u,sh}=cur;
+    if(sh){const{p}=cur;end(ok,`แบ่ง ${n} ให้ ${p} คน เท่า ๆ กัน: ${n} ÷ ${p} = ${n/p} ได้คนละ ${n/p} ${u}`);stage(shareH(p,GS));await shareScene(el(g,'g'),n,p,GS,ball).all(alive,true)}
+    else{const{k}=cur;end(ok,`จัดเป็นกลุ่ม กลุ่มละ ${k}: ${n} ÷ ${k} = ${n/k} ได้ ${n/k} ${u}`);stage(groupH(n/k,GG));await groupScene(el(g,'g'),n,k,GG).all(alive,true)}}
+  else{const{n,p,u}=cur,qq=Math.floor(n/p),r=n%p;end(ok,`${dv(n,p)} ได้ ${qq} ${u} เหลือ ${r} ${u}`);
+    stage(shareH(p,GS));const S=shareScene(el(g,'g'),n,p,GS,ball);if(await S.all(alive,true))S.rest()}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

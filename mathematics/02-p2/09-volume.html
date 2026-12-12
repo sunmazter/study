@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การตวง</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 9 การตวง ตวงน้ำด้วยถ้วย แก้ว ขัน ซึ่งไม่ใช่หน่วยมาตรฐาน ได้จำนวนต่างกัน เทน้ำขวดละ 1 ลิตรลงหม้อ กระติก กาละมัง ถังน้ำ หาความจุเป็นลิตร อ่านปริมาตรน้ำจากขีดบนถัง เปรียบเทียบสองถัง โจทย์การบวกการลบหน่วยลิตร ช้อนชา ถ้วยตวง และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#f1f8ff,#0f1b26);--glass:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.08));--gl:light-dark(#868e96,#adb5bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.ctn{fill:var(--glass);stroke:var(--gl);stroke-width:3;stroke-linejoin:round}
+.ves{fill:var(--glass);stroke-width:2.5;stroke-linejoin:round}
+.water{fill:#74c0fc}.surf{stroke:#339af0;stroke-width:2.5}
+.stream{stroke:#74c0fc;stroke-width:6;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:1.6}
+.tv{font:600 12px Mali,sans-serif;fill:var(--ink);dominant-baseline:central}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.s{font-size:15px;fill:var(--soft)}
+.lab.c{fill:var(--accent)}
+.vl{font:700 9px Mali,sans-serif;text-anchor:middle;fill:#1864ab}
+.eq{font:700 26px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.diff{fill:rgba(229,56,59,.18);stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 20px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>การตวง</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 9 · ตวงน้ำด้วยถ้วยหรือแก้วได้ผลไม่เท่ากัน จึงใช้หน่วยมาตรฐาน คือ <b>ลิตร</b> หาความจุของภาชนะ อ่านปริมาตรน้ำ เปรียบเทียบ และแก้โจทย์บวกลบ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ตวงด้วยถ้วย แก้ว ขัน</h2>
+    <p>เลือกภาชนะตวง แล้วตักน้ำเทใส่เหยือกจนเต็ม นับว่าใช้กี่ครั้ง ลองให้ครบทั้งสามแบบ แล้วเทียบกัน</p>
+    <div class="row" id="tabs1"></div>
+    <div class="scene" style="margin-top:12px"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="ตักน้ำจากอ่างเทใส่เหยือก"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ตักทีละครั้ง</button><button id="all1">ตักจนเต็ม</button><button id="re1">เทเหยือกทิ้ง</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ลิตร</h2>
+    <p>ขวดหนึ่งขวดจุน้ำ <b>1 ลิตร</b> เทลงภาชนะทีละขวดจนเต็ม จำนวนขวดคือ <b>ความจุ</b> ของภาชนะ (ของน้อย ๆ อย่างยาน้ำหรือน้ำตาล ใช้ช้อนชา ช้อนโต๊ะ หรือถ้วยตวง)</p>
+    <div class="row" id="tabs2"></div>
+    <div class="scene" style="margin-top:12px"><svg id="s2" viewBox="0 0 680 300" role="img" aria-label="เทน้ำขวดละหนึ่งลิตรลงภาชนะ"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">เททีละขวด</button><button id="all2">เทจนเต็ม</button><button id="re2">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ถังไหนมีน้ำมากกว่า</h2>
+    <p>ขีดบนถังแต่ละขีดคือ 1 ลิตร อ่านว่าน้ำในแต่ละถังมีกี่ลิตร (<b>ปริมาตร</b>ของน้ำ) แล้วเปรียบเทียบว่าต่างกันกี่ลิตร</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="ถังสองใบมีขีดบอกลิตร"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="rd3">อ่านปริมาตร</button><button class="main" id="cp3">เปรียบเทียบ</button><button id="nw3">สุ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์บวก ลบ</h2>
+    <p>เติมน้ำลงถัง น้ำเพิ่มขึ้นคือการบวก เปิดก๊อกใช้น้ำ น้ำลดลงคือการลบ ดูขีดบนถังแล้วเขียนประโยคสัญลักษณ์</p>
+    <p class="say1" id="task4" aria-live="polite"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="img" aria-label="ถังน้ำ เติมน้ำหรือเปิดก๊อก"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="go4">ทำตามโจทย์</button><button id="add4">โจทย์บวก</button><button id="sub4b">โจทย์ลบ</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>นับครั้งที่ตวง ภาชนะไหนจุมากกว่า อ่านขีดลิตร เติมให้เต็ม เปรียบเทียบ เลือกเครื่องตวง บวก และลบ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.2/6</b> วัดและเปรียบเทียบปริมาตรและความจุเป็นลิตร</li>
+          <li><b>ค 2.1 ป.2/7</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาการบวก การลบ เกี่ยวกับปริมาตรและความจุที่มีหน่วยเป็นลิตร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ตวงเหยือกเดียวกัน ทำไมใช้ถ้วย 8 ครั้ง แต่ใช้ขันแค่ 3 ครั้ง</li>
+          <li>ความจุของถัง กับปริมาตรน้ำในถัง ต่างกันอย่างไร</li>
+          <li>ถ้าถังจุ 10 ลิตร มีน้ำอยู่ 7 ลิตร ต้องเติมอีกกี่ลิตรจึงเต็ม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้ขวดน้ำ 1 ลิตรเปล่า ๆ เติมน้ำลงหม้อหรือถังในบ้าน แล้วนับว่าจุกี่ลิตร</li>
+          <li>ดูฉลากขวดนม น้ำดื่ม น้ำมันพืช ว่าเขียนปริมาตรไว้เท่าไร</li>
+          <li>ทำขนมด้วยกัน ให้เด็กตวงด้วยถ้วยตวงและช้อนตวง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="08-division.html">← หน่วยที่ 8 การหาร</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+let uid=0;
+
+/* ----- container with water and an optional litre scale ----- */
+function tank(layer,c){
+  const{x,y,w,h}=c,b=y+h,r=Math.min(16,w/6),id='tk'+(++uid),g=el(layer,'g');
+  const d=`M${x} ${y}V${b-r}Q${x} ${b} ${x+r} ${b}H${x+w-r}Q${x+w} ${b} ${x+w} ${b-r}V${y}`;
+  g.innerHTML=`<defs><clipPath id="${id}"><path d="${d}Z"/></clipPath></defs><path class="ctn" d="${d}"/>`;
+  const wg=el(g,'g',{'clip-path':`url(#${id})`}),wat=el(wg,'rect',{class:'water',x,width:w}),srf=el(wg,'line',{class:'surf',x1:x,x2:x+w});
+  g.insertAdjacentHTML('beforeend',`<path d="${d}" fill="none" stroke="var(--gl)" stroke-width="3" stroke-linejoin="round"/>`);
+  const sc=el(g,'g'),top=el(g,'g');let v=0;
+  const Y=val=>b-val/c.max*h;
+  const T={c,get v(){return v},Y,g,top,
+    set(val){v=val;const yy=Y(val);wat.setAttribute('y',yy);wat.setAttribute('height',Math.max(0,b-yy+2));srf.setAttribute('y1',yy);srf.setAttribute('y2',yy);srf.style.opacity=val>0?1:0},
+    async to(val,alive,dur){const f=v;await anim(dur??Math.min(1600,300+Math.abs(val-f)/c.max*1600),t=>{if(!alive())return false;T.set(f+(val-f)*ease(t))});if(alive())T.set(val);return alive()},
+    tick(val,label=true){const yy=Y(val);sc.insertAdjacentHTML('beforeend',`<line class="tk" x1="${x+w}" x2="${x+w+(label?10:6)}" y1="${yy}" y2="${yy}"/>`+(label?`<text class="tv pop" x="${x+w+13}" y="${yy}">${val}</text>`:''))},
+    scale(step=1,labEvery=1){for(let v2=step;v2<=c.max;v2+=step)T.tick(v2,v2%labEvery===0);sc.insertAdjacentHTML('beforeend',`<text class="tv" x="${x+w+13}" y="${b}">0</text>`)},
+    readMark(val,txt){const yy=Y(val);top.insertAdjacentHTML('beforeend',`<g class="pop"><line x1="${x-8}" x2="${x+w+8}" y1="${yy}" y2="${yy}" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/><text class="lab c" x="${x-12}" y="${yy+6}" style="text-anchor:end;font-size:16px">${txt}</text></g>`)}};
+  if(c.name)g.insertAdjacentHTML('beforeend',`<text class="lab s" x="${x+w/2}" y="${b+22}">${c.name}</text>`);
+  T.set(0);return T;
+}
+
+/* ----- vessels that pour ----- */
+const VS={bottle:{w:28,h:72,neck:1,col:'#1c7ed6',lab:'1 ลิตร'},cupS:{w:20,h:22,col:'#e64980'},glass:{w:22,h:34,col:'#2f9e44'},bowl:{w:42,h:24,col:'#f08c00'},jug:{w:46,h:64,col:'#7048e8'}};
+function vessel(layer,kind,x,y,fill=1,lab){
+  const K=VS[kind],{w,h}=K,id='vs'+(++uid),g=el(layer,'g');
+  const d=K.neck?`M${-w/2} ${-h+16}Q${-w/2} ${-h+10} ${-w/5} ${-h+8}V${-h}H${w/5}V${-h+8}Q${w/2} ${-h+10} ${w/2} ${-h+16}V-5Q${w/2} 0 ${w/2-5} 0H${-w/2+5}Q${-w/2} 0 ${-w/2} -5Z`:kind==='jug'?`M${-w/2} ${-h}H${w/2}V-6Q${w/2} 0 ${w/2-6} 0H${-w/2+6}Q${-w/2} 0 ${-w/2} -6Z`:`M${-w/2} ${-h}H${w/2}L${w*.36} -3Q${w*.34} 0 ${w*.3} 0H${-w*.3}Q${-w*.34} 0 ${-w*.36} -3Z`;
+  g.innerHTML=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path class="ves" d="${d}" style="stroke:${K.col}"/>`+(kind==='jug'?`<path d="M${w/2} ${-h+12}q14 4 12 18q-2 12 -12 14" fill="none" stroke="${K.col}" stroke-width="4"/>`:'');
+  const wat=el(el(g,'g',{'clip-path':`url(#${id})`}),'rect',{class:'water',x:-w/2,width:w});
+  g.insertAdjacentHTML('beforeend',`<path d="${d}" fill="none" stroke="${K.col}" stroke-width="2.5"/>`+((lab??K.lab)?`<text class="vl" x="0" y="${-h*.4}" style="font-size:${kind==='jug'?13:9}px">${lab??K.lab}</text>`:''));
+  const m={g,K,x,y,a:0,f:fill,mouth:K.neck?[-w/5,-h]:[-w/2,-h]};
+  m.put=()=>g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.a.toFixed(1)})`);
+  m.fill=f=>{m.f=f;const ih=(h-(K.neck?12:4))*f;wat.setAttribute('y',-ih-1);wat.setAttribute('height',ih+1)};
+  m.fill(fill);m.put();return m;
+}
+function moveV(m,tx,ty,ta,dur,alive,lift=0){const fx=m.x,fy=m.y,fa=m.a;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.a=fa+(ta-fa)*e;m.put()}).then(()=>alive())}
+const rot=([px,py],a)=>{const r=a*Math.PI/180;return[px*Math.cos(r)-py*Math.sin(r),px*Math.sin(r)+py*Math.cos(r)]};
+/* pour vessel m into tank T, adding amt units; fx: layer for the stream */
+async function pour(m,T,amt,alive,fx,fast,mx){
+  const A=-112,M=[mx??T.c.x+T.c.w*.42,T.c.y-16],[rx,ry]=rot(m.mouth,A);
+  if(!await moveV(m,M[0]-rx,M[1]-ry,0,fast?280:520,alive,30))return false;
+  if(!await moveV(m,m.x,m.y,A,fast?200:380,alive))return false;
+  const s=el(fx,'line',{class:'stream',x1:M[0],y1:M[1],x2:M[0],y2:M[1]}),v0=T.v,f0=m.f;
+  await anim(fast?420:Math.min(1800,500+amt/T.c.max*1600),t=>{if(!alive())return false;T.set(v0+amt*t);m.fill(f0*(1-t));s.setAttribute('y2',T.Y(T.v))});
+  s.remove();if(!alive())return false;T.set(v0+amt);m.fill(0);
+  return moveV(m,m.x,m.y,0,fast?160:300,alive).then(()=>alive());
+}
+
+/* ---------- part 1: non-standard units ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const CUPS=[{k:'cupS',name:'ถ้วยเล็ก',u:'ถ้วย',n:8},{k:'glass',name:'แก้ว',u:'แก้ว',n:6},{k:'bowl',name:'ขัน',u:'ขัน',n:3}];
+const L1=V?{jug:{x:36,y:70,w:110,h:170,name:'เหยือก'},basin:{x:250,y:84,w:120,h:46},row:{x0:34,dx:44,y:340},H:370}
+          :{jug:{x:90,y:60,w:130,h:190,name:'เหยือก'},basin:{x:470,y:74,w:150,h:50},row:{x0:320,dx:40,y:270},H:300};
+let c1=0,tok1=0,J1,n1=0,busy1=false,used1=[],fx1;const res1={};
+$('tabs1').innerHTML=CUPS.map((c,i)=>`<button data-c="${i}" aria-pressed="${i===0}">${c.name}</button>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{c1=+b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw1()}));
+function draw1(){
+  tok1++;busy1=false;n1=0;used1=[];const L=L1,B=L.basin;
+  s1.setAttribute('viewBox',`0 0 ${VW} ${L.H}`);s1.innerHTML=`<rect class="stage" width="${VW}" height="${L.H}"/>`+
+    `<path d="M${B.x} ${B.y}Q${B.x+8} ${B.y+B.h} ${B.x+B.w/2} ${B.y+B.h}Q${B.x+B.w-8} ${B.y+B.h} ${B.x+B.w} ${B.y}Z" fill="#74c0fc" stroke="var(--gl)" stroke-width="3"/><text class="lab s" x="${B.x+B.w/2}" y="${B.y+B.h+22}">อ่างน้ำ</text>`;
+  J1=tank(el(s1,'g'),{...L.jug,max:CUPS[c1].n});fx1=el(s1,'g');
+  $('st1').disabled=false;$('all1').disabled=false;
+  say1.textContent=`ใช้${CUPS[c1].name}ตักน้ำเทใส่เหยือก กี่${CUPS[c1].u}จึงเต็ม`;sub1.textContent=summary1()||'กด “ตักทีละครั้ง”';
+}
+const summary1=()=>CUPS.filter(c=>res1[c.k]).map(c=>`${c.name} ${res1[c.k]} ${c.u}`).join(' · ');
+async function scoop1(fast){
+  const me=tok1,alive=()=>me===tok1,C=CUPS[c1],B=L1.basin,R=L1.row;
+  const m=vessel(s1,C.k,B.x+B.w/2,B.y-30,0,'');
+  if(!await moveV(m,m.x,B.y+B.h-6,0,fast?160:280,alive))return false;m.fill(1);
+  if(!await moveV(m,m.x,B.y-24,0,fast?160:260,alive))return false;
+  if(!await pour(m,J1,1,alive,fx1,fast))return false;
+  n1++;const x=R.x0+((n1-1)%8)*R.dx;if(!await moveV(m,x,R.y,0,fast?220:400,alive,20))return false;
+  s1.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${x}" y="${R.y+(V?-C.k.length*0-VS[C.k].h-6:20)}" style="font-size:15px">${n1}</text>`);
+  say1.innerHTML=`ตักไปแล้ว <span class="c">${n1}</span> ${C.u}`;
+  if(n1>=C.n){res1[C.k]=n1;$('st1').disabled=true;$('all1').disabled=true;
+    say1.innerHTML=`เหยือกจุน้ำ <span class="c">${n1} ${C.u}</span>`;
+    const done=CUPS.filter(c=>res1[c.k]).length;
+    sub1.textContent=summary1()+(done>=2?' · เหยือกเดียวกัน แต่ได้จำนวนไม่เท่ากัน ภาชนะตวงใหญ่ใช้น้อยครั้ง ภาชนะตวงเล็กใช้หลายครั้ง จึงต้องตวงด้วยหน่วยที่เท่ากันทุกที่ คือ ลิตร':' · ลองเลือกภาชนะตวงแบบอื่น');
+    say(say1.textContent+' '+sub1.textContent)}
+  return true;
+}
+$('st1').addEventListener('click',async()=>{if(busy1||n1>=CUPS[c1].n)return;busy1=true;if(await scoop1(false))busy1=false});
+$('all1').addEventListener('click',async()=>{if(busy1)return;busy1=true;$('st1').disabled=true;const me=tok1;while(n1<CUPS[c1].n&&me===tok1){if(!await scoop1(true))return}busy1=false});
+$('re1').addEventListener('click',draw1);
+draw1();
+
+/* ---------- part 2: litres ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const CT=[{name:'หม้อ',cap:3,w:130,h:96},{name:'กระติกน้ำ',cap:4,w:90,h:150},{name:'กาละมัง',cap:6,w:180,h:96},{name:'ถังน้ำ',cap:9,w:130,h:180}];
+const L2=V?{cx:120,b:250,H:380,bx:(i)=>[30+i*38,360],bs:.8}:{cx:200,b:262,H:300,bx:(i)=>[420+(i%5)*50,i<5?150:270],bs:1};
+let ct2=0,tok2=0,T2,B2,n2=0,busy2=false,fx2;
+$('tabs2').innerHTML=CT.map((c,i)=>`<button data-t="${i}" aria-pressed="${i===0}">${c.name}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{ct2=+b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw2()}));
+function draw2(){
+  tok2++;busy2=false;n2=0;const C=CT[ct2],L=L2,w=V?C.w*.85:C.w,h=V?C.h*.9:C.h;
+  s2.setAttribute('viewBox',`0 0 ${VW} ${L.H}`);s2.innerHTML=`<rect class="stage" width="${VW}" height="${L.H}"/>`;
+  T2=tank(el(s2,'g'),{x:L.cx-w/2,y:L.b-h,w,h,max:C.cap,name:C.name});fx2=el(s2,'g');
+  const bl=el(s2,'g');B2=Array.from({length:10},(_,i)=>{const[x,y]=L.bx(i),m=vessel(bl,'bottle',x,y);if(L.bs!==1){m.g.setAttribute('transform',`translate(${x} ${y}) scale(${L.bs})`);m.put=()=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.a.toFixed(1)}) scale(${L.bs})`)}return m});
+  $('st2').disabled=false;$('all2').disabled=false;
+  say2.textContent=`${C.name}ใบนี้จุน้ำกี่ลิตร`;sub2.textContent='กด “เททีละขวด”';
+}
+async function pour2(fast){
+  const me=tok2,alive=()=>me===tok2,C=CT[ct2],m=B2[n2],[hx,hy]=L2.bx(n2);
+  if(!await pour(m,T2,1,alive,fx2,fast))return false;
+  n2++;T2.tick(n2);if(!await moveV(m,hx,hy,0,fast?220:420,alive,20))return false;m.g.style.opacity=.45;
+  say2.innerHTML=`เทไปแล้ว <span class="c">${n2}</span> ขวด = ${n2} ลิตร`;sub2.textContent=n2<C.cap?'ยังไม่เต็ม':'';
+  if(n2>=C.cap){$('st2').disabled=true;$('all2').disabled=true;say2.innerHTML=`${C.name}จุน้ำ <span class="c">${C.cap} ลิตร</span>`;sub2.textContent=`เทน้ำขวดละ 1 ลิตร ${C.cap} ขวดจึงเต็ม ความจุของ${C.name}คือ ${C.cap} ลิตร`;say(say2.textContent)}
+  return true;
+}
+$('st2').addEventListener('click',async()=>{if(busy2||n2>=CT[ct2].cap)return;busy2=true;if(await pour2(false))busy2=false});
+$('all2').addEventListener('click',async()=>{if(busy2)return;busy2=true;$('st2').disabled=true;const me=tok2;while(n2<CT[ct2].cap&&me===tok2){if(!await pour2(true))return}busy2=false});
+$('re2').addEventListener('click',draw2);
+draw2();
+
+/* ---------- part 3: compare ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const L3=V?{xs:[84,254],w:86,y:40,h:210,H:290}:{xs:[130,420],w:120,y:30,h:220,H:290};
+let a3,b3,tok3=0,TT;
+function draw3(){
+  tok3++;do{a3=rnd(2,10);b3=rnd(2,10)}while(a3===b3);
+  s3.setAttribute('viewBox',`0 0 ${VW} ${L3.H}`);s3.innerHTML=`<rect class="stage" width="${VW}" height="${L3.H}"/>`;
+  TT=L3.xs.map((x,i)=>{const T=tank(el(s3,'g'),{x,y:L3.y,w:L3.w,h:L3.h,max:10,name:'ถัง '+'กข'[i]});T.scale(1,V?2:1);T.set([a3,b3][i]);return T});
+  say3.textContent='ถัง ก กับถัง ข มีน้ำกี่ลิตร';sub3.textContent='กด “อ่านปริมาตร”';$('cp3').disabled=true;
+}
+$('rd3').addEventListener('click',async()=>{const me=++tok3,alive=()=>me===tok3;TT.forEach(T=>T.top.innerHTML='');
+  for(const[i,T]of TT.entries()){const v=[a3,b3][i];T.readMark(v,`${v} ลิตร`);await sleep(500);if(!alive())return}
+  say3.innerHTML=`ถัง ก มีน้ำ <span class="c">${a3} ลิตร</span> ถัง ข มีน้ำ <span class="c">${b3} ลิตร</span>`;sub3.textContent='ดูขีดที่ผิวน้ำ แล้วอ่านตัวเลขข้างขีด';$('cp3').disabled=false;say(say3.textContent)});
+$('cp3').addEventListener('click',()=>{tok3++;const big=a3>b3?0:1,T=TT[big],hi=Math.max(a3,b3),lo=Math.min(a3,b3),c=T.c;
+  T.top.insertAdjacentHTML('beforeend',`<g class="pop"><rect class="diff" x="${c.x+3}" y="${T.Y(hi)}" width="${c.w-6}" height="${T.Y(lo)-T.Y(hi)}"/><text class="lab c" x="${c.x+c.w/2}" y="${(T.Y(hi)+T.Y(lo))/2+6}">${hi-lo} ลิตร</text></g>`);
+  const N=['ถัง ก','ถัง ข'];say3.innerHTML=`${N[big]}มีน้ำมากกว่า${N[1-big]} <span class="c">${hi-lo} ลิตร</span>`;sub3.textContent=`${hi} − ${lo} = ${hi-lo} ลิตร`;say(say3.textContent+' '+sub3.textContent)});
+$('nw3').addEventListener('click',draw3);
+draw3();
+
+/* ---------- part 4: add and subtract litres ---------- */
+const s4=$('s4'),task4=$('task4'),say4=$('say4'),sub4=$('sub4');
+const L4=V?{tank:{x:76,y:40,w:110,h:210},jug:[330,250],bucket:{w:76,h:46},eq:[VW/2,356],H:384}
+          :{tank:{x:110,y:40,w:150,h:220},jug:[560,270],bucket:{w:84,h:46},eq:[540,110],H:340};
+const TP4={add:[(a,b)=>`ในถังมีน้ำ ${a} ลิตร แม่เติมน้ำอีก ${b} ลิตร ในถังมีน้ำทั้งหมดกี่ลิตร`,(a,b)=>`โอ่งมีน้ำ ${a} ลิตร ฝนตกน้ำเพิ่มขึ้นอีก ${b} ลิตร โอ่งมีน้ำกี่ลิตร`],
+  sub:[(a,b)=>`ในถังมีน้ำ ${a} ลิตร พ่อใช้รดน้ำต้นไม้ไป ${b} ลิตร เหลือน้ำในถังกี่ลิตร`,(a,b)=>`ถังมีน้ำ ${a} ลิตร ตักไปล้างรถ ${b} ลิตร ในถังเหลือน้ำกี่ลิตร`]};
+let P4,tok4=0,T4;
+function gen4(op){const big=Math.random()<.5,max=big?50:20;let a,b;if(op==='add'){do{a=rnd(big?11:3,max-3);b=rnd(2,max-a)}while(a+b>max||(big&&a+b<22))}else{a=rnd(big?21:6,max);b=rnd(2,a-1)}return{op,a,b,max,t:TP4[op][rnd(0,1)](a,b)}}
+function scaleOf(T,max){if(max<=20)T.scale(1,V?5:2);else T.scale(5,10)}
+function draw4(){
+  tok4++;const{a,max}=P4,L=L4;s4.setAttribute('viewBox',`0 0 ${VW} ${L.H}`);s4.innerHTML=`<rect class="stage" width="${VW}" height="${L.H}"/>`;
+  T4=tank(el(s4,'g'),{...L.tank,max,name:'ถังน้ำ'});scaleOf(T4,max);T4.set(a);T4.readMark(a,`${a} ลิตร`);
+  task4.textContent=P4.t;say4.textContent='';sub4.textContent='กด “ทำตามโจทย์”';$('go4').disabled=false;
+}
+$('go4').addEventListener('click',async()=>{
+  draw4();const me=tok4,alive=()=>me===tok4,{op,a,b}=P4,L=L4,fx=el(s4,'g'),r=op==='add'?a+b:a-b;$('go4').disabled=true;T4.top.innerHTML='';T4.readMark(a,`${a}`);
+  if(op==='add'){const m=vessel(s4,'jug',L.jug[0],L.jug[1],1,`${b} ลิตร`);await sleep(300);if(!alive())return;if(!await pour(m,T4,b,alive,fx,false))return;await moveV(m,L.jug[0],L.jug[1],0,400,alive);m.fill(0)}
+  else{const c=T4.c,ty=c.y+c.h-10,bx=c.x+c.w,sx=bx+70,B={...L.bucket,x:sx-L.bucket.w/2,y:c.y+c.h+20};
+    s4.insertAdjacentHTML('beforeend',`<path d="M${bx} ${ty-4}h74v18h-8v-10h-66z" fill="#adb5bd" stroke="#495057" stroke-width="1.5"/>`);
+    const bk=tank(el(s4,'g'),{x:B.x,y:B.y,w:B.w,h:B.h,max:b*1.3,name:''}),s=el(fx,'line',{class:'stream',x1:sx,x2:sx,y1:ty+14,y2:ty+14});
+    await anim(Math.min(2400,600+b/P4.max*2400),t=>{if(!alive())return false;T4.set(a-b*t);bk.set(b*t);s.setAttribute('y2',bk.Y(bk.v))});s.remove();if(!alive())return;T4.set(r);
+    s4.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${B.x+B.w+8}" y="${B.y+B.h/2+6}" style="font-size:15px;text-anchor:start">ใช้ไป ${b} ลิตร</text>`)}
+  T4.readMark(r,`${r} ลิตร`);
+  const eq=`${a} ${op==='add'?'+':'−'} ${b} = ${r}`;s4.insertAdjacentHTML('beforeend',`<text class="eq pop" x="${L.eq[0]}" y="${L.eq[1]}" style="font-size:${V?28:34}px">${eq}</text>`);
+  say4.innerHTML=`<span class="c">${eq}</span> ลิตร`;sub4.textContent=op==='add'?`เติมน้ำ น้ำเพิ่มขึ้น ใช้การบวก ตอบ ${r} ลิตร`:`ใช้น้ำไป น้ำลดลง ใช้การลบ ตอบ ${r} ลิตร`;say(say4.textContent+' '+sub4.textContent);$('go4').disabled=false;
+});
+$('add4').addEventListener('click',()=>{P4=gen4('add');draw4()});
+$('sub4b').addEventListener('click',()=>{P4=gen4('sub');draw4()});
+P4={op:'add',a:7,b:5,max:20,t:TP4.add[0](7,5)};draw4();
+
+/* ---------- part 5: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?280:280;
+const PLAN=['cups','bigger','readL','fill','compare','tool','add','sub'];
+const TOOL=[['ยาแก้ไอสำหรับเด็ก','ช้อนชา'],['ยาน้ำลดไข้','ช้อนชา'],['แป้งสำหรับทำขนมเค้ก','ถ้วยตวง'],['น้ำตาลสำหรับทำขนม','ถ้วยตวง'],['น้ำในตุ่ม','ลิตร'],['น้ำมันเติมรถ','ลิตร'],['น้ำในตู้ปลา','ลิตร']];
+const TX=V?[VW/6,VW/2,VW*5/6]:[VW/2-180,VW/2,VW/2+180];
+function drawTools(L){const y=GH-110;L.innerHTML=`<g transform="translate(${TX[0]} ${y})"><ellipse cx="-14" cy="0" rx="16" ry="11" fill="#dee2e6" stroke="#868e96" stroke-width="2"/><path d="M0 -2L34 -8" stroke="#868e96" stroke-width="5" stroke-linecap="round"/></g>`+
+  `<g transform="translate(${TX[1]} ${y+30})"><path d="M-26 -52H26L22 0H-22Z" fill="var(--glass)" stroke="#e8590c" stroke-width="3"/><path d="M26 -44q14 4 12 18q-2 12 -14 14" fill="none" stroke="#e8590c" stroke-width="4"/>${[1,2,3].map(k=>`<line x1="-18" x2="-6" y1="${-k*13}" y2="${-k*13}" stroke="#e8590c" stroke-width="2"/>`).join('')}</g>`;
+  vessel(L,'bottle',TX[2],y+34);['ช้อนชา','ถ้วยตวง','ลิตร'].forEach((n,i)=>L.insertAdjacentHTML('beforeend',`<text class="lab s" x="${TX[i]}" y="${y+62}">${n}</text>`))}
+let q=0,score=0,cur=null,gtok=0;
+const stage=(h=GH)=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const near=(r,c,lo=1)=>{const s=new Set([r]);for(const v of c)if(s.size<3&&v>=lo&&v!==r)s.add(v);for(let d=1;s.size<3;d++){s.add(r+d);if(s.size<3&&r-d>=lo)s.add(r-d)}return[...s].sort((x,y)=>x-y)};
+const GT=V?{x:70,y:40,w:100,h:190}:{x:120,y:34,w:130,h:200};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns,labels;
+  if(t==='cups'){const C=CUPS[rnd(0,1)],n=rnd(4,8);Object.assign(cur,{C,n});
+    cur.T=tank(el(g,'g'),{...GT,max:n,name:'เหยือก'});cur.T.set(n);cur.fx=el(g,'g');
+    const x0=V?222:340,dx=V?36:44;for(let i=0;i<n;i++)vessel(g,C.k,x0+(i%5)*dx,(V?130:120)+Math.floor(i/5)*(V?70:80),0,'');
+    ask.textContent=`ตักน้ำด้วย${C.name}เทใส่เหยือกจนเต็ม ใช้${C.name}กี่${C.u}`;cur.right=String(n);btns=near(n,[n+1,n-1]);labels=btns.map(String)}
+  else if(t==='bigger'){let a=rnd(3,8),b=rnd(3,8);while(a===b)b=rnd(3,8);Object.assign(cur,{a,b});
+    const w=V?150:200,x0=V?[30,220]:[90,390];
+    [[a,'แก้วสีแดง','#e03131'],[b,'แก้วสีฟ้า','#1971c2']].forEach(([n,name,col],i)=>{g.insertAdjacentHTML('beforeend',`<text class="lab" x="${x0[i]+w/2}" y="${V?40:44}" style="fill:${col}">${name}</text><text class="lab s" x="${x0[i]+w/2}" y="${GH-20}">ใช้ ${n} แก้ว</text>`);
+      for(let j=0;j<n;j++){const m=vessel(g,'glass',x0[i]+20+(j%4)*(V?36:44),(V?110:120)+Math.floor(j/4)*(V?62:70),1,'');m.g.querySelectorAll('path.ves,path[fill=none]').forEach(p=>p.style.stroke=col)}});
+    ask.textContent=`ตวงน้ำให้เต็มเหยือกใบเดียวกัน ใช้แก้วสีแดง ${a} แก้ว ใช้แก้วสีฟ้า ${b} แก้ว แก้วสีใดจุน้ำมากกว่า`;
+    btns=['แก้วสีแดง','แก้วสีฟ้า','จุเท่ากัน'];labels=btns;cur.right=a<b?'แก้วสีแดง':'แก้วสีฟ้า'}
+  else if(t==='readL'){const max=10,v=rnd(1,9);cur.v=v;cur.T=tank(el(g,'g'),{...GT,max,name:'ถังน้ำ'});cur.T.scale(1,2);cur.T.set(v);
+    ask.textContent='ในถังมีน้ำกี่ลิตร (ขีดละ 1 ลิตร)';cur.right=String(v);btns=near(v,[v%2?v+1:v-1,v+2]);labels=btns.map(String)}
+  else if(t==='fill'){const max=rnd(8,10),v=rnd(2,max-2);Object.assign(cur,{max,v});cur.T=tank(el(g,'g'),{...GT,max,name:`ถังจุ ${max} ลิตร`});cur.T.scale(1,V&&max>8?2:1);cur.T.set(v);cur.fx=el(g,'g');
+    ask.textContent=`ถังจุ ${max} ลิตร ต้องเติมน้ำอีกกี่ลิตรจึงจะเต็มถัง`;cur.right=String(max-v);btns=near(max-v,[v,max-v+1]);labels=btns.map(String)}
+  else if(t==='compare'){let a=rnd(3,10),b=rnd(2,9);while(a<=b){a=rnd(3,10);b=rnd(2,9)}const sw=Math.random()<.5;Object.assign(cur,{a,b,sw});
+    const xs=V?[80,250]:[150,420];cur.TT=xs.map((x,i)=>{const T=tank(el(g,'g'),{x,y:GT.y,w:V?86:120,h:GT.h,max:10,name:'ถัง '+'กข'[i]});T.scale(1,2);T.set((i===0)!==sw?a:b);return T});
+    const big=sw?'ถัง ข':'ถัง ก',sm=sw?'ถัง ก':'ถัง ข';cur.big=big;cur.sm=sm;
+    ask.textContent=`${big}มีน้ำมากกว่า${sm}กี่ลิตร`;cur.right=String(a-b);btns=near(a-b,[a+b,a,a-b+1]);labels=btns.map(String)}
+  else if(t==='tool'){const T=TOOL[rnd(0,TOOL.length-1)];cur.T=T;
+    g.insertAdjacentHTML('beforeend',`<text class="eq" x="${VW/2}" y="52" style="font-size:${V?24:30}px">${T[0]}</text>`);
+    cur.tools=el(g,'g');drawTools(cur.tools);ask.textContent=`${T[0]} ควรตวงด้วยเครื่องตวงใด`;btns=['ช้อนชา','ถ้วยตวง','ลิตร'];labels=btns;cur.right=T[1]}
+  else{const op=t,P=gen4(op);P.max=20;if(op==='add'){P.a=rnd(4,12);P.b=rnd(2,20-P.a)}else{P.a=rnd(8,20);P.b=rnd(2,P.a-2)}P.t=TP4[op][rnd(0,1)](P.a,P.b);cur.P=P;
+    cur.T=tank(el(g,'g'),{...GT,max:20,name:'ถังน้ำ'});cur.T.scale(1,V?5:2);cur.T.set(P.a);cur.fx=el(g,'g');
+    ask.textContent=P.t;const r=op==='add'?P.a+P.b:P.a-P.b;cur.right=String(r);btns=near(r,[op==='add'?P.a-P.b:P.a+P.b,r+1,r-1],0).filter(v=>v>=0);while(btns.length<3)btns.push(Math.max(...btns)+1);labels=btns.map(String)}
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}">${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='cups'){const{C,n,T}=cur;end(ok,`เทไป ${n} ครั้ง เหยือกจึงเต็ม เหยือกจุน้ำ ${n} ${C.u}`);T.set(0);
+    for(let i=1;i<=n;i++){T.tick(i/1,false);await T.to(i,alive,200);if(!alive())return;T.g.insertAdjacentHTML('beforeend',`<text class="tv pop" x="${T.c.x+T.c.w+14}" y="${T.Y(i)}">${i}</text>`);await sleep(150)}}
+  else if(t==='bigger'){const{a,b}=cur;const big=a<b?'แก้วสีแดง':'แก้วสีฟ้า';end(ok,`ใช้จำนวนแก้วน้อยกว่า แปลว่าแก้วแต่ละใบจุน้ำได้มากกว่า ${big}จุมากกว่า`)}
+  else if(t==='readL'){const{v,T}=cur;end(ok,`ผิวน้ำอยู่ตรงขีด ${v} ในถังมีน้ำ ${v} ลิตร`);T.readMark(v,`${v} ลิตร`)}
+  else if(t==='fill'){const{max,v,T,fx}=cur;end(ok,`มีน้ำ ${v} ลิตร เติมอีก ${max-v} ลิตรจึงถึง ${max} ลิตร · ${max} − ${v} = ${max-v}`);T.readMark(v,`${v}`);
+    for(let i=1;i<=max-v;i++){const m=vessel(g,'bottle',VW-40,GH-10);if(!await pour(m,T,1,alive,fx,true))return;m.g.remove();T.g.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${T.c.x+T.c.w/2}" y="${T.Y(v+i-.5)+5}" style="font-size:14px">${i}</text>`)}}
+  else if(t==='compare'){const{a,b,TT,sw,big}=cur;end(ok,`${big}มีน้ำ ${a} ลิตร อีกถังมี ${b} ลิตร · ${a} − ${b} = ${a-b} ลิตร`);
+    const T=TT[sw?1:0],c=T.c;TT.forEach((X,i)=>X.readMark((i===0)!==sw?a:b,''));await sleep(500);if(!alive())return;
+    T.top.insertAdjacentHTML('beforeend',`<g class="pop"><rect class="diff" x="${c.x+3}" y="${T.Y(a)}" width="${c.w-6}" height="${T.Y(b)-T.Y(a)}"/><text class="lab c" x="${c.x+c.w/2}" y="${(T.Y(a)+T.Y(b))/2+6}">${a-b}</text></g>`)}
+  else if(t==='tool'){const T=cur.T,i=['ช้อนชา','ถ้วยตวง','ลิตร'].indexOf(T[1]);cur.tools.insertAdjacentHTML('beforeend',`<circle class="pop" cx="${TX[i]}" cy="${GH-120}" r="${V?40:48}" fill="none" stroke="#2f9e44" stroke-width="4"/>`);end(ok,`${T[0]} ควรตวงด้วย${T[1]} · ของน้อย ๆ อย่างยาน้ำใช้ช้อนชา ของในครัวอย่างแป้งใช้ถ้วยตวง ของเหลวปริมาณมากใช้ลิตร`)}
+  else{const{P,T,fx}=cur,{a,b,op}=P,r=op==='add'?a+b:a-b;end(ok,`${op==='add'?'เติมน้ำเพิ่ม ใช้การบวก':'ใช้น้ำไป ใช้การลบ'} · ${a} ${op==='add'?'+':'−'} ${b} = ${r} ลิตร`);T.readMark(a,`${a}`);
+    if(op==='add'){const m=vessel(g,'jug',VW-50,GH-14,1,`${b} ลิตร`);if(!await pour(m,T,b,alive,fx,true))return}else if(!await T.to(r,alive,1200))return;
+    T.readMark(r,`${r} ลิตร`)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
