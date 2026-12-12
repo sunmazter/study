@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การวัดความยาว</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.1 หน่วยที่ 6 การวัดความยาวเป็นเซนติเมตรและเมตร วัดดินสอด้วยคลิปหนีบกระดาษ ยางลบ และลูกบาศก์หนึ่งเซนติเมตร ได้ตัวเลขต่างกันจึงต้องใช้หน่วยมาตรฐาน ไม้บรรทัดลากได้ เห็นว่าทำไมต้องตั้งศูนย์ตรงปลาย ถ้าไม่เริ่มที่ศูนย์ต้องนับช่อง ต่อไม้บรรทัดสิบเซนติเมตรสิบอันเป็นหนึ่งเมตร เดินไม้เมตรวัดกระดาน และเกมแปดข้อ อ่านไม้บรรทัด เปรียบเทียบ ต่อความยาว เลือกหน่วย พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e8590c,#ff922b);--no:#e5383b;--ok:light-dark(#2f9e44,#40c057);--cb:light-dark(#1971c2,#4dabf7);
+--stage:light-dark(#f3f0ff,#1c1830);--desk:light-dark(#e9d8c4,#3d3020);--rul:light-dark(#ffe066,#c9a227);--rule:light-dark(#b08900,#6b5300)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}.desk{fill:var(--desk)}
+.rul{fill:var(--rul);stroke:var(--rule);stroke-width:2.5}
+.tick{stroke:#3d2c00;stroke-width:2}.tick.s{stroke-width:1.5}
+.rn{font:700 17px Mali,sans-serif;text-anchor:middle;fill:#3d2c00}
+.rn.on{fill:#c92a2a;font-size:21px}
+.guide{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 5}
+.lab{font:700 22px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.sm{font-size:18px}.lab.soft{fill:var(--soft)}.lab.acc{fill:var(--accent)}
+.hop{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.bracket{fill:none;stroke:var(--no);stroke-width:4;stroke-linecap:round}
+.dragme{cursor:grab;touch-action:none}.dragme:active{cursor:grabbing}
+.dragme:focus{outline:none}.dragme:focus-visible .rul{stroke:var(--cb);stroke-width:5}
+.tag text{fill:#fff;font:700 13px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .r{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:30px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.1</a>
+    <h1>การวัดความยาว</h1>
+    <p class="lead">ประถมศึกษาปีที่ 1 · หน่วยที่ 6 · วัดความยาวด้วยของรอบตัวได้ แต่ทุกคนจะได้ตัวเลขตรงกันเมื่อใช้หน่วยเดียวกัน คือ เซนติเมตร และ เมตร</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">วัดด้วยของต่างกัน ได้ตัวเลขต่างกัน</h2>
+    <p>วัดดินสอแท่งเดียวกันสามครั้ง เรียงของต่อกันจากปลายหนึ่งไปอีกปลายหนึ่ง ไม่เว้นช่อง ไม่ซ้อนกัน แล้วนับว่าใช้กี่ชิ้น</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="ดินสอบนโต๊ะ และของที่ใช้วัด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row" role="group" aria-label="เลือกของที่ใช้วัด">
+      <button id="u0" data-u="0">คลิปหนีบกระดาษ</button>
+      <button id="u1" data-u="1">ยางลบ</button>
+      <button id="u2" data-u="2">ลูกบาศก์ 1 เซนติเมตร</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ใช้ไม้บรรทัดให้ถูก</h2>
+    <p>ลากไม้บรรทัดไปมาได้ ตั้ง <b>0</b> ให้ตรงปลายของ แล้วอ่านตัวเลขที่ปลายอีกข้าง ถ้าไม่ได้เริ่มที่ 0 ต้องนับช่อง เซนติเมตรละหนึ่งช่อง</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 240" role="img" aria-label="ของหนึ่งชิ้นวางอยู่เหนือไม้บรรทัดที่ลากได้"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row">
+      <button id="left2" aria-label="เลื่อนไม้บรรทัดไปทางขวา ให้ปลายของตรงเลขน้อยลง">◀ เลื่อน</button>
+      <button id="right2" aria-label="เลื่อนไม้บรรทัดไปทางซ้าย ให้ปลายของตรงเลขมากขึ้น">เลื่อน ▶</button>
+      <button class="main" id="zero2">ตั้ง 0 ให้ตรงปลาย</button>
+      <button id="count2">นับทีละช่อง</button>
+      <button id="new2">ของชิ้นใหม่</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">1 เมตร เท่ากับ 100 เซนติเมตร</h2>
+    <p>ของยาว ๆ อย่างกระดานหรือห้องเรียน ถ้าวัดเป็นเซนติเมตรจะนับนานมาก จึงใช้หน่วยที่ยาวกว่า คือ <b>เมตร</b></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 280" role="img" aria-label="ไม้บรรทัดสิบเซนติเมตรสิบอัน และไม้เมตร"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row">
+      <button class="main" id="join3">ต่อไม้บรรทัด 10 อัน</button>
+      <button id="m0" data-m="0">วัดม้านั่งยาว</button>
+      <button id="m1" data-m="1">วัดกระดาน</button>
+      <button id="m2" data-m="2">วัดทางเดิน</button>
+    </div>
+  </div>
+</section>
+
+<section class="band game alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านไม้บรรทัด นับคลิป เปรียบเทียบ ต่อความยาว และเลือกหน่วยที่เหมาะ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 260" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.1/1</b> วัดและเปรียบเทียบความยาว เป็นเซนติเมตร เป็นเมตร</li>
+          <li><b>ค 2.1 ป.1/2</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาการบวก การลบเกี่ยวกับความยาวที่มีหน่วยเดียวกัน</li>
+          <li>หน่วยที่ไม่ใช่หน่วยมาตรฐาน (คลิป ยางลบ) ใช้ปูทางให้เห็นว่าทำไมต้องมีเซนติเมตร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไมวัดดินสอแท่งเดียวกันได้ 5 คลิป แต่ได้ 3 ยางลบ ของชิ้นยิ่งยาว ยิ่งใช้น้อยชิ้น</li>
+          <li>ไม้บรรทัดจริงมีที่ว่างก่อนเลข 0 ให้เด็กชี้ว่า 0 อยู่ตรงไหน อย่าเริ่มที่ขอบไม้บรรทัด</li>
+          <li>ถ้าไม้บรรทัดหักและไม่มีเลข 0 ยังวัดได้ไหม ให้เด็กลองนับช่องด้วยตัวเอง</li>
+          <li>ทุกคำตอบต้องมีหน่วย ถ้าพูดว่า “ยาว 7” ให้ถามกลับว่า 7 อะไร</li>
+          <li>เซนติเมตรบนจอขยายให้เห็นชัด ไม่ใช่ขนาดจริง ควรให้เด็กวัดของจริงด้วยไม้บรรทัดจริงต่อ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>วัดของบนโต๊ะด้วยคลิปหนีบกระดาษ แล้ววัดซ้ำด้วยไม้บรรทัด จดลงตาราง</li>
+          <li>ตัดเชือกยาว 1 เมตร ให้เด็กหาของในบ้านที่ยาวกว่า สั้นกว่า และยาวประมาณ 1 เมตร</li>
+          <li>เดินนับก้าวจากประตูถึงโต๊ะ แล้ววัดด้วยเชือก 1 เมตร เทียบกัน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="05-pictograph.html">← หน่วยที่ 5 แผนภูมิรูปภาพ</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.1</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ','สิบเอ็ด','สิบสอง','สิบสาม','สิบสี่','สิบห้า','สิบหก','สิบเจ็ด','สิบแปด','สิบเก้า','ยี่สิบ'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* phones get narrower drawings so marks stay readable */
+const V=matchMedia('(max-width:560px)').matches,VW=V?440:680;
+const CM=36,LMAX=V?8:12,AMAX=V?3:4,RCM=V?11:16,OX=V?58:100;
+
+/* ----- drawing helpers ----- */
+const tagAt=(layer,x,y,n,color='#e8590c')=>layer.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="tag pop"><circle r="11" fill="${color}"/><text>${n}</text></g></g>`);
+const g$=(html)=>{const g=document.createElementNS(NS,'g');g.innerHTML=html;return g};
+const OBJ={
+  pencil:['ดินสอ',(len,h=30,c='#fab005')=>`<rect x="0" y="0" width="14" height="${h}" rx="5" fill="#f783ac"/><rect x="12" y="0" width="10" height="${h}" fill="#adb5bd"/><rect x="22" y="0" width="${len-46}" height="${h}" fill="${c}"/><rect x="22" y="${h*.36}" width="${len-46}" height="${h*.28}" fill="#fff" opacity=".25"/><path d="M${len-24} 0L${len} ${h/2}L${len-24} ${h}Z" fill="#f1d3a6"/><path d="M${len-8} ${h/2-3.5}L${len} ${h/2}L${len-8} ${h/2+3.5}Z" fill="#343a40"/>`],
+  crayon:['สีเทียน',(len,h=30,c='#4dabf7')=>`<rect x="0" y="0" width="${len-18}" height="${h}" rx="6" fill="${c}"/><rect x="10" y="3" width="${len-40}" height="${h-6}" rx="3" fill="#fff" opacity=".35"/><path d="M${len-18} 3L${len} ${h/2-4}V${h/2+4}L${len-18} ${h-3}Z" fill="${c}"/>`],
+  straw:['หลอด',(len,h=22)=>`<rect x="0" y="0" width="${len}" height="${h}" rx="4" fill="#fff" stroke="#adb5bd" stroke-width="1.5"/>${Array.from({length:Math.floor(len/18)},(_,i)=>`<path d="M${i*18+4} ${h}l10 -${h}h5l-10 ${h}z" fill="#ff6b6b"/>`).join('')}`],
+  ribbon:['ริบบิ้น',(len,h=26,c='#e64980')=>`<path d="M0 0H${len}L${len-8} ${h/2}L${len} ${h}H0L8 ${h/2}Z" fill="${c}"/>`]
+};
+const objAt=(kind,x,y,len,c)=>`<g transform="translate(${x} ${y})">${OBJ[kind][1](len,30,c)}</g>`;
+/* ruler: 0 at local x=0, blank margin before 0 like a real ruler */
+const rulerSvg=(n,cm=CM,h=58)=>`<rect class="rul" x="-18" y="0" width="${n*cm+36}" height="${h}" rx="6"/>`+
+  Array.from({length:n*2+1},(_,k)=>{const x=k*cm/2;return k%2?`<line class="tick s" x1="${x}" y1="0" x2="${x}" y2="12"/>`:`<line class="tick" x1="${x}" y1="0" x2="${x}" y2="22"/><text class="rn" data-n="${k/2}" x="${x}" y="43">${k/2}</text>`}).join('')+
+  `<text class="rn" x="${n*cm+4}" y="${h-6}" style="font-size:11px;text-anchor:end">ซม.</text>`;
+async function hops(layer,x0,from,to,y,alive,cm=CM,col){
+  for(let i=from;i<to;i++){if(!alive())return false;const a=x0+i*cm,b=a+cm;
+    layer.insertAdjacentHTML('beforeend',`<path class="hop pop" d="M${a+3} ${y}Q${(a+b)/2} ${y-22} ${b-3} ${y}"/>`);tagAt(layer,(a+b)/2,y-24,i-from+1,col);await sleep(220)}
+  return alive();
+}
+const nums3=(c,extra)=>{const s=new Set([c]);if(extra!=null&&extra!==c)s.add(extra);for(const v of shuffle([c-1,c+1,c-2,c+2]))if(s.size<3&&v>0&&v<=20)s.add(v);return[...s].sort((x,y)=>x-y)};
+
+/* ---------- part 1: non-standard units ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const C1=V?24:36,PL=15,PX=(VW-PL*C1)/2;
+const UNITS=[
+  {name:'คลิป',cm:3,svg:w=>`<path d="M${w-4} 4H8a5 5 0 0 0 0 10H${w-10}a3.2 3.2 0 0 0 0-6.4H12" fill="none" stroke="#868e96" stroke-width="2.6" stroke-linecap="round"/>`,h:18},
+  {name:'ยางลบ',cm:5,svg:w=>`<rect x="1" y="0" width="${w-2}" height="26" rx="5" fill="#ffc9c9" stroke="#e03131" stroke-width="1.5"/><rect x="${w*.45}" y="0" width="${w*.5}" height="26" fill="#4dabf7"/>`,h:26},
+  {name:'ลูกบาศก์',cm:1,svg:w=>`<rect x=".5" y="0" width="${w-1}" height="${w-1}" rx="3" fill="#69db7c" stroke="#2b8a3e" stroke-width="1.5"/>`,h:C1}
+];
+let tok1=0;const res1={};
+s1.setAttribute('viewBox',`0 0 ${VW} 300`);
+function base1(){s1.innerHTML=`<rect class="stage" width="${VW}" height="300"/><rect class="desk" y="210" width="${VW}" height="90"/>
+  ${objAt('pencil',PX,70,PL*C1)}<line class="guide" x1="${PX}" y1="56" x2="${PX}" y2="200"/><line class="guide" x1="${PX+PL*C1}" y1="56" x2="${PX+PL*C1}" y2="200"/>
+  <g class="u"></g><g class="fx"></g><text class="lab" x="${VW/2}" y="258"></text>`}
+async function measure1(k){
+  const me=++tok1,alive=()=>me===tok1,U=UNITS[k],w=U.cm*C1,n=PL/U.cm;
+  for(const b of document.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',+b.dataset.u===k);
+  base1();const lay=s1.querySelector('.u'),fx=s1.querySelector('.fx'),cap=s1.querySelector('text.lab');
+  say1.innerHTML=`วัดด้วย${U.name}`;sub1.textContent='';
+  for(let i=0;i<n;i++){
+    if(!alive())return;
+    const el=g$(U.svg(w));lay.append(el);
+    const tx=PX+i*w,ty=128,fx0=VW/2-w/2,fy0=250;
+    await anim(n>6?260:480,t=>{if(!alive())return false;const e=ease(t);el.setAttribute('transform',`translate(${(fx0+(tx-fx0)*e).toFixed(1)} ${(fy0+(ty-fy0)*e-Math.sin(Math.PI*e)*40).toFixed(1)})`)});
+    if(!alive())return;
+    tagAt(fx,tx+w/2,ty+U.h+16,i+1);cap.textContent=`${i+1} ${U.name}`;
+    await sleep(n>6?60:160);
+  }
+  res1[k]=n;
+  say1.innerHTML=`ดินสอยาว <span class="c">${n}</span> ${U.name==='ลูกบาศก์'?'เซนติเมตร':U.name}`;
+  cap.textContent=k===2?`15 ลูกบาศก์ = 15 เซนติเมตร`:`ดินสอยาว ${n} ${U.name}`;
+  const got=[0,1,2].filter(j=>res1[j]!=null).map(j=>`${res1[j]} ${j===2?'เซนติเมตร':UNITS[j].name}`);
+  sub1.textContent=k===2?'ลูกบาศก์แต่ละก้อนยาว 1 เซนติเมตร เท่ากันทุกก้อน ใครวัดก็ได้ 15 เซนติเมตรเหมือนกัน':
+    got.length>1?`ดินสอแท่งเดียวกัน: ${got.join(' · ')} ตัวเลขไม่เท่ากันเพราะของที่ใช้วัดยาวไม่เท่ากัน`:'ลองวัดด้วยของอย่างอื่นแล้วเทียบตัวเลข';
+  say(say1.textContent);
+}
+for(const b of document.querySelectorAll('[data-u]'))b.addEventListener('click',()=>measure1(+b.dataset.u));
+base1();say1.textContent='ดินสอแท่งนี้ยาวเท่าไร เลือกของที่จะใช้วัด';
+
+/* ---------- part 2: draggable ruler ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const RY=140,OY=74;
+let L2=7,A2=2,kind2='pencil',rx=0,tok2=0,ruler,marks,fx2;
+s2.setAttribute('viewBox',`0 0 ${VW} 240`);
+function draw2(){
+  tok2++;
+  s2.innerHTML=`<rect class="stage" width="${VW}" height="240"/>
+  <g class="rg dragme" tabindex="0" role="slider" aria-label="ไม้บรรทัด ลากหรือกดลูกศรเพื่อเลื่อน" aria-valuemin="0" aria-valuemax="${AMAX}">${rulerSvg(RCM)}</g>
+  ${objAt(kind2,OX,OY,L2*CM)}
+  <line class="guide" x1="${OX}" y1="${OY-12}" x2="${OX}" y2="${RY+24}"/><line class="guide" x1="${OX+L2*CM}" y1="${OY-12}" x2="${OX+L2*CM}" y2="${RY+24}"/>
+  <g class="fx"></g>`;
+  ruler=s2.querySelector('.rg');fx2=s2.querySelector('.fx');
+  bindDrag();place2(A2);
+}
+function place2(a,keep){
+  A2=Math.max(0,Math.min(AMAX,a));rx=OX-A2*CM;
+  ruler.setAttribute('transform',`translate(${rx} ${RY})`);ruler.setAttribute('aria-valuenow',A2);
+  if(!keep)fx2.innerHTML='';
+  const b=A2+L2,name=OBJ[kind2][0];
+  ruler.querySelectorAll('.rn[data-n]').forEach(t=>t.classList.toggle('on',+t.dataset.n===A2||+t.dataset.n===b));
+  if(A2===0){say2.innerHTML=`ปลายซ้ายตรง 0 อ่านเลขที่ปลายขวาได้เลย: ${name}ยาว <span class="c">${L2}</span> เซนติเมตร`;sub2.textContent='ตั้ง 0 ตรงปลาย ไม่ใช่ตั้งที่ขอบไม้บรรทัด เพราะก่อนเลข 0 มีที่ว่างอยู่'}
+  else{say2.innerHTML=`ปลายซ้ายตรง ${A2} ปลายขวาตรง ${b} · ${name}ยาว <span class="r">${b}</span> เซนติเมตรหรือเปล่า?`;sub2.textContent=`ไม่ใช่! ไม่ได้เริ่มที่ 0 ต้องนับช่องจาก ${A2} ถึง ${b} กด “นับทีละช่อง”`}
+  $('left2').disabled=A2<=0;$('right2').disabled=A2>=AMAX;
+}
+function bindDrag(){
+  let sx=null,r0=0;
+  const toX=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse()).x};
+  ruler.addEventListener('pointerdown',e=>{sx=toX(e);r0=rx;ruler.setPointerCapture(e.pointerId);tok2++;fx2.innerHTML=''});
+  ruler.addEventListener('pointermove',e=>{if(sx==null)return;const x=Math.max(OX-AMAX*CM-14,Math.min(OX+14,r0+toX(e)-sx));rx=x;ruler.setAttribute('transform',`translate(${x} ${RY})`)});
+  const up=()=>{if(sx==null)return;sx=null;const a=Math.round((OX-rx)/CM);const from=rx,to=OX-Math.max(0,Math.min(AMAX,a))*CM;
+    anim(160,t=>{ruler.setAttribute('transform',`translate(${from+(to-from)*t} ${RY})`)}).then(()=>{place2(a);say(say2.textContent)})};
+  ruler.addEventListener('pointerup',up);ruler.addEventListener('pointercancel',up);
+  ruler.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){place2(A2+1);e.preventDefault()}else if(e.key==='ArrowRight'){place2(A2-1);e.preventDefault()}});
+}
+async function slideTo(a){const me=++tok2,from=rx,to=OX-a*CM;await anim(450,t=>{if(me!==tok2)return false;ruler.setAttribute('transform',`translate(${from+(to-from)*ease(t)} ${RY})`)});if(me===tok2){place2(a);say(say2.textContent)}}
+$('left2').addEventListener('click',()=>slideTo(Math.max(0,A2-1)));
+$('right2').addEventListener('click',()=>slideTo(Math.min(AMAX,A2+1)));
+$('zero2').addEventListener('click',()=>slideTo(0));
+$('count2').addEventListener('click',async()=>{
+  const me=++tok2;place2(A2);const name=OBJ[kind2][0];
+  if(!await hops(fx2,rx,A2,A2+L2,RY-4,()=>me===tok2))return;
+  say2.innerHTML=`นับได้ ${L2} ช่อง ${name}ยาว <span class="c">${L2}</span> เซนติเมตร`;
+  sub2.textContent=A2?`${A2+L2} − ${A2} = ${L2} · วัดตรงไหนของไม้บรรทัดก็ได้ความยาวเท่าเดิม`:`เริ่มที่ 0 จึงอ่านเลข ${L2} ได้ทันที เท่ากับจำนวนช่อง`;
+  say(say2.textContent);
+});
+$('new2').addEventListener('click',()=>{kind2=['pencil','crayon','straw','ribbon'][rnd(0,3)];L2=rnd(3,LMAX);A2=rnd(1,AMAX);draw2()});
+draw2();
+
+/* ---------- part 3: metre ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const M1=V?380:540,MX=(VW-M1)/2;let tok3=0;
+s3.setAttribute('viewBox',`0 0 ${VW} 280`);
+const stick=(w,y,n=10,lab=true)=>`<g transform="translate(0 ${y})"><rect x="0" y="0" width="${w}" height="34" rx="4" fill="#fff" stroke="#c92a2a" stroke-width="2.5"/>${Array.from({length:n},(_,i)=>i%2?'':`<rect x="${i*w/n}" y="0" width="${w/n}" height="34" fill="#ff8787"/>`).join('')}${lab?`<text class="lab sm" x="${w/2}" y="25">1 เมตร</text>`:''}</g>`;
+async function join3(){
+  const me=++tok3,alive=()=>me===tok3,w=M1/10;
+  for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed','false');
+  s3.innerHTML=`<rect class="stage" width="${VW}" height="280"/><g class="r"></g><g class="fx"></g><text class="lab" x="${VW/2}" y="250"></text>`;
+  const lay=s3.querySelector('.r'),fx=s3.querySelector('.fx'),cap=s3.querySelector('text.lab');
+  const pieces=Array.from({length:10},(_,i)=>{const g=g$(`<rect x="0" y="0" width="${w}" height="44" rx="3" fill="#ffe066" stroke="#b08900" stroke-width="1.5"/>${Array.from({length:11},(_,k)=>`<line class="tick${k%5?' s':''}" x1="${k*w/10}" y1="0" x2="${k*w/10}" y2="${k%5?8:14}"/>`).join('')}<text class="rn" x="${w/2}" y="36" style="font-size:13px">10 ซม.</text>`);lay.append(g);
+    const x=20+(i%5)*(VW-60-w)/4+rnd(-8,8),y=i<5?24:150;g.setAttribute('transform',`translate(${x} ${y}) rotate(${rnd(-12,12)} ${w/2} 22)`);return{g,x,y}});
+  say3.textContent='ไม้บรรทัดยาว 10 เซนติเมตร 10 อัน นำมาต่อกัน';sub3.textContent='';
+  await sleep(500);
+  for(let i=0;i<10;i++){if(!alive())return;const p=pieces[i],tx=MX+i*w,ty=110;
+    await anim(380,t=>{if(!alive())return false;const e=ease(t);p.g.setAttribute('transform',`translate(${p.x+(tx-p.x)*e} ${p.y+(ty-p.y)*e}) rotate(0)`)});
+    tagAt(fx,tx+w,100,(i+1)*10);cap.textContent=`${(i+1)*10} เซนติเมตร`;say(String((i+1)*10));await sleep(120)}
+  if(!alive())return;
+  lay.insertAdjacentHTML('beforeend',`<g class="pop">${stick(M1,170).replace('translate(0 170)',`translate(${MX} 170)`)}</g>`);
+  cap.textContent='100 เซนติเมตร = 1 เมตร';
+  say3.innerHTML=`100 เซนติเมตร ยาวเท่ากับ <span class="c">1 เมตร</span>`;
+  sub3.textContent='ไม้เมตรยาวประมาณจากพื้นถึงเอวของผู้ใหญ่ หรือสูงประมาณเด็ก ป.1';
+  say(say3.textContent);
+}
+const LONG=[['ม้านั่งยาว',2,'#a9744f'],['กระดาน',4,'#2b8a3e'],['ทางเดิน',6,'#868e96']];
+async function walk3(k){
+  const me=++tok3,alive=()=>me===tok3,[name,m,col]=LONG[k],u=Math.min(V?120:200,(VW-60)/m),x0=(VW-u*m)/2;
+  for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',+b.dataset.m===k);
+  const objH=k===1?90:k===0?40:24,oy=150-objH;
+  s3.innerHTML=`<rect class="stage" width="${VW}" height="280"/>
+  ${k===1?`<rect x="${x0-8}" y="${oy-8}" width="${u*m+16}" height="${objH+16}" rx="6" fill="#a9744f"/>`:''}
+  <rect x="${x0}" y="${oy}" width="${u*m}" height="${objH}" rx="${k===1?2:8}" fill="${col}"/>
+  ${k===0?`<rect x="${x0+14}" y="${oy+objH}" width="12" height="36" fill="${col}"/><rect x="${x0+u*m-26}" y="${oy+objH}" width="12" height="36" fill="${col}"/>`:''}
+  <text class="lab" x="${VW/2}" y="${oy-20}">${name}</text>
+  <g class="st"></g><g class="fx"></g><text class="lab acc" x="${VW/2}" y="258"></text>`;
+  const st=s3.querySelector('.st'),fx=s3.querySelector('.fx'),cap=s3.querySelector('text.lab.acc');
+  say3.textContent=`วัด${name}ด้วยไม้เมตร`;sub3.textContent='วางไม้เมตรต่อกันทีละครั้ง จากปลายหนึ่งไปอีกปลายหนึ่ง';
+  const g=g$(stick(u,0,10,u>90));st.append(g);
+  for(let i=0;i<m;i++){
+    if(!alive())return;
+    const fx0=i?x0+(i-1)*u:x0-u-10,tx=x0+i*u;
+    await anim(560,t=>{if(!alive())return false;const e=ease(t);g.setAttribute('transform',`translate(${fx0+(tx-fx0)*e} ${180-Math.sin(Math.PI*e)*30})`)});
+    if(!alive())return;
+    fx.insertAdjacentHTML('beforeend',`<line class="guide" x1="${tx+u}" y1="${oy-4}" x2="${tx+u}" y2="226"/>`);
+    tagAt(fx,tx+u/2,232,i+1,'#c92a2a');cap.textContent=`${i+1} เมตร`;say(`${W[i+1]} เมตร`);await sleep(250);
+  }
+  say3.innerHTML=`${name}ยาว <span class="c">${m} เมตร</span>`;
+  sub3.textContent=`ถ้าวัดเป็นเซนติเมตร ต้องนับถึง ${m*100} จึงใช้เมตรกับของที่ยาวมาก`;
+  say(say3.textContent);
+}
+$('join3').addEventListener('click',join3);
+for(const b of document.querySelectorAll('[data-m]'))b.addEventListener('click',()=>walk3(+b.dataset.m));
+s3.innerHTML=`<rect class="stage" width="${VW}" height="280"/><g transform="translate(${MX} 120)">${stick(M1,0).replace('translate(0 0)','')}</g><text class="lab soft" x="${VW/2}" y="210">ไม้เมตรยาวกี่เซนติเมตร?</text>`;
+say3.textContent='กด “ต่อไม้บรรทัด 10 อัน” เพื่อดูว่า 1 เมตรยาวเท่าไร';
+
+/* ---------- part 4: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+g.setAttribute('viewBox',`0 0 ${VW} 260`);
+const SMALL=[['ยางลบ',4],['ดินสอ',18],['หนังสือ',26],['ช้อน',15],['กล่องดินสอ',20]];
+const BIG=[['กระดาน',4],['ห้องเรียน',8],['ทางเดิน',7],['สนามเด็กเล่น',9]];
+const PLAN=['read','clip','shift','unit','compare','read','sum','shift'];
+let q=0,score=0,cur=null,gtok=0;
+const kinds=['pencil','crayon','straw','ribbon'];
+const stage=()=>`<rect class="stage" width="${VW}" height="260"/>`;
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let nb;
+  if(t==='read'||t==='shift'){
+    const k=kinds[rnd(0,3)],L=rnd(3,LMAX),a=t==='shift'?rnd(1,AMAX):0,rx=OX-a*CM;Object.assign(cur,{k,L,a,rx,right:String(L)});
+    g.innerHTML=`${stage()}<g transform="translate(${rx} 150)">${rulerSvg(RCM)}</g>${objAt(k,OX,84,L*CM)}<line class="guide" x1="${OX}" y1="72" x2="${OX}" y2="174"/><line class="guide" x1="${OX+L*CM}" y1="72" x2="${OX+L*CM}" y2="174"/><g class="fx"></g>`;
+    ask.textContent=`${OBJ[k][0]}ยาวกี่เซนติเมตร`;nb=nums3(L,a?L+a:null);
+  }else if(t==='clip'){
+    const n=rnd(3,Math.floor(LMAX/2)),w=2*CM,L=n*2,x0=(VW-L*CM)/2;Object.assign(cur,{n,w,x0,right:String(n)});
+    g.innerHTML=`${stage()}${objAt('pencil',x0,70,L*CM)}<line class="guide" x1="${x0}" y1="58" x2="${x0}" y2="170"/><line class="guide" x1="${x0+L*CM}" y1="58" x2="${x0+L*CM}" y2="170"/>
+    <g transform="translate(${VW/2-w/2} 212)">${UNITS[0].svg(w)}</g><text class="lab sm soft" x="${VW/2}" y="200">คลิป 1 อัน</text><g class="u"></g><g class="fx"></g>`;
+    ask.textContent='ดินสอยาวกี่คลิป (วางคลิปต่อกันจนสุดดินสอ)';nb=nums3(n);
+  }else if(t==='unit'){
+    const big=Math.random()<.5,[name,len]=big?BIG[rnd(0,3)]:SMALL[rnd(0,4)];Object.assign(cur,{big,name,len,right:big?'m':'cm'});
+    g.innerHTML=`${stage()}<text class="lab" x="${VW/2}" y="120" style="font-size:40px">${name}</text><g class="fx"></g>`;
+    ask.textContent=`วัดความยาวของ${name} ควรใช้หน่วยอะไร`;
+    choices.innerHTML=['cm','m'].map(v=>`<button data-v="${v}">${v==='cm'?'เซนติเมตร':'เมตร'}</button>`).join('');say(ask.textContent);return;
+  }else if(t==='compare'){
+    let a=rnd(3,LMAX),b=rnd(3,LMAX);while(a===b)b=rnd(3,LMAX);Object.assign(cur,{a,b,right:String(Math.abs(a-b))});
+    g.innerHTML=`${stage()}${objAt('pencil',OX,36,a*CM)}${objAt('crayon',OX,90,b*CM,'#4dabf7')}<g transform="translate(${OX} 150)">${rulerSvg(RCM)}</g>
+    <line class="guide" x1="${OX+a*CM}" y1="28" x2="${OX+a*CM}" y2="174"/><line class="guide" x1="${OX+b*CM}" y1="82" x2="${OX+b*CM}" y2="174"/><g class="fx"></g>`;
+    ask.textContent=a>b?`ดินสอยาวกว่าสีเทียนกี่เซนติเมตร`:`สีเทียนยาวกว่าดินสอกี่เซนติเมตร`;nb=nums3(Math.abs(a-b));
+  }else{
+    const a=rnd(2,LMAX-3),b=rnd(2,LMAX-a);Object.assign(cur,{a,b,right:String(a+b)});
+    g.innerHTML=`${stage()}<g class="ra">${objAt('ribbon',OX,40,a*CM,'#e64980')}</g><g class="rb">${objAt('ribbon',OX+a*CM+40,96,b*CM,'#4dabf7')}</g>
+    <text class="lab sm" x="${OX+a*CM/2}" y="30">${a} ซม.</text><text class="lab sm" x="${OX+a*CM+40+b*CM/2}" y="146">${b} ซม.</text><g class="rl"></g><g class="fx"></g>`;
+    ask.textContent=`ริบบิ้นสีชมพูยาว ${a} เซนติเมตร สีฟ้ายาว ${b} เซนติเมตร นำมาต่อกันยาวกี่เซนติเมตร`;nb=nums3(a+b);
+  }
+  choices.innerHTML=nb.map(v=>`<button data-v="${v}">${v}</button>`).join('');say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,fx=g.querySelector('.fx'),t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='read'||t==='shift'){
+    const{L,a,rx}=cur;
+    end(ok,a?`ไม่ได้เริ่มที่ 0 ต้องนับช่องจาก ${a} ถึง ${a+L} · ${a+L} − ${a} = ${L} เซนติเมตร`:`เริ่มที่ 0 ปลายขวาตรง ${L} จึงยาว ${L} เซนติเมตร`);
+    g.querySelectorAll('.rn[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n===a||+x.dataset.n===a+L));
+    await hops(fx,rx,a,a+L,146,alive);
+  }else if(t==='clip'){
+    const{n,w,x0}=cur;end(ok,`วางคลิปต่อกันได้ ${n} อัน ดินสอยาว ${n} คลิป`);
+    const lay=g.querySelector('.u');
+    for(let i=0;i<n;i++){if(!alive())return;const el=g$(UNITS[0].svg(w));lay.append(el);const tx=x0+i*w,fx0=VW/2-w/2;
+      await anim(380,u=>{if(!alive())return false;const e2=ease(u);el.setAttribute('transform',`translate(${fx0+(tx-fx0)*e2} ${212+(122-212)*e2-Math.sin(Math.PI*e2)*30})`)});
+      tagAt(fx,tx+w/2,160,i+1);await sleep(100)}
+  }else if(t==='unit'){
+    const{big,name,len}=cur;
+    end(ok,big?`${name}ยาวมาก ยาวประมาณ ${len} เมตร จึงวัดเป็นเมตร`:`${name}สั้นกว่า 1 เมตรมาก ยาวประมาณ ${len} เซนติเมตร จึงวัดเป็นเซนติเมตร`);
+    g.querySelector('text.lab').setAttribute('y','50');g.querySelector('text.lab').style.fontSize='30px';
+    if(big){const u=Math.min(64,(VW-60)/len),x0=(VW-u*len)/2;
+      fx.insertAdjacentHTML('beforeend',`<rect x="${x0}" y="80" width="${u*len}" height="40" rx="6" fill="#868e96" opacity=".5"/><text class="lab sm" x="${VW/2}" y="107">${name}</text>`);
+      for(let i=0;i<len;i++){if(!alive())return;fx.insertAdjacentHTML('beforeend',`<g class="pop" transform="translate(${x0+i*u} 140)">${stick(u,0,10,false).replace(/translate\(0 0\)/,'')}</g>`);tagAt(fx,x0+i*u+u/2,196,i+1,'#c92a2a');await sleep(200)}
+      fx.insertAdjacentHTML('beforeend',`<text class="lab sm soft" x="${VW/2}" y="240">ไม้เมตร ${len} อัน</text>`);
+    }else{const u=(VW-80)/100,x0=40;
+      fx.insertAdjacentHTML('beforeend',`<g transform="translate(${x0} 150)">${stick(u*100,0)}</g><text class="lab sm soft" x="${VW/2}" y="214">ไม้เมตร (100 เซนติเมตร)</text>`);
+      fx.insertAdjacentHTML('beforeend',`<g class="pop"><rect x="${x0}" y="96" width="${u*len}" height="34" rx="6" fill="#4dabf7"/><text class="lab sm" x="${x0+u*len+10}" y="120" style="text-anchor:start">${name} ${len} ซม.</text></g>`);
+    }
+  }else if(t==='compare'){
+    const{a,b}=cur,lo=Math.min(a,b),hi=Math.max(a,b);
+    end(ok,`${a>b?'ดินสอ':'สีเทียน'}ยาว ${hi} เซนติเมตร ${a>b?'สีเทียน':'ดินสอ'}ยาว ${lo} เซนติเมตร · ${hi} − ${lo} = ${hi-lo}`);
+    g.querySelectorAll('.rn[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n===a||+x.dataset.n===b));
+    await hops(fx,OX,lo,hi,146,alive,CM,'#e5383b');
+  }else{
+    const{a,b}=cur,rb=g.querySelector('.rb');end(ok,`ต่อกันแล้ว ${a} + ${b} = ${a+b} เซนติเมตร`);
+    g.querySelectorAll('text.lab.sm').forEach(x=>x.style.opacity=0);
+    await anim(600,u=>{if(!alive())return false;const e2=ease(u);rb.setAttribute('transform',`translate(${-40*e2} ${-56*e2})`)});
+    if(!alive())return;
+    g.querySelector('.rl').innerHTML=`<g class="pop" transform="translate(${OX} 150)">${rulerSvg(RCM)}</g>`;
+    g.querySelectorAll('.rn[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n===a+b));
+    await hops(fx,OX,0,a+b,146,alive);
+  }
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
