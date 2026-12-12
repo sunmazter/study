@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การบวก การลบ ไม่เกิน 100</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.1 หน่วยที่ 10 การบวกและการลบจำนวนนับไม่เกิน 100 การตั้งหลักบวกลบ หลักหน่วยตรงหลักหน่วย การบวกที่มีการทด สิบแท่งมัดเป็นหนึ่งสิบ การลบที่มีการกระจาย แกะมัดสิบเป็นสิบหน่วย บวกลบระคนบนเส้นจำนวน โจทย์ปัญหา หาตัวไม่ทราบค่า และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--colh:light-dark(#ffe8cc,#4a3520);--cl:light-dark(#e8c9a0,#5c4630);
+--hlc:light-dark(rgba(255,212,59,.28),rgba(255,212,59,.16))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.col{fill:var(--col);stroke:var(--cl);stroke-width:2.5}.colh{fill:var(--colh);stroke:var(--cl);stroke-width:2.5}
+.ch{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:600 13px Mali,sans-serif;fill:var(--soft)}
+.hlc{fill:var(--hlc);pointer-events:none}
+.dw{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.dw.t{fill:var(--ca)}.dw.o{fill:var(--cb)}
+.cy{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--accent)}
+.wl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.strike{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.ghost{opacity:.22}
+.big{font:700 34px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.big .c,.say1 .c{color:var(--accent);fill:var(--accent)}
+.cap{font:700 21px Mali,sans-serif;fill:var(--ink)}
+.cap.mid{text-anchor:middle;font-size:18px}
+.lab{font:700 20px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.nla{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.nlt{stroke:var(--ink);stroke-width:2}
+.nln{font:600 15px Mali,sans-serif;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.arc{fill:none;stroke-width:3.5;stroke-linecap:round}
+.arcl{font:700 16px Mali,sans-serif;text-anchor:middle}
+.dot{fill:var(--accent);stroke:#fff;stroke-width:2.5}
+.bad{stroke:var(--accent);stroke-width:6;stroke-linecap:round}
+.good{fill:none;stroke:var(--ok);stroke-width:5}
+.tag text{fill:#fff;font:700 12px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .t{color:var(--ca)}.say1 .o{color:var(--cb)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 4px;min-height:3em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:30px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(max-width:560px){.cap{font-size:18px}.nln{font-size:12px}.arcl{font-size:13px}.big{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.1</a>
+    <h1>การบวก การลบ ไม่เกิน 100</h1>
+    <p class="lead">ประถมศึกษาปีที่ 1 · หน่วยที่ 10 · ตั้งหลักให้ตรงกัน แล้วคิดหลักหน่วยก่อน หลักสิบทีหลัง หน่วยครบสิบก็ <b>ทด</b> หน่วยไม่พอก็ <b>กระจาย</b></p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">การบวกแบบตั้งหลัก</h2>
+    <p>วางมัดไม้ (สิบ) และไม้ (หน่วย) ในตารางหลัก ด้านขวาคือวิธีเขียนตั้งหลัก หลักหน่วยต้องตรงกับหลักหน่วย หลักสิบตรงกับหลักสิบ รวมหลักหน่วยก่อน ถ้าครบสิบให้มัดเป็น 1 สิบแล้ว <b>ทด</b> ไปหลักสิบ</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 346" role="img" aria-label="ตารางหลักสิบ หลักหน่วย กับการบวกแบบตั้งหลัก"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">ทีละขั้น</button>
+      <button id="re1">เริ่มใหม่</button>
+      <button id="nc1">โจทย์ใหม่ ไม่มีทด</button>
+      <button id="c1">โจทย์ใหม่ มีทด</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">การลบแบบตั้งหลัก</h2>
+    <p>ลบหลักหน่วยก่อน ถ้าหลักหน่วยมีไม่พอให้เอาออก ให้แกะ 1 มัดจากหลักสิบ <b>กระจาย</b> เป็น 10 หน่วย แล้วจึงเอาออก ของที่เอาออกจะไปอยู่แถวตัวลบ</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 346" role="img" aria-label="ตารางหลักสิบ หลักหน่วย กับการลบแบบตั้งหลัก"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row">
+      <button class="main" id="st2">ทีละขั้น</button>
+      <button id="re2">เริ่มใหม่</button>
+      <button id="nc2">โจทย์ใหม่ ไม่ต้องกระจาย</button>
+      <button id="c2">โจทย์ใหม่ ต้องกระจาย</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">บวกลบระคน บนเส้นจำนวน</h2>
+    <p>โจทย์ที่มีทั้งบวกและลบ ให้คิดจากซ้ายไปขวาทีละขั้น บนเส้นจำนวนกระโดดทีละ 10 ก่อน แล้วจึงกระโดดหน่วยที่เหลือ</p>
+    <p class="story" id="story3" aria-live="polite"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="เส้นจำนวน 0 ถึง 100"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="re3">เริ่มใหม่</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ฝึกคิด 8 ข้อ</h2>
+    <p>บวก ลบ ทด กระจาย ตั้งหลัก โจทย์ปัญหา หาตัวที่หายไป และบวกลบระคน</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.1/4</b> หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์แสดงการบวกและการลบของจำนวนนับไม่เกิน 100 และ 0</li>
+          <li><b>ค 1.1 ป.1/5</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาการบวกและการลบของจำนวนนับไม่เกิน 100 และ 0</li>
+          <li>ส่วนบวกลบระคนอิงลำดับบทในหนังสือเรียน ครูปรับใช้ตามแผนของโรงเรียนได้</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไมต้องเริ่มที่หลักหน่วย ลองเริ่มที่หลักสิบแล้วดูว่าตัวทดไปอยู่ตรงไหน</li>
+          <li>45 + 3 ถ้าเขียน 3 ไว้ใต้เลข 4 จะกลายเป็นบวกอะไร (บวก 30)</li>
+          <li>52 − 27 เด็กบางคนตอบ 35 เพราะเอา 7 − 2 ชวนให้แกะมัดจริง ๆ แล้วเห็นว่าทำไมผิด</li>
+          <li>ก่อนคิด ให้ประมาณก่อนว่าคำตอบใกล้สิบไหน เช่น 38 + 25 ใกล้ 40 + 20</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้หลอดกับหนังยางบนกระดาษตารางหลัก ทำโจทย์ทด/กระจายด้วยมือ</li>
+          <li>เล่นร้านค้า ใช้เหรียญ 10 บาทกับ 1 บาท แลกเหรียญ 10 เป็น 1 บาท 10 เหรียญเมื่อทอนไม่พอ</li>
+          <li>วาดเส้นจำนวนบนพื้นด้วยชอล์ก กระโดดทีละสิบ ทีละหนึ่ง ตามโจทย์</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="09-numbers-100.html">← หน่วยที่ 9 จำนวน 21–100</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.1</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const T=n=>Math.floor(n/10);
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/◯/g,' อะไร ').replace(/\?/g,' เท่าไร '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const tagAt=(layer,x,y,n,color='#e5383b')=>layer.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="tag pop"><circle r="${String(n).length>2?14:12}" fill="${color}"/><text>${n}</text></g></g>`);
+const nums3=(c,extra=[])=>{const s=new Set([c]);for(const v of extra)if(s.size<3&&v!==c&&v>0&&v<=100)s.add(v);for(const v of shuffle([c-1,c+1,c-10,c+10]))if(s.size<3&&v>0&&v<=100)s.add(v);return[...s].sort((x,y)=>x-y)};
+const popE=e=>{e.classList.remove('pop');e.getBoundingClientRect();e.classList.add('pop')};
+const put=(e,s)=>{e.textContent=s;popE(e)};
+
+/* ----- sticks and bundles: bottom-centre at local (0,0) ----- */
+const SH=64;
+const stickSvg=`<g><rect x="-3.5" y="${-SH}" width="7" height="${SH}" rx="3.5" fill="#f4c27a" stroke="#c98a3c" stroke-width="1.5"/></g>`;
+const bundleSvg=`<g>${[-8,-4,0,4,8].map(dx=>`<rect x="${dx-3.5}" y="${-SH}" width="7" height="${SH}" rx="3.5" fill="#f4c27a" stroke="#c98a3c" stroke-width="1.5"/>`).join('')}<rect x="-14" y="${-SH*.56}" width="28" height="9" rx="3" fill="#1971c2"/></g>`;
+function mkI(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s};putI(m);return m}
+const putI=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(3)})`);
+function moveI(m,tx,ty,dur,alive,lift=30){const fx=m.x,fy=m.y;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;putI(m)})}
+
+/* ----- written vertical form: X={sign,t,o}, Y={c,a,b,line,r}, rows=[[aT,aO],[bT,bO]] ----- */
+function vform(layer,X,Y,rows,op,fs,neutral=false){
+  const g=el(layer,'g'),F={g,fs};
+  const txt=(x,y,s,cls,size=fs)=>{const e=el(g,'text',{x,y,class:cls,style:`font-size:${size}px`});e.textContent=s;return e};
+  const c=k=>neutral?'dw':'dw '+k;
+  F.aT=txt(X.t,Y.a,rows[0][0],c('t'));F.aO=txt(X.o,Y.a,rows[0][1],c('o'));
+  F.bT=txt(X.t,Y.b,rows[1][0],c('t'));F.bO=txt(X.o,Y.b,rows[1][1],c('o'));
+  F.sg=txt(X.sign,Y.b,op,'dw');
+  el(g,'line',{x1:X.sign-fs*.35,x2:X.o+fs*.45,y1:Y.line,y2:Y.line,class:'wl'});
+  F.rT=txt(X.t,Y.r,'','dw t');F.rO=txt(X.o,Y.r,'','dw o');
+  F.cT=txt(X.t,Y.c,'','cy',fs*.5);F.cO=txt(X.o,Y.c,'','cy',fs*.5);
+  return F;
+}
+function strike(F,k){const e=F[k],x=+e.getAttribute('x'),y=+e.getAttribute('y'),f=F.fs*(e.textContent.length>1?.55:.32);el(F.g,'line',{x1:x-f,y1:y+F.fs*.3,x2:x+f,y2:y-F.fs*.3,class:'strike'})}
+
+/* ----- place-value scene for parts 1 (+) and 2 (−) ----- */
+function PV(n,op){
+  const svg=$('s'+n),sayE=$('say'+n),subE=$('sub'+n),stepB=$('st'+n);
+  const G=V?{y0:8,HDR:30,RH:72,T:{x:6,w:188},O:{x:194,w:124},s:.62,stT:20,stO:12,X:{sign:334,t:360,o:385},fs:26,hf:15,lab:11}
+           :{y0:10,HDR:36,RH:92,T:{x:20,w:280},O:{x:300,w:220},s:.82,stT:28,stO:18,X:{sign:556,t:600,o:642},fs:42,hf:18,lab:13};
+  const rowTop=r=>G.y0+G.HDR+r*G.RH+(r===2?10:0),base=r=>rowTop(r)+G.RH-8,mid=r=>rowTop(r)+G.RH/2;
+  const H=rowTop(2)+G.RH+(V?10:14),bot=rowTop(2)+G.RH;
+  const xT=i=>G.T.x+16+G.s*14+i*G.stT;
+  const xO=(i,k)=>G.O.x+14+G.s*4+i*(k>9?Math.min(G.stO,(G.O.w-36)/(k-1)):G.stO);
+  let a,b,st=0,tok=0,busy=false,L;
+  function hlCol(k){const c=k==='t'?G.T:G.O,x=G.X[k];
+    L.hl.innerHTML=`<rect class="hlc" x="${c.x}" y="${G.y0}" width="${c.w}" height="${bot-G.y0}"/><rect class="hlc" x="${x-G.fs*.45}" y="${G.y0}" width="${G.fs*.9}" height="${bot-G.y0}" rx="8"/>`}
+  function draw(){
+    tok++;busy=false;st=0;
+    svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+    const names=op==='+'?['ตัวตั้ง','ตัวบวก','ผลบวก']:['ตัวตั้ง','ตัวลบ','ผลลบ'];
+    let h=`<rect class="stage" width="${VW}" height="${H}"/>`;
+    for(const[c,nm]of[[G.T,'หลักสิบ'],[G.O,'หลักหน่วย']]){
+      h+=`<rect class="colh" x="${c.x}" y="${G.y0}" width="${c.w}" height="${G.HDR}"/><text class="ch" x="${c.x+c.w/2}" y="${G.y0+G.HDR/2}" style="font-size:${G.hf}px">${nm}</text>`;
+      for(let r=0;r<3;r++)h+=`<rect class="col" x="${c.x}" y="${rowTop(r)}" width="${c.w}" height="${G.RH}"/>`;
+    }
+    for(let r=0;r<3;r++)h+=`<text class="rl" x="${G.T.x+7}" y="${rowTop(r)+G.lab+(V?6:9)}" style="font-size:${G.lab}px">${names[r]}</text>`;
+    svg.innerHTML=h;
+    const hl=el(svg,'g'),items=el(svg,'g'),wf=el(svg,'g');
+    const at=T(a),ao=a%10,bt=T(b),bo=b%10;
+    L={hl,items,A:{t:[],o:[]},B:{t:[],o:[]},R:{t:[],o:[]},gh:{t:[],o:[]}};
+    for(let i=0;i<at;i++)L.A.t.push(mkI(items,bundleSvg,xT(i),base(0),G.s));
+    for(let i=0;i<ao;i++)L.A.o.push(mkI(items,stickSvg,xO(i,ao),base(0),G.s));
+    for(let i=0;i<bt;i++){const m=mkI(items,bundleSvg,xT(i),base(1),G.s);if(op==='+')L.B.t.push(m);else{m.g.classList.add('ghost');L.gh.t.push(m)}}
+    for(let i=0;i<bo;i++){const m=mkI(items,stickSvg,xO(i,bo),base(1),G.s);if(op==='+')L.B.o.push(m);else{m.g.classList.add('ghost');L.gh.o.push(m)}}
+    L.F=vform(wf,G.X,{c:rowTop(0)+(V?11:16),a:mid(0)+6,b:mid(1),line:rowTop(2)-5,r:mid(2)},[[at?String(at):'',String(ao)],[bt?String(bt):'',String(bo)]],op==='+'?'+':'−',G.fs);
+    sayE.textContent=`${a} ${op==='+'?'+':'−'} ${b} = ?`;
+    subE.textContent=op==='+'?'กด “ทีละขั้น” เริ่มรวมที่หลักหน่วยก่อน':'กด “ทีละขั้น” เริ่มลบที่หลักหน่วยก่อน ของที่ต้องเอาออกเป็นรูปจาง ๆ ในแถวตัวลบ';
+    stepB.disabled=false;stepB.textContent='ทีละขั้น';
+  }
+  async function stepAdd(alive){
+    const at=T(a),ao=a%10,bt=T(b),bo=b%10,F=L.F;
+    if(st===0){
+      hlCol('o');const all=[...L.A.o,...L.B.o],k=all.length;
+      await Promise.all(all.map((m,i)=>sleep(i*40).then(()=>moveI(m,xO(i,k),base(2),520,alive,20))));if(!alive())return false;
+      L.R.o=all;
+      sayE.innerHTML=`หลักหน่วย: <span class="o">${ao} + ${bo} = ${k}</span>`;
+      if(k>=10){subE.textContent='หน่วยครบสิบแล้ว กด “ทีละขั้น” เพื่อมัดสิบอันเป็น 1 สิบ';st=1}
+      else{put(F.rO,String(k));subE.textContent=`เขียน ${k} ในหลักหน่วย ต่อไปรวมหลักสิบ`;st=2}
+    }else if(st===1){
+      const ten=L.R.o.slice(0,10),rest=L.R.o.slice(10),cx=(ten[0].x+ten[9].x)/2;
+      await Promise.all(ten.map(m=>moveI(m,cx,base(2),380,alive,0)));if(!alive())return false;
+      ten.forEach(m=>m.g.remove());
+      const bd=mkI(L.items,bundleSvg,cx,base(2),G.s);popE(bd.g.firstElementChild);
+      await sleep(450);if(!alive())return false;
+      await Promise.all([moveI(bd,xT(0),base(2),650,alive,50),...rest.map((m,i)=>moveI(m,xO(i,rest.length),base(2),420,alive,0))]);if(!alive())return false;
+      L.R.t=[bd];L.R.o=rest;
+      put(F.cT,'1');put(F.rO,String(rest.length));
+      sayE.innerHTML=`<span class="o">${ao+bo} หน่วย</span> = <span class="t">1 สิบ</span> กับ <span class="o">${rest.length} หน่วย</span>`;
+      subE.textContent=`เขียน ${rest.length} ในหลักหน่วย แล้วทด 1 ไว้บนหลักสิบ`;st=2;
+    }else{
+      hlCol('t');const c=L.R.t.length,all=[...L.A.t,...L.B.t];
+      await Promise.all(all.map((m,i)=>sleep(i*60).then(()=>moveI(m,xT(c+i),base(2),560,alive,24))));if(!alive())return false;
+      const tt=c+at+bt;if(tt)put(F.rT,String(tt));
+      const terms=[c?'1':null,at?String(at):null,bt?String(bt):null].filter(Boolean);
+      sayE.innerHTML=`${a} + ${b} = <span class="c">${a+b}</span>`;
+      subE.textContent=`หลักสิบ: ${terms.length>1?terms.join(' + ')+' = ':''}${tt} สิบ${c?' (รวมตัวทด 1 ด้วย)':''}`;st=3;
+    }
+    return true;
+  }
+  async function stepSub(alive){
+    const at=T(a),ao=a%10,bt=T(b),bo=b%10,F=L.F;
+    if(st===0){
+      hlCol('o');
+      if(ao<bo){
+        const bd=L.A.t.pop(),cx=G.O.x+G.O.w*.55;
+        await moveI(bd,cx,base(0),650,alive,40);if(!alive())return false;
+        bd.g.remove();const k=ao+10;
+        for(let i=0;i<10;i++){const m=mkI(L.items,stickSvg,cx+(i-4.5)*2,base(0),G.s);L.A.o.push(m)}
+        await Promise.all(L.A.o.map((m,i)=>moveI(m,xO(i,k),base(0),480,alive,14)));if(!alive())return false;
+        strike(F,'aT');strike(F,'aO');put(F.cT,String(at-1));put(F.cO,String(k));
+        sayE.innerHTML=`หลักหน่วย: <span class="o">${ao}</span> เอาออก <span class="o">${bo}</span> ไม่พอ`;
+        subE.textContent=`แกะ 1 มัดจากหลักสิบ กระจายเป็น 10 หน่วย ตอนนี้มี ${k} หน่วย เหลือ ${at-1} สิบ`;st=1;return true;
+      }
+      st=1;
+    }
+    if(st===1){
+      hlCol('o');const k=L.A.o.length,out=L.A.o.splice(k-bo,bo);
+      await Promise.all(out.map((m,i)=>sleep(i*50).then(()=>moveI(m,L.gh.o[i].x,base(1),480,alive,20)).then(()=>{m.g.style.opacity=.45;L.gh.o[i].g.remove()})));if(!alive())return false;
+      await Promise.all(L.A.o.map((m,i)=>moveI(m,xO(i,L.A.o.length),base(0),300,alive,0)));if(!alive())return false;
+      put(F.rO,String(k-bo));
+      sayE.innerHTML=`หลักหน่วย: <span class="o">${k} − ${bo} = ${k-bo}</span>`;
+      subE.textContent=`เขียน ${k-bo} ในหลักหน่วย ต่อไปลบหลักสิบ`;st=2;
+    }else{
+      hlCol('t');const tn=L.A.t.length,out=L.A.t.splice(tn-bt,bt);
+      await Promise.all(out.map((m,i)=>sleep(i*60).then(()=>moveI(m,L.gh.t[i].x,base(1),520,alive,20)).then(()=>{m.g.style.opacity=.45;L.gh.t[i].g.remove()})));if(!alive())return false;
+      await sleep(300);if(!alive())return false;
+      const left=[...L.A.t,...L.A.o];
+      await Promise.all(left.map((m,i)=>sleep(i*25).then(()=>moveI(m,m.x,base(2),500,alive,10))));if(!alive())return false;
+      const rt=tn-bt;if(rt)put(F.rT,String(rt));
+      sayE.innerHTML=`${a} − ${b} = <span class="c">${a-b}</span>`;
+      subE.textContent=`หลักสิบ: ${tn} − ${bt} = ${rt} สิบ${ao<bo?' (เหลือ '+tn+' สิบ เพราะกระจายไปแล้ว 1 สิบ)':''}`;st=3;
+    }
+    return true;
+  }
+  async function step(){
+    if(busy||st>=3)return;busy=true;stepB.disabled=true;const me=tok,alive=()=>me===tok;
+    const ok=await(op==='+'?stepAdd:stepSub)(alive);if(!ok||!alive())return;
+    busy=false;stepB.disabled=st>=3;if(st>=3)stepB.textContent='เสร็จแล้ว';
+    say(sayE.textContent+' '+subE.textContent);
+  }
+  stepB.addEventListener('click',step);
+  $('re'+n).addEventListener('click',draw);
+  const gen=hard=>{for(;;){
+    if(op==='+'){const x=rnd(10,89),y=Math.random()<.3?rnd(1,9):rnd(10,89);if(x+y<=99&&((x%10+y%10>=10)===hard))return[x,y]}
+    else{const x=rnd(21,99),y=Math.random()<.3?rnd(1,9):rnd(10,x-1);if(y>=1&&y<x&&((x%10<y%10)===hard))return[x,y]}}};
+  $('nc'+n).addEventListener('click',()=>{[a,b]=gen(false);draw()});
+  $('c'+n).addEventListener('click',()=>{[a,b]=gen(true);draw()});
+  return{set(x,y){a=x;b=y;draw()}};
+}
+PV(1,'+').set(38,25);
+PV(2,'−').set(52,27);
+
+/* ----- number line ----- */
+function nlAxis(layer,g){
+  const lo=g.lo??0,hi=g.hi??100,u=(g.x1-g.x0)/(hi-lo),X=v=>g.x0+(v-lo)*u;
+  let h=`<line class="nla" x1="${g.x0}" x2="${g.x1}" y1="${g.y}" y2="${g.y}"/>`,t='';
+  for(let v=lo;v<=hi;v++){const big=v%10===0,m5=v%5===0;h+=`<line class="nlt" x1="${X(v)}" x2="${X(v)}" y1="${g.y-(big?9:m5?6:3)}" y2="${g.y+(big?9:m5?6:3)}"/>`;if(big)t+=`<text class="nln" x="${X(v)}" y="${g.y+26}">${v}</text>`}
+  layer.insertAdjacentHTML('beforeend',h);X.lab=el(layer,'g');X.lab.innerHTML=t;return X;
+}
+async function hops(layer,X,g,dot,from,delta,hh,col,alive){
+  const sg=Math.sign(delta),parts=[];let r=Math.abs(delta);while(r>=10){parts.push(10);r-=10}if(r)parts.push(r);
+  let v=from;
+  for(const p of parts){
+    const w=v+sg*p,x1=X(v),x2=X(w),cy=g.y-hh*2;
+    const path=el(layer,'path',{d:`M${x1} ${g.y}Q${(x1+x2)/2} ${cy} ${x2} ${g.y}`,class:'arc',stroke:col,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1});
+    await anim(p===10?420:380,t=>{if(!alive())return false;path.setAttribute('stroke-dashoffset',1-t);
+      const bx=(1-t)**2*x1+2*(1-t)*t*(x1+x2)/2+t*t*x2,by=(1-t)**2*g.y+2*(1-t)*t*cy+t*t*g.y;dot.setAttribute('cx',bx);dot.setAttribute('cy',by)});
+    if(!alive())return null;
+    dot.setAttribute('cx',x2);dot.setAttribute('cy',g.y);
+    const lt=el(layer,'text',{x:(x1+x2)/2,y:g.y-hh+(hh>0?-6:18),class:'arcl',fill:col});lt.textContent=(sg>0?'+':'−')+p;
+    v=w;await sleep(140);if(!alive())return null;
+  }
+  return v;
+}
+const span=(g,vals)=>{let lo=Math.floor(Math.min(...vals)/10)*10,hi=Math.ceil(Math.max(...vals)/10)*10;if(hi-lo<50){lo=Math.max(0,Math.min(lo-10,Math.min(lo,100-50)));hi=Math.min(100,lo+50)}lo=Math.min(lo,hi-50);return{...g,lo,hi}};
+const OPC={'+':'#2f9e44','−':'#e5383b'};
+
+/* ---------- part 3: mixed operations on a number line ---------- */
+const s3=$('s3'),story3=$('story3'),say3=$('say3'),sub3=$('sub3'),st3b=$('st3');
+const H3=300,NG3={x0:V?16:30,x1:VW-(V?16:30),y:120};
+const STORIES=[
+  {ops:['+','−'],t:(a,b,c)=>`มีลูกโป่ง ${a} ลูก ซื้อมาเพิ่ม ${b} ลูก แล้วแตกไป ${c} ลูก`,q:'เหลือลูกโป่งกี่ลูก',ans:f=>`เหลือลูกโป่ง ${f} ลูก`},
+  {ops:['−','+'],t:(a,b,c)=>`บนรถเมล์มีผู้โดยสาร ${a} คน ลงที่ป้ายแรก ${b} คน แล้วขึ้นมาใหม่ ${c} คน`,q:'ตอนนี้บนรถมีกี่คน',ans:f=>`บนรถมีผู้โดยสาร ${f} คน`},
+  {ops:['+','+'],t:(a,b,c)=>`เก็บมะม่วงวันแรกได้ ${a} ผล วันที่สอง ${b} ผล วันที่สาม ${c} ผล`,q:'เก็บมะม่วงได้ทั้งหมดกี่ผล',ans:f=>`เก็บได้ทั้งหมด ${f} ผล`},
+  {ops:['−','−'],t:(a,b,c)=>`มีเงิน ${a} บาท ซื้อขนม ${b} บาท แล้วซื้อน้ำอีก ${c} บาท`,q:'เหลือเงินกี่บาท',ans:f=>`เหลือเงิน ${f} บาท`}];
+let L3g=null,P3=null,st3=0,tok3=0,busy3=false,L3,lastS=-1;
+const ap=(x,o,y)=>o==='+'?x+y:x-y;
+function new3(){
+  let k;do k=rnd(0,STORIES.length-1);while(k===lastS);lastS=k;const S=STORIES[k];
+  for(;;){const a=rnd(15,70),b=rnd(5,35),c=rnd(5,35),m=ap(a,S.ops[0],b),f=ap(m,S.ops[1],c);
+    if(m>=10&&m<=100&&f>=5&&f<=100&&b%10&&c%10){P3={S,a,b,c,m,f};break}}
+  draw3();
+}
+function draw3(){
+  tok3++;busy3=false;st3=0;const{S,a,b,c}=P3;
+  s3.setAttribute('viewBox',`0 0 ${VW} ${H3}`);s3.innerHTML=`<rect class="stage" width="${VW}" height="${H3}"/>`;
+  L3g=span(NG3,[a,P3.m,P3.f]);const X=nlAxis(s3,L3g),fx=el(s3,'g');s3.append(X.lab);
+  const ex=el(s3,'text',{x:VW/2,y:34,class:'big'});ex.innerHTML=`${a} ${S.ops[0]} ${b} ${S.ops[1]} ${c} = <tspan class="c">?</tspan>`;
+  const dot=el(s3,'circle',{cx:X(a),cy:NG3.y,r:9,class:'dot'});
+  tagAt(fx,X(a),NG3.y+100,a,'#6b5a40');
+  L3={X,fx,dot,ex};
+  story3.textContent=`${S.t(a,b,c)} ${S.q}`;
+  say3.textContent=`${a} ${S.ops[0]} ${b} ${S.ops[1]} ${c} = ?`;
+  sub3.textContent=`เริ่มที่ ${a} กด “ทีละขั้น” ทำ ${S.ops[0]} ${b} ก่อน`;
+  st3b.disabled=false;st3b.textContent='ทีละขั้น';
+}
+st3b.addEventListener('click',async()=>{
+  if(busy3||st3>=2)return;busy3=true;st3b.disabled=true;const me=tok3,alive=()=>me===tok3;
+  const{S,a,b,c,m,f}=P3,{X,fx,dot,ex}=L3,o=S.ops[st3],from=st3?m:a,val=st3?c:b,to=st3?f:m;
+  const v=await hops(fx,X,L3g,dot,from,o==='+'?val:-val,st3?(V?-34:-40):(V?24:28),OPC[o],alive);if(v===null||!alive())return;
+  tagAt(fx,X(to),NG3.y+100+(st3+1)*28,to,OPC[o]);
+  if(st3===0){say3.textContent=`ขั้นที่ 1: ${a} ${o} ${b} = ${m}`;sub3.textContent=`กระโดดทีละ 10 แล้วกระโดดหน่วยที่เหลือ ได้ ${m} ต่อไปทำ ${S.ops[1]} ${c}`}
+  else{say3.textContent=`ขั้นที่ 2: ${m} ${o} ${c} = ${f}`;sub3.textContent=`ตอบ ${S.ans(f)}`;ex.innerHTML=`${a} ${S.ops[0]} ${b} ${S.ops[1]} ${c} = <tspan class="c">${f}</tspan>`}
+  st3++;busy3=false;st3b.disabled=st3>=2;if(st3>=2)st3b.textContent='เสร็จแล้ว';
+  say(say3.textContent+' '+sub3.textContent);
+});
+$('re3').addEventListener('click',draw3);
+$('new3').addEventListener('click',new3);
+P3={S:STORIES[0],a:45,b:20,c:18,m:65,f:47};lastS=0;draw3();
+
+/* ---------- part 4: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?330:300;
+const PLAN=['add','sub','addc','align','subb','story','missing','mixed'];
+const GF=V?36:44,GX=V?{sign:VW/2-58,t:VW/2-14,o:VW/2+26}:{sign:118,t:168,o:214};
+const GY=V?{c:64,a:98,b:144,line:168,r:202}:{c:72,a:112,b:166,line:194,r:232};
+const CAP=V?[[VW/2,248],[VW/2,278],[VW/2,308]]:[[300,112],[300,166],[300,232]];
+const NGG={x0:V?16:30,x1:VW-(V?16:30),y:V?130:120};
+let q=0,score=0,cur=null,gtok=0;
+const stage=()=>{g.setAttribute('viewBox',`0 0 ${VW} ${GH}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${GH}"/>`};
+function genAdd(c){for(;;){const a=rnd(10,89),b=Math.random()<.3?rnd(2,9):rnd(10,79);if(a+b<=99&&(a%10+b%10>=10)===c)return[a,b]}}
+function genSub(c){for(;;){const a=rnd(21,99),b=Math.random()<.3?rnd(2,9):rnd(10,a-1);if(b<a&&a-b>0&&(a%10<b%10)===c)return[a,b]}}
+const addErr=(a,b)=>(T(a)+T(b))*10+(a+b)%10; /* forgot the carry */
+const subErr=(a,b)=>(T(a)-T(b))*10+Math.abs(a%10-b%10); /* took small from big */
+const rowsOf=(a,b)=>[[T(a)?String(T(a)):'',String(a%10)],[T(b)?String(T(b)):'',String(b%10)]];
+function setupV(a,b,op,showSentence=true){
+  cur.hl=el(g,'g');
+  if(showSentence){const s=el(g,'text',{x:VW/2,y:V?28:34,class:'big'});s.textContent=`${a} ${op} ${b} = ?`;cur.sent=s}
+  cur.F=vform(g,GX,GY,rowsOf(a,b),op,GF);cur.cap=el(g,'g');
+}
+function capLine(i,txt){const[x,y]=CAP[i];const e=el(cur.cap,'text',{x,y,class:'cap'+(V?' mid':'')});if(!V)e.setAttribute('dominant-baseline','central');e.textContent=txt;popE(e);return e}
+async function explainV(a,b,op,alive){
+  const{F,hl}=cur,at=T(a),ao=a%10,bt=T(b),bo=b%10;
+  const col=k=>{hl.innerHTML=`<rect class="hlc" x="${GX[k]-GF*.45}" y="${GY.c-GF*.45}" width="${GF*.9}" height="${GY.r-GY.c+GF*.95}" rx="8"/>`};
+  col('o');
+  if(op==='+'){
+    const so=ao+bo,c=so>=10?1:0;capLine(0,`หน่วย: ${ao} + ${bo} = ${so}`);await sleep(800);if(!alive())return;
+    if(c){put(F.cT,'1');capLine(1,`เขียน ${so-10} ทด 1 ไปหลักสิบ`)}
+    put(F.rO,String(so%10));await sleep(900);if(!alive())return;
+    col('t');const tt=c+at+bt,terms=[c?'1':null,at?String(at):null,bt?String(bt):null].filter(Boolean);
+    capLine(2,`สิบ: ${terms.length>1?terms.join(' + ')+' = ':''}${tt}`);if(tt)put(F.rT,String(tt));
+  }else{
+    let ones=ao,tn=at;
+    if(ao<bo){capLine(0,`หน่วย: ${ao} ไม่พอลบ ${bo}`);await sleep(800);if(!alive())return;
+      strike(F,'aT');strike(F,'aO');put(F.cT,String(at-1));put(F.cO,String(ao+10));ones=ao+10;tn=at-1;
+      capLine(1,`กระจาย 1 สิบ: ${ones} − ${bo} = ${ones-bo}`)}
+    else capLine(0,`หน่วย: ${ao} − ${bo} = ${ao-bo}`);
+    put(F.rO,String(ones-bo));await sleep(900);if(!alive())return;
+    col('t');capLine(2,`สิบ: ${tn} − ${bt} = ${tn-bt}`);if(tn-bt)put(F.rT,String(tn-bt));
+  }
+}
+const ADD_ST=[(a,b)=>`ห้องเรียนมีนักเรียนชาย ${a} คน นักเรียนหญิง ${b} คน มีนักเรียนทั้งหมดกี่คน`,(a,b)=>`แม่มีไข่ ${a} ฟอง ซื้อมาอีก ${b} ฟอง แม่มีไข่ทั้งหมดกี่ฟอง`,(a,b)=>`สวนมีต้นมะม่วง ${a} ต้น ปลูกเพิ่มอีก ${b} ต้น มีต้นมะม่วงกี่ต้น`];
+const SUB_ST=[(a,b)=>`มีขนม ${a} ชิ้น แจกเพื่อนไป ${b} ชิ้น เหลือขนมกี่ชิ้น`,(a,b)=>`ต้นไม้มีนกเกาะ ${a} ตัว บินไป ${b} ตัว เหลือนกกี่ตัว`,(a,b)=>`มีเงิน ${a} บาท ซื้อดินสอ ${b} บาท เหลือเงินกี่บาท`];
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns;
+  if(t==='add'||t==='addc'){
+    const[a,b]=genAdd(t==='addc');Object.assign(cur,{a,b,op:'+'});setupV(a,b,'+');
+    cur.right=String(a+b);ask.textContent=`${a} + ${b} = ?`;btns=nums3(a+b,t==='addc'?[addErr(a,b)]:[]);
+  }else if(t==='sub'||t==='subb'){
+    const[a,b]=genSub(t==='subb');Object.assign(cur,{a,b,op:'−'});setupV(a,b,'−');
+    cur.right=String(a-b);ask.textContent=`${a} − ${b} = ?`;btns=nums3(a-b,t==='subb'?[subErr(a,b)]:[]);
+  }else if(t==='story'){
+    const add=Math.random()<.5,hard=Math.random()<.5,[a,b]=add?genAdd(hard):genSub(hard),op=add?'+':'−';
+    Object.assign(cur,{a,b,op});
+    const s=el(g,'text',{x:VW/2,y:GH/2-10,class:'big'});s.innerHTML=`${a} <tspan class="c">◯</tspan> ${b} = ?`;cur.sent=s;
+    ask.textContent=(add?ADD_ST:SUB_ST)[rnd(0,2)](a,b);
+    const res=add?a+b:a-b,other=add?a-b:a+b;cur.right=String(res);
+    btns=nums3(res,[other,add?(hard?addErr(a,b):res+10):(hard?subErr(a,b):res-10)]);
+  }else if(t==='align'){
+    let a,b;do{a=rnd(21,89);b=rnd(1,8)}while(a%10+b>9||T(a)+b>9);
+    const good=rnd(0,1),fs=V?30:40;Object.assign(cur,{a,b,good,forms:[]});
+    const Y=V?{c:58,a:92,b:138,line:160,r:192}:{c:60,a:98,b:152,line:178,r:216};
+    for(let i=0;i<2;i++){const cx=VW*(i?.72:.28),X={sign:cx-fs*1.1,t:cx-fs*.15,o:cx+fs*.8};
+      el(g,'text',{x:cx,y:V?24:28,class:'lab'}).textContent=i?'แบบ ข':'แบบ ก';
+      const rows=i===good?rowsOf(a,b):[[String(T(a)),String(a%10)],[String(b),'']];
+      cur.forms.push({F:vform(g,X,Y,rows,'+',fs,true),X,Y,cx,fs})}
+    cur.fx=el(g,'g');cur.right=good?'ข':'ก';ask.textContent=`ตั้งหลัก ${a} + ${b} แบบไหนถูก`;
+    btns=['ก','ข'].map(v=>`<button data-v="${v}">แบบ ${v}</button>`).join('');
+  }else if(t==='missing'){
+    const add=Math.random()<.6;let a,x,r;
+    for(;;){a=rnd(12,70);x=Math.random()<.5?rnd(1,4)*10:rnd(11,38);r=add?a+x:a-x;if(r>=0&&r<=100&&(add||a>=30))break}
+    Object.assign(cur,{a,x,r,op:add?'+':'−'});
+    const s=el(g,'text',{x:VW/2,y:40,class:'big'});s.innerHTML=`${a} ${add?'+':'−'} <tspan class="c">?</tspan> = ${r}`;cur.sent=s;
+    cur.ng=span(NGG,[a,r]);cur.X=nlAxis(g,cur.ng);cur.fx=el(g,'g');g.append(cur.X.lab);cur.dot=el(g,'circle',{cx:cur.X(a),cy:NGG.y,r:9,class:'dot'});tagAt(cur.fx,cur.X(a),NGG.y+92,a,'#6b5a40');
+    cur.right=String(x);ask.textContent=`${a} ${add?'+':'−'} ? = ${r}`;btns=nums3(x,[x%10?T(x)*10:x+10]);
+  }else{
+    const o1=Math.random()<.5?'+':'−',o2=o1==='+'?'−':'+';let a,b,c,m,f;
+    for(;;){a=rnd(20,70);b=rnd(5,30);c=rnd(5,30);m=ap(a,o1,b);f=ap(m,o2,c);if(m>=0&&m<=100&&f>=0&&f<=100&&b%10&&c%10&&f!==a)break}
+    Object.assign(cur,{a,b,c,m,f,o1,o2});
+    const s=el(g,'text',{x:VW/2,y:40,class:'big'});s.innerHTML=`${a} ${o1} ${b} ${o2} ${c} = <tspan class="c">?</tspan>`;cur.sent=s;
+    cur.ng=span(NGG,[a,m,f]);cur.X=nlAxis(g,cur.ng);cur.fx=el(g,'g');g.append(cur.X.lab);cur.dot=el(g,'circle',{cx:cur.X(a),cy:NGG.y,r:9,class:'dot'});tagAt(cur.fx,cur.X(a),NGG.y+100,a,'#6b5a40');
+    cur.right=String(f);ask.textContent=`${a} ${o1} ${b} ${o2} ${c} = ?`;
+    const wrong=ap(ap(a,o1,b),o1,c);btns=nums3(f,[wrong]);
+  }
+  choices.innerHTML=typeof btns==='string'?btns:btns.map(v=>`<button data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='add'||t==='addc'||t==='sub'||t==='subb'){
+    const{a,b,op}=cur,res=op==='+'?a+b:a-b;
+    end(ok,`${a} ${op} ${b} = ${res}`+(op==='+'?(a%10+b%10>=10?' · หน่วยครบสิบ ทด 1 ไปหลักสิบ':' · บวกหลักหน่วยก่อน แล้วบวกหลักสิบ'):(a%10<b%10?' · หน่วยไม่พอ กระจาย 1 สิบเป็น 10 หน่วย':' · ลบหลักหน่วยก่อน แล้วลบหลักสิบ')));
+    await explainV(a,b,op,alive);
+  }else if(t==='story'){
+    const{a,b,op}=cur,res=op==='+'?a+b:a-b;
+    end(ok,`${op==='+'?'รวมกัน ใช้การบวก':'เอาออก ใช้การลบ'} · ${a} ${op} ${b} = ${res}`);
+    cur.sent.remove();setupV(a,b,op);cur.sent.innerHTML=`${a} <tspan class="c">${op}</tspan> ${b} = ?`;
+    await sleep(500);if(!alive())return;
+    await explainV(a,b,op,alive);if(!alive())return;cur.sent.innerHTML=`${a} ${op} ${b} = <tspan class="c">${res}</tspan>`;
+  }else if(t==='align'){
+    const{a,b,good,forms}=cur;
+    end(ok,`${b} เป็นหน่วย ต้องอยู่ใต้หลักหน่วย ตรงกับ ${a%10} · ${a} + ${b} = ${a+b}`);
+    for(const f of forms)for(const k of['aT','bT'])f.F[k].setAttribute('class','dw t');
+    for(const f of forms)for(const k of['aO','bO'])f.F[k].setAttribute('class','dw o');
+    await sleep(500);if(!alive())return;
+    const G0=forms[good],B0=forms[1-good];
+    put(G0.F.rO,String((a+b)%10));put(G0.F.rT,String(T(a+b)));
+    cur.fx.insertAdjacentHTML('beforeend',`<rect class="good pop" x="${G0.cx-G0.fs*1.6}" y="${G0.Y.c-G0.fs*.5}" width="${G0.fs*3.1}" height="${G0.Y.r-G0.Y.c+G0.fs}" rx="14"/>`);
+    await sleep(500);if(!alive())return;
+    const bx=B0.cx-B0.fs*.2,by=(B0.Y.a+B0.Y.r)/2,d=B0.fs*1.2;
+    cur.fx.insertAdjacentHTML('beforeend',`<g class="pop"><line class="bad" x1="${bx-d}" y1="${by-d}" x2="${bx+d}" y2="${by+d}"/><line class="bad" x1="${bx+d}" y1="${by-d}" x2="${bx-d}" y2="${by+d}"/></g>`);
+    const lab=el(cur.fx,'text',{x:B0.cx,y:B0.Y.r+(V?44:50),class:'lab'});lab.style.fill='var(--accent)';lab.textContent=`แบบนี้เท่ากับบวก ${b*10}`;popE(lab);
+  }else if(t==='missing'){
+    const{a,x,r,op,X,fx,dot}=cur;
+    end(ok,`จาก ${a} ${op==='+'?'นับเพิ่ม':'นับถอยหลัง'}ไปถึง ${r} ได้ ${x} · ${a} ${op} ${x} = ${r}`);
+    const v=await hops(fx,X,cur.ng,dot,a,op==='+'?x:-x,V?26:30,OPC[op],alive);if(v===null||!alive())return;
+    tagAt(fx,X(r),NGG.y+120,r,OPC[op]);cur.sent.innerHTML=`${a} ${op} <tspan class="c">${x}</tspan> = ${r}`;
+  }else{
+    const{a,b,c,m,f,o1,o2,X,fx,dot}=cur;
+    end(ok,`ทำจากซ้ายไปขวา ${a} ${o1} ${b} = ${m} แล้ว ${m} ${o2} ${c} = ${f}`);
+    let v=await hops(fx,X,cur.ng,dot,a,o1==='+'?b:-b,V?24:28,OPC[o1],alive);if(v===null||!alive())return;
+    tagAt(fx,X(m),NGG.y+128,m,OPC[o1]);await sleep(300);if(!alive())return;
+    v=await hops(fx,X,cur.ng,dot,m,o2==='+'?c:-c,V?-34:-40,OPC[o2],alive);if(v===null||!alive())return;
+    tagAt(fx,X(f),NGG.y+156,f,OPC[o2]);cur.sent.innerHTML=`${a} ${o1} ${b} ${o2} ${c} = <tspan class="c">${f}</tspan>`;
+  }
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
