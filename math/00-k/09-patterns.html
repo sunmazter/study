@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบรูปซ้ำ</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์อนุบาลเรื่องแบบรูปซ้ำ ลูกปัดลอยจากถ้วยมาร้อยบนเชือกทีละเม็ด ก่อนแต่ละเม็ดมีเครื่องหมายคำถามให้เด็กเดา เลือกแบบรูปได้ห้าแบบ เช่น แดง ฟ้า แดง ฟ้า และกลม เหลี่ยม สามเหลี่ยม มีปุ่มแสดงชุดที่ซ้ำเป็นกรอบรอบลูกปัด และเกมเลือกลูกปัดเม็ดต่อไปหรือเม็ดที่หายไปแปดข้อ พร้อมคำแนะนำสำหรับครูและผู้ปกครอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#0c9b74,#20c997);--no:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--felt:light-dark(#e6fcf5,#0f2a22);--felt2:light-dark(#c3fae8,#143a2e);--cord:light-dark(#8a5a2c,#d9a066);--bowl:light-dark(#ffa8a8,#a33b3b);--bowl2:light-dark(#ff8787,#862e2e);
+--grp1:light-dark(#fff3bf,#4a3d0f);--grp2:light-dark(#ffe3e3,#4a1f1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.felt{fill:var(--felt)}.felt2{fill:var(--felt2)}
+.cord{fill:none;stroke:var(--cord);stroke-width:4;stroke-linecap:round}
+.grp rect{stroke-width:3;stroke-dasharray:8 6}
+.grp .g0{fill:var(--grp1);stroke:#f59f00}.grp .g1{fill:var(--grp2);stroke:#e5383b}
+#groups{transition:opacity .4s}
+.qm{fill:var(--accent);font:700 34px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.qring{fill:var(--card);stroke:var(--accent);stroke-width:4;stroke-dasharray:6 6}
+.status{font-size:clamp(20px,3vw,26px);font-weight:700;min-height:1.6em;margin:14px 0 4px}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.pats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pats button{display:inline-flex;align-items:center;gap:4px;padding:4px 14px;border-width:2px}
+.pats button svg{width:auto;height:26px}
+.pats button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+.game{background:var(--card);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(24px,3.8vw,34px);font-weight:700;line-height:1.3;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.choices button{width:88px;height:88px;padding:0;border-radius:22px;display:grid;place-items:center}
+.choices button svg{width:60px;height:60px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);opacity:1}
+.choices button.no{border-style:dashed}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์อนุบาล</a>
+    <h1>แบบรูปซ้ำ</h1>
+    <p class="lead">อนุบาล 2–3 · หน่วยที่ 9 · ลูกปัดเรียงซ้ำกันเป็นชุด ถ้ารู้ว่าชุดไหนซ้ำ ก็เดาได้ว่าเม็ดต่อไปคืออะไร พูดตามไปด้วยกันเป็นจังหวะ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1" hidden>ร้อยลูกปัด</h2>
+    <div class="pats" id="pats" role="group" aria-label="เลือกแบบรูป"></div>
+    <div class="scene">
+      <svg id="s1" viewBox="0 70 680 270" role="img" aria-label="เชือกร้อยลูกปัด และถ้วยใส่ลูกปัด">
+        <rect class="felt" width="680" height="340"/>
+        <rect class="felt2" y="250" width="680" height="90"/>
+        <g id="groups"></g>
+        <path class="cord" id="cord"/>
+        <circle cx="30" cy="148" r="7" fill="var(--cord)"/><path d="M652 150q16 10 6 26" class="cord"/>
+        <g id="qmark"></g>
+        <g transform="translate(90 300)"><ellipse cy="-6" rx="70" ry="16" fill="var(--bowl2)"/><g id="bowl"></g><path d="M-70 -6Q-66 36 0 38Q66 36 70 -6Q36 6 0 6Q-36 6 -70 -6Z" fill="var(--bowl)"/></g>
+        <g id="beads"></g>
+      </svg>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="sub" id="sub"></p>
+    <div class="row">
+      <button class="main" id="step">ร้อยต่อ 1 เม็ด</button>
+      <button id="auto" aria-pressed="false">ร้อยอัตโนมัติ</button>
+      <button id="grp" aria-pressed="false">แสดงชุดที่ซ้ำ</button>
+      <button id="reset">เริ่มใหม่</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เม็ดต่อไปคืออะไร?</h2>
+    <p>ดูลูกปัดบนเชือก พูดตามทีละเม็ด แล้วเลือกเม็ดที่จะใส่ตรงเครื่องหมายคำถาม</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 40 680 130" role="img" aria-label="ลูกปัดบนเชือก มีช่องว่างหนึ่งช่อง"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>เด็กจะได้อะไร</h3>
+        <ul>
+          <li>สังเกตและบอกแบบรูปซ้ำของสีและรูปทรงได้</li>
+          <li>ต่อแบบรูปได้ว่าชิ้นต่อไปคืออะไร</li>
+          <li>หาชุดที่ซ้ำ เช่น “แดง ฟ้า” ใน แดง ฟ้า แดง ฟ้า</li>
+          <li>เติมชิ้นที่หายไปตรงกลางแบบรูป</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กทำอย่างนี้</h3>
+        <ul>
+          <li>พูดแบบรูปออกเสียงเป็นจังหวะ “แดง ฟ้า แดง ฟ้า” จังหวะช่วยให้เดาเม็ดต่อไปได้</li>
+          <li>เมื่อเครื่องหมายคำถามขึ้น ให้เด็กเดาออกเสียงก่อนลูกปัดลอยมา</li>
+          <li>กด “แสดงชุดที่ซ้ำ” แล้วถามว่าในหนึ่งกรอบมีกี่เม็ด</li>
+          <li>เริ่มจากแบบ แดง ฟ้า ก่อน แล้วค่อยไปแบบที่มีสามอย่าง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ร้อยมักกะโรนีหรือหลอดตัดเป็นท่อน ระบายสีเป็นแบบรูป</li>
+          <li>ทำแบบรูปด้วยเสียงและท่าทาง เช่น ตบมือ ตบตัก ตบมือ ตบตัก</li>
+          <li>จัดช้อนกับส้อมสลับกันบนโต๊ะ แล้วให้เด็กวางต่อ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="08-ordinal.html">← หน่วยที่ 8 ลำดับที่</a><a href="index.html">หน้ารวมบทเรียนอนุบาล</a><a href="10-time.html">หน่วยที่ 10 เวลา →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;const f=now=>{const t=dur?Math.min(1,(now-t0)/dur):1;if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* ----- beads: colour key + shape (o round, s square, t triangle) ----- */
+const COL={r:{n:'แดง',v:'#e5383b',d:'#a61e2a'},b:{n:'ฟ้า',v:'#339af0',d:'#1864ab'},y:{n:'เหลือง',v:'#fcc419',d:'#d08c00'},g:{n:'เขียว',v:'#40c057',d:'#2b8a3e'},p:{n:'ม่วง',v:'#ae3ec9',d:'#7a1f8f'}};
+const SHN={o:'กลม',s:'เหลี่ยม',t:'สามเหลี่ยม'};
+function bead(c,s){
+  const{v,d}=COL[c];
+  if(s==='s')return `<rect x="-19" y="-19" width="38" height="38" rx="7" fill="${d}"/><rect x="-19" y="-19" width="34" height="34" rx="6" fill="${v}"/><rect x="-13" y="-13" width="12" height="5" rx="2.5" fill="#fff" opacity=".55"/>`;
+  if(s==='t')return `<polygon points="0,-23 23,17 -23,17" fill="${d}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/><polygon points="-1,-19 18,13 -20,13" fill="${v}"/><path d="M-6 -8L-12 4" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+  return `<circle r="20" fill="${d}"/><circle cx="-2" cy="-2" r="18" fill="${v}"/><ellipse cx="-8" cy="-9" rx="5" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-30 -8 -9)"/>`;
+}
+const nameOf=(b,withShape)=>withShape?SHN[b.s]+COL[b.c].n:COL[b.c].n;
+const B=(c,s='o')=>({c,s});
+const PATS=[
+  {k:'AB',u:[B('r'),B('b')]},
+  {k:'AAB',u:[B('y'),B('y'),B('g')]},
+  {k:'ABB',u:[B('p'),B('b'),B('b')]},
+  {k:'AABB',u:[B('g'),B('g'),B('r'),B('r')]},
+  {k:'ABC',u:[B('r','o'),B('b','s'),B('y','t')],shape:true}
+];
+const mk=(parent,html)=>{const g=document.createElementNS(NS,'g');g.innerHTML=html;parent.append(g);return g};
+const at=(g,x,y,s=1)=>g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`);
+
+/* ---------- part 1: string the beads ---------- */
+const N=12,SX=i=>66+i*50,SY=x=>136+34*(1-((x-340)/300)**2);
+$('cord').setAttribute('d','M30 148'+Array.from({length:31},(_,i)=>{const x=30+i*20.7;return `L${x.toFixed(1)} ${SY(x).toFixed(1)}`}).join(''));
+const pats=$('pats'),beadsEl=$('beads'),groups=$('groups'),qmark=$('qmark'),bowl=$('bowl'),status=$('status'),sub=$('sub');
+const stepBtn=$('step'),autoBtn=$('auto'),grpBtn=$('grp');
+pats.innerHTML=PATS.map((p,i)=>`<button data-i="${i}" aria-pressed="false" aria-label="แบบรูป ${p.u.map(b=>nameOf(b,p.shape)).join(' ')}"><svg viewBox="${-24} -24 ${p.u.length*44+4} 48" aria-hidden="true">${p.u.map((b,j)=>`<g transform="translate(${j*44} 0) scale(.9)">${bead(b.c,b.s)}</g>`).join('')}</svg></button>`).join('');
+let P=PATS[0],count=0,busy=false,timer=null,showG=false,tok=0;
+const at_=i=>P.u[i%P.u.length];
+
+function drawGroups(){
+  const L=P.u.length;let h='';
+  for(let g=0;g*L<count;g++){const a=g*L,b=Math.min(count,a+L)-1;if(b-a+1<L)break;
+    h+=`<g class="grp"><rect class="g${g%2}" x="${SX(a)-25}" y="${Math.min(SY(SX(a)),SY(SX(b)))-34}" width="${(b-a)*50+50}" height="${Math.abs(SY(SX(a))-SY(SX(b)))+68}" rx="18"/></g>`}
+  groups.innerHTML=h;groups.style.opacity=showG?1:0;
+}
+function words(){
+  const seq=Array.from({length:count},(_,i)=>nameOf(at_(i),P.shape));
+  status.textContent=count?seq.join(' '):'ยังไม่มีลูกปัด กด “ร้อยต่อ 1 เม็ด”';
+  sub.textContent=`ชุดที่ซ้ำ: ${P.u.map(b=>nameOf(b,P.shape)).join(' ')} (ชุดละ ${P.u.length} เม็ด)`+(count>=N?' · ร้อยครบแล้ว':'');
+}
+function setup(i){
+  tok++;stop();P=PATS[i];count=0;busy=false;beadsEl.innerHTML='';qmark.innerHTML='';
+  for(const b of pats.children)b.setAttribute('aria-pressed',+b.dataset.i===i);
+  const kinds=[...new Map(P.u.map(b=>[b.c+b.s,b])).values()];
+  bowl.innerHTML=kinds.map((b,j)=>`<g transform="translate(${-36+j*36} ${-10-(j%2)*6}) scale(.8)">${bead(b.c,b.s)}</g>`).join('');
+  stepBtn.disabled=false;drawGroups();words();
+}
+async function step(speak){
+  if(busy||count>=N)return;busy=true;const me=tok,i=count,b=at_(i),x=SX(i),y=SY(x);
+  qmark.innerHTML=`<circle class="qring" cx="${x}" cy="${y}" r="22"/><text class="qm" x="${x}" y="${y}">?</text>`;
+  if(speak&&!timer)say('ต่อไปคืออะไร');
+  await sleep(timer?450:1100);
+  if(me!==tok)return;
+  qmark.innerHTML='';
+  const g=mk(beadsEl,bead(b.c,b.s));
+  await anim(650,t=>{if(me!==tok)return false;const e=ease(t);at(g,90+(x-90)*e,280+(y-280)*e-Math.sin(Math.PI*e)*90,.8+.2*e)});
+  if(me!==tok)return;
+  count++;busy=false;drawGroups();words();
+  if(speak)say(nameOf(b,P.shape));
+  if(count>=N){stop();stepBtn.disabled=true}
+}
+function stop(){clearInterval(timer);timer=null;autoBtn.setAttribute('aria-pressed','false');autoBtn.textContent='ร้อยอัตโนมัติ'}
+stepBtn.addEventListener('click',()=>{stop();step(true)});
+autoBtn.addEventListener('click',()=>{
+  if(timer){stop();return}
+  if(count>=N)setup(PATS.indexOf(P));
+  autoBtn.setAttribute('aria-pressed','true');autoBtn.textContent='หยุด';
+  step(true);timer=setInterval(()=>{if(count>=N){stop();return}step(true)},1500);
+});
+grpBtn.addEventListener('click',()=>{showG=!showG;grpBtn.setAttribute('aria-pressed',showG);grpBtn.textContent=showG?'ซ่อนชุดที่ซ้ำ':'แสดงชุดที่ซ้ำ';drawGroups();if(showG)say('ชุดที่ซ้ำคือ '+P.u.map(b=>nameOf(b,P.shape)).join(' '))});
+$('reset').addEventListener('click',()=>setup(PATS.indexOf(P)));
+pats.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setup(+b.dataset.i)});
+setup(0);
+/* opens mid-use: four beads already on the string */
+for(let i=0;i<4;i++){const b=at_(i),x=SX(i);at(mk(beadsEl,bead(b.c,b.s)),x,SY(x));count++}
+words();drawGroups();
+
+/* ---------- part 2: what comes next? ---------- */
+const gsvg=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GN=11,GX=i=>50+i*58,GY=x=>96+26*(1-((x-340)/300)**2);
+let q=0,score=0,cur=null,gtok=0;
+const cols=Object.keys(COL);
+function makePat(kind){
+  const c=shuffle([...cols]);
+  if(kind==='ABC'){const s=shuffle(['o','s','t']);return{u:[B(c[0],s[0]),B(c[1],s[1]),B(c[2],s[2])],shape:true}}
+  const k={AB:'01',AAB:'001',ABB:'011',AABB:'0011',ABC3:'012'}[kind];
+  return{u:[...k].map(d=>B(c[+d])),shape:false};
+}
+function askQ(){
+  gtok++;
+  if(q===0){score=0;scoreEl.textContent=0}
+  const kind=[ 'AB','AAB','ABB','ABC3','AABB','ABC','mid','mid'][q];
+  const midKind=['AB','AAB','ABB','AABB','ABC3'][rnd(0,4)];
+  const p=makePat(kind==='mid'?midKind:kind),L=p.u.length;
+  const len=kind==='mid'?GN:Math.min(GN,L*2+rnd(1,L)),gap=kind==='mid'?rnd(L,GN-2):len-1;
+  const seq=Array.from({length:len},(_,i)=>p.u[i%L]);
+  cur={p,seq,gap,done:false};
+  gsvg.innerHTML=`<rect class="felt" width="680" height="220"/><path class="cord" d="M14 ${GY(14).toFixed(1)}`+Array.from({length:34},(_,i)=>{const x=14+i*20;return `L${x} ${GY(x).toFixed(1)}`}).join('')+`"/><g id="gb"></g>`;
+  const gb=$('gb');
+  seq.forEach((b,i)=>{const x=GX(i),y=GY(x);
+    if(i===gap)gb.insertAdjacentHTML('beforeend',`<g id="hole"><circle class="qring" cx="${x}" cy="${y}" r="24"/><text class="qm" x="${x}" y="${y}">?</text></g>`);
+    else at(mk(gb,bead(b.c,b.s)),x,y,1.15)});
+  const right=seq[gap],key=b=>b.c+b.s;
+  const pool=[...new Map(p.u.map(b=>[key(b),b])).values()].filter(b=>key(b)!==key(right));
+  const extra=cols.filter(c=>!p.u.some(b=>b.c===c)).map(c=>B(c,p.shape?['o','s','t'][rnd(0,2)]:'o'));
+  const opts=shuffle([right,...shuffle(pool).slice(0,2),...shuffle(extra)]).filter((b,i,a)=>a.findIndex(x=>key(x)===key(b))===i);
+  const three=[right,...opts.filter(b=>key(b)!==key(right)).slice(0,2)];
+  cur.opts=shuffle(three);
+  choices.innerHTML=cur.opts.map((b,i)=>`<button data-i="${i}" aria-label="ลูกปัด${nameOf(b,true)}"><svg viewBox="-30 -30 60 60" aria-hidden="true">${bead(b.c,b.s)}</svg></button>`).join('');
+  ask.textContent=gap===len-1?'ลูกปัดเม็ดต่อไปคืออะไร?':'ลูกปัดเม็ดที่หายไปคืออะไร?';
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  say(seq.slice(0,gap).map(b=>nameOf(b,p.shape)).join(' ')+' ต่อไปคืออะไร');
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const b=cur.opts[+btn.dataset.i],right=cur.seq[cur.gap],ok=b.c===right.c&&b.s===right.s,me=gtok;
+  const x=GX(cur.gap),y=GY(x),gb=$('gb');
+  const fly=mk(gb,bead(b.c,b.s));
+  if(ok){
+    cur.done=true;btn.classList.add('ok');for(const x of choices.children)x.disabled=x!==btn;
+    $('hole').remove();
+    await anim(500,t=>{if(me!==gtok)return false;const e=ease(t);at(fly,x,250+(y-250)*e-Math.sin(Math.PI*e)*40,1.15)});
+    score++;scoreEl.textContent=score;
+    fb.textContent=`ถูกต้อง! ชุดที่ซ้ำคือ ${cur.p.u.map(b=>nameOf(b,cur.p.shape)).join(' ')}`;say(fb.textContent);
+    q++;nextBtn.disabled=false;
+    if(q>=8){fb.textContent+=` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`;nextBtn.textContent='เล่นอีกรอบ';q=0}
+  }else{
+    btn.classList.add('no');btn.disabled=true;
+    fb.textContent=`ยังไม่ใช่นะ ลองพูดตามทีละเม็ดตั้งแต่ต้นอีกครั้ง`;say(fb.textContent);
+    await anim(700,t=>{if(me!==gtok)return false;const up=t<.5?ease(t*2):ease((1-t)*2);at(fly,x,250+(y-250)*up,1.15)});
+    fly.remove();
+  }
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

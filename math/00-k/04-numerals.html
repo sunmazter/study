@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวเลข 1–10 และเลขไทย</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์อนุบาลเรื่องตัวเลข 1 ถึง 10 และเลขไทย ๑ ถึง ๑๐ ดินสอเขียนตัวเลขให้ดูทีละเส้นตามลำดับการเขียน เลขไทยค่อย ๆ ปรากฏข้างกัน พร้อมคำอ่านและจุดให้นับ มีเกมลากเส้นจับคู่การ์ดจุดกับตัวเลขสามรอบ คือตัวเลข เลขไทย และผสม พร้อมคำแนะนำสำหรับครูและผู้ปกครอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--desk:light-dark(#ffe8a3,#2e2410);--paper:light-dark(#fff,#2a2318);--guide:light-dark(#f0d9a8,#4a3c22);--ghost:light-dark(#f3e7cf,#3a3020);--thai:light-dark(#2f6fdf,#74a7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.desk{fill:var(--desk)}.paper{fill:var(--paper)}
+.guide{stroke:var(--guide);stroke-width:3;stroke-dasharray:10 8}
+.ghost{fill:none;stroke:var(--ghost);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+.inkp{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.sd circle{fill:var(--ok)}.sd text{fill:#fff;font:700 13px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.lbl{fill:var(--soft);font:600 22px Mali,sans-serif;text-anchor:middle}
+#thai{font:700 250px Mali,"Noto Sans Thai",sans-serif;text-anchor:middle;fill:var(--thai);fill-opacity:0;stroke:var(--thai);stroke-width:3;stroke-dasharray:2200;stroke-dashoffset:2200}
+#thai.go{stroke-dashoffset:0;fill-opacity:1;transition:stroke-dashoffset 1.6s linear,fill-opacity .6s 1.3s}
+.card{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin:16px 0 10px}
+.word{font-size:clamp(36px,6vw,52px);font-weight:700;line-height:1.2}
+.dots{display:grid;grid-template-columns:repeat(5,34px);gap:8px;min-height:34px}
+.dots span{width:34px;height:34px;border-radius:50%;background:var(--accent);animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.pick{margin-top:14px}
+.pick span{font-weight:600;margin-right:4px}
+.pick button{min-width:48px;padding:6px 0;border-width:2px}
+.pick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:10px 0}
+.game{background:var(--card);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.steps li{padding:4px 16px;border-radius:999px;border:3px solid var(--line);font-weight:700;color:var(--soft)}
+.steps li.on{border-color:var(--accent);color:var(--ink)}
+.steps li.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.gbox{border-radius:24px;overflow:hidden;margin-top:14px;background:var(--desk)}
+.mc{cursor:pointer;outline:none}
+.mc rect{fill:var(--paper);stroke:var(--line);stroke-width:4;transition:stroke .15s}
+.mc:hover rect,.mc:focus-visible rect{stroke:var(--soft)}
+.mc.sel rect{stroke:var(--accent);stroke-width:7}
+.mc.ok rect{stroke:var(--ok);stroke-width:7}
+.mc text{fill:var(--ink);font:700 72px Mali,"Noto Sans Thai",sans-serif;text-anchor:middle;dominant-baseline:central}
+.mc text.th{fill:var(--thai)}
+.link{fill:none;stroke-width:8;stroke-linecap:round}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์อนุบาล</a>
+    <h1>ตัวเลข <span style="white-space:nowrap">1–10</span> และเลขไทย <span style="white-space:nowrap">๑–๑๐</span></h1>
+    <p class="lead">อนุบาล 1–2 · หน่วยที่ 4 · ดูดินสอเขียนตัวเลขทีละเส้น ใช้นิ้วเขียนตามบนจอหรือในอากาศ แล้วนับจุดให้ตรงกับตัวเลข</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1" hidden>บัตรตัวเลข</h2>
+    <div class="scene">
+      <svg id="board" viewBox="0 0 680 380" role="img" aria-label="กระดาษสองแผ่น แผ่นซ้ายดินสอเขียนตัวเลข แผ่นขวาเป็นเลขไทย">
+        <rect class="desk" width="680" height="380"/>
+        <rect class="paper" x="24" y="24" width="300" height="332" rx="18"/>
+        <rect class="paper" x="356" y="24" width="300" height="332" rx="18"/>
+        <path class="guide" d="M44 88H304M44 302H304"/>
+        <text class="lbl" x="174" y="342">ตัวเลข</text>
+        <text class="lbl" x="506" y="342">เลขไทย</text>
+        <g id="digits"></g>
+        <text id="thai" x="506" y="258">๓</text>
+        <g id="pencil" opacity="0"><polygon points="0,0 -9,-20 9,-20" fill="#f1d19a"/><polygon points="0,0 -3,-7 3,-7" fill="#343a40"/><rect x="-9" y="-80" width="18" height="60" fill="#ffd43b"/><rect x="-1" y="-80" width="10" height="60" fill="#f59f00"/><rect x="-9" y="-86" width="18" height="6" fill="#adb5bd"/><rect x="-9" y="-100" width="18" height="14" rx="4" fill="#f783ac"/></g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="word" id="word" aria-live="polite">สาม</div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="redo">เขียนอีกครั้ง</button>
+      <button id="nextn">เลขถัดไป</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+    <div class="row pick" id="pick" role="group" aria-label="เลือกตัวเลข"><span>เลือกเลข</span></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">จับคู่จุดกับตัวเลข</h2>
+    <p>แตะการ์ดจุดทางซ้าย แล้วแตะตัวเลขทางขวาที่บอกจำนวนเท่ากัน เส้นจะลากเชื่อมให้</p>
+    <ol class="steps" id="steps"><li>รอบ 1 ตัวเลข</li><li>รอบ 2 เลขไทย</li><li>รอบ 3 ผสม</li></ol>
+    <div class="gbox">
+      <svg id="g" viewBox="0 0 680 400" role="img" aria-label="การ์ดจุดสามใบทางซ้าย และการ์ดตัวเลขสามใบทางขวา">
+        <g id="links"></g>
+        <g id="cards"></g>
+      </svg>
+    </div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <button class="main" id="go" hidden>รอบต่อไป</button>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>เด็กจะได้อะไร</h3>
+        <ul>
+          <li>อ่านตัวเลข 1–10 และเลขไทย ๑–๑๐</li>
+          <li>จับคู่ตัวเลขกับจำนวนสิ่งของได้</li>
+          <li>รู้ว่าตัวเลขกับเลขไทยบอกจำนวนเดียวกัน เช่น 3 กับ ๓</li>
+          <li>เด็ก อ.2 เริ่มเขียนตัวเลขตามลำดับเส้น</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กทำอย่างนี้</h3>
+        <ul>
+          <li>ให้เด็กใช้นิ้วเขียนตามดินสอบนจอ ในอากาศ หรือบนหลังมือของผู้ใหญ่</li>
+          <li>จุดสีเขียวคือจุดเริ่มเขียน เลขบนจุดบอกว่าเส้นไหนเขียนก่อน</li>
+          <li>เด็กวัยนี้เขียนเลขกลับด้านได้ เช่น 2 5 7 9 เป็นเรื่องปกติ ค่อย ๆ ชี้ให้ดูจุดเริ่ม</li>
+          <li>เลขไทยส่วนใหญ่เริ่มเขียนที่หัว ระวังสับสนระหว่าง ๔ กับ ๕</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>โรยทรายหรือแป้งในถาด แล้วให้เด็กใช้นิ้วเขียนเลข</li>
+          <li>หาตัวเลขรอบตัว เช่น ปฏิทิน หน้าปัดนาฬิกา ปุ่มลิฟต์ ป้ายบ้านเลขที่</li>
+          <li>ทำบัตรตัวเลขกับบัตรจุดจากกระดาษ แล้วเล่นจับคู่หรือเกมจำภาพ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="03-sorting.html">← หน่วยที่ 3 จัดกลุ่ม</a><a href="index.html">หน้ารวมบทเรียนอนุบาล</a><a href="05-position.html">หน่วยที่ 5 ตำแหน่ง →</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'];
+const TH=['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙','๑๐'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* ---------- part 1: pencil writes the numeral, stroke by stroke ---------- */
+/* each digit lives in a 100 x 160 box; every path is one pen stroke, in writing order */
+const DIG={
+  '0':['M50 8C22 8 14 50 14 80C14 118 26 152 50 152C74 152 86 118 86 80C86 42 74 8 50 8'],
+  '1':['M30 34L56 8V152'],
+  '2':['M18 42C18 10 82 6 82 44C82 74 40 104 16 152H86'],
+  '3':['M20 28C34 2 82 6 80 40C78 66 50 74 40 76C64 76 86 90 84 116C82 152 30 158 16 132'],
+  '4':['M62 8L12 108H90','M66 60V152'],
+  '5':['M76 10H28L22 72C40 58 84 60 84 104C84 150 30 160 16 132'],
+  '6':['M74 16C50 2 20 20 18 80C16 130 34 154 54 154C76 154 86 134 86 112C86 88 70 74 52 74C34 74 20 90 18 110'],
+  '7':['M14 12H86L40 152'],
+  '8':['M72 30C70 6 28 6 28 32C28 58 82 70 82 112C82 140 64 154 50 154C36 154 18 140 18 112C18 70 72 58 72 30'],
+  '9':['M80 44C80 18 64 8 50 8C32 8 18 24 18 44C18 64 32 78 50 78C66 78 80 66 80 44L76 152']
+};
+const digits=$('digits'),pencil=$('pencil'),thai=$('thai'),word=$('word'),dots=$('dots'),status=$('status'),pick=$('pick');
+pick.insertAdjacentHTML('beforeend',Array.from({length:10},(_,i)=>`<button aria-pressed="false">${i+1}</button>`).join(''));
+let n=3,tok=0;
+
+async function show(num,speak){
+  const me=++tok;n=num;
+  for(const b of pick.querySelectorAll('button'))b.setAttribute('aria-pressed',+b.textContent===n);
+  word.textContent=W[n];dots.innerHTML='';
+  status.textContent=`ตัวเลข ${n} เลขไทย ${TH[n]} อ่านว่า ${W[n]}`;
+  if(speak)say(W[n]);
+  thai.classList.remove('go');thai.textContent=TH[n];
+  const s=String(n),k=s.length>1?1.12:1.35,gap=16,tw=s.length*100+(s.length-1)*gap;
+  const x0=174-tw*k/2,y0=195-80*k;
+  const strokes=[];
+  digits.innerHTML=[...s].map((ch,di)=>{
+    const gx=x0+di*(100+gap)*k;
+    return `<g transform="translate(${gx.toFixed(1)} ${y0.toFixed(1)}) scale(${k})">`+DIG[ch].map(d=>`<path class="ghost" d="${d}"/>`).join('')+'</g>';
+  }).join('');
+  [...s].forEach((ch,di)=>{
+    const gx=x0+di*(100+gap)*k;
+    const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${gx.toFixed(1)} ${y0.toFixed(1)}) scale(${k})`);digits.append(g);
+    DIG[ch].forEach((d,si)=>{
+      const p=document.createElementNS(NS,'path');p.setAttribute('class','inkp');p.setAttribute('d',d);g.append(p);
+      const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+      strokes.push({p,L,gx,gy:y0,k,g,num:si+1});
+    });
+  });
+  for(const st of strokes){
+    if(me!==tok)return;
+    const a=st.p.getPointAtLength(0);
+    st.g.insertAdjacentHTML('beforeend',`<g class="sd"><circle cx="${a.x}" cy="${a.y}" r="9"/><text x="${a.x}" y="${a.y}">${st.num}</text></g>`);
+    await new Promise(res=>{
+      const D=reduce?0:Math.max(500,st.L*7),t0=performance.now();
+      pencil.setAttribute('opacity',reduce?0:1);
+      const f=now=>{
+        if(me!==tok){res();return}
+        const t=D?Math.min(1,(now-t0)/D):1,l=st.L*t,pt=st.p.getPointAtLength(l);
+        st.p.style.strokeDashoffset=st.L-l;
+        pencil.setAttribute('transform',`translate(${(st.gx+pt.x*st.k).toFixed(1)} ${(st.gy+pt.y*st.k).toFixed(1)}) rotate(28)`);
+        if(t<1)requestAnimationFrame(f);else res();
+      };
+      requestAnimationFrame(f);
+    });
+    await sleep(250);
+  }
+  if(me!==tok)return;
+  pencil.setAttribute('opacity',0);
+  thai.getBoundingClientRect();thai.classList.add('go');
+  await sleep(1900);
+  for(let i=1;i<=n;i++){
+    if(me!==tok)return;
+    dots.insertAdjacentHTML('beforeend','<span></span>');
+    if(speak)say(W[i]);
+    await sleep(500);
+  }
+  if(me===tok&&speak){await sleep(200);if(me===tok)say(`${W[n]} มี ${W[n]} จุด`)}
+}
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.textContent,true)});
+$('redo').addEventListener('click',()=>show(n,true));
+$('nextn').addEventListener('click',()=>show(n%10+1,true));
+show(3,false);
+
+/* ---------- part 2: match dot cards with numerals ---------- */
+const cardsEl=$('cards'),links=$('links'),fb=$('fb'),go=$('go'),steps=[...$('steps').children];
+const ROWS=[70,200,330],LX=30,RX=450,CW=200,CH=110;
+const DOTC=['#e5383b','#f08c00','#2f9e44','#1c7ed6','#ae3ec9'];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let round=0,left=[],right=[],sel=null,matched=0,busy=false;
+
+function dotsSvg(v,x,y,c){
+  const cells=shuffle([...Array(10).keys()]).slice(0,v).sort((a,b)=>a-b);
+  return cells.map(i=>`<circle cx="${x+28+(i%5)*36}" cy="${y+(i<5?33:77)}" r="13" fill="${c}"/>`).join('');
+}
+function deal(r){
+  round=r;matched=0;sel=null;busy=false;links.innerHTML='';fb.textContent='';go.hidden=true;
+  steps.forEach((s,j)=>{s.className=j<r?'ok':j===r?'on':''});
+  const vals=shuffle(Array.from({length:10},(_,i)=>i+1)).slice(0,3);
+  left=vals.map((v,i)=>({v,i}));
+  right=shuffle([...vals]).map((v,i)=>({v,i,th:r===1||(r===2&&Math.random()<.5)}));
+  if(r===2&&right.every(o=>o.th===right[0].th))right[0].th=!right[0].th;
+  cardsEl.innerHTML=left.map((o,i)=>{const y=ROWS[i]-CH/2;
+      return `<g class="mc" data-side="L" data-i="${i}" role="button" tabindex="0" aria-label="การ์ดจุด ${o.v} จุด"><rect x="${LX}" y="${y}" width="${CW}" height="${CH}" rx="18"/>${dotsSvg(o.v,LX,y,DOTC[(i+r)%DOTC.length])}</g>`}).join('')+
+    right.map((o,i)=>{const y=ROWS[i]-CH/2;
+      return `<g class="mc" data-side="R" data-i="${i}" role="button" tabindex="0" aria-label="${o.th?'เลขไทย':'ตัวเลข'} ${o.v}"><rect x="${RX}" y="${y}" width="${CW}" height="${CH}" rx="18"/><text class="${o.th?'th':''}" x="${RX+CW/2}" y="${ROWS[i]+4}">${o.th?TH[o.v]:o.v}</text></g>`}).join('');
+}
+const cardEl=(side,i)=>cardsEl.querySelector(`.mc[data-side="${side}"][data-i="${i}"]`);
+function drawLink(li,ri,ok){
+  const y1=ROWS[li],y2=ROWS[ri];
+  const p=document.createElementNS(NS,'path');p.setAttribute('class','link');
+  p.setAttribute('d',`M${LX+CW} ${y1}C${340} ${y1} ${340} ${y2} ${RX} ${y2}`);
+  p.style.stroke=ok?'var(--ok)':'var(--accent)';links.append(p);
+  const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  p.getBoundingClientRect();p.style.transition=reduce?'none':'stroke-dashoffset .45s ease-out';p.style.strokeDashoffset=0;
+  return {p,L};
+}
+function tap(side,i){
+  if(busy)return;
+  const o=side==='L'?left[i]:right[i];if(o.done)return;
+  if(!sel||sel.side===side){
+    if(sel)cardEl(sel.side,sel.i).classList.remove('sel');
+    sel={side,i};cardEl(side,i).classList.add('sel');
+    if(side==='R')say(W[o.v]);
+    return;
+  }
+  const li=side==='L'?i:sel.i,ri=side==='R'?i:sel.i;
+  cardEl(sel.side,sel.i).classList.remove('sel');sel=null;
+  const a=left[li],b=right[ri],ok=a.v===b.v;
+  const ln=drawLink(li,ri,ok);
+  if(ok){
+    a.done=b.done=true;matched++;
+    cardEl('L',li).classList.add('ok');cardEl('R',ri).classList.add('ok');
+    fb.textContent=`ถูกต้อง! ${a.v} จุด คู่กับ ${b.th?TH[b.v]:b.v} อ่านว่า ${W[a.v]}`;say(`ถูกต้อง ${W[a.v]}`);
+    if(matched===3){
+      steps[round].className='ok';
+      const last=round===2;
+      setTimeout(()=>{fb.textContent=last?'เก่งมาก! จับคู่ครบทั้ง 3 รอบแล้ว':`ครบรอบที่ ${round+1} แล้ว เก่งมาก!`;
+        say(last?'เก่งมาก จับคู่ครบ สาม รอบแล้ว':'เก่งมาก');go.textContent=last?'เล่นอีกรอบ':`ไปรอบที่ ${round+2}`;go.hidden=false},reduce?0:600);
+    }
+  }else{
+    busy=true;fb.textContent='ยังไม่ใช่นะ ลองชี้นับจุดทีละจุดอีกครั้ง';say(fb.textContent);
+    setTimeout(()=>{ln.p.style.strokeDashoffset=ln.L;setTimeout(()=>{ln.p.remove();busy=false},reduce?0:450)},reduce?300:800);
+  }
+}
+cardsEl.addEventListener('click',e=>{const c=e.target.closest('.mc');if(c)tap(c.dataset.side,+c.dataset.i)});
+cardsEl.addEventListener('keydown',e=>{const c=e.target.closest('.mc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(c.dataset.side,+c.dataset.i)}});
+go.addEventListener('click',()=>deal(round===2?0:round+1));
+deal(0);
+}
+</script>
+</body>
+</html>

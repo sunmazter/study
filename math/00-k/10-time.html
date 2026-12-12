@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เช้า กลางวัน เย็น และวันในสัปดาห์</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์อนุบาลเรื่องเวลาในชีวิตประจำวัน เลื่อนแถบเวลาแล้วดวงอาทิตย์เคลื่อนข้ามฟ้า ท้องฟ้าเปลี่ยนจากเช้าเป็นกลางวัน เย็น และกลางคืนที่มีดวงจันทร์กับดาว พร้อมกิจวัตรของแต่ละช่วง มีรถไฟเจ็ดตู้สีประจำวันแบบไทยบอกวันนี้ เมื่อวาน พรุ่งนี้ และท่องชื่อวัน และเกมทายช่วงเวลาและวันแปดข้อ พร้อมคำแนะนำสำหรับครูและผู้ปกครอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e8590c,#ff8a3d);--ok:light-dark(#2f9e44,#40c057)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.slide{display:flex;align-items:center;gap:12px;margin:16px 0 8px;font-weight:700}
+.slide input{flex:1;height:44px;accent-color:var(--accent);cursor:pointer}
+.slide input:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.periods{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.periods button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 20px}
+@media(max-width:560px){.day{grid-template-columns:minmax(0,1fr)}.day svg{max-width:130px}}
+.day h3{font-size:clamp(30px,4.6vw,42px);line-height:1.25;margin:0 0 4px;color:var(--accent)}
+.day p{font-size:18px;margin:0 0 4px}
+.day .cue{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.week{background:var(--card);border-top:3px solid var(--line)}
+.rail{fill:#868e96}.tie{fill:light-dark(#c98a4b,#7a4f26)}
+.dn{font:700 15px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.ds{font:700 24px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#0003;stroke-width:3}
+.flag rect{fill:var(--accent)}.flag text{fill:#fff;font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.wtext{font-size:clamp(22px,3.4vw,30px);font-weight:700;min-height:1.4em;margin:14px 0 8px}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(24px,3.8vw,34px);font-weight:700;line-height:1.3;margin:12px 0 10px;min-height:1.3em}
+.ask em{font-style:normal;color:var(--accent)}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:22px;min-height:60px;border-radius:20px;display:inline-flex;align-items:center;gap:8px}
+.choices i{width:20px;height:20px;border-radius:50%;display:inline-block}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์อนุบาล</a>
+    <h1>เช้า กลางวัน เย็น และวันในสัปดาห์</h1>
+    <p class="lead">อนุบาล 2–3 · หน่วยที่ 10 · ดูท้องฟ้าก็รู้ว่าเป็นตอนไหน แล้วเรียงสิ่งที่เราทำในหนึ่งวัน จากนั้นท่องชื่อวันทั้งเจ็ดวันกับรถไฟ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">หนึ่งวันของฉัน</h2>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 340" role="img" aria-label="บ้านบนเนินเขา ดวงอาทิตย์เคลื่อนข้ามฟ้าตามเวลา"></svg></div>
+    <label class="slide" for="time"><span>เช้า</span><input type="range" id="time" min="0" max="100" value="12" aria-label="เวลาในหนึ่งวัน"><span>กลางคืน</span></label>
+    <div class="periods" id="periods" role="group" aria-label="เลือกช่วงเวลา">
+      <button data-t="12" aria-pressed="false">เช้า</button><button data-t="45" aria-pressed="false">กลางวัน</button><button data-t="71" aria-pressed="false">เย็น</button><button data-t="93" aria-pressed="false">กลางคืน</button>
+      <button class="main" id="play" aria-pressed="false">เล่นหนึ่งวัน</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+    <div class="day" aria-live="polite">
+      <svg id="icon" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+      <div><h3 id="pname"></h3><p id="pdo"></p><p class="cue" id="pcue"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band week" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">รถไฟเจ็ดวัน</h2>
+    <p>หนึ่งสัปดาห์มีเจ็ดวัน แต่ละตู้คือหนึ่งวัน พร้อมสีประจำวัน ครบเจ็ดวันแล้วก็วนกลับมาเริ่มใหม่</p>
+    <div class="scene"><svg id="train" viewBox="0 0 680 210" role="img" aria-label="รถไฟเจ็ดตู้ แต่ละตู้เป็นวันหนึ่งวันในสัปดาห์"></svg></div>
+    <p class="wtext" id="wtext" aria-live="polite"></p>
+    <div class="row">
+      <button id="yest">เมื่อวาน</button><button id="today">วันนี้</button><button id="tmr">พรุ่งนี้</button>
+      <button class="main" id="chant">ท่องชื่อวัน</button>
+    </div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ตอนไหน? วันอะไร?</h2>
+    <p>ดูภาพหรือฟังคำถาม แล้วเลือกคำตอบ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพสำหรับคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>เด็กจะได้อะไร</h3>
+        <ul>
+          <li>บอกช่วงเวลา เช้า กลางวัน เย็น กลางคืน จากท้องฟ้าและดวงอาทิตย์</li>
+          <li>เรียงกิจวัตรประจำวันตามลำดับเวลา</li>
+          <li>ท่องชื่อวันทั้งเจ็ดวันตามลำดับ</li>
+          <li>บอกได้ว่าเมื่อวาน วันนี้ พรุ่งนี้ เป็นวันอะไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กทำอย่างนี้</h3>
+        <ul>
+          <li>ระหว่างเลื่อนแถบเวลา ถามว่า “ตอนนี้หนูทำอะไรอยู่”</li>
+          <li>ชวนเล่าว่า “ก่อนไปโรงเรียนหนูทำอะไรบ้าง” ใช้คำ ก่อน หลัง ต่อมา</li>
+          <li>คำว่า เมื่อวาน กับ พรุ่งนี้ เด็กมักสลับกัน ให้ชี้ตู้รถไฟทางซ้ายและขวาของวันนี้</li>
+          <li>สีประจำวันเป็นตัวช่วยจำ ไม่ต้องให้เด็กท่องสี</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ถ่ายรูปกิจวัตรของเด็กในหนึ่งวัน แล้วให้เด็กเรียงรูป</li>
+          <li>ทุกเช้าถามว่าวันนี้วันอะไร แล้วติดสีประจำวันบนปฏิทิน</li>
+          <li>ร้องเพลงวันทั้งเจ็ด แล้วให้เด็กลุกขึ้นยืนเมื่อถึงวันเกิดของตัวเอง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="09-patterns.html">← หน่วยที่ 9 แบบรูป</a><a href="index.html">หน้ารวมบทเรียนอนุบาล</a><a href="11-counting-11-20.html">หน่วยที่ 11 นับ 11–20 →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;const f=now=>{const t=dur?Math.min(1,(now-t0)/dur):1;if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* ----- a day: t from 0 (dawn) to 100 (night) ----- */
+const SKY=[[0,'#ff8fab','#ffe066'],[10,'#ffc078','#fff3bf'],[22,'#74c0fc','#e7f5ff'],[50,'#339af0','#a5d8ff'],[68,'#ff922b','#ffd8a8'],[80,'#7048e8','#f783ac'],[90,'#0b1a3a','#283a66'],[100,'#08142e','#1c2b52']];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,f)=>'#'+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*f).toString(16).padStart(2,'0')).join('');
+function skyAt(t){for(let i=1;i<SKY.length;i++)if(t<=SKY[i][0]){const[a,b]=[SKY[i-1],SKY[i]],f=(t-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],f),mix(a[2],b[2],f)]}const z=SKY[SKY.length-1];return[z[1],z[2]]}
+const PER=[
+  {n:'เช้า',max:30,do:'ตื่นนอน แปรงฟัน อาบน้ำ กินข้าวเช้า แล้วไปโรงเรียน',cue:'ดวงอาทิตย์เพิ่งขึ้น ท้องฟ้าค่อย ๆ สว่าง',icon:'<circle cx="-24" cy="-30" r="12" fill="#ffd43b"/><circle cx="24" cy="-30" r="12" fill="#ffd43b"/><path d="M-22 30L-30 42M22 30L30 42" stroke="#495057" stroke-width="6" stroke-linecap="round"/><circle r="34" fill="#e5383b"/><circle r="27" fill="#fff"/><path d="M0 0V-18M0 0L12 8" stroke="#2a2013" stroke-width="5" stroke-linecap="round"/><circle r="4" fill="#2a2013"/><path d="M-6 -44h12" stroke="#495057" stroke-width="6" stroke-linecap="round"/>'},
+  {n:'กลางวัน',max:60,do:'เรียนหนังสือ เล่นกับเพื่อน กินข้าวกลางวัน แล้วนอนกลางวัน',cue:'ดวงอาทิตย์อยู่สูงบนฟ้า แดดแรงที่สุด',icon:'<path d="M-40 10Q0 52 40 10Z" fill="#dee2e6"/><ellipse cy="10" rx="42" ry="10" fill="#f1f3f5"/><path d="M-26 8C-26 -22 26 -22 26 8Z" fill="#fff" stroke="#e9ecef" stroke-width="3"/><ellipse cx="4" cy="-6" rx="12" ry="9" fill="#fff"/><circle cx="4" cy="-6" r="6" fill="#fcc419"/><path d="M36 -30L22 4" stroke="#adb5bd" stroke-width="6" stroke-linecap="round"/><ellipse cx="38" cy="-34" rx="7" ry="10" fill="#adb5bd"/>'},
+  {n:'เย็น',max:80,do:'เลิกเรียน เล่นนอกบ้าน อาบน้ำ แล้วกินข้าวเย็นกับครอบครัว',cue:'ดวงอาทิตย์ใกล้ตก ท้องฟ้าเป็นสีส้ม',icon:'<ellipse cy="38" rx="30" ry="6" fill="#000" opacity=".15"/><circle cy="0" r="34" fill="#fff" stroke="#2a2013" stroke-width="3"/><polygon points="0,-12 12,-4 8,10 -8,10 -12,-4" fill="#2a2013"/><path d="M0 -12V-34M12 -4L32 -12M8 10L20 28M-8 10L-20 28M-12 -4L-32 -12" stroke="#2a2013" stroke-width="3"/>'},
+  {n:'กลางคืน',max:101,do:'กินนม ใส่ชุดนอน ฟังนิทาน แล้วเข้านอน',cue:'มืดแล้ว มีดวงจันทร์และดาวบนฟ้า',icon:'<path d="M-44 36V-10M44 36V4" stroke="#8a5a2c" stroke-width="7" stroke-linecap="round"/><rect x="-44" y="4" width="88" height="22" rx="6" fill="#8a5a2c"/><rect x="-40" y="-6" width="80" height="14" rx="6" fill="#fff"/><ellipse cx="-26" cy="-10" rx="14" ry="8" fill="#e7f5ff"/><path d="M-12 -4H40V10H-12Z" fill="#4dabf7"/><path d="M14 -40A14 14 0 1 0 28 -22A11 11 0 1 1 14 -40Z" fill="#fcc419"/>'}
+];
+const perOf=t=>PER.findIndex(p=>t<p.max);
+const STARS=Array.from({length:22},(_,i)=>[(i*97+31)%680,(i*53+17)%170+8,1.2+(i%3)*.7]);
+function scene(svg,id){
+  svg.innerHTML=`<defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>
+  <rect width="680" height="340" fill="url(#sk${id})"/>
+  <g class="stars">${STARS.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}</g>
+  <g class="sun"><circle r="44" fill="#ffd43b" opacity=".25"/><circle r="30" fill="#ffd43b"/><circle cx="-9" cy="-9" r="9" fill="#fff" opacity=".4"/></g>
+  <g class="moon"><path d="M0 -26A26 26 0 1 0 22 14A20 20 0 1 1 0 -26Z" fill="#fff3bf"/></g>
+  <ellipse cx="160" cy="300" rx="320" ry="86" fill="#69db7c"/><ellipse cx="560" cy="310" rx="300" ry="90" fill="#51cf66"/>
+  <rect y="290" width="680" height="50" fill="#40c057"/>
+  <ellipse class="shadow" cx="520" cy="296" rx="40" ry="8" fill="#000" opacity=".18"/>
+  <rect x="510" y="200" width="18" height="96" fill="#8a5a2c"/><circle cx="519" cy="178" r="48" fill="#2f9e44"/><circle cx="500" cy="160" r="22" fill="#51cf66" opacity=".6"/>
+  <rect x="210" y="190" width="170" height="106" fill="#ffe3b0"/><polygon points="196,194 295,120 394,194" fill="#e8590c"/><rect x="278" y="236" width="34" height="60" fill="#a86d35"/>
+  <rect class="win" x="226" y="214" width="40" height="34" fill="#a5d8ff" stroke="#fff" stroke-width="4"/><rect class="win" x="326" y="214" width="40" height="34" fill="#a5d8ff" stroke="#fff" stroke-width="4"/>
+  <rect class="night" width="680" height="340" fill="#0b1a3a" pointer-events="none"/>
+  <g class="glow"><rect x="226" y="214" width="40" height="34" fill="#ffd43b"/><rect x="326" y="214" width="40" height="34" fill="#ffd43b"/><circle cx="246" cy="231" r="34" fill="#ffd43b" opacity=".18"/><circle cx="346" cy="231" r="34" fill="#ffd43b" opacity=".18"/></g>`;
+  const q=s=>svg.querySelector(s),s0=q('.s0'),s1=q('.s1'),stars=q('.stars'),sun=q('.sun'),moon=q('.moon'),night=q('.night'),glow=q('.glow'),shadow=q('.shadow');
+  return t=>{
+    const[a,b]=skyAt(t);s0.setAttribute('stop-color',a);s1.setAttribute('stop-color',b);
+    const u=clamp(t/86),sx=50+580*u,sy=270-220*Math.sin(Math.PI*u);
+    sun.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);sun.setAttribute('opacity',t<88?1:0);
+    const m=clamp((t-78)/22),mx=90+240*m,my=280-200*Math.sin(Math.PI/2*m);
+    moon.setAttribute('transform',`translate(${mx.toFixed(1)} ${my.toFixed(1)})`);moon.setAttribute('opacity',t>78?1:0);
+    stars.setAttribute('opacity',clamp((t-80)/10).toFixed(2));
+    night.setAttribute('opacity',(clamp((t-72)/18)*.5+(t<6?(6-t)/6*.15:0)).toFixed(2));
+    glow.setAttribute('opacity',clamp((t-76)/6).toFixed(2));
+    const dir=t<86?(sx-519)/290:0;shadow.setAttribute('cx',(519-dir*50).toFixed(1));shadow.setAttribute('rx',(36+Math.abs(dir)*30).toFixed(1));shadow.setAttribute('opacity',t<86?.18:0);
+  };
+}
+
+/* ---------- part 1 ---------- */
+const draw1=scene($('s1'),1),slider=$('time'),pbtns=[...document.querySelectorAll('#periods [data-t]')],playBtn=$('play');
+let shown=-1,ptok=0;
+function setT(t,speak){
+  slider.value=t;draw1(t);
+  const i=perOf(t);
+  for(const b of pbtns)b.setAttribute('aria-pressed',perOf(+b.dataset.t)===i);
+  if(i!==shown){shown=i;const p=PER[i];$('pname').textContent='ตอน'+p.n;$('pdo').textContent=p.do;$('pcue').textContent=p.cue;$('icon').innerHTML=p.icon;if(speak)say('ตอน'+p.n+' '+p.do)}
+}
+function stopPlay(){ptok++;playBtn.setAttribute('aria-pressed','false');playBtn.textContent='เล่นหนึ่งวัน'}
+function glide(to,speak,dur=1000){const me=++ptok,from=+slider.value;return anim(dur,t=>{if(me!==ptok)return false;setT(from+(to-from)*ease(t),speak)})}
+slider.addEventListener('input',()=>{stopPlay();setT(+slider.value,true)});
+for(const b of pbtns)b.addEventListener('click',()=>{stopPlay();shown=-1;glide(+b.dataset.t,true)});
+playBtn.addEventListener('click',async()=>{
+  if(playBtn.getAttribute('aria-pressed')==='true'){stopPlay();return}
+  stopPlay();playBtn.setAttribute('aria-pressed','true');playBtn.textContent='หยุด';
+  const me=++ptok;setT(0,false);shown=-1;
+  await anim(16000,t=>{if(me!==ptok)return false;setT(100*t,true)});
+  if(me===ptok)stopPlay();
+});
+setT(12,false);
+
+/* ---------- part 2: the week train ---------- */
+const DAYS=[{n:'อาทิตย์',s:'อา.',c:'#e03131',cn:'แดง'},{n:'จันทร์',s:'จ.',c:'#f2b705',cn:'เหลือง'},{n:'อังคาร',s:'อ.',c:'#f06595',cn:'ชมพู'},{n:'พุธ',s:'พ.',c:'#37b24d',cn:'เขียว'},{n:'พฤหัสบดี',s:'พฤ.',c:'#f76707',cn:'ส้ม'},{n:'ศุกร์',s:'ศ.',c:'#339af0',cn:'ฟ้า'},{n:'เสาร์',s:'ส.',c:'#9c36b5',cn:'ม่วง'}];
+const TX=i=>62+i*90;
+function trainSvg(sel,flag){
+  return `<rect width="680" height="210" style="fill:light-dark(#e7f5ff,#14213d)"/><rect y="166" width="680" height="44" style="fill:light-dark(#d3f9d8,#1c3a24)"/>
+  ${Array.from({length:23},(_,i)=>`<rect class="tie" x="${i*31}" y="152" width="14" height="14" rx="3"/>`).join('')}<rect class="rail" y="150" width="680" height="5"/>
+  <g class="cars">${DAYS.map((d,i)=>`<g class="car" data-i="${i}" transform="translate(${TX(i)} 0)">
+    <path d="M42 112h6" stroke="#495057" stroke-width="5"/><rect x="-40" y="${sel===i?54:62}" width="80" height="${sel===i?84:76}" rx="12" fill="${d.c}" ${sel===i?'stroke="#fff" stroke-width="5"':''}/>
+    <rect x="-28" y="${sel===i?66:74}" width="56" height="26" rx="6" fill="#fff" opacity=".85"/><text class="ds" y="${sel===i?118:120}">${d.s}</text>
+    <circle cx="-22" cy="144" r="10" fill="#343a40"/><circle cx="22" cy="144" r="10" fill="#343a40"/><circle cx="-22" cy="144" r="4" fill="#adb5bd"/><circle cx="22" cy="144" r="4" fill="#adb5bd"/>
+    <text class="dn" y="192">${d.n}</text></g>`).join('')}</g>
+  ${flag!=null?`<g class="flag" transform="translate(${TX(sel)} 32)"><rect x="-38" y="-15" width="76" height="30" rx="15"/><text>${flag}</text><path d="M-6 15L0 23L6 15Z" fill="var(--accent)"/></g>`:''}`;
+}
+const train=$('train'),wtext=$('wtext');
+const TODAY=new Date().getDay();
+function showDay(i,label,speak){
+  train.innerHTML=trainSvg(i,label);
+  const d=DAYS[i];
+  wtext.textContent=label==='วันนี้'?`วันนี้คือวัน${d.n} สีประจำวันคือสี${d.cn}`:`${label}คือวัน${d.n}`;
+  if(speak)say(wtext.textContent);
+}
+$('today').addEventListener('click',()=>showDay(TODAY,'วันนี้',true));
+$('yest').addEventListener('click',()=>showDay((TODAY+6)%7,'เมื่อวาน',true));
+$('tmr').addEventListener('click',()=>showDay((TODAY+1)%7,'พรุ่งนี้',true));
+let ctok=0;
+$('chant').addEventListener('click',async()=>{
+  const me=++ctok;
+  for(let i=0;i<7;i++){if(me!==ctok)return;train.innerHTML=trainSvg(i,null);wtext.textContent=DAYS.slice(0,i+1).map(d=>'วัน'+d.n).join(' ');say('วัน'+DAYS[i].n);await sleep(900)}
+  if(me===ctok){wtext.textContent='ครบเจ็ดวัน แล้ววนกลับมาวันอาทิตย์ใหม่';say(wtext.textContent)}
+});
+showDay(TODAY,'วันนี้',false);
+
+/* ---------- part 3: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const RANGE=[[6,20],[38,52],[64,74],[88,98]];
+let q=0,score=0,cur=null,lastP=-1;
+function askQ(){
+  if(q===0){score=0;scoreEl.textContent=0}
+  cur={done:false};
+  if(q%2===0){
+    let p;do{p=rnd(0,3)}while(p===lastP);lastP=p;
+    g.setAttribute('viewBox','0 0 680 340');const d=scene(g,'g');d(rnd(...RANGE[p]));
+    cur.right=String(p);cur.why=PER[p].cue;
+    ask.innerHTML='ภาพนี้เป็น<em>ตอนไหน</em>?';
+    choices.innerHTML=PER.map((x,i)=>`<button data-v="${i}">${x.n}</button>`).join('');
+    say('ภาพนี้เป็นตอนไหน');
+  }else{
+    const x=rnd(0,6),kind=Math.random()<.5?'tmr':'yest',ans=kind==='tmr'?(x+1)%7:(x+6)%7;
+    g.setAttribute('viewBox','0 0 680 210');g.innerHTML=trainSvg(x,'วันนี้');
+    cur.right=String(ans);cur.why=`${kind==='tmr'?'พรุ่งนี้คือตู้ถัดไปทางขวา':'เมื่อวานคือตู้ก่อนหน้าทางซ้าย'}${(kind==='tmr'&&x===6)||(kind==='yest'&&x===0)?' ครบเจ็ดวันแล้ววนกลับ':''}`;
+    ask.innerHTML=`ถ้าวันนี้เป็นวัน${DAYS[x].n} <em>${kind==='tmr'?'พรุ่งนี้':'เมื่อวาน'}</em>เป็นวันอะไร?`;
+    const opts=new Set([ans]);while(opts.size<3)opts.add(rnd(0,6));opts.delete(x);while(opts.size<3){const r=rnd(0,6);if(r!==x)opts.add(r)}
+    choices.innerHTML=shuffle([...opts]).map(i=>`<button data-v="${i}"><i style="background:${DAYS[i].c}"></i>วัน${DAYS[i].n}</button>`).join('');
+    say(ask.textContent);
+  }
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+}
+choices.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur||cur.done)return;cur.done=true;
+  const ok=b.dataset.v===cur.right;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===b)x.classList.add('no')}
+  const ansText=choices.querySelector(`[data-v="${cur.right}"]`).textContent;
+  if(ok){score++;scoreEl.textContent=score;fb.textContent=`ถูกต้อง! ${ansText} ${cur.why}`}
+  else fb.textContent=`ยังไม่ใช่นะ คำตอบคือ${ansText} ${cur.why}`;
+  say(fb.textContent);
+  q++;nextBtn.disabled=false;
+  if(q>=8){fb.textContent+=` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`;nextBtn.textContent='เล่นอีกรอบ';q=0}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

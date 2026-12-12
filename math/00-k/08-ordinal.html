@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ที่หนึ่ง ที่สอง ที่สาม</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์อนุบาลเรื่องลำดับที่ สัตว์ห้าตัว กระต่าย แมว หมา หมี เป็ด วิ่งแข่งบนลู่ เมื่อเข้าเส้นชัยมีป้ายที่หนึ่ง ที่สอง ขึ้นทีละตัว แล้วขึ้นโพเดียมรับรางวัล มีเกมต่อแถวซื้อไอศกรีมที่ให้แตะตัวที่ 3 เทียบกับแตะ 3 ตัว และทายว่าสัตว์อยู่ลำดับที่เท่าไร พร้อมคำแนะนำสำหรับครูและผู้ปกครอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--grass:light-dark(#8ce99a,#244a2a);--lane:light-dark(#e8590c,#8a3a10);--lane2:light-dark(#f76707,#9c4313);--lanel:#fff;
+--sky1:light-dark(#a5d8ff,#0f1d3a);--sky2:light-dark(#e7f5ff,#24345e);--ground:light-dark(#d3f9d8,#1c3a24);--path:light-dark(#ffe8cc,#3b2d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.grassf{fill:var(--grass)}.lanef{fill:var(--lane)}.lane2f{fill:var(--lane2)}.lanel{stroke:var(--lanel);stroke-width:3;opacity:.8}
+.skyf{fill:url(#sky)}.groundf{fill:var(--ground)}.pathf{fill:var(--path)}
+#track,#podium{transition:opacity .6s}
+.tag rect{stroke:#fff;stroke-width:3}.tag text{fill:#2a2013;font:700 17px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pod text{fill:#fff;font:700 30px Mali,sans-serif;text-anchor:middle}
+.cap{fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding:0;list-style:none;min-height:44px}
+.places li{padding:6px 16px;border-radius:999px;background:var(--card);border:3px solid var(--line);font-weight:700;font-size:18px}
+.places li b{color:var(--accent)}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:8px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.game{background:var(--card);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(24px,3.8vw,34px);font-weight:700;line-height:1.3;margin:12px 0 10px;min-height:1.3em}
+.ask em{font-style:normal;color:var(--accent)}
+.pick{cursor:pointer;outline:none}
+.ring{fill:none;stroke:transparent;stroke-width:5}
+.pick:hover .ring,.pick:focus-visible .ring{stroke:var(--soft)}
+.pick.sel .ring{stroke:var(--accent);fill:var(--accent);fill-opacity:.15}
+.pick.ok .ring{stroke:var(--ok);fill:var(--ok);fill-opacity:.18}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.choices button{font-size:26px;min-width:96px;min-height:64px;border-radius:20px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์อนุบาล</a>
+    <h1>ที่หนึ่ง ที่สอง ที่สาม</h1>
+    <p class="lead">อนุบาล 2 · หน่วยที่ 8 · ใครถึงเส้นชัยก่อนได้ที่หนึ่ง ใครถึงต่อมาได้ที่สอง ลำดับที่บอกว่าอยู่ตรงไหนในแถว ไม่ได้บอกว่ามีกี่ตัว</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1" hidden>วิ่งแข่ง</h2>
+    <div class="scene">
+      <svg id="race" viewBox="0 0 680 400" role="img" aria-label="ลู่วิ่งห้าช่อง มีกระต่าย แมว หมา หมี และเป็ดวิ่งแข่งไปที่เส้นชัย">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+          <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="8" fill="#212529"/><rect x="8" y="8" width="8" height="8" fill="#212529"/></pattern></defs>
+        <g id="track">
+          <rect class="grassf" width="680" height="400"/>
+          <rect class="lanef" y="40" width="680" height="320"/>
+          <rect class="lane2f" y="104" width="680" height="64"/><rect class="lane2f" y="232" width="680" height="64"/>
+          <path class="lanel" d="M0 40H680M0 104H680M0 168H680M0 232H680M0 296H680M0 360H680"/>
+          <path d="M70 40V360" stroke="#fff" stroke-width="6"/><text class="cap" x="70" y="28" style="fill:#2a2013">เริ่ม</text>
+          <rect x="596" y="40" width="16" height="320" fill="url(#chk)"/><text class="cap" x="604" y="28" style="fill:#2a2013">เส้นชัย</text>
+        </g>
+        <g id="podium" opacity="0">
+          <rect class="skyf" width="680" height="400"/><rect class="groundf" y="320" width="680" height="80"/>
+          <g class="pod"><rect x="190" y="230" width="110" height="90" rx="8" fill="#adb5bd"/><text x="245" y="290">2</text>
+            <rect x="300" y="190" width="110" height="130" rx="8" fill="#f2b705"/><text x="355" y="270">1</text>
+            <rect x="410" y="260" width="110" height="60" rx="8" fill="#cd7f32"/><text x="465" y="302">3</text></g>
+        </g>
+        <g id="tags"></g><g id="runners"></g>
+      </svg>
+    </div>
+    <ol class="places" id="places" aria-live="polite"></ol>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="go">เริ่มวิ่ง!</button>
+      <button id="pod" disabled>ขึ้นโพเดียมรับรางวัล</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ต่อแถวซื้อไอศกรีม</h2>
+    <p>หัวแถวคือตัวที่อยู่ติดรถไอศกรีม นับจากหัวแถวเสมอ แล้วแตะสัตว์ในแถวหรือเลือกคำตอบ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="q" viewBox="0 0 680 300" role="img" aria-label="สัตว์ห้าตัวต่อแถวหน้ารถไอศกรีม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <div class="row"><button class="main" id="check" hidden>ตรวจคำตอบ</button></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>เด็กจะได้อะไร</h3>
+        <ul>
+          <li>บอกลำดับที่ ที่หนึ่งถึงที่ห้า ได้</li>
+          <li>รู้ว่าการบอกลำดับที่ต้องมีจุดเริ่มนับ เช่น หัวแถว หรือเส้นชัย</li>
+          <li>แยก “ตัวที่ 3” ซึ่งมีตัวเดียว ออกจาก “3 ตัว” ซึ่งเลือกตัวไหนก็ได้</li>
+          <li>ใช้คำ แรก สุดท้าย หัวแถว ท้ายแถว</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กทำอย่างนี้</h3>
+        <ul>
+          <li>บอกจุดเริ่มนับทุกครั้ง เช่น “นับจากหัวแถว” ถ้านับจากท้ายแถว ลำดับจะเปลี่ยน</li>
+          <li>ในเกม ข้อ “แตะตัวที่ N” กับ “แตะ N ตัว” มักมาคู่กัน ชวนเด็กสังเกตว่าต่างกันอย่างไร</li>
+          <li>หลังวิ่งแข่ง ถามว่า “ใครได้ที่สุดท้าย” และ “ที่สองอยู่ก่อนหรือหลังที่สาม”</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>เข้าแถวก่อนเข้าห้อง แล้วถามว่าใครยืนที่หนึ่ง ใครยืนที่สาม</li>
+          <li>แข่งเดินเป็ดหรือวิ่งเปี้ยว แล้วแจกป้ายลำดับที่ให้ถือ</li>
+          <li>เรียงตุ๊กตาบนชั้น แล้วบอก “หยิบตัวที่สองจากซ้าย” สลับกับ “หยิบสองตัว”</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="07-measure.html">← หน่วยที่ 7 การวัด</a><a href="index.html">หน้ารวมบทเรียนอนุบาล</a><a href="09-patterns.html">หน่วยที่ 9 แบบรูป →</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;const f=now=>{const t=dur?Math.min(1,(now-t0)/dur):1;if(step(t,now)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* ----- animals: feet at 0,0, facing right; .lg holds the two legs that swing ----- */
+const EYE='<circle cx="22" cy="-46" r="2.8" fill="#1f2328"/><circle cx="23" cy="-47" r="1" fill="#fff"/>';
+const ANIMALS=[
+  {n:'กระต่าย',body:'#f1f3f5',leg:'#ced4da',svg:'<ellipse cx="11" cy="-70" rx="5" ry="15" fill="#f1f3f5" stroke="#ced4da" stroke-width="2" transform="rotate(-12 11 -70)"/><ellipse cx="21" cy="-70" rx="5" ry="15" fill="#f1f3f5" stroke="#ced4da" stroke-width="2" transform="rotate(10 21 -70)"/><ellipse cx="21" cy="-70" rx="2" ry="9" fill="#ffc9d6" transform="rotate(10 21 -70)"/><circle cx="-23" cy="-26" r="7" fill="#fff" stroke="#ced4da" stroke-width="2"/>',nose:'#ff8fab'},
+  {n:'แมว',body:'#ffa94d',leg:'#e8590c',svg:'<path d="M-20 -26C-34 -30 -36 -48 -28 -56" stroke="#ffa94d" stroke-width="7" fill="none" stroke-linecap="round"/><polygon points="5,-54 8,-70 18,-58" fill="#ffa94d"/><polygon points="17,-58 26,-70 28,-54" fill="#ffa94d"/><path d="M28 -42H40M28 -40L38 -36" stroke="#1f2328" stroke-width="1.2"/>',nose:'#ff8fab'},
+  {n:'หมา',body:'#c08552',leg:'#8d5a3b',svg:'<path d="M-20 -30L-30 -42" stroke="#c08552" stroke-width="7" stroke-linecap="round"/><ellipse cx="9" cy="-42" rx="7" ry="12" fill="#6f4a32" transform="rotate(15 9 -42)"/><ellipse cx="30" cy="-40" rx="8" ry="6" fill="#e3b78f"/>',nose:'#1f2328'},
+  {n:'หมี',body:'#8d5a3b',leg:'#6f4a32',svg:'<circle cx="8" cy="-58" r="7" fill="#8d5a3b"/><circle cx="8" cy="-58" r="3.5" fill="#d9a066"/><circle cx="25" cy="-59" r="7" fill="#8d5a3b"/><circle cx="25" cy="-59" r="3.5" fill="#d9a066"/><ellipse cx="29" cy="-40" rx="9" ry="7" fill="#d9a066"/>',nose:'#1f2328'},
+  {n:'เป็ด',body:'#ffd43b',leg:'#f76707',svg:'<polygon points="28,-46 42,-42 28,-38" fill="#f76707"/><ellipse cx="-4" cy="-24" rx="12" ry="8" fill="#fcc419" transform="rotate(-15 -4 -24)"/><path d="M-22 -30L-28 -36L-20 -34" fill="#ffd43b"/>',nose:null}
+];
+function animal(i){
+  const a=ANIMALS[i];
+  return `<ellipse cy="2" rx="22" ry="5" fill="#000" opacity=".15"/><g class="lg"><line x1="-8" y1="-10" x2="-8" y2="0" stroke="${a.leg}" stroke-width="6" stroke-linecap="round"/><line x1="8" y1="-10" x2="8" y2="0" stroke="${a.leg}" stroke-width="6" stroke-linecap="round"/></g>`+
+    `<ellipse cy="-22" rx="22" ry="17" fill="${a.body}"/>${a.svg}<circle cx="17" cy="-44" r="15" fill="${a.body}"/>${i===2?'<ellipse cx="30" cy="-40" rx="8" ry="6" fill="#e3b78f"/>':''}${i===3?'<ellipse cx="29" cy="-40" rx="9" ry="7" fill="#d9a066"/>':''}${EYE}`+
+    (a.nose?`<circle cx="33" cy="-42" r="3" fill="${a.nose}"/>`:'')+`<ellipse cx="18" cy="-37" rx="4" ry="2.5" fill="#ff8fab" opacity=".5"/>`;
+}
+const legs=(g,ph)=>{const ls=g.querySelectorAll('.lg line');const s=Math.sin(ph)*7;ls[0].setAttribute('x2',(-8+s).toFixed(1));ls[1].setAttribute('x2',(8-s).toFixed(1))};
+const mk=(parent,html,cls)=>{const g=document.createElementNS(NS,'g');if(cls)g.setAttribute('class',cls);g.innerHTML=html;parent.append(g);return g};
+const at=(o)=>o.g.setAttribute('transform',`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) scale(${(o.s||1).toFixed(2)})`);
+const MEDAL=['#f2b705','#adb5bd','#cd7f32','#74c0fc','#74c0fc'];
+
+/* ---------- part 1: the race ---------- */
+const runnersEl=$('runners'),tagsEl=$('tags'),track=$('track'),podium=$('podium'),places=$('places'),status=$('status'),goBtn=$('go'),podBtn=$('pod');
+let run=[],tok=0,order=[];
+function setup(){
+  tok++;runnersEl.innerHTML='';tagsEl.innerHTML='';places.innerHTML='';order=[];
+  track.setAttribute('opacity',1);podium.setAttribute('opacity',0);
+  run=ANIMALS.map((a,i)=>{const o={i,g:mk(runnersEl,animal(i)),x:70,y:72+i*64+22,s:1,speed:.85+Math.random()*.3,wob:Math.random()*6,done:false};at(o);return o});
+  status.textContent='สัตว์ห้าตัวพร้อมแล้ว ใครจะถึงเส้นชัยเป็นที่หนึ่ง?';podBtn.disabled=true;
+}
+async function race(speak){
+  setup();const me=tok;goBtn.disabled=true;
+  if(speak)say('หนึ่ง สอง สาม ไป');
+  await sleep(500);
+  let last=performance.now();
+  await anim(reduce?0:20000,(t,now)=>{
+    if(me!==tok)return false;
+    const dt=Math.min(50,now-last);last=now;
+    for(const o of run){
+      if(o.done)continue;
+      o.x+=dt*.095*o.speed*(1+.35*Math.sin(now/600+o.wob));
+      o.ph=(o.ph||0)+dt*.03;
+      if(o.x>=612){
+        o.x=Math.min(o.x,640);o.done=true;order.push(o.i);const k=order.length;
+        tagsEl.insertAdjacentHTML('beforeend',`<g class="tag" transform="translate(${o.x-78} ${o.y-30})"><rect x="-30" y="-15" width="60" height="30" rx="15" fill="${MEDAL[k-1]}"/><text>ที่ ${k}</text></g>`);
+        places.insertAdjacentHTML('beforeend',`<li><b>ที่ ${k}</b> ${ANIMALS[o.i].n}</li>`);
+        if(speak)say(`${ANIMALS[o.i].n} ที่${W[k]}`);
+      }
+      legs(o.g,o.ph);at(o);
+    }
+    if(order.length===run.length)return false;
+  });
+  if(me!==tok)return;
+  if(reduce){for(const o of shuffle([...run]))if(!o.done){o.done=true;order.push(o.i);o.x=630;at(o);const k=order.length;places.insertAdjacentHTML('beforeend',`<li><b>ที่ ${k}</b> ${ANIMALS[o.i].n}</li>`);tagsEl.insertAdjacentHTML('beforeend',`<g class="tag" transform="translate(${o.x-78} ${o.y-30})"><rect x="-30" y="-15" width="60" height="30" rx="15" fill="${MEDAL[k-1]}"/><text>ที่ ${k}</text></g>`)}}
+  for(const o of run)legs(o.g,0);
+  status.textContent=`${ANIMALS[order[0]].n}ถึงก่อนได้ที่หนึ่ง ${ANIMALS[order[4]].n}ถึงสุดท้ายได้ที่ห้า`;
+  goBtn.disabled=false;goBtn.textContent='วิ่งอีกรอบ';podBtn.disabled=false;
+}
+async function toPodium(speak){
+  const me=tok;podBtn.disabled=true;tagsEl.innerHTML='';
+  track.setAttribute('opacity',0);podium.setAttribute('opacity',1);
+  const SPOT=[[355,190],[245,230],[465,260],[70,320],[140,320]];
+  const from=order.map(i=>({x:run[i].x,y:run[i].y}));
+  await anim(1200,t=>{if(me!==tok)return false;const e=ease(t);order.forEach((ai,k)=>{const o=run[ai];o.x=from[k].x+(SPOT[k][0]-from[k].x)*e;o.y=from[k].y+(SPOT[k][1]-from[k].y)*e-Math.sin(Math.PI*t)*40;o.s=1+(k<3?.3:.1)*e;legs(o.g,t*30);at(o)})});
+  if(me!==tok)return;
+  order.forEach((ai,k)=>{const o=run[ai];legs(o.g,0);tagsEl.insertAdjacentHTML('beforeend',`<g class="tag" transform="translate(${SPOT[k][0]+4} ${SPOT[k][1]-(k<3?128:110)})"><rect x="-30" y="-15" width="60" height="30" rx="15" fill="${MEDAL[k]}"/><text>ที่ ${k+1}</text></g>`)});
+  status.textContent=`ที่หนึ่งยืนสูงสุดตรงกลาง ที่สองอยู่ทางซ้าย ที่สามอยู่ทางขวา`;
+  if(speak)say(`ที่หนึ่ง ${ANIMALS[order[0]].n} ที่สอง ${ANIMALS[order[1]].n} ที่สาม ${ANIMALS[order[2]].n}`);
+}
+goBtn.addEventListener('click',()=>race(true));
+podBtn.addEventListener('click',()=>toPodium(true));
+setup();setTimeout(()=>race(false),reduce?0:700);
+
+/* ---------- part 2: the ice-cream queue ---------- */
+const qsvg=$('q'),ask=$('ask'),choices=$('choices'),checkBtn=$('check'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const QX=[520,430,340,250,160];
+qsvg.innerHTML=`<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+  <rect width="680" height="300" fill="url(#sky2)"/><rect class="groundf" y="230" width="680" height="70"/><rect class="pathf" y="238" width="680" height="34"/>
+  <g transform="translate(610 250)"><path d="M-6 -150V-60" stroke="#868e96" stroke-width="5"/><path d="M-66 -150Q-6 -196 54 -150Z" fill="#e64980"/><path d="M-66 -150Q-36 -166 -26 -150Q-6 -166 14 -150Q34 -166 54 -150" fill="#fff" opacity=".6"/>
+    <rect x="-58" y="-70" width="104" height="60" rx="10" fill="#4dabf7"/><rect x="-58" y="-70" width="104" height="14" rx="7" fill="#fff" opacity=".5"/>
+    <path d="M-14 -50L-6 -22L2 -50Z" fill="#d9a066"/><circle cx="-6" cy="-54" r="9" fill="#ffc9d6"/><circle cx="-36" cy="-4" r="11" fill="#343a40"/><circle cx="26" cy="-4" r="11" fill="#343a40"/></g>
+  <text class="cap" x="520" y="140">หัวแถว</text><path d="M520 148V160" stroke="var(--ink)" stroke-width="3"/><path d="M514 156L520 164L526 156" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <text class="cap" x="160" y="140" style="fill:var(--soft)">ท้ายแถว</text>
+  <g id="qtags"></g><g id="queue"></g>`;
+const queueEl=$('queue'),qtags=$('qtags');
+let qa=[],q=0,score=0,cur=null,plan=[],sel=new Set();
+qa=ANIMALS.map((a,i)=>{const o={i,g:mk(queueEl,`<ellipse class="ring" cy="-28" rx="40" ry="46"/>`+animal(i),'pick'),x:QX[i],y:256,s:1.2};o.g.setAttribute('role','button');o.g.setAttribute('tabindex','0');o.g.setAttribute('aria-label',a.n);at(o);return o});
+let line=[0,1,2,3,4];  /* line[k] = animal index at place k+1 from the front */
+async function reshuffle(){
+  line=shuffle([0,1,2,3,4]);
+  const from=qa.map(o=>o.x);
+  await anim(700,t=>{const e=ease(t);line.forEach((ai,k)=>{const o=qa[ai];o.x=from[ai]+(QX[k]-from[ai])*e;o.y=256-Math.abs(Math.sin(t*Math.PI*3))*6;legs(o.g,t*20);at(o)})});
+  qa.forEach(o=>{legs(o.g,0);o.y=256;at(o)});
+}
+const place=ai=>line.indexOf(ai)+1;
+function showTags(){qtags.innerHTML=line.map((ai,k)=>`<g class="tag" transform="translate(${QX[k]} 116)"><rect x="-30" y="-15" width="60" height="30" rx="15" fill="${k===0?'#f2b705':'#ffe066'}"/><text>ที่ ${k+1}</text></g>`).join('');qsvg.querySelector('.cap').setAttribute('opacity',0)}
+async function askQ(){
+  if(q===0){score=0;scoreEl.textContent=0;const a=rnd(2,4);let b;do{b=rnd(2,5)}while(b===a);
+    plan=[['nth',a],['count',a],['which'],['which'],['nth',b],['count',Math.min(b,4)],['which'],['which']]}
+  cur={t:plan[q][0],n:plan[q][1],done:false};
+  sel.clear();qa.forEach(o=>o.g.classList.remove('sel','ok'));qtags.innerHTML='';qsvg.querySelector('.cap').setAttribute('opacity',1);
+  choices.innerHTML='';checkBtn.hidden=true;fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  if(q%2===0)await reshuffle();
+  if(cur.t==='nth'){ask.innerHTML=`แตะ<em>ตัวที่ ${cur.n}</em> นับจากหัวแถว`;say(`แตะตัวที่ ${W[cur.n]} นับจากหัวแถว`)}
+  else if(cur.t==='count'){ask.innerHTML=`แตะให้ครบ<em> ${cur.n} ตัว</em>`;checkBtn.hidden=false;say(`แตะให้ครบ ${W[cur.n]} ตัว`)}
+  else{
+    cur.a=rnd(0,4);const p=place(cur.a);
+    ask.innerHTML=`${ANIMALS[cur.a].n}อยู่<em>ที่เท่าไร</em>?`;
+    const opts=new Set([p]);while(opts.size<3)opts.add(rnd(1,5));
+    choices.innerHTML=shuffle([...opts]).map(v=>`<button data-v="${v}">ที่ ${v}</button>`).join('');
+    say(`${ANIMALS[cur.a].n} อยู่ที่เท่าไร นับจากหัวแถว`);
+  }
+}
+function finish(ok,msg){
+  cur.done=true;showTags();
+  if(ok){score++;scoreEl.textContent=score}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg;say(fb.textContent);
+  q++;nextBtn.disabled=false;checkBtn.hidden=true;
+  if(q>=8){fb.textContent+=` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`;nextBtn.textContent='เล่นอีกรอบ';q=0}
+}
+function tap(ai){
+  if(!cur||cur.done)return;
+  const o=qa[ai];
+  if(cur.t==='nth'){
+    const want=line[cur.n-1];qa[want].g.classList.add('ok');
+    if(ai!==want)o.g.classList.add('sel');
+    finish(ai===want,ai===want?`${ANIMALS[want].n}อยู่ที่ ${cur.n} ตัวที่ ${cur.n} มีแค่ตัวเดียว`:`${ANIMALS[ai].n}อยู่ที่ ${place(ai)} ตัวที่ ${cur.n} คือ${ANIMALS[want].n}`);
+  }else if(cur.t==='count'){
+    sel.has(ai)?sel.delete(ai):sel.add(ai);o.g.classList.toggle('sel',sel.has(ai));
+    say(W[sel.size]);
+  }
+}
+checkBtn.addEventListener('click',()=>{
+  if(!cur||cur.done||cur.t!=='count')return;
+  const ok=sel.size===cur.n;
+  if(ok)sel.forEach(ai=>qa[ai].g.classList.add('ok'));
+  finish(ok,ok?`เลือกครบ ${cur.n} ตัวแล้ว จะเป็นตัวไหนก็ได้ ต่างจาก “ตัวที่ ${cur.n}” ที่มีแค่ตัวเดียว`:`เลือกไว้ ${sel.size} ตัว แต่ต้องการ ${cur.n} ตัว`);
+});
+choices.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur||cur.done)return;
+  const p=place(cur.a),v=+b.dataset.v;
+  for(const x of choices.children){x.disabled=true;if(+x.dataset.v===p)x.classList.add('ok');else if(x===b)x.classList.add('no')}
+  qa[cur.a].g.classList.add('ok');
+  finish(v===p,`${ANIMALS[cur.a].n}อยู่ที่ ${p} นับจากหัวแถว`);
+});
+queueEl.addEventListener('click',e=>{const g=e.target.closest('.pick');if(g)tap(qa.findIndex(o=>o.g===g))});
+queueEl.addEventListener('keydown',e=>{const g=e.target.closest('.pick');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(qa.findIndex(o=>o.g===g))}});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

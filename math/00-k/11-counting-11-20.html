@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นับเลข 11–20</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์อนุบาลเรื่องการนับเลข 11 ถึง 20 ไข่ตกลงแผงไข่สิบช่องทีละฟอง แผงแรกเต็มสิบแล้วนับต่อในแผงที่สอง แสดงตัวเลข เลขไทย คำอ่าน และการแยกเป็นสิบกับส่วนที่เหลือ เช่น สิบสามคือสิบกับสาม เลือกเลขแล้วนับต่อจากสิบได้ มีเกมนับไข่ ใส่ไข่ให้ครบ และจับคู่คำอ่านกับตัวเลข พร้อมคำแนะนำสำหรับครูและผู้ปกครอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:#e5383b;--ok:light-dark(#2f9e44,#40c057);
+--t1:light-dark(#1c7ed6,#4dabf7);--t2:light-dark(#e8590c,#ff922b);
+--barn:light-dark(#fff0f6,#2a1520);--straw:light-dark(#ffe066,#5c4a0f);--tray:light-dark(#d6c7a1,#6b5c3e);--tray2:light-dark(#bfae86,#57492f);--cup:light-dark(#c4b48d,#4a3f29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.barn{fill:var(--barn)}.straw{fill:var(--straw)}
+.tray{fill:var(--tray)}.tray2{fill:var(--tray2)}.cup{fill:var(--cup)}
+.big{font:700 96px Mali,sans-serif;text-anchor:middle}
+.d1{fill:var(--t1)}.d2{fill:var(--t2)}.d0{fill:var(--ink)}
+.wd{fill:var(--ink);font:700 30px Mali,sans-serif;text-anchor:middle}
+.lbl{font:700 22px Mali,sans-serif;text-anchor:middle}
+.pop{animation:pop .4s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.split{font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.3;margin:16px 0 4px;min-height:1.3em}
+.split .a{color:var(--t1)}.split .b{color:var(--t2)}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.line{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:620px;margin:12px 0;padding:0;list-style:none}
+.line li{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:3px solid var(--line);font-weight:700;font-size:clamp(13px,2.6vw,20px);color:var(--soft)}
+.line li.on1{background:var(--t1);border-color:var(--t1);color:#fff}
+.line li.on2{background:var(--t2);border-color:var(--t2);color:#fff}
+.line li.cur{box-shadow:0 0 0 4px var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.pick{margin-top:14px}
+.pick span{font-weight:600;margin-right:4px}
+.pick button{min-width:52px;padding:6px 0;border-width:2px}
+.pick button[aria-pressed=true]{background:var(--t2);border-color:var(--t2);color:#fff}
+.game{background:var(--card);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(24px,3.8vw,34px);font-weight:700;line-height:1.3;margin:12px 0 10px;min-height:1.3em}
+.ask em{font-style:normal;color:var(--t2)}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:36px;min-width:96px;min-height:76px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.build{display:flex;gap:12px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.build button.pm{width:56px;padding:0;font-size:28px}
+.build output{font-size:30px;font-weight:700;min-width:2.2em;text-align:center}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--t2);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์อนุบาล</a>
+    <h1>นับเลข 11–20</h1>
+    <p class="lead">อนุบาล 3 · หน่วยที่ 11 · แผงไข่หนึ่งแผงใส่ได้สิบฟอง พอแผงแรกเต็มแล้ว ก็นับต่อในแผงที่สอง สิบเอ็ด สิบสอง สิบสาม… ไม่ต้องเริ่มนับใหม่</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1" hidden>แผงไข่สองแผง</h2>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 340" role="img" aria-label="แผงไข่สองแผง แผงละสิบช่อง และตัวเลขบอกจำนวนไข่"></svg></div>
+    <p class="split" id="split" aria-live="polite"></p>
+    <p class="sub" id="sub"></p>
+    <ol class="line" id="line" aria-hidden="true"></ol>
+    <div class="row">
+      <button class="main" id="add">ใส่ไข่ 1 ฟอง</button>
+      <button id="sub1">หยิบออก 1 ฟอง</button>
+      <button id="auto" aria-pressed="false">นับ 1 ถึง 20</button>
+      <button id="reset">เริ่มใหม่</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+    <div class="row pick" id="pick" role="group" aria-label="เลือกเลขแล้วนับต่อจากสิบ"><span>นับต่อจากสิบถึง</span></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ไข่กี่ฟอง?</h2>
+    <p>แผงแรกเต็มสิบฟองเสมอ ดูแผงที่สองแล้วนับต่อจากสิบ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 230" role="img" aria-label="แผงไข่สองแผงสำหรับคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <div class="build" id="build" hidden>
+      <button class="pm" id="bm" aria-label="หยิบไข่ออก">−</button><output id="bn">10</output><button class="pm" id="bp" aria-label="ใส่ไข่เพิ่ม">+</button>
+      <button class="main" id="bcheck">ตรวจคำตอบ</button>
+    </div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>เด็กจะได้อะไร</h3>
+        <ul>
+          <li>นับต่อจากสิบไปจนถึงยี่สิบ</li>
+          <li>อ่านตัวเลข 11–20 และเลขไทย ๑๑–๒๐</li>
+          <li>เห็นว่า 11–19 คือ สิบ กับอีกจำนวนหนึ่ง</li>
+          <li>ใส่ของให้ได้จำนวนที่กำหนด</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กทำอย่างนี้</h3>
+        <ul>
+          <li>เมื่อแผงแรกเต็ม ให้พูดว่า “นี่คือสิบ” แล้วนับต่อ สิบเอ็ด สิบสอง ไม่ต้องนับใหม่ตั้งแต่หนึ่ง</li>
+          <li>ภาษาไทยพูดว่า สิบเอ็ด ไม่ใช่ สิบหนึ่ง และพูดว่า ยี่สิบ ไม่ใช่ สองสิบ เด็กมักพูดผิดสองคำนี้</li>
+          <li>ชี้ว่าเลข 1 ข้างหน้าของ 13 คือแผงเต็มหนึ่งแผง เลข 3 คือไข่ในแผงที่สอง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้แผงไข่จริงสองแผงกับลูกปิงปองหรือก้อนกระดาษ</li>
+          <li>มัดหลอดหรือไอติมแท่งเป็นมัดละสิบ แล้วนับมัดกับแท่งที่เหลือ</li>
+          <li>นับขั้นบันไดหรือก้าวเดินให้ถึงยี่สิบ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="10-time.html">← หน่วยที่ 10 เวลา</a><a href="index.html">หน้ารวมบทเรียนอนุบาล</a><a href="12-add-take.html">หน่วยที่ 12 รวมและแยก →</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ','สิบเอ็ด','สิบสอง','สิบสาม','สิบสี่','สิบห้า','สิบหก','สิบเจ็ด','สิบแปด','สิบเก้า','ยี่สิบ'];
+const TD='๐๑๒๓๔๕๖๗๘๙',th=n=>String(n).replace(/\d/g,d=>TD[d]);
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;const f=now=>{const t=dur?Math.min(1,(now-t0)/dur):1;if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const EGG='<ellipse cy="3" rx="17" ry="6" fill="#000" opacity=".15"/><ellipse rx="17" ry="22" fill="#e9d8b8"/><ellipse cx="-2" cy="-2" rx="15" ry="20" fill="#fff8e7"/><ellipse cx="-6" cy="-9" rx="4" ry="7" fill="#fff" transform="rotate(-20 -6 -9)"/>';
+/* two egg trays; tray k at x0; slot i (0..19) -> centre */
+function trays(svg,y0,withText){
+  const TX=[24,356],slot=i=>{const k=i<10?0:1,j=i%10;return[TX[k]+36+(j%5)*58,y0+36+Math.floor(j/5)*60]};
+  svg.innerHTML=(withText?`<rect class="barn" width="680" height="340"/><rect class="straw" y="300" width="680" height="40"/>`:`<rect class="barn" width="680" height="230"/><rect class="straw" y="200" width="680" height="30"/>`)+
+    TX.map((x,k)=>`<rect class="tray2" x="${x}" y="${y0+6}" width="300" height="132" rx="16"/><rect class="tray" x="${x}" y="${y0}" width="300" height="128" rx="16"/>`+
+      Array.from({length:10},(_,j)=>{const[cx,cy]=slot(k*10+j);return `<circle class="cup" cx="${cx}" cy="${cy}" r="24"/>`}).join('')).join('')+
+    `<g class="labels"></g><g class="eggs"></g>`;
+  return{slot,eggs:svg.querySelector('.eggs'),labels:svg.querySelector('.labels'),TX};
+}
+const mkEgg=(parent,x,y)=>{const g=document.createElementNS(NS,'g');g.innerHTML=EGG;g.setAttribute('transform',`translate(${x} ${y})`);parent.append(g);return g};
+
+/* ---------- part 1 ---------- */
+const s1=$('s1'),T=trays(s1,150,true);
+s1.insertAdjacentHTML('beforeend',`<text id="big" class="big" x="250" y="112"></text><text id="wd" class="wd" x="490" y="80"></text><text id="thn" class="wd" x="490" y="122" style="fill:var(--soft)"></text>`);
+const big=$('big'),wd=$('wd'),thn=$('thn'),split=$('split'),sub=$('sub'),line=$('line'),pick=$('pick');
+line.innerHTML=Array.from({length:20},(_,i)=>`<li>${i+1}</li>`).join('');
+pick.insertAdjacentHTML('beforeend',Array.from({length:10},(_,i)=>`<button aria-pressed="false">${i+11}</button>`).join(''));
+let n=0,eggs=[],busy=false,tok=0,timer=null;
+
+function render(fresh){
+  const tens=n>=10?1:0,ones=n-10*tens;
+  big.innerHTML=n<10?`<tspan class="d0">${n}</tspan>`:n===20?`<tspan class="d1">2</tspan><tspan class="d2">0</tspan>`:`<tspan class="d1">1</tspan><tspan class="d2">${ones}</tspan>`;
+  wd.textContent=W[n];thn.textContent='เลขไทย '+th(n);
+  if(fresh){big.classList.remove('pop');big.getBoundingClientRect();big.classList.add('pop')}
+  T.labels.innerHTML=(n>=10?`<text class="lbl" x="${T.TX[0]+150}" y="324" style="fill:var(--t1)">เต็มแผง = สิบ</text>`:'')+(n>10?`<text class="lbl" x="${T.TX[1]+150}" y="324" style="fill:var(--t2)">อีก ${W[n-10]}</text>`:'');
+  if(n<10){split.innerHTML=n?`มีไข่ ${n} ฟอง`:'แผงยังว่างอยู่';sub.textContent=n?`ใส่อีก ${10-n} ฟองแผงแรกก็เต็มสิบ`:'กด “ใส่ไข่ 1 ฟอง” เพื่อเริ่มนับ'}
+  else if(n===10){split.innerHTML='<span class="a">สิบ</span> เต็มแผงพอดี';sub.textContent='ฟองต่อไปต้องใส่แผงที่สอง แล้วนับต่อว่า สิบเอ็ด'}
+  else if(n<20){split.innerHTML=`<span class="a">สิบ</span> กับ <span class="b">${W[ones]}</span> เป็น ${W[n]}`;sub.textContent=`เลข 1 ข้างหน้าคือแผงเต็มหนึ่งแผง เลข ${ones} คือไข่ในแผงที่สอง`}
+  else{split.innerHTML=`<span class="a">สิบ</span> กับ <span class="b">สิบ</span> เป็น ยี่สิบ`;sub.textContent='เต็มสองแผง พูดว่า ยี่สิบ ไม่ใช่ สองสิบ'}
+  [...line.children].forEach((li,i)=>{li.className=(i<n?(i<10?'on1':'on2'):'')+(i===n-1?' cur':'')});
+  $('add').disabled=n>=20;$('sub1').disabled=n<=0;
+  for(const b of pick.children)if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',+b.textContent===n);
+}
+function add(speak){
+  if(busy||n>=20)return Promise.resolve();busy=true;
+  const me=tok,[x,y]=T.slot(n),g=mkEgg(T.eggs,x,-30);eggs.push(g);
+  return anim(450,t=>{if(me!==tok)return false;const yy=-30+(y+30)*Math.min(1,t*t*1.15)-(t>.87?Math.sin((t-.87)/.13*Math.PI)*6:0);g.setAttribute('transform',`translate(${x} ${yy.toFixed(1)})`)}).then(()=>{if(me!==tok)return;n++;busy=false;render(true);if(speak)say(W[n])});
+}
+function removeOne(speak){if(busy||n<=0)return;eggs.pop().remove();n--;render(true);if(speak)say(W[n])}
+function setN(k){tok++;busy=false;T.eggs.innerHTML='';eggs=[];n=0;for(let i=0;i<k;i++){const[x,y]=T.slot(i);eggs.push(mkEgg(T.eggs,x,y));n++}render(false)}
+function stop(){clearTimeout(timer);timer=null;$('auto').setAttribute('aria-pressed','false');$('auto').textContent='นับ 1 ถึง 20'}
+$('add').addEventListener('click',()=>{stop();add(true)});
+$('sub1').addEventListener('click',()=>{stop();removeOne(true)});
+$('reset').addEventListener('click',()=>{stop();setN(0)});
+$('auto').addEventListener('click',async()=>{
+  if(timer){stop();tok++;busy=false;return}
+  setN(0);$('auto').setAttribute('aria-pressed','true');$('auto').textContent='หยุด';timer=1;
+  const me=tok;
+  while(n<20&&timer&&me===tok){await add(true);await sleep(n===10?1400:500)}
+  if(me===tok)stop();
+});
+pick.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;stop();
+  const k=+b.textContent;setN(10);const me=tok;
+  split.innerHTML='<span class="a">สิบ</span> เต็มแผง แล้วนับต่อ…';say('สิบ');await sleep(900);
+  while(n<k&&me===tok){await add(true);await sleep(450)}
+});
+setN(13);
+
+/* ---------- part 2: game ---------- */
+const g=$('g'),G=trays(g,40,false),ask=$('ask'),choices=$('choices'),build=$('build'),bn=$('bn'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,bcount=10;
+const PLAN=['count','build','count','word','build','count','word','build'];
+function fill(k){G.eggs.innerHTML='';for(let i=0;i<k;i++){const[x,y]=G.slot(i);mkEgg(G.eggs,x,y)}}
+function opts(n){const s=new Set([n]);while(s.size<3){const d=n+[-2,-1,1,2][rnd(0,3)];if(d>=11&&d<=20)s.add(d)}return shuffle([...s])}
+function askQ(){
+  if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q],n=rnd(11,20);cur={t,n,done:false};
+  choices.innerHTML='';build.hidden=true;G.labels.innerHTML='';
+  if(t==='count'){fill(n);ask.innerHTML='มีไข่<em>กี่ฟอง</em>?';choices.innerHTML=opts(n).map(v=>`<button data-v="${v}">${v}</button>`).join('');say('มีไข่กี่ฟอง')}
+  else if(t==='word'){fill(0);ask.innerHTML=`“<em>${W[n]}</em>” คือเลขไหน?`;choices.innerHTML=opts(n).map(v=>`<button data-v="${v}">${v}</button>`).join('');say(`${W[n]} คือเลขไหน`)}
+  else{bcount=10;fill(10);bn.textContent=10;build.hidden=false;ask.innerHTML=`ใส่ไข่ให้ได้ <em>${n}</em> ฟอง`;say(`ใส่ไข่ให้ได้ ${W[n]} ฟอง`)}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+}
+function finish(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  G.labels.innerHTML=`<text class="lbl" x="${G.TX[0]+150}" y="196" style="fill:var(--t1)">สิบ</text>`+(cur.n>10?`<text class="lbl" x="${G.TX[1]+150}" y="196" style="fill:var(--t2)">${W[cur.n-10]}</text>`:'');
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg;say(fb.textContent);
+  q++;nextBtn.disabled=false;
+  if(q>=8){fb.textContent+=` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`;nextBtn.textContent='เล่นอีกรอบ';q=0}
+}
+const explain=n=>`${n} อ่านว่า ${W[n]} คือ สิบ กับ ${W[n-10]}`;
+choices.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur||cur.done)return;
+  const v=+b.dataset.v,ok=v===cur.n;
+  for(const x of choices.children){x.disabled=true;if(+x.dataset.v===cur.n)x.classList.add('ok');else if(x===b)x.classList.add('no')}
+  if(cur.t==='word')fill(cur.n);
+  finish(ok,explain(cur.n));
+});
+$('bp').addEventListener('click',()=>{if(cur.done||bcount>=20)return;bcount++;bn.textContent=bcount;fill(bcount);say(W[bcount])});
+$('bm').addEventListener('click',()=>{if(cur.done||bcount<=10)return;bcount--;bn.textContent=bcount;fill(bcount);say(W[bcount])});
+$('bcheck').addEventListener('click',()=>{if(!cur||cur.done)return;const ok=bcount===cur.n;finish(ok,ok?explain(cur.n):`ตอนนี้มี ${bcount} ฟอง ต้องการ ${cur.n} ฟอง คือ สิบ กับ ${W[cur.n-10]}`)});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

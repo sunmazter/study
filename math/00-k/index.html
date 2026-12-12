@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์อนุบาล</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนคณิตศาสตร์อนุบาล 12 หน่วย ตั้งแต่การนับเลข รูปทรง การจัดกลุ่ม ตำแหน่ง การเปรียบเทียบ การวัด แบบรูป เวลา ไปจนถึงการรวมและแยก แต่ละหน่วยบอกระดับชั้น อ.1–อ.3 สิ่งที่เด็กจะได้ และภาพเคลื่อนไหวที่ใช้สอน ภาพหัวเรื่องเป็นบันไดบล็อกนับเลข 1 ถึง 10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 26px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.units{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+@media(prefers-reduced-motion:reduce){.blk{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../../index.html">← คลังบทเรียน</a>
+      <h1>คณิตศาสตร์อนุบาล</h1>
+      <p class="lead">บทเรียนสั้น ๆ 12 หน่วยสำหรับเด็กอนุบาล 1–3 เรียงจากง่ายไปยาก ทุกหน่วยมีภาพเคลื่อนไหวให้เด็กกดเล่นและนับไปพร้อมกัน</p>
+      <a class="go" href="01-counting-1-10.html">เริ่มหน่วยที่ 1: นับเลข 1–10</a>
+      <div class="facts">
+        <div><b>12</b>หน่วย</div>
+        <div><b>4</b>กลุ่มเนื้อหา</div>
+        <div><b>อ.1–อ.3</b>อายุ 3–6 ปี</div>
+      </div>
+    </div>
+    <svg id="stairs" viewBox="0 0 620 420" role="img" aria-label="บันไดบล็อก คอลัมน์แรกมี 1 บล็อก เพิ่มทีละ 1 จนถึง 10 บล็อก"></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 12 หน่วย</h2>
+    <p>ลำดับนี้สลับเนื้อหาให้เด็กไม่เบื่อ และแต่ละหน่วยใช้สิ่งที่เรียนมาก่อน ระดับชั้นที่ระบุเป็นค่าแนะนำ ครูปรับตามเด็กได้</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">อ.1</span></div>
+        <h3><small>หน่วยที่ 1</small>นับเลข 1–10</h3>
+        <p>ท่องคำนับตามลำดับ ชี้นับทีละชิ้น และรู้ว่าคำสุดท้ายคือจำนวนทั้งหมด</p>
+        <p class="an">ภาพเคลื่อนไหว: เก็บแอปเปิ้ลจากต้นใส่ถาดสิบช่อง และเกมทายว่ามีกี่ตัว</p>
+        <div class="st"><a href="01-counting-1-10.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">รูปทรง</span><span class="lv">อ.1</span></div>
+        <h3><small>หน่วยที่ 2</small>รูปทรงรอบตัว</h3>
+        <p>รู้จักวงกลม สามเหลี่ยม สี่เหลี่ยม และหารูปทรงเหล่านี้ในของรอบตัว</p>
+        <p class="an">ภาพเคลื่อนไหว: ของในภาพบ้านจางเหลือแต่เส้นรูปทรง ดินสอลากเส้นนับมุม และเกมกล่องหยอดรูปทรง</p>
+        <div class="st"><a href="02-shapes.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">จัดกลุ่ม</span><span class="lv">อ.1</span></div>
+        <h3><small>หน่วยที่ 3</small>จัดกลุ่มตามสี รูปทรง ขนาด</h3>
+        <p>สังเกตความเหมือนและความต่าง แล้วแยกของเป็นกลุ่มตามเงื่อนไขเดียว</p>
+        <p class="an">ภาพเคลื่อนไหว: ของเล่นชุดเดียวย้ายไปจัดกลุ่มได้สามแบบ และเกมสายพานของเล่นสามด่าน</p>
+        <div class="st"><a href="03-sorting.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">อ.1–อ.2</span></div>
+        <h3><small>หน่วยที่ 4</small>ตัวเลข 1–10 และเลขไทย ๑–๑๐</h3>
+        <p>อ่านตัวเลขฮินดูอารบิกและเลขไทย และจับคู่ตัวเลขกับจำนวนสิ่งของ</p>
+        <p class="an">ภาพเคลื่อนไหว: ดินสอเขียนตัวเลขทีละเส้นคู่กับเลขไทย และเกมลากเส้นจับคู่จุดกับตัวเลข</p>
+        <div class="st"><a href="04-numerals.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตำแหน่ง</span><span class="lv">อ.1–อ.2</span></div>
+        <h3><small>หน่วยที่ 5</small>บน ล่าง ใน นอก หน้า หลัง</h3>
+        <p>บอกตำแหน่งและทิศทางของสิ่งของเทียบกับสิ่งอื่น</p>
+        <p class="an">ภาพเคลื่อนไหว: แมวกระโดดไปอยู่บน ใต้ ใน นอก หน้า หลัง ข้างกล่อง และเกมทายว่าแมวอยู่ตรงไหน</p>
+        <div class="st"><a href="05-position.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">อ.2</span></div>
+        <h3><small>หน่วยที่ 6</small>มากกว่า น้อยกว่า เท่ากัน</h3>
+        <p>เปรียบเทียบจำนวนสองกลุ่มด้วยการจับคู่หนึ่งต่อหนึ่ง</p>
+        <p class="an">ภาพเคลื่อนไหว: เด็กจับคู่กับเก้าอี้แล้วเดินไปนั่ง เห็นว่าฝั่งไหนเหลือ และเกมจานไหนมากกว่า</p>
+        <div class="st"><a href="06-compare.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">การวัด</span><span class="lv">อ.2</span></div>
+        <h3><small>หน่วยที่ 7</small>ยาว–สั้น สูง–เตี้ย หนัก–เบา</h3>
+        <p>เปรียบเทียบขนาด ความยาว และน้ำหนัก แล้วเรียงจากน้อยไปมาก</p>
+        <p class="an">ภาพเคลื่อนไหว: งูวัดยาวด้วยก้อนบล็อก ดอกทานตะวันเรียงตามความสูง และตาชั่งสองแขนที่แกว่งแล้วเอียง</p>
+        <div class="st"><a href="07-measure.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">อ.2</span></div>
+        <h3><small>หน่วยที่ 8</small>ที่หนึ่ง ที่สอง ที่สาม</h3>
+        <p>บอกลำดับที่ของสิ่งของในแถว และรู้ว่าลำดับที่ต่างจากจำนวน</p>
+        <p class="an">ภาพเคลื่อนไหว: สัตว์วิ่งแข่งแล้วขึ้นโพเดียม และเกมต่อแถวซื้อไอศกรีม แยก “ตัวที่ 3” กับ “3 ตัว”</p>
+        <div class="st"><a href="08-ordinal.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">แบบรูป</span><span class="lv">อ.2–อ.3</span></div>
+        <h3><small>หน่วยที่ 9</small>แบบรูปซ้ำ</h3>
+        <p>สังเกตแบบรูปอย่าง แดง ฟ้า แดง ฟ้า แล้วบอกได้ว่าชิ้นต่อไปคืออะไร</p>
+        <p class="an">ภาพเคลื่อนไหว: ร้อยลูกปัดทีละเม็ดพร้อมกรอบชุดที่ซ้ำ และเกมเลือกเม็ดต่อไปหรือเม็ดที่หายไป</p>
+        <div class="st"><a href="09-patterns.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">เวลา</span><span class="lv">อ.2–อ.3</span></div>
+        <h3><small>หน่วยที่ 10</small>เช้า กลางวัน เย็น และวันในสัปดาห์</h3>
+        <p>เรียงกิจวัตรประจำวันตามเวลา และท่องชื่อวันทั้งเจ็ดวัน</p>
+        <p class="an">ภาพเคลื่อนไหว: เลื่อนเวลาให้ดวงอาทิตย์ข้ามฟ้าจนเป็นกลางคืน พร้อมกิจวัตร และรถไฟเจ็ดวันสีประจำวัน</p>
+        <div class="st"><a href="10-time.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">อ.3</span></div>
+        <h3><small>หน่วยที่ 11</small>นับเลข 11–20</h3>
+        <p>นับต่อจาก 10 และเห็นว่า 11–20 คือสิบหนึ่งกลุ่มกับส่วนที่เหลือ</p>
+        <p class="an">ภาพเคลื่อนไหว: ไข่ตกลงแผงไข่สองแผงทีละฟอง แผงแรกเต็มสิบแล้วนับต่อ พร้อมแยกเป็นสิบกับส่วนที่เหลือ</p>
+        <div class="st"><a href="11-counting-11-20.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">จำนวน</span><span class="lv">อ.3</span></div>
+        <h3><small>หน่วยที่ 12</small>รวมและแยกไม่เกิน 10</h3>
+        <p>รวมของสองกลุ่มและหยิบออก แล้วบอกจำนวนที่ได้ เป็นพื้นฐานการบวกลบ</p>
+        <p class="an">ภาพเคลื่อนไหว: นกบินมาเกาะกิ่งไม้เพิ่มและบินไป นับดูว่ารวมเป็นหรือเหลือกี่ตัว พร้อมประโยค + − =</p>
+        <div class="st"><a href="12-add-take.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 10–15 นาที</h3><p>เด็กอนุบาลจดจ่อได้ไม่นาน เล่นหนึ่งหน่วยต่อครั้ง แล้วกลับมาเล่นซ้ำได้</p></div>
+      <div><h3>เล่นด้วยกัน</h3><p>ผู้ใหญ่นั่งข้าง ๆ ชวนพูด ชวนนับออกเสียง และถามว่า “ทำไมถึงคิดอย่างนั้น”</p></div>
+      <div><h3>ต่อยอดนอกจอ</h3><p>ท้ายทุกหน่วยมีกิจกรรมที่ใช้ของในบ้านหรือห้องเรียน ให้เด็กได้จับของจริง</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามแนวประสบการณ์สำคัญด้านคณิตศาสตร์ในหลักสูตรการศึกษาปฐมวัย พ.ศ. 2560</div></footer>
+
+<script>
+{
+const svg=document.getElementById('stairs');
+const C=['#e5383b','#f08c00','#ffd43b','#40c057','#12b886','#228be6','#4c6ef5','#ae3ec9','#e64980','#fd7e14'];
+const s=32,g=3,x0=46,base=396;
+let h='<rect x="20" y="'+(base+2)+'" width="580" height="8" rx="4" fill="#000" opacity=".12"/>';
+for(let c=0;c<10;c++){
+  const x=x0+c*(s+g+18);
+  h+=`<g class="blk" style="animation-delay:${c*0.08}s">`;
+  for(let r=0;r<=c;r++){
+    const y=base-(r+1)*(s+g);
+    h+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="7" fill="${C[c]}"/><rect x="${x}" y="${y+s-8}" width="${s}" height="8" rx="4" fill="#000" opacity=".15"/><rect x="${x+5}" y="${y+4}" width="${s-16}" height="5" rx="2.5" fill="#fff" opacity=".45"/>`;
+  }
+  h+=`</g><text class="lbl" x="${x+s/2}" y="${base-(c+1)*(s+g)-12}">${c+1}</text>`;
+}
+svg.innerHTML=h;
+}
+</script>
+</body>
+</html>

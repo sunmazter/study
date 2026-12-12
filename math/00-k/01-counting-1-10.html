@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นับเลข 1–10</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์อนุบาลเรื่องการนับเลข 1 ถึง 10 เด็กกดเก็บแอปเปิ้ลจากต้นไม้ใส่ถาดสิบช่องทีละลูก แล้วตัวเลข เลขไทย และคำอ่านจะเปลี่ยนตาม มีเกมทายว่ามีปลา ลูกโป่ง หรือดาวกี่ตัว พร้อมเฉลยแบบนับทีละชิ้น และคำแนะนำสำหรับครูและผู้ปกครอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--red:#e5383b;--red2:#a61e2a;--leaf:light-dark(#2f9e44,#2b8a3e);--leaf2:light-dark(#237a34,#1b5e2b);--leaf3:light-dark(#69c97e,#4caf63);
+--sky1:light-dark(#8fd0ff,#0d1a36);--sky2:light-dark(#e6f6ff,#283a66);--grass:light-dark(#94d46e,#2d5729);--grass2:light-dark(#7cc257,#244a22);
+--wood:light-dark(#c98a4b,#8a5a2c);--wood2:light-dark(#9c6430,#5e3b1b);--slot:light-dark(#f4dcb8,#4a3019);--orb:light-dark(#ffd43b,#eef1f6);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden;background:var(--sky2);box-shadow:0 2px 0 var(--line)}
+.sky{fill:url(#sky)}.orb{fill:var(--orb)}.hill{fill:var(--grass)}.hill2{fill:var(--grass2)}
+.trunk{fill:var(--wood)}.trunk2{fill:var(--wood2)}.c1{fill:var(--leaf)}.c2{fill:var(--leaf2)}.c3{fill:var(--leaf3)}
+.tray{fill:var(--wood)}.tray2{fill:var(--wood2)}.slot{fill:var(--slot)}
+.num{fill:var(--ink);font:700 118px Mali,sans-serif;transform-box:fill-box;transform-origin:center}
+.word{fill:var(--ink);font:600 34px Mali,sans-serif}
+.cap{fill:var(--ink);font:600 22px Mali,sans-serif;opacity:.75}
+.pop{animation:pop .45s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.apple{cursor:pointer}.apple[data-p]{cursor:default}
+.a1{fill:var(--red2)}.a2{fill:var(--red)}.a3{fill:#fff;opacity:.55}.st{stroke:#6b3d1b;stroke-width:3;fill:none;stroke-linecap:round}.lf{fill:var(--leaf3)}
+.line{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:620px;margin:16px 0 8px;padding:0;list-style:none}
+.line li{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:3px solid var(--line);font-weight:700;font-size:clamp(15px,3vw,24px);color:var(--soft);transition:background .2s,transform .2s}
+.line li.on{background:var(--red);border-color:var(--red);color:#fff}
+.line li.cur{transform:scale(1.15);box-shadow:0 0 0 4px var(--sun)}
+.line li.off{opacity:.3}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.pick{margin-top:18px}
+.pick span{font-weight:600;margin-right:4px}
+.pick button{min-width:48px;padding:6px 0;border-width:2px}
+.pick button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.quiz{background:var(--card);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.qbox{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+@media(max-width:720px){.qbox{grid-template-columns:minmax(0,1fr)}}
+.qscene{border-radius:24px;overflow:hidden}
+.pond{fill:light-dark(#4dabf7,#1c4f80)}.air{fill:light-dark(#c5ebff,#1b2a4a)}.night{fill:#1b1f4b}
+.str{stroke:light-dark(#555,#ccc);stroke-width:2;fill:none}
+.tag circle{fill:#fff;stroke:var(--red);stroke-width:3}.tag text{fill:#2a2013;font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.ask{font-size:clamp(24px,3.6vw,32px);font-weight:700;line-height:1.2;margin-bottom:14px}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.choices button{font-size:40px;min-width:84px;min-height:84px;border-radius:24px;padding:0 10px}
+.choices button.ok{background:var(--leaf);border-color:var(--leaf);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.score b{color:var(--red);font-size:26px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์อนุบาล</a>
+    <h1>นับเลข 1–10</h1>
+    <p class="lead">อนุบาล 1 · หน่วยที่ 1 · กดเก็บแอปเปิ้ลทีละลูก หรือแตะที่แอปเปิ้ลบนต้น แล้วนับออกเสียงไปพร้อมกัน</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1" hidden>มานับแอปเปิ้ลกัน</h2>
+    <div class="scene">
+      <svg id="scene" viewBox="0 0 640 380" role="img" aria-label="ต้นแอปเปิ้ลกับถาดสิบช่อง แอปเปิ้ลที่เก็บแล้วอยู่ในถาด">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+        <rect class="sky" width="640" height="380"/>
+        <circle class="orb" cx="600" cy="44" r="26"/>
+        <ellipse class="hill2" cx="520" cy="372" rx="300" ry="90"/>
+        <ellipse class="hill" cx="160" cy="380" rx="340" ry="86"/>
+        <ellipse cx="172" cy="322" rx="70" ry="10" fill="#000" opacity=".12"/>
+        <path class="trunk" d="M150 320 L158 190 Q170 180 182 190 L192 320 Z"/>
+        <path class="trunk2" d="M172 186 Q182 190 182 190 L192 320 L176 320 Z"/>
+        <circle class="c2" cx="236" cy="150" r="68"/>
+        <circle class="c2" cx="170" cy="180" r="72"/>
+        <circle class="c1" cx="108" cy="140" r="66"/>
+        <circle class="c1" cx="172" cy="98" r="78"/>
+        <circle class="c1" cx="228" cy="132" r="62"/>
+        <circle class="c3" cx="140" cy="72" r="30" opacity=".6"/>
+        <ellipse cx="470" cy="336" rx="140" ry="9" fill="#000" opacity=".12"/>
+        <rect class="tray2" x="332" y="222" width="276" height="112" rx="16"/>
+        <rect class="tray" x="332" y="218" width="276" height="108" rx="16"/>
+        <g id="slots"></g>
+        <text class="cap" x="470" y="208" text-anchor="middle">ถาดสิบช่อง</text>
+        <text id="num" class="num" x="470" y="118" text-anchor="middle">0</text>
+        <text id="word" class="word" x="470" y="166" text-anchor="middle">๐ ศูนย์</text>
+        <g id="apples"></g>
+      </svg>
+    </div>
+
+    <ol class="line" id="line" aria-hidden="true"></ol>
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="row">
+      <button class="main" id="step">เก็บ 1 ลูก</button>
+      <button id="auto" aria-pressed="false">เล่นอัตโนมัติ</button>
+      <button id="reset">เริ่มใหม่</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+    <div class="row pick" id="pick" role="group" aria-label="จำนวนแอปเปิ้ลบนต้น"><span>แอปเปิ้ลบนต้น</span></div>
+  </div>
+</section>
+
+<section class="band quiz" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ทายสิ มีกี่ตัว?</h2>
+    <p>ชี้นับทีละชิ้นบนจอ แล้วเลือกตัวเลขที่ถูก ถ้ายังไม่ถูก เราจะนับให้ดูทีละชิ้นด้วยกัน</p>
+    <div class="qbox">
+      <div class="qscene"><svg id="q" viewBox="0 0 640 300" role="img" aria-label="ภาพสิ่งของให้นับ"></svg></div>
+      <div>
+        <div class="ask" id="ask" aria-live="polite"></div>
+        <div class="choices" id="choices"></div>
+        <p id="fb" aria-live="polite"></p>
+        <div class="row">
+          <button class="main" id="next">ข้อต่อไป</button>
+          <span class="score">ตอบถูกแล้ว <b id="score">0</b> ข้อ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>เด็กจะได้อะไร</h3>
+        <ul>
+          <li>ท่องคำนับ หนึ่ง ถึง สิบ ได้ตามลำดับ</li>
+          <li>ชี้นับสิ่งของได้ทีละชิ้น ไม่ข้ามและไม่นับซ้ำ</li>
+          <li>รู้ว่าคำสุดท้ายที่นับคือจำนวนทั้งหมด</li>
+          <li>รู้จักตัวเลข 1–10 และเลขไทย ๑–๑๐</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กทำอย่างนี้</h3>
+        <ul>
+          <li>ให้เด็กนับออกเสียงทุกครั้งที่แอปเปิ้ลตกลงถาด</li>
+          <li>เมื่อครบแล้ว ถามว่า “มีทั้งหมดกี่ลูก” แทนการให้นับใหม่</li>
+          <li>ถาดสิบช่องช่วยให้เห็นว่า 5 คือแถวเต็มหนึ่งแถว และ 10 คือเต็มถาด</li>
+          <li>เด็กเล็กเริ่มที่ 1–5 ก่อน แล้วค่อยเพิ่มเป็น 10</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>นับขั้นบันไดขณะเดินขึ้นลง</li>
+          <li>นับของเล่นขณะเก็บใส่กล่อง</li>
+          <li>ใช้ถาดไข่ตัดให้เหลือ 10 ช่อง แล้วใส่ฝาขวดน้ำแทนแอปเปิ้ล</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><a href="index.html">← หน้ารวมบทเรียนอนุบาล</a><a href="02-shapes.html">หน่วยที่ 2 รูปทรงรอบตัว →</a></div></footer>
+
+<script>
+{
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'];
+const TH=['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙','๑๐'];
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+/* ---------- part 1: apple tree + ten-frame ---------- */
+const TREE=[[118,112],[166,64],[214,92],[256,140],[100,168],[150,128],[200,148],[136,200],[186,204],[236,192]];
+const SLOT=i=>[362+(i%5)*54,i<5?246:298];
+const APPLE='<circle r="17" class="a1"/><circle r="15" cx="-2" cy="-2" class="a2"/><ellipse cx="-7" cy="-7" rx="4" ry="6" class="a3" transform="rotate(30 -7 -7)"/><path d="M0 -15 q1 -7 5 -11" class="st"/><ellipse cx="9" cy="-20" rx="7" ry="3.5" class="lf" transform="rotate(-25 9 -20)"/>';
+$('slots').innerHTML=Array.from({length:10},(_,i)=>{const[x,y]=SLOT(i);return `<rect class="slot" x="${x-22}" y="${y-22}" width="44" height="44" rx="10"/>`}).join('');
+
+const layer=$('apples'),num=$('num'),word=$('word'),line=$('line'),status=$('status');
+const stepBtn=$('step'),autoBtn=$('auto');
+line.innerHTML=Array.from({length:10},(_,i)=>`<li>${i+1}</li>`).join('');
+const pick=$('pick');
+pick.insertAdjacentHTML('beforeend',Array.from({length:10},(_,i)=>`<button id="n${i+1}" aria-pressed="false">${i+1}</button>`).join(''));
+
+let target=10,count=0,busy=false,timer=null,apples=[];
+const place=(g,x,y)=>g.setAttribute('transform',`translate(${x} ${y})`);
+
+function build(){
+  layer.innerHTML='';apples=[];count=0;busy=false;
+  for(let i=0;i<target;i++){
+    const g=document.createElementNS(NS,'g');
+    g.setAttribute('class','apple');g.innerHTML=APPLE;
+    g.dataset.x=TREE[i][0];g.dataset.y=TREE[i][1];
+    place(g,TREE[i][0],TREE[i][1]);layer.append(g);apples.push(g);
+  }
+  for(const b of pick.querySelectorAll('button'))b.setAttribute('aria-pressed',b.id==='n'+target);
+  render(false);
+}
+
+function render(fresh){
+  num.textContent=count;word.textContent=TH[count]+' '+W[count];
+  if(fresh){num.classList.remove('pop');num.getBoundingClientRect();num.classList.add('pop')}
+  [...line.children].forEach((li,i)=>{li.className=(i<count?'on':'')+(i===count-1?' cur':'')+(i>=target?' off':'')});
+  const done=count>=target;
+  status.textContent=count===0?`บนต้นมีแอปเปิ้ล ${target} ลูก มาเก็บใส่ถาดกัน`:done?`ครบแล้ว! ในถาดมีแอปเปิ้ล ${count} ลูก`:`เก็บแล้ว ${count} ลูก เหลือบนต้น ${target-count} ลูก`;
+  stepBtn.disabled=done;
+  if(fresh)say(done&&count>1?W[count]+' ครบแล้ว':W[count]);
+}
+
+function step(g){
+  if(busy||count>=target)return;
+  g=g||apples.find(a=>!a.dataset.p);
+  if(!g||g.dataset.p)return;
+  busy=true;g.dataset.p=1;layer.append(g);
+  const fx=+g.dataset.x,fy=+g.dataset.y,[tx,ty]=SLOT(count),D=reduce?0:700,t0=performance.now();
+  const f=now=>{
+    const t=D?Math.min(1,(now-t0)/D):1,e=t<.5?2*t*t:1-((2-2*t)**2)/2;
+    place(g,fx+(tx-fx)*e,fy+(ty-fy)*e-Math.sin(Math.PI*e)*70);
+    if(t<1)requestAnimationFrame(f);else{busy=false;count++;render(true);if(count>=target)stop()}
+  };
+  requestAnimationFrame(f);
+}
+
+function stop(){clearInterval(timer);timer=null;autoBtn.setAttribute('aria-pressed','false');autoBtn.textContent='เล่นอัตโนมัติ'}
+autoBtn.addEventListener('click',()=>{
+  if(timer){stop();return}
+  if(count>=target)build();
+  autoBtn.setAttribute('aria-pressed','true');autoBtn.textContent='หยุด';
+  step();timer=setInterval(()=>step(),1200);
+});
+stepBtn.addEventListener('click',()=>{stop();step()});
+$('reset').addEventListener('click',()=>{stop();build()});
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();target=+b.textContent;build()});
+layer.addEventListener('click',e=>{const g=e.target.closest('.apple');if(g){stop();step(g)}});
+
+build();
+for(let i=0;i<3;i++){apples[i].dataset.p=1;place(apples[i],...SLOT(i))}
+count=3;render(false);
+
+/* ---------- part 2: how many? ---------- */
+const q=$('q'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),scoreEl=$('score');
+const starPts=(r1,r2)=>Array.from({length:10},(_,i)=>{const a=Math.PI/5*i-Math.PI/2,r=i%2?r2:r1;return (Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1)}).join(' ');
+const KINDS=[
+  {n:'ปลา',c:'ตัว',bg:'pond',cols:['#ff922b','#ffd43b','#ff6b6b','#f76707'],
+   draw:c=>`<path d="M-26 0 L-44 -14 L-44 14Z" fill="${c}"/><path d="M-30 0C-15 -19 14 -19 27 0C14 19 -15 19 -30 0Z" fill="${c}"/><path d="M-12 -9C-2 -13 8 -12 16 -7" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="13" cy="-3" r="4.5" fill="#fff"/><circle cx="14" cy="-3" r="2.2" fill="#222"/>`},
+  {n:'ลูกโป่ง',c:'ลูก',bg:'air',cols:['#e5383b','#4263eb','#f59f00','#12b886','#d6336c'],
+   draw:c=>`<path d="M0 32q-7 14 3 30" class="str"/><path d="M-4 25h8l-4 8z" fill="${c}"/><ellipse rx="22" ry="27" fill="${c}"/><ellipse cx="-8" cy="-10" rx="5" ry="9" fill="#fff" opacity=".45"/>`},
+  {n:'ดาว',c:'ดวง',bg:'night',cols:['#ffe066','#fcc419','#fff3bf'],
+   draw:c=>`<polygon points="${starPts(28,12)}" fill="${c}"/><polygon points="${starPts(12,5)}" fill="#fff" opacity=".5" transform="translate(-4 -4)"/>`}
+];
+let cur=null,score=0,lastN=0,counting=null;
+const rand=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function round(){
+  const k=KINDS[rand(KINDS.length)];
+  let n;do{n=1+rand(10)}while(n===lastN);lastN=n;
+  const cells=shuffle([...Array(10).keys()]).slice(0,n).sort((a,b)=>a-b);
+  const items=cells.map(i=>({x:64+(i%5)*128+rand(40)-20,y:(i<5?78:210)+rand(36)-18,c:k.cols[rand(k.cols.length)]}));
+  cur={k,n,items,tagged:false,done:false};
+  q.innerHTML=`<rect class="${k.bg}" width="640" height="300"/>`+(k.bg==='pond'?'<path d="M0 40q80-16 160 0t160 0 160 0 160 0" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none"/>':'')+
+    items.map(o=>`<g transform="translate(${o.x} ${o.y})">${k.draw(o.c)}</g>`).join('')+'<g id="tags"></g>';
+  q.setAttribute('aria-label',`ภาพ${k.n}สำหรับนับ`);
+  ask.textContent=`มี${k.n}กี่${k.c}?`;
+  const opts=new Set([n]);
+  while(opts.size<3){const d=n+[-2,-1,1,2][rand(4)];if(d>=1&&d<=10)opts.add(d)}
+  choices.innerHTML=shuffle([...opts]).map(v=>`<button data-v="${v}" aria-label="${v} ${W[v]}">${v}</button>`).join('');
+  fb.textContent='';nextBtn.disabled=true;
+}
+
+async function countAloud(){
+  if(cur.tagged||counting===cur)return;counting=cur;
+  const tags=q.querySelector('#tags'),me=cur;
+  for(let i=0;i<me.items.length;i++){
+    if(cur!==me)break;
+    const o=me.items[i];
+    tags.insertAdjacentHTML('beforeend',`<g transform="translate(${o.x+24} ${o.y-34})"><g class="tag pop"><circle r="16"/><text>${i+1}</text></g></g>`);
+    say(W[i+1]);await sleep(650);
+  }
+  if(cur===me)me.tagged=true;if(counting===me)counting=null;
+}
+
+choices.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||cur.done)return;
+  const v=+b.dataset.v,{k,n}=cur;
+  if(v===n){
+    cur.done=true;b.classList.add('ok');
+    for(const x of choices.children)x.disabled=x!==b;
+    score++;scoreEl.textContent=score;
+    fb.textContent=`เก่งมาก! มี${k.n} ${n} ${k.c}`;
+    nextBtn.disabled=false;
+    if(!cur.tagged)await countAloud();
+    say(`มี${k.n} ${W[n]} ${k.c}`);
+  }else{
+    b.classList.add('no');b.disabled=true;
+    fb.textContent=`ยังไม่ใช่นะ มาชี้นับทีละ${k.c}ด้วยกัน แล้วลองเลือกใหม่`;
+    await countAloud();
+  }
+});
+nextBtn.addEventListener('click',round);
+round();
+}
+</script>
+</body>
+</html>
