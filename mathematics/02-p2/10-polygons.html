@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รูปหลายเหลี่ยมและวงกลม</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 10 รูปหลายเหลี่ยมและวงกลม นับด้านและมุมของรูปสามเหลี่ยม สี่เหลี่ยม ห้าเหลี่ยม หกเหลี่ยม ลากจุดยอดเปลี่ยนรูปแต่จำนวนด้านเท่าเดิมยังเป็นรูปเดิม เพิ่มลดจุดยอด ด้านตัดกันไม่เป็นรูปหลายเหลี่ยม วาดวงกลมและวงรีด้วยหมุดและเชือก แยกของรอบตัวตามรูป และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#fff9db,#211d0c);--shape:light-dark(#d3f9d8,#1f3a24);--sh:light-dark(#2b8a3e,#69db7c);--tile:light-dark(#fff,#2a2218);--bin:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.shp{fill:var(--shape);stroke:var(--sh);stroke-width:3.5;stroke-linejoin:round}
+.shp.bad{fill:rgba(229,56,59,.12);stroke:var(--accent)}
+.side{stroke-width:7;stroke-linecap:round}
+.num{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.cdot{fill:var(--accent)}
+.hdl{fill:#fff;stroke:var(--accent);stroke-width:3;cursor:grab;touch-action:none}
+.hit{fill:transparent;cursor:grab;touch-action:none}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.s{font-size:15px;fill:var(--soft)}
+.lab.c{fill:var(--accent)}
+.big{font:700 30px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.str{stroke:#a0612b;stroke-width:2}
+.trace{fill:none;stroke:#1971c2;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tile{fill:var(--tile);stroke:var(--line);stroke-width:2.5}
+.bin{fill:var(--bin);stroke:var(--line);stroke-width:2.5}
+.gd{fill:var(--soft);opacity:.45}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 18px}
+.choices button svg{width:100px;height:80px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>รูปหลายเหลี่ยมและวงกลม</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 10 · รูปที่มีด้านเป็นเส้นตรงล้อมรอบคือ <b>รูปหลายเหลี่ยม</b> เรียกชื่อตามจำนวนด้าน ส่วน <b>วงกลม</b> และ <b>วงรี</b> มีขอบโค้ง ไม่มีด้าน ไม่มีมุม</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">นับด้าน นับมุม</h2>
+    <p>เลือกรูป แล้วกดนับด้านและนับมุมทีละจุด ชื่อของรูปหลายเหลี่ยมบอกจำนวนด้าน</p>
+    <div class="row" id="tabs1"></div>
+    <div class="scene" style="margin-top:12px"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="รูปหลายเหลี่ยม นับด้านและมุม"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="sd1">นับด้าน</button><button class="main" id="cn1">นับมุม</button><button id="rn1">รูปแบบอื่น</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ลากจุดยอด</h2>
+    <p>ลากจุดสีแดงที่มุมไปที่ไหนก็ได้ รูปจะยืดหรือเบี้ยว แต่ถ้าจำนวนด้านเท่าเดิม ก็ยังเป็นรูปชื่อเดิม ลองเพิ่มหรือลดจุดยอด แล้วดูว่าชื่อเปลี่ยนไหม</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 320" role="img" aria-label="รูปหลายเหลี่ยมที่ลากจุดยอดได้"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button id="rm2">ลดจุดยอด</button><button class="main" id="ad2">เพิ่มจุดยอด</button><button id="nw2">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">วงกลมและวงรี</h2>
+    <p>ปักหมุด ผูกเชือก แล้วใช้ดินสอดึงเชือกให้ตึงลากไปรอบ ๆ หมุดตัวเดียวได้ <b>วงกลม</b> หมุดสองตัวได้ <b>วงรี</b> ลองขยับหมุดให้ห่างหรือชิดกัน</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="วาดวงกลมและวงรีด้วยหมุดและเชือก"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button id="pc3">หมุดชิดกัน</button><button id="pf3">หมุดห่างกัน</button><button class="main" id="dr3">วาด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ของรอบตัวเป็นรูปอะไร</h2>
+    <p>ดูขอบของสิ่งของ นับด้าน แล้วใส่ลงกล่องของรูปนั้น</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="img" aria-label="สิ่งของรอบตัว แยกลงกล่องตามรูป"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">แยกทีละชิ้น</button><button id="all4">แยกทั้งหมด</button><button id="nw4">ของชุดใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>นับด้าน นับมุม บอกชื่อรูป เลือกรูปหลายเหลี่ยม หารูปที่ไม่ใช่สี่เหลี่ยม วงกลมหรือวงรี ของรอบตัว และต่อจุด</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 260" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ป.2/1</b> จำแนกและบอกลักษณะของรูปหลายเหลี่ยมและวงกลม</li>
+          <li>รูปในบทนี้ไม่ได้วางตั้งตรงเสมอ เพื่อให้เด็กดูที่จำนวนด้าน ไม่ใช่ท่าทางของรูป</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>รูปสี่เหลี่ยมที่เบี้ยว ๆ ยังเป็นรูปสี่เหลี่ยมไหม เพราะอะไร</li>
+          <li>ถ้าลากเส้นไม่บรรจบกัน จะเป็นรูปหลายเหลี่ยมหรือไม่</li>
+          <li>วงกลมกับวงรีต่างกันอย่างไร ทำไมไม่มีมุม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>เดินหารูปทรงในบ้าน เช่น นาฬิกา ประตู กระเบื้อง แล้วนับด้าน</li>
+          <li>ใช้หนังยางกับตะปูบนแผ่นไม้ (หรือไม้จิ้มฟันกับดินน้ำมัน) สร้างรูปสามเหลี่ยมถึงหกเหลี่ยม</li>
+          <li>ลองวาดวงกลมด้วยเชือกกับดินสอจริง ๆ แล้วลองหมุดสองตัว</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="09-volume.html">← หน่วยที่ 9 การตวง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a><a href="11-mixed.html">หน่วยที่ 11 บวก ลบ คูณ หาร ระคน →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+
+/* ----- polygon helpers ----- */
+const NAME={3:'รูปสามเหลี่ยม',4:'รูปสี่เหลี่ยม',5:'รูปห้าเหลี่ยม',6:'รูปหกเหลี่ยม',7:'รูปเจ็ดเหลี่ยม',8:'รูปแปดเหลี่ยม'};
+const SC=['#e03131','#1971c2','#2f9e44','#f08c00','#ae3ec9','#0c8599','#e64980','#5c940d'];
+const ps=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+const cen=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const reg=(n,cx,cy,R,rot=-90)=>Array.from({length:n},(_,i)=>{const a=(rot+i*360/n)*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+/* a random simple polygon: angles around a centre, with no corner close to a straight line */
+function irr(n,cx,cy,R){for(;;){const base=Math.random()*360,step=360/n,p=[];
+  for(let i=0;i<n;i++){const a=(base+i*step+(Math.random()-.5)*step*.5)*Math.PI/180,r=R*(.62+Math.random()*.38);p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+  if(p.every((v,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n],u=[a[0]-v[0],a[1]-v[1]],w=[b[0]-v[0],b[1]-v[1]],ang=Math.acos((u[0]*w[0]+u[1]*w[1])/Math.hypot(...u)/Math.hypot(...w))*180/Math.PI;return ang<158&&ang>24}))return p}}
+const out=(v,c,d)=>{const dx=v[0]-c[0],dy=v[1]-c[1],L=Math.hypot(dx,dy)||1;return[v[0]+dx/L*d,v[1]+dy/L*d]};
+async function markSides(L,p,alive,dur,o={}){const c=cen(p),n=p.length,R=o.r??13,D=o.d??20,FS=o.fs??16,W=o.w??7;
+  for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],q=out(m,c,D);
+    L.insertAdjacentHTML('beforeend',`<line class="side pop" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${SC[i%8]}" style="stroke-width:${W}px"/><g class="pop"><circle cx="${q[0]}" cy="${q[1]}" r="${R}" fill="${SC[i%8]}"/><text class="num" x="${q[0]}" y="${q[1]}" style="fill:#fff;font-size:${FS}px">${i+1}</text></g>`);
+    await sleep(dur);if(!alive())return false}return true}
+async function markCorners(L,p,alive,dur){const c=cen(p);
+  for(let i=0;i<p.length;i++){const v=p[i],q=out(v,c,22);
+    L.insertAdjacentHTML('beforeend',`<circle class="cdot pop" cx="${v[0]}" cy="${v[1]}" r="8"/><text class="num pop" x="${q[0]}" y="${q[1]}" style="fill:var(--accent)">${i+1}</text>`);
+    await sleep(dur);if(!alive())return false}return true}
+const segX=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
+const selfX=p=>{const n=p.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(j===i+1||(i===0&&j===n-1))continue;if(segX(p[i],p[(i+1)%n],p[j],p[(j+1)%n]))return true}return false};
+
+/* ----- everyday objects, drawn around (0,0), about 50 wide ----- */
+const OBJ=[
+  {n:'ป้ายเตือน',k:3,p:[[0,-24],[25,19],[-25,19]],d:`<path d="M0 -24L25 19H-25Z" fill="#fff3bf" stroke="#e03131" stroke-width="5" stroke-linejoin="round"/><text x="0" y="13" style="font:700 22px Mali,sans-serif;text-anchor:middle;fill:#212529">!</text>`},
+  {n:'แซนด์วิช',k:3,p:[[-24,18],[24,18],[-8,-22]],d:`<path d="M-24 18L24 18L-8 -22Z" fill="#ffe8a3" stroke="#d9a35b" stroke-width="5" stroke-linejoin="round"/><path d="M-14 12L14 12" stroke="#51cf66" stroke-width="4"/>`},
+  {n:'หนังสือ',k:4,p:[[-18,-24],[18,-24],[18,24],[-18,24]],d:`<rect x="-18" y="-24" width="36" height="48" rx="2" fill="#4dabf7" stroke="#1864ab" stroke-width="3"/><rect x="-11" y="-14" width="22" height="8" fill="#fff"/>`},
+  {n:'หน้าต่าง',k:4,p:[[-22,-22],[22,-22],[22,22],[-22,22]],d:`<rect x="-22" y="-22" width="44" height="44" fill="#d0ebff" stroke="#8d5b2e" stroke-width="5"/><path d="M0 -22V22M-22 0H22" stroke="#8d5b2e" stroke-width="4"/>`},
+  {n:'ว่าว',k:4,p:[[0,-26],[18,-6],[0,24],[-18,-6]],d:`<path d="M0 -26L18 -6L0 24L-18 -6Z" fill="#fcc2d7" stroke="#c2255c" stroke-width="3" stroke-linejoin="round"/><path d="M0 -26V24M-18 -6H18" stroke="#c2255c" stroke-width="1.5"/>`},
+  {n:'บ้าน',k:5,p:[[-21,22],[21,22],[21,-4],[0,-25],[-21,-4]],d:`<path d="M-21 22H21V-4L0 -25L-21 -4Z" fill="#ffd8a8" stroke="#a0612b" stroke-width="3.5" stroke-linejoin="round"/><rect x="-6" y="6" width="12" height="16" fill="#a0612b"/>`},
+  {n:'รังผึ้ง',k:6,p:reg(6,0,0,25,0),d:`<polygon points="${ps(reg(6,0,0,25,0))}" fill="#ffd43b" stroke="#e67700" stroke-width="3.5" stroke-linejoin="round"/><polygon points="${ps(reg(6,0,0,13,0))}" fill="#fab005"/>`},
+  {n:'น็อตตัวเมีย',k:6,p:reg(6,0,0,25,-90),d:`<polygon points="${ps(reg(6,0,0,25,-90))}" fill="#ced4da" stroke="#495057" stroke-width="3.5" stroke-linejoin="round"/><circle r="10" fill="var(--tile)" stroke="#495057" stroke-width="2"/>`},
+  {n:'นาฬิกา',k:'c',d:`<circle r="25" fill="#fff" stroke="#f08c00" stroke-width="4"/><path d="M0 0V-15M0 0H10" stroke="#212529" stroke-width="3" stroke-linecap="round"/>`},
+  {n:'ล้อรถ',k:'c',d:`<circle r="25" fill="#343a40"/><circle r="12" fill="#adb5bd"/><circle r="3" fill="#343a40"/>`},
+  {n:'ไข่',k:'e',d:`<ellipse rx="17" ry="25" fill="#fff4e6" stroke="#d9a35b" stroke-width="3"/>`},
+  {n:'กระจก',k:'e',d:`<ellipse rx="26" ry="17" fill="#d0ebff" stroke="#a0612b" stroke-width="4"/><path d="M-12 -6Q-6 -11 2 -10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`},
+];
+const KN=k=>k==='c'?'วงกลม':k==='e'?'วงรี':NAME[k];
+
+/* ---------- part 1: count sides and corners ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const C1=V?{cx:VW/2,cy:150,R:105,ix:VW/2,iy:296,H:380}:{cx:220,cy:150,R:115,ix:500,iy:110,H:300};
+let n1=4,P1,tok1=0,info1,mk1,odd1=false;
+$('tabs1').innerHTML=[3,4,5,6].map(n=>`<button data-n="${n}" aria-pressed="${n===4}">${NAME[n].slice(3)}</button>`).join('');
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{n1=+b.dataset.n;odd1=false;document.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw1()}));
+function draw1(){
+  tok1++;const C=C1;P1=odd1?irr(n1,C.cx,C.cy,C.R):reg(n1,C.cx,C.cy+(n1===3?14:0),C.R,n1===4?-45:-90);
+  s1.setAttribute('viewBox',`0 0 ${VW} ${C.H}`);s1.innerHTML=`<rect class="stage" width="${VW}" height="${C.H}"/><polygon class="shp" points="${ps(P1)}"/>`;
+  mk1=el(s1,'g');info1=el(s1,'g');
+  info1.innerHTML=`<text class="big" x="${C.ix}" y="${C.iy}">${NAME[n1]}</text>`;
+  say1.textContent=NAME[n1];sub1.textContent='กด “นับด้าน” หรือ “นับมุม”';$('sd1').disabled=false;$('cn1').disabled=false;
+}
+const line1=(i,t)=>{const C=C1;info1.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${V?C.ix+(i?70:-70):C.ix}" y="${V?C.iy+38:C.iy+46+i*40}" style="font-size:24px">${t}</text>`)};
+$('sd1').addEventListener('click',async()=>{const me=++tok1,alive=()=>me===tok1;mk1.innerHTML='';$('sd1').disabled=true;
+  say1.textContent='ด้านคือเส้นตรงที่ล้อมรอบรูป';if(!await markSides(mk1,P1,alive,450))return;
+  info1.querySelectorAll('.lab').forEach(e=>e.remove());line1(0,`${n1} ด้าน`);say1.innerHTML=`${NAME[n1]} มี <span class="c">${n1} ด้าน</span>`;sub1.textContent=`ด้านทั้ง ${n1} เป็นเส้นตรง ต่อกันจนปิดรอบรูป`;say(say1.textContent);$('sd1').disabled=false});
+$('cn1').addEventListener('click',async()=>{const me=++tok1,alive=()=>me===tok1;mk1.innerHTML='';$('cn1').disabled=true;
+  say1.textContent='มุมอยู่ตรงที่ด้านสองด้านมาพบกัน';if(!await markCorners(mk1,P1,alive,450))return;
+  info1.querySelectorAll('.lab').forEach(e=>e.remove());line1(1,`${n1} มุม`);say1.innerHTML=`${NAME[n1]} มี <span class="c">${n1} มุม</span>`;sub1.textContent=`จำนวนมุมเท่ากับจำนวนด้านเสมอ ${n1} ด้าน ${n1} มุม`;say(say1.textContent);$('cn1').disabled=false});
+$('rn1').addEventListener('click',()=>{odd1=true;draw1();sub1.textContent='หน้าตาไม่เหมือนเดิม แต่ลองนับด้านดูสิ'});
+draw1();
+
+/* ---------- part 2: drag the corners ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const C2=V?{cx:VW/2,cy:180,R:120,H:360}:{cx:VW/2,cy:160,R:120,H:320};
+let P2,poly2,hd2,drag2=-1;
+function draw2(){
+  s2.setAttribute('viewBox',`0 0 ${VW} ${C2.H}`);s2.innerHTML=`<rect class="stage" width="${VW}" height="${C2.H}"/>`;
+  poly2=el(s2,'polygon',{class:'shp'});hd2=el(s2,'g');upd2(true);
+}
+function upd2(rebuild){
+  poly2.setAttribute('points',ps(P2));const bad=selfX(P2),n=P2.length;poly2.classList.toggle('bad',bad);
+  if(rebuild){hd2.innerHTML=P2.map((p,i)=>`<g data-i="${i}"><circle class="hit" r="24"/><circle class="hdl" r="11"/></g>`).join('')}
+  [...hd2.children].forEach((h,i)=>h.setAttribute('transform',`translate(${P2[i][0].toFixed(1)} ${P2[i][1].toFixed(1)})`));
+  if(bad){say2.innerHTML=`<span class="c">ด้านตัดกัน</span> ยังไม่เป็นรูปหลายเหลี่ยม`;sub2.textContent='รูปหลายเหลี่ยมต้องมีด้านต่อกันรอบรูปโดยไม่ไขว้กัน ลากจุดกลับให้ด้านไม่ตัดกัน'}
+  else{say2.innerHTML=`${n} ด้าน ${n} มุม · <span class="c">${NAME[n]}</span>`;sub2.textContent=`ลากอย่างไรก็ยังมี ${n} ด้าน จึงยังเป็น${NAME[n]}`}
+  $('rm2').disabled=n<=3;$('ad2').disabled=n>=8;
+}
+const svgPt=(svg,e)=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+s2.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-i]');if(!h)return;drag2=+h.dataset.i;s2.setPointerCapture(e.pointerId);e.preventDefault()});
+s2.addEventListener('pointermove',e=>{if(drag2<0)return;const p=svgPt(s2,e);P2[drag2]=[Math.max(14,Math.min(VW-14,p.x)),Math.max(14,Math.min(C2.H-14,p.y))];upd2(false)});
+const end2=()=>{if(drag2>=0){drag2=-1;say(say2.textContent)}};
+s2.addEventListener('pointerup',end2);s2.addEventListener('pointercancel',end2);
+$('ad2').addEventListener('click',()=>{let bi=0,bl=0;P2.forEach((a,i)=>{const b=P2[(i+1)%P2.length],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l>bl){bl=l;bi=i}});
+  const a=P2[bi],b=P2[(bi+1)%P2.length],c=cen(P2),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];P2.splice(bi+1,0,out(m,c,24));upd2(true);popE(hd2.children[bi+1].lastChild);say(say2.textContent)});
+$('rm2').addEventListener('click',()=>{if(P2.length<=3)return;P2.splice(rnd(0,P2.length-1),1);upd2(true);say(say2.textContent)});
+$('nw2').addEventListener('click',()=>{P2=irr(4,C2.cx,C2.cy,C2.R);draw2()});
+P2=reg(4,C2.cx,C2.cy,C2.R,-45);draw2();
+
+/* ---------- part 3: pins and string ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const C3=V?{cx:VW/2,cy:150,a:130,H:300}:{cx:VW/2,cy:150,a:170,H:300};
+const DS=[0,.3,.5,.7,.85];let d3=0,tok3=0,L3;
+function draw3(){
+  tok3++;const{cx,cy,a}=C3,c=a*DS[d3],b=Math.sqrt(a*a-c*c)*(V?.85:.72),A=V?a*.85:a*.72;
+  s3.setAttribute('viewBox',`0 0 ${VW} ${C3.H}`);s3.innerHTML=`<rect class="stage" width="${VW}" height="${C3.H}"/>`;
+  L3={g:el(s3,'g'),tr:el(s3,'polyline',{class:'trace'}),st:el(s3,'g'),pins:el(s3,'g'),pen:el(s3,'g'),A,B:b*(A/a)/(V?.85:.72)*(V?.85:.72),C:c*(A/a)};
+  L3.B=Math.sqrt(A*A-L3.C*L3.C);
+  const F=L3.C?[[cx-L3.C,cy],[cx+L3.C,cy]]:[[cx,cy]];L3.F=F;
+  L3.pins.innerHTML=F.map(f=>`<circle cx="${f[0]}" cy="${f[1]}" r="7" fill="#e03131" stroke="#fff" stroke-width="2"/>`).join('');
+  $('pc3').disabled=d3<=0;$('pf3').disabled=d3>=DS.length-1;$('dr3').disabled=false;
+  say3.textContent=F.length===1?'หมุด 1 ตัว':'หมุด 2 ตัว';sub3.textContent='กด “วาด”';
+  pen3(0);
+}
+function pen3(t){const{cx,cy}=C3,{A,B,F}=L3,x=cx+A*Math.cos(t),y=cy+B*Math.sin(t);
+  L3.st.innerHTML=(F.length===1?`<line class="str" x1="${F[0][0]}" y1="${F[0][1]}" x2="${x}" y2="${y}"/>`:`<polyline class="str" fill="none" points="${F[0][0]},${F[0][1]} ${x},${y} ${F[1][0]},${F[1][1]}"/><line class="str" x1="${F[0][0]}" y1="${F[0][1]}" x2="${F[1][0]}" y2="${F[1][1]}"/>`);
+  L3.pen.innerHTML=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-35)"><rect x="-4" y="-34" width="8" height="28" fill="#fcc419" stroke="#e67700" stroke-width="1.5"/><path d="M-4 -6L0 2L4 -6Z" fill="#495057"/></g>`;return[x,y]}
+$('dr3').addEventListener('click',async()=>{const me=++tok3,alive=()=>me===tok3,pts=[];$('dr3').disabled=true;L3.tr.setAttribute('points','');
+  await anim(2600,t=>{if(!alive())return false;const k=Math.floor(t*120);while(pts.length<=k){const tt=pts.length/120*Math.PI*2;pts.push(pen3(tt))}pen3(t*Math.PI*2);L3.tr.setAttribute('points',pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '))});
+  if(!alive())return;const one=L3.F.length===1;
+  say3.innerHTML=`ได้<span class="c">${one?'วงกลม':'วงรี'}</span>`;
+  sub3.textContent=one?'ทุกจุดบนวงกลมห่างจากหมุดตรงกลางเท่ากัน (ยาวเท่าเชือก) ขอบโค้งเรียบ ไม่มีด้าน ไม่มีมุม จึงไม่ใช่รูปหลายเหลี่ยม':`หมุดยิ่งห่างกัน วงรียิ่งยาวรี ขอบโค้งเรียบ ไม่มีด้าน ไม่มีมุม เหมือนวงกลม`;say(say3.textContent+' '+sub3.textContent);$('dr3').disabled=false});
+$('pc3').addEventListener('click',()=>{d3=Math.max(0,d3-1);draw3()});$('pf3').addEventListener('click',()=>{d3=Math.min(DS.length-1,d3+1);draw3()});
+draw3();
+
+/* ---------- part 4: sort everyday objects ---------- */
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4');
+const BINS=[3,4,5,6,'c','e'];
+const C4=V?{tile:i=>[VW/2+((i%4)-1.5)*92,52+Math.floor(i/4)*92],tw:80,bin:i=>[VW/2+((i%3)-1)*128,262+Math.floor(i/3)*112],bw:118,bh:96,H:440}
+          :{tile:i=>[VW/2+(i-3.5)*80,58],tw:72,bin:i=>[VW/2+(i-2.5)*108,210],bw:100,bh:112,H:290};
+let set4,tok4=0,i4=0,busy4=false,T4,cnt4;
+function pick4(){const byK={};OBJ.forEach(o=>(byK[o.k]=byK[o.k]||[]).push(o));const s=BINS.map(k=>byK[k][rnd(0,byK[k].length-1)]);const rest=shuffle(OBJ.filter(o=>!s.includes(o)));return shuffle([...s,...rest.slice(0,2)])}
+function draw4(){
+  tok4++;busy4=false;i4=0;const C=C4;cnt4=BINS.map(()=>0);
+  s4.setAttribute('viewBox',`0 0 ${VW} ${C.H}`);let h=`<rect class="stage" width="${VW}" height="${C.H}"/>`;
+  BINS.forEach((k,i)=>{const[x,y]=C.bin(i);h+=`<rect class="bin" x="${x-C.bw/2}" y="${y-C.bh/2}" width="${C.bw}" height="${C.bh}" rx="14"/><text class="lab s" x="${x}" y="${y+C.bh/2-10}" style="font-size:${V?13:14}px">${KN(k)}</text>`});
+  s4.innerHTML=h;const tl=el(s4,'g');
+  T4=set4.map((o,i)=>{const[x,y]=C.tile(i),g=el(tl,'g');g.innerHTML=`<rect class="tile" x="${-C.tw/2}" y="${-C.tw/2}" width="${C.tw}" height="${C.tw}" rx="12"/><g transform="scale(${V?1.05:.95})">${o.d}</g>`;const m={g,o,x,y,s:1};put4(m);return m});
+  say4.textContent='ของแต่ละชิ้นเป็นรูปอะไร';sub4.textContent='กด “แยกทีละชิ้น”';$('st4').disabled=false;$('all4').disabled=false;
+}
+const put4=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(3)})`);
+async function sort4(fast){
+  const me=tok4,alive=()=>me===tok4,m=T4[i4],o=m.o,bi=BINS.indexOf(o.k),C=C4,fx=el(m.g,'g',{transform:`scale(${V?1.05:.95})`});
+  if(o.p){if(!await markSides(fx,o.p,alive,fast?110:260,{r:7,d:11,fs:9,w:4}))return false}
+  else fx.insertAdjacentHTML('beforeend',o.k==='c'?`<circle r="27" fill="none" stroke="#1971c2" stroke-width="4" class="pop"/>`:`<ellipse rx="${o.n==='ไข่'?19:28}" ry="${o.n==='ไข่'?27:19}" fill="none" stroke="#1971c2" stroke-width="4" class="pop"/>`);
+  say4.innerHTML=`${o.n} · ${o.p?`${o.k} ด้าน`:'ขอบโค้ง ไม่มีด้าน'} → <span class="c">${KN(o.k)}</span>`;
+  await sleep(fast?250:700);if(!alive())return false;fx.remove();
+  const[bx,by]=C.bin(bi),k=cnt4[bi]++,tx=bx+(k?18:-18)*(V?1:1),ty=by-C.bh/2+(V?34:38)+(k>1?6:0),fx0=m.x,fy0=m.y;
+  await anim(fast?300:600,t=>{if(!alive())return false;const e=ease(t);m.x=fx0+(tx-fx0)*e;m.y=fy0+(ty-fy0)*e-Math.sin(Math.PI*e)*40;m.s=1+(.55-1)*e;put4(m)});if(!alive())return false;
+  i4++;if(i4>=T4.length){$('st4').disabled=true;$('all4').disabled=true;say4.textContent='แยกครบแล้ว';sub4.textContent='รูปหลายเหลี่ยมเรียกตามจำนวนด้าน ส่วนของที่ขอบโค้งเป็นวงกลมหรือวงรี';say(sub4.textContent)}
+  else sub4.textContent=`เหลืออีก ${T4.length-i4} ชิ้น`;
+  return true;
+}
+$('st4').addEventListener('click',async()=>{if(busy4||i4>=T4.length)return;busy4=true;if(await sort4(false))busy4=false});
+$('all4').addEventListener('click',async()=>{if(busy4)return;busy4=true;$('st4').disabled=true;const me=tok4;while(i4<T4.length&&me===tok4){if(!await sort4(true))return}busy4=false});
+$('nw4').addEventListener('click',()=>{set4=pick4();draw4()});
+set4=[OBJ[0],OBJ[3],OBJ[5],OBJ[6],OBJ[8],OBJ[10],OBJ[2],OBJ[7]];draw4();
+
+/* ---------- part 5: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?260:260,GC={cx:VW/2,cy:GH/2+6,R:V?96:100};
+const PLAN=['sides','corners','name','polygon','notQuad','curve','object','draw'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=(h=GH)=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const mini=inner=>`<svg viewBox="0 0 100 80" aria-hidden="true">${inner}</svg>`;
+const miniPoly=(n,odd=true)=>`<polygon class="shp" points="${ps(odd?irr(n,50,40,34):reg(n,50,40,34))}" style="stroke-width:3"/>`;
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns,labels,aria;
+  if(t==='sides'||t==='corners'||t==='name'){const n=rnd(3,6),p=irr(n,GC.cx,GC.cy,GC.R);Object.assign(cur,{n,p});
+    g.insertAdjacentHTML('beforeend',`<polygon class="shp" points="${ps(p)}"/>`);cur.fx=el(g,'g');
+    if(t==='name'){ask.textContent='รูปนี้คือรูปอะไร';const o=shuffle([3,4,5,6].filter(k=>k!==n)).slice(0,2);btns=shuffle([n,...o]).map(String);labels=btns.map(k=>NAME[k]);cur.right=String(n)}
+    else{ask.textContent=t==='sides'?'รูปนี้มีกี่ด้าน':'รูปนี้มีกี่มุม';btns=[n-1,n,n+1].map(String);labels=btns;cur.right=String(n)}}
+  else if(t==='polygon'){const n=rnd(4,6),p=irr(n,50,40,34),open=irr(rnd(4,5),50,40,34);
+    const curve=`<path class="shp" style="stroke-width:3" d="M18 64L82 64L82 30Q50 -6 18 30Z"/>`;
+    const opts=shuffle([['ok',`<polygon class="shp" points="${ps(p)}" style="stroke-width:3"/>`,'รูปหลายเหลี่ยม'],['open',`<polyline points="${ps(open)}" fill="none" stroke="var(--sh)" stroke-width="3" stroke-linejoin="round"/>`,'เส้นไม่ปิด'],['curve',curve,'มีด้านโค้ง']]);
+    cur.opts=opts;ask.textContent='ข้อใดเป็นรูปหลายเหลี่ยม';btns=opts.map(o=>o[0]);labels=opts.map(o=>mini(o[1]));aria=opts.map(o=>o[2]);cur.right='ok';
+    g.insertAdjacentHTML('beforeend',`<text class="lab s" x="${VW/2}" y="${GH/2}" style="font-size:20px">ดูรูปในปุ่มคำตอบ</text>`)}
+  else if(t==='notQuad'){const odd=[3,5,6][rnd(0,2)];const opts=shuffle([['q1',miniPoly(4)],['q2',miniPoly(4)],['x',miniPoly(odd)]]);cur.odd=odd;cur.opts=opts;
+    ask.textContent='ข้อใดไม่ใช่รูปสี่เหลี่ยม';btns=opts.map(o=>o[0]);labels=opts.map(o=>mini(o[1]));aria=opts.map((o,i)=>`รูปที่ ${i+1}`);cur.right='x';
+    g.insertAdjacentHTML('beforeend',`<text class="lab s" x="${VW/2}" y="${GH/2}" style="font-size:20px">นับด้านของรูปในปุ่มคำตอบ</text>`)}
+  else if(t==='curve'){const k=['c','e'][rnd(0,1)],rx=V?90:110,ry=k==='c'?rx:rx*.6;cur.k=k;
+    g.insertAdjacentHTML('beforeend',`<ellipse class="shp" cx="${GC.cx}" cy="${GC.cy}" rx="${rx}" ry="${ry}" transform="rotate(${k==='e'?rnd(-30,30):0} ${GC.cx} ${GC.cy})"/>`);cur.fx=el(g,'g');
+    ask.textContent='รูปนี้คือรูปอะไร';btns=['c','e','6'];labels=['วงกลม','วงรี','รูปหกเหลี่ยม'];cur.right=k}
+  else if(t==='object'){const o=OBJ[rnd(0,OBJ.length-1)];cur.o=o;
+    cur.og=el(g,'g',{transform:`translate(${GC.cx} ${GC.cy}) scale(${V?3.4:3.6})`});cur.og.innerHTML=o.d;
+    ask.textContent=`ขอบของ${o.n}เป็นรูปอะไร`;const ks=[3,4,5,6,'c','e'].filter(k=>k!==o.k);btns=shuffle([o.k,...shuffle(ks).slice(0,2)]).map(String);labels=btns.map(k=>KN(isNaN(k)?k:+k));cur.right=String(o.k)}
+  else{const n=rnd(3,6),sp=V?40:44,cols=V?9:13,rows=5,x0=VW/2-(cols-1)/2*sp,y0=GH/2-(rows-1)/2*sp;let gp,ok;
+    const cx=(cols-1)/2,cy=(rows-1)/2,cross=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+    do{const gp=irr(n,0,0,1).map(([x,y])=>[Math.round(cx+x*(Math.min(cols,9)-1)/2),Math.round(cy+y*cy)]),p=gp.map(([i,j])=>[x0+i*sp,y0+j*sp]);
+      const cr=p.map((v,i)=>cross(p[(i+n-1)%n],v,p[(i+1)%n]));
+      ok=new Set(gp.map(String)).size===n&&(cr.every(c=>c>sp*sp*.9)||cr.every(c=>c<-sp*sp*.9));if(ok)cur.p=p}while(!ok);
+    let h='';for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)h+=`<circle class="gd" cx="${x0+i*sp}" cy="${y0+j*sp}" r="3"/>`;
+    cur.p.forEach((v,i)=>{h+=`<circle cx="${v[0]}" cy="${v[1]}" r="8" fill="var(--accent)"/><text class="num" x="${v[0]}" y="${v[1]}" style="fill:#fff;font-size:11px">${i+1}</text>`});
+    cur.fx=el(g,'g');g.insertAdjacentHTML('beforeend',h);cur.n=n;
+    ask.textContent=`ลากเส้นตรงต่อจุด 1 → ${n} แล้วกลับมาที่ 1 จะได้รูปอะไร`;const o=shuffle([3,4,5,6].filter(k=>k!==n)).slice(0,2);btns=shuffle([n,...o]).map(String);labels=btns.map(k=>NAME[k]);cur.right=String(n)}
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}"${aria?` aria-label="${aria[i]}"`:''}>${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='sides'||t==='name'){const{n,p,fx}=cur;end(ok,`นับด้านได้ ${n} ด้าน จึงเป็น${NAME[n]}`);await markSides(fx,p,alive,300)}
+  else if(t==='corners'){const{n,p,fx}=cur;end(ok,`นับมุมได้ ${n} มุม (เท่ากับจำนวนด้าน) เป็น${NAME[n]}`);await markCorners(fx,p,alive,300)}
+  else if(t==='polygon'){end(ok,'รูปหลายเหลี่ยมต้องมีด้านเป็นเส้นตรงทุกด้าน และปิดล้อมรอบ รูปที่เส้นไม่ปิด หรือมีด้านโค้ง ไม่ใช่รูปหลายเหลี่ยม');
+    stage();const w=V?120:180;cur.opts.forEach((o,i)=>{const x=VW/2+(i-1)*w;g.insertAdjacentHTML('beforeend',`<g transform="translate(${x-60} ${GH/2-70}) scale(1.2)">${o[1]}</g><text class="lab pop" x="${x}" y="${GH/2+60}" style="font-size:${V?14:16}px;fill:${o[0]==='ok'?'#2f9e44':'var(--accent)'}">${o[2]}</text>`)})}
+  else if(t==='notQuad'){end(ok,`รูปนั้นมี ${cur.odd} ด้าน เป็น${NAME[cur.odd]} อีกสองรูปมี 4 ด้าน เป็นรูปสี่เหลี่ยมแม้จะเบี้ยว`);
+    stage();const w=V?120:180;for(const[i,o]of cur.opts.entries()){const x=VW/2+(i-1)*w,L=el(g,'g',{transform:`translate(${x-60} ${GH/2-60}) scale(1.2)`});L.innerHTML=o[1];
+      const pts=o[1].match(/points="([^"]+)"/)[1].split(' ').map(s=>s.split(',').map(Number));await markSides(L,pts,alive,120);if(!alive())return}}
+  else if(t==='curve'){const k=cur.k;end(ok,k==='c'?'ขอบโค้งเรียบ ทุกจุดห่างจากจุดกลางเท่ากัน ไม่มีด้าน ไม่มีมุม เป็นวงกลม':'ขอบโค้งเรียบแต่ยาวรี ไม่มีด้าน ไม่มีมุม เป็นวงรี');
+    const fx=cur.fx;fx.innerHTML=`<circle cx="${GC.cx}" cy="${GC.cy}" r="6" fill="var(--accent)"/>`;}
+  else if(t==='object'){const o=cur.o;end(ok,`${o.n}มีขอบ${o.p?`เป็นเส้นตรง ${o.k} ด้าน`:'โค้ง ไม่มีด้าน'} จึงเป็น${KN(o.k)}`);
+    const sc=V?3.4:3.6,fx=el(g,'g');if(o.p)await markSides(fx,o.p.map(([x,y])=>[GC.cx+x*sc,GC.cy+y*sc]),alive,300);else fx.innerHTML=o.k==='c'?`<circle cx="${GC.cx}" cy="${GC.cy}" r="${27*sc}" fill="none" stroke="#1971c2" stroke-width="5"/>`:`<ellipse cx="${GC.cx}" cy="${GC.cy}" rx="${(o.n==='ไข่'?19:28)*sc}" ry="${(o.n==='ไข่'?27:19)*sc}" fill="none" stroke="#1971c2" stroke-width="5"/>`}
+  else{const{n,p,fx}=cur;end(ok,`ต่อจุดได้ด้าน ${n} ด้าน ปิดรอบรูป เป็น${NAME[n]}`);
+    for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],l=el(fx,'line',{x1:a[0],y1:a[1],x2:a[0],y2:a[1],stroke:'var(--sh)','stroke-width':5,'stroke-linecap':'round'});
+      await anim(320,t=>{if(!alive())return false;l.setAttribute('x2',a[0]+(b[0]-a[0])*t);l.setAttribute('y2',a[1]+(b[1]-a[1])*t)});if(!alive())return}
+    fx.insertAdjacentHTML('afterbegin',`<polygon class="shp pop" points="${ps(p)}" style="stroke:none"/>`)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

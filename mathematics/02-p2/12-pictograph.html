@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนภูมิรูปภาพ</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 12 แผนภูมิรูปภาพ รูป 1 รูปแทน 2, 5 หรือ 10 หน่วย จัดของทีละกลุ่มรวมเป็นรูป ครึ่งรูป อ่านแผนภูมินับทีละเท่า มากที่สุด น้อยที่สุด รวมกัน มากกว่ากันเท่าไร สร้างแผนภูมิจากตาราง และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#f1f8ff,#111b26);--row0:light-dark(#fff,#1d2733);--row1:light-dark(#f8fbff,#18212c);--grid:light-dark(#cfdfee,#34475a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.ttl{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.nm{font:600 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.tot{font:700 14px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--accent)}
+.cum{font:700 11px Mali,sans-serif;text-anchor:middle;fill:var(--accent)}
+.cumB{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--accent)}
+.r0{fill:var(--row0)}.r1{fill:var(--row1)}
+.frame{fill:none;stroke:var(--grid);stroke-width:2}
+.sep{stroke:var(--grid);stroke-width:2}
+.hlr{fill:rgba(255,204,46,.42)}
+.grp{fill:rgba(229,56,59,.06);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.ext{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.vl{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 4}
+.pill{fill:var(--accent)}
+.pillt{font:700 13px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.tbh{fill:var(--sun)}
+.tbc{fill:var(--row0);stroke:var(--grid);stroke-width:1.5}
+.tbt{font:600 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.big{font:700 34px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.tabs button{padding:0 16px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 20px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>แผนภูมิรูปภาพ</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 12 · ใช้รูป 1 รูปแทนของหลายชิ้น เช่น 2, 5 หรือ 10 ชิ้น แล้วนับทีละเท่าเพื่ออ่านแผนภูมิ ตอบคำถาม และสร้างแผนภูมิเอง</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">รูป 1 รูป แทนหลายชิ้น</h2>
+    <p>ของมีมากเกินจะวาดทีละชิ้น จึงจัดเป็นกลุ่มละเท่า ๆ กัน แล้วใช้รูป 1 รูปแทนหนึ่งกลุ่ม ถ้าเหลือครึ่งกลุ่ม ให้วาดครึ่งรูป</p>
+    <div class="row tabs" id="tabs1"><span>1 รูปแทน</span><button data-k="2" aria-pressed="true">2</button><button data-k="5" aria-pressed="false">5</button><button data-k="10" aria-pressed="false">10</button></div>
+    <div class="scene" style="margin-top:12px"><svg id="s1" viewBox="0 0 680 336" role="img" aria-label="ของหลายชิ้นจัดเป็นกลุ่ม แล้วรวมเป็นรูปหนึ่งรูป"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">จัดทีละกลุ่ม</button><button id="all1">จัดทั้งหมด</button><button id="nw1">ของชุดใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">อ่านแผนภูมิรูปภาพ</h2>
+    <p>ดูก่อนว่า 1 รูปแทนเท่าไร แล้วนับทีละเท่านั้นไปตามแถว จากนั้นลองกดคำถาม</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 330" role="img" aria-label="แผนภูมิรูปภาพสี่แถว"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">นับทีละแถว</button><button data-q="most">มากที่สุด / น้อยที่สุด</button><button data-q="sum">รวมกัน</button><button data-q="diff">มากกว่ากันเท่าไร</button><button id="nw2">แผนภูมิใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สร้างแผนภูมิจากตาราง</h2>
+    <p>เลือกว่าจะให้ 1 รูปแทนเท่าไร แล้วกด “ทีละแถว” ดูว่าแต่ละแถวต้องวาดกี่รูป ใช้การหารช่วยได้</p>
+    <div class="row tabs" id="tabs3"><span>1 รูปแทน</span><button data-k="2" aria-pressed="true">2</button><button data-k="5" aria-pressed="false">5</button><button data-k="10" aria-pressed="false">10</button></div>
+    <div class="scene" style="margin-top:12px"><svg id="s3" viewBox="0 0 680 310" role="img" aria-label="ตารางข้อมูลและแผนภูมิรูปภาพที่วาดทีละแถว"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละแถว</button><button id="nw3">ข้อมูลชุดใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านรูปที่แทนหลายชิ้น ครึ่งรูป อ่านแผนภูมิ มากที่สุดหรือน้อยที่สุด รวมกัน มากกว่ากัน วาดกี่รูป และรวมทั้งหมด</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 320" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 3.1 ป.2/1</b> ใช้ข้อมูลจากแผนภูมิรูปภาพในการหาคำตอบของโจทย์ปัญหา เมื่อกำหนดรูป 1 รูปแทน 2, 5 หรือ 10 หน่วย</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ก่อนนับ ดูว่า 1 รูปแทนเท่าไร ถ้า 1 รูปแทน 5 ต้องนับ 5, 10, 15, …</li>
+          <li>ครึ่งรูปแทนเท่าไร ถ้า 1 รูปแทน 10 ครึ่งรูปก็แทน 5</li>
+          <li>ถ้าเปลี่ยนให้ 1 รูปแทนมากขึ้น ต้องวาดรูปมากขึ้นหรือน้อยลง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>สำรวจผลไม้ที่คนในบ้านหรือเพื่อนในห้องชอบ จดเป็นตาราง</li>
+          <li>วาดแผนภูมิรูปภาพบนกระดาษ กำหนดให้ 1 รูปแทน 2 คน</li>
+          <li>ตั้งคำถามจากแผนภูมิของตัวเองให้คนอื่นตอบ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="11-mixed.html">← หน่วยที่ 11 บวก ลบ คูณ หาร ระคน</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/→/g,' เป็น ').replace(/[()·]/g,' '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+
+/* ----- icons (drawn around 0,0 in a 40×40 box) ----- */
+const starPts=(R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return(q*Math.cos(a)).toFixed(1)+','+(q*Math.sin(a)).toFixed(1)}).join(' ');
+const SYM={
+  face:'<circle r="17" fill="#ffd43b" stroke="#e8a400" stroke-width="2"/><circle cx="-6" cy="-4" r="2.4" fill="#5c3d1e"/><circle cx="6" cy="-4" r="2.4" fill="#5c3d1e"/><path d="M-8 5Q0 13 8 5" fill="none" stroke="#5c3d1e" stroke-width="2.4" stroke-linecap="round"/>',
+  apple:'<path d="M0-9C-6-15-18-12-17 0-16 12-8 18 0 15 8 18 16 12 17 0 18-12 6-15 0-9Z" fill="#e03131"/><path d="M0-9Q0-15 4-18" fill="none" stroke="#6b4423" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="7" cy="-14" rx="5" ry="2.6" transform="rotate(-25 7 -14)" fill="#40c057"/><ellipse cx="-8" cy="-2" rx="3" ry="5" fill="#fff" opacity=".35"/>',
+  book:'<rect x="-14" y="-17" width="28" height="34" rx="3" fill="#4dabf7"/><rect x="-14" y="-17" width="7" height="34" rx="2" fill="#1971c2"/><rect x="-3" y="-9" width="13" height="3" rx="1.5" fill="#fff"/><rect x="-3" y="-3" width="10" height="3" rx="1.5" fill="#fff"/>',
+  fish:'<path d="M-17 0C-12-10 4-11 10 0 4 11-12 10-17 0Z" fill="#ff922b"/><path d="M8 0 18-9V9Z" fill="#f76707"/><circle cx="-9" cy="-2" r="2.2" fill="#2a2013"/>',
+  star:`<polygon points="${starPts(18,7.5)}" fill="#fcc419" stroke="#f08c00" stroke-width="1.5" stroke-linejoin="round"/>`,
+  tree:'<rect x="-3" y="3" width="6" height="15" rx="1" fill="#8d5a2b"/><circle cy="-6" r="11" fill="#40c057"/><circle cx="-8" cy="1" r="8" fill="#2f9e44"/><circle cx="8" cy="1" r="8" fill="#2f9e44"/>',
+  car:'<path d="M-18 6V-1Q-18-4-15-5L-10-6-6-13Q-5-14-3-14H7Q9-14 10-12L13-6 16-5Q18-4 18-1V6Z" fill="#e8590c"/><path d="M-5-12H0V-6H-8ZM3-12H8L11-6H3Z" fill="#d0ebff"/><circle cx="-10" cy="7" r="5" fill="#343a40"/><circle cx="10" cy="7" r="5" fill="#343a40"/><circle cx="-10" cy="7" r="2" fill="#adb5bd"/><circle cx="10" cy="7" r="2" fill="#adb5bd"/>',
+  flower:Array.from({length:5},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return`<circle cx="${(9*Math.cos(a)).toFixed(1)}" cy="${(9*Math.sin(a)).toFixed(1)}" r="7" fill="#f783ac"/>`}).join('')+'<circle r="5.5" fill="#fcc419"/>'};
+$('defs').innerHTML='<clipPath id="halfL" clipPathUnits="objectBoundingBox"><rect width=".5" height="1"/></clipPath>'+Object.entries(SYM).map(([k,v])=>`<symbol id="i-${k}" viewBox="-20 -20 40 40" overflow="visible">${v}</symbol>`).join('');
+const useIc=(ic,cx,cy,s,half,cls='')=>`<use${cls?` class="${cls}"`:''} href="#i-${ic}" x="${(cx-s/2).toFixed(1)}" y="${(cy-s/2).toFixed(1)}" width="${s}" height="${s}"${half?' clip-path="url(#halfL)"':''}/>`;
+
+/* ----- chart themes ----- */
+const CH=[
+  {icon:'face',title:'ผลไม้ที่นักเรียนชอบ',who:'นักเรียน',unit:'คน',names:['ส้ม','มะม่วง','กล้วย','แตงโม','องุ่น','มังคุด'],
+    count:n=>`นักเรียนที่ชอบ${n}มีกี่คน`,most:w=>`ผลไม้ใดมีนักเรียนชอบ${w}`,sum:(a,b)=>`นักเรียนที่ชอบ${a}และ${b}รวมกันมีกี่คน`,diff:(a,b)=>`นักเรียนที่ชอบ${a}มากกว่าที่ชอบ${b}กี่คน`,all:()=>'นักเรียนทั้งหมดมีกี่คน'},
+  {icon:'fish',title:'ปลาที่แต่ละคนจับได้',who:'ปลา',unit:'ตัว',names:['ต้น','ฝน','ภูมิ','ข้าว','มด','บีม'],
+    count:n=>`${n}จับปลาได้กี่ตัว`,most:w=>`ใครจับปลาได้${w}`,sum:(a,b)=>`${a}และ${b}จับปลาได้รวมกันกี่ตัว`,diff:(a,b)=>`${a}จับปลาได้มากกว่า${b}กี่ตัว`,all:()=>'ทุกคนจับปลาได้รวมกันกี่ตัว'},
+  {icon:'book',title:'หนังสือที่แต่ละชั้นยืมจากห้องสมุด',who:'หนังสือ',unit:'เล่ม',names:['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6'],ordered:true,
+    count:n=>`${n}ยืมหนังสือกี่เล่ม`,most:w=>`ชั้นใดยืมหนังสือ${w}`,sum:(a,b)=>`${a}และ${b}ยืมหนังสือรวมกันกี่เล่ม`,diff:(a,b)=>`${a}ยืมหนังสือมากกว่า${b}กี่เล่ม`,all:()=>'ทุกชั้นยืมหนังสือรวมกันกี่เล่ม'},
+  {icon:'tree',title:'ต้นไม้ที่แต่ละห้องปลูก',who:'ต้นไม้',unit:'ต้น',names:['ห้อง 1','ห้อง 2','ห้อง 3','ห้อง 4','ห้อง 5'],ordered:true,
+    count:n=>`${n}ปลูกต้นไม้กี่ต้น`,most:w=>`ห้องใดปลูกต้นไม้${w}`,sum:(a,b)=>`${a}และ${b}ปลูกต้นไม้รวมกันกี่ต้น`,diff:(a,b)=>`${a}ปลูกต้นไม้มากกว่า${b}กี่ต้น`,all:()=>'ทุกห้องปลูกต้นไม้รวมกันกี่ต้น'},
+  {icon:'star',title:'ดาวที่แต่ละทีมได้',who:'ดาว',unit:'ดวง',names:['ทีมแดง','ทีมฟ้า','ทีมเขียว','ทีมเหลือง','ทีมม่วง'],
+    count:n=>`${n}ได้ดาวกี่ดวง`,most:w=>`ทีมใดได้ดาว${w}`,sum:(a,b)=>`${a}และ${b}ได้ดาวรวมกันกี่ดวง`,diff:(a,b)=>`${a}ได้ดาวมากกว่า${b}กี่ดวง`,all:()=>'ทุกทีมได้ดาวรวมกันกี่ดวง'},
+  {icon:'car',title:'รถที่ผ่านหน้าโรงเรียน',who:'รถ',unit:'คัน',names:['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'],ordered:true,
+    count:n=>`วัน${n}มีรถผ่านกี่คัน`,most:w=>`วันใดมีรถผ่าน${w}`,sum:(a,b)=>`วัน${a}และวัน${b}มีรถผ่านรวมกันกี่คัน`,diff:(a,b)=>`วัน${a}มีรถผ่านมากกว่าวัน${b}กี่คัน`,all:()=>'ทุกวันมีรถผ่านรวมกันกี่คัน'}];
+/* data: h = number of half-pictures, so value = h × k ÷ 2 */
+function genData(th,rows,k,half,maxI,minI=1){
+  const st=th.ordered?rnd(0,th.names.length-rows):0,names=th.ordered?th.names.slice(st,st+rows):shuffle(th.names.slice()).slice(0,rows);
+  for(;;){const hs=new Set();while(hs.size<rows)hs.add(half&&Math.random()<.45?2*rnd(minI,maxI-1)+1:2*rnd(minI,maxI));const a=[...hs];if(!half||a.some(h=>h%2))return names.map((name,i)=>({name,h:a[i]}))}
+}
+const nb=n=>/\d$/.test(n)?n+' ':n;
+const keyText=(th,k)=>`แทน${th.who} ${k} ${th.unit}`;
+
+/* ----- pictograph: name column + rows of icons + key ----- */
+function pchart(layer,o){
+  const n=o.data.length,top=o.y+(o.title?34:6),L=o.x+o.nameW+10,cy=i=>top+i*o.rowH+o.rowH/2,bot=top+n*o.rowH;
+  const bg=el(layer,'g'),fg=el(layer,'g'),fx=el(layer,'g');let h='';
+  if(o.title)h+=`<text class="ttl" x="${o.x+o.w/2}" y="${o.y+22}">${o.title}</text>`;
+  o.data.forEach((d,i)=>{h+=`<rect class="r${i%2}" x="${o.x}" y="${top+i*o.rowH}" width="${o.w}" height="${o.rowH}"/>`});
+  bg.innerHTML=h;const hl=el(layer,'g');layer.insertBefore(hl,fg);
+  const ln=el(layer,'g');layer.insertBefore(ln,fg);ln.innerHTML=`<rect class="frame" x="${o.x}" y="${top}" width="${o.w}" height="${n*o.rowH}" rx="6"/><line class="sep" x1="${o.x+o.nameW}" x2="${o.x+o.nameW}" y1="${top}" y2="${bot}"/>`+o.data.slice(1).map((d,i)=>`<line class="sep" style="stroke-width:1" x1="${o.x}" x2="${o.x+o.w}" y1="${top+(i+1)*o.rowH}" y2="${top+(i+1)*o.rowH}"/>`).join('');
+  const names=[],icons=[],tots=[],counted=[];
+  o.data.forEach((d,i)=>{const t=el(fg,'text',{class:'nm',x:o.x+o.nameW/2,y:cy(i)});t.textContent=d.name;names.push(t);
+    const row=[];for(let j=0;j<Math.ceil(d.h/2);j++){const u=el(fg,'use',{href:'#i-'+o.icon,x:L+j*o.sp,y:cy(i)-o.iw/2,width:o.iw,height:o.iw});if(j*2+1===d.h)u.setAttribute('clip-path','url(#halfL)');if(o.hidden)u.style.opacity=0;row.push(u)}icons.push(row)});
+  const ky=bot+30,kx=o.x+o.w/2;
+  fg.insertAdjacentHTML('beforeend',`<g class="key"><text class="lab" x="${kx-24}" y="${ky+6}" style="text-anchor:end;font-size:16px">กำหนดให้</text>${useIc(o.icon,kx,ky,30)}<text class="lab" x="${kx+22}" y="${ky+6}" style="text-anchor:start;font-size:16px">${keyText(o.th,o.k)}</text></g>`);
+  const v=i=>o.data[i].h*o.k/2;
+  const P=u=>L+Math.floor(u/2)*o.sp+(u%2)*o.iw/2;
+  const Pend=u=>u%2?L+Math.floor(u/2)*o.sp+o.iw/2:L+(u/2-1)*o.sp+o.iw;
+  const C={top,bot,cy,v,P,Pend,icons,ky,
+    tot(i){if(tots[i])return;names[i].setAttribute('y',cy(i)-9);tots[i]=el(fx,'text',{class:'tot pop',x:o.x+o.nameW/2,y:cy(i)+11});tots[i].textContent=`${v(i)} ${o.th.unit}`},
+    async count(i,alive,fast,show){if(counted[i]){C.tot(i);return true}const d=o.data[i];
+      for(let j=0;j<icons[i].length;j++){const u=icons[i][j];if(show)u.style.opacity=1;popE(u);
+        const t=el(fx,'text',{class:'cum pop',x:L+j*o.sp+o.iw/2,y:cy(i)-o.iw/2-3});t.textContent=Math.min(2*j+2,d.h)*o.k/2;
+        await sleep(fast?110:380);if(!alive())return false}
+      counted[i]=true;C.tot(i);return true},
+    hl(i){el(hl,'rect',{class:'hlr',x:o.x,y:top+i*o.rowH,width:o.w,height:o.rowH})},
+    extra(ib,is){const hb=o.data[ib].h,hs=o.data[is].h,x0=P(hs)-3,x1=Pend(hb)+3,t=cy(ib)-o.iw/2-1,b=cy(ib)+o.iw/2+6,d=v(ib)-v(is);
+      fx.insertAdjacentHTML('beforeend',`<line class="vl" x1="${x0}" x2="${x0}" y1="${Math.min(cy(is),cy(ib))}" y2="${Math.max(cy(is),cy(ib))}"/><rect class="ext pop" x="${x0}" y="${t}" width="${x1-x0}" height="${b-t}" rx="6"/><g class="pop"><rect class="pill" x="${(x0+x1)/2-30}" y="${b-10}" width="60" height="20" rx="10"/><text class="pillt" x="${(x0+x1)/2}" y="${b}">+${d} ${o.th.unit}</text></g>`)}};
+  return C;
+}
+
+/* ---------- part 1: 1 picture stands for k things ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const P1T=[['apple','แอปเปิล','ผล'],['fish','ปลา','ตัว'],['star','ดาว','ดวง'],['flower','ดอกไม้','ดอก'],['book','หนังสือ','เล่ม']];
+const C1=V?{gs:26,is:20,y0:14,ky:202,iy:246,iw:36,sp:42,ix:24,H:300}:{gs:30,is:24,y0:14,ky:228,iy:278,iw:44,sp:54,ix:60,H:336};
+let k1=2,N1=13,T1=P1T[0],tok1=0,busy1=false,g1=0,items1=[],L1;
+const G1=()=>Math.floor(N1/k1)+(N1%k1?1:0);
+const pos1=i=>{const x0=(VW-10*C1.gs)/2;return[x0+(i%10)*C1.gs+C1.gs/2,C1.y0+Math.floor(i/10)*C1.gs+C1.gs/2]};
+const genN1=k=>k===2?rnd(5,16):k===5?5*rnd(2,8):5*rnd(4,12);
+function draw1(){
+  tok1++;busy1=false;g1=0;const[ic,who,u]=T1;s1.setAttribute('viewBox',`0 0 ${VW} ${C1.H}`);
+  s1.innerHTML=`<rect class="stage" width="${VW}" height="${C1.H}"/>`;const fr=el(s1,'g');
+  items1=[];for(let i=0;i<N1;i++){const[x,y]=pos1(i);items1.push(el(s1,'use',{href:'#i-'+ic,x:x-C1.is/2,y:y-C1.is/2,width:C1.is,height:C1.is}))}
+  const kl=el(s1,'g');kl.innerHTML=`${useIc(ic,C1.ix+14,C1.ky-6,28)}<text class="lab" x="${C1.ix+36}" y="${C1.ky}" style="text-anchor:start">1 รูป แทน${who} ${k1} ${u}</text>`;
+  L1={fr,ic:el(s1,'g'),lab:el(s1,'g')};
+  say1.textContent=`มี${who} ${N1} ${u}`;sub1.textContent=`จัดทีละ ${k1} ${u} แล้วรวมเป็น 1 รูป`;$('st1').disabled=false;$('all1').disabled=false;
+}
+async function step1(fast){
+  const me=tok1,alive=()=>me===tok1,[ic,who,u]=T1,a=g1*k1,b=Math.min(N1,a+k1),half=b-a<k1,gs=C1.gs;
+  const[x0,y0]=pos1(a),[x1]=pos1(b-1),f=el(L1.fr,'rect',{class:'grp pop',x:x0-gs/2+1,y:y0-gs/2+1,width:x1-x0+gs-2,height:gs-2,rx:8});
+  await sleep(fast?150:450);if(!alive())return false;
+  const tx=C1.ix+g1*C1.sp+C1.iw/2,ty=C1.iy,its=items1.slice(a,b),st=its.map(e=>[+e.getAttribute('x')+C1.is/2,+e.getAttribute('y')+C1.is/2]);
+  await anim(fast?300:650,t=>{if(!alive())return false;const e=ease(t);its.forEach((m,i)=>{const s=C1.is*(1-.5*e),x=st[i][0]+(tx-st[i][0])*e,y=st[i][1]+(ty-st[i][1])*e;m.setAttribute('x',x-s/2);m.setAttribute('y',y-s/2);m.setAttribute('width',s);m.setAttribute('height',s);m.style.opacity=1-.8*e})});
+  if(!alive())return false;
+  its.forEach(m=>m.remove());f.style.opacity=.35;
+  L1.ic.insertAdjacentHTML('beforeend',useIc(ic,tx,ty,C1.iw,half,'pop'));
+  L1.lab.insertAdjacentHTML('beforeend',`<text class="cumB pop" x="${tx}" y="${ty+C1.iw/2+20}">${b}</text>`);
+  g1++;const list=Array.from({length:g1},(_,i)=>Math.min(N1,(i+1)*k1)).join(', ');
+  if(b>=N1){const full=Math.floor(N1/k1);$('st1').disabled=true;$('all1').disabled=true;
+    say1.innerHTML=`${who} ${N1} ${u} ใช้ <span class="c">${full} รูป${half?' กับครึ่งรูป':''}</span>`;
+    sub1.textContent=`นับทีละ ${k1}: ${list}`+(half?` · ครึ่งรูปแทน ${k1/2} ${u}`:'');say(say1.textContent+' '+sub1.textContent)}
+  else{say1.innerHTML=`${who} ${b-a} ${u} → <span class="c">1 รูป</span>`;sub1.textContent=`นับทีละ ${k1}: ${list}`;if(!fast)say(say1.textContent)}
+  return true;
+}
+$('st1').addEventListener('click',async()=>{if(busy1||g1>=G1())return;busy1=true;if(await step1(false))busy1=false});
+$('all1').addEventListener('click',async()=>{if(busy1)return;busy1=true;$('st1').disabled=true;const me=tok1;while(g1<G1()&&me===tok1){if(!await step1(true))return}busy1=false});
+$('nw1').addEventListener('click',()=>{N1=genN1(k1);T1=pick(P1T);draw1()});
+document.querySelectorAll('#tabs1 [data-k]').forEach(b=>b.addEventListener('click',()=>{k1=+b.dataset.k;document.querySelectorAll('#tabs1 [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));N1=genN1(k1);draw1()}));
+draw1();
+
+/* ---------- part 2: read a pictograph ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const CC=V?{x:8,w:VW-16,nameW:80,rowH:52,iw:28,sp:34}:{x:20,w:VW-40,nameW:120,rowH:60,iw:34,sp:44};
+let th2,d2,k2,tok2=0,busy2=false,PC2,r2=0,qm2=0;
+function new2(){th2=pick(CH);k2=pick([2,5,10]);d2=genData(th2,4,k2,k2!==5&&Math.random()<.6,8)}
+function draw2(){
+  tok2++;busy2=false;r2=0;const H=34+4*CC.rowH+56;s2.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+  s2.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  PC2=pchart(el(s2,'g'),{...CC,y:0,title:th2.title,icon:th2.icon,k:k2,th:th2,data:d2});
+  $('st2').disabled=false;
+}
+function intro2(){say2.textContent=`1 รูปแทน${th2.who} ${k2} ${th2.unit}`;sub2.textContent=`นับทีละ ${k2}`+(d2.some(d=>d.h%2)?` · ครึ่งรูปแทน ${k2/2}`:'')}
+$('st2').addEventListener('click',async()=>{if(busy2||r2>=4)return;busy2=true;const me=tok2,alive=()=>me===tok2,i=r2,d=d2[i];
+  const steps=Array.from({length:Math.ceil(d.h/2)},(_,j)=>Math.min(2*j+2,d.h)*k2/2);
+  say2.textContent=`${d.name}: นับทีละ ${k2}`;sub2.textContent=steps.join(', ');
+  if(!await PC2.count(i,alive,false))return;
+  say2.innerHTML=`${d.name} <span class="c">${PC2.v(i)} ${th2.unit}</span>`;sub2.textContent=steps.join(', ')+(d.h%2?` (ครึ่งรูปแทน ${k2/2})`:'');say(say2.textContent);
+  r2++;if(r2>=4)$('st2').disabled=true;busy2=false});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',async()=>{
+  draw2();busy2=true;$('st2').disabled=true;const me=tok2,alive=()=>me===tok2,kind=b.dataset.q,th=th2,d=d2,P=PC2,u=th.unit;
+  if(kind==='most'){const most=(qm2^=1)===1,w=most?'มากที่สุด':'น้อยที่สุด',vs=d.map((x,i)=>P.v(i)),best=vs.indexOf(most?Math.max(...vs):Math.min(...vs));
+    say2.textContent=th.most(w);sub2.textContent='นับทุกแถว แล้วเทียบกัน';
+    for(let i=0;i<4;i++)if(!await P.count(i,alive,true))return;
+    P.hl(best);say2.innerHTML=`${th.most(w)} → <span class="c">${d[best].name} ${vs[best]} ${u}</span>`;sub2.textContent=most?'แถวที่ยาวที่สุดมีรูปมากที่สุด':'แถวที่สั้นที่สุดมีรูปน้อยที่สุด'}
+  else{const[a,c]=shuffle([0,1,2,3]).slice(0,2),va=P.v(a),vc=P.v(c);
+    if(kind==='sum'){say2.textContent=th.sum(nb(d[a].name),nb(d[c].name));sub2.textContent='นับสองแถวนี้ แล้วบวกกัน';
+      P.hl(a);P.hl(c);if(!await P.count(a,alive,true)||!await P.count(c,alive,true))return;
+      say2.innerHTML=`${va} + ${vc} = <span class="c">${va+vc} ${u}</span>`}
+    else{const[bi,si]=va>vc?[a,c]:[c,a];say2.textContent=th.diff(nb(d[bi].name),nb(d[si].name));sub2.textContent='นับสองแถวนี้ แล้วลบกัน';
+      P.hl(bi);P.hl(si);if(!await P.count(bi,alive,true)||!await P.count(si,alive,true))return;
+      P.extra(bi,si);say2.innerHTML=`${P.v(bi)} − ${P.v(si)} = <span class="c">${P.v(bi)-P.v(si)} ${u}</span>`;sub2.textContent='ส่วนในกรอบประแดงคือส่วนที่มากกว่า'}}
+  say(say2.textContent);busy2=false}));
+$('nw2').addEventListener('click',()=>{new2();draw2();intro2()});
+th2=CH[0];k2=2;d2=[{name:'ส้ม',h:8},{name:'มะม่วง',h:13},{name:'กล้วย',h:5},{name:'แตงโม',h:10}];draw2();intro2();
+
+/* ---------- part 3: table → pictograph ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3');
+const C3=V?{tx:VW/2-115,tw:230,ty:40,trh:26,x:8,w:VW-16,y:186,nameW:80,rowH:46,iw:28,sp:34,H:418}
+          :{tx:20,tw:200,ty:44,trh:40,x:240,w:VW-260,y:38,nameW:96,rowH:52,iw:32,sp:40,H:310};
+let th3,d3,k3=2,tok3=0,busy3=false,r3=0,PC3,TB3;
+function new3(){th3=pick(CH);d3=genData(th3,4,k3,false,7,2)}
+function draw3(){
+  tok3++;busy3=false;r3=0;const C=C3;s3.setAttribute('viewBox',`0 0 ${VW} ${C.H}`);
+  s3.innerHTML=`<rect class="stage" width="${VW}" height="${C.H}"/><text class="ttl" x="${VW/2}" y="26">${th3.title}</text>`;
+  const tb=el(s3,'g'),c1=C.tw*.55;let h=`<rect class="tbh" x="${C.tx}" y="${C.ty}" width="${C.tw}" height="${C.trh}" rx="4"/><text class="tbt" style="font-weight:700" x="${C.tx+c1/2}" y="${C.ty+C.trh/2}">รายการ</text><text class="tbt" style="font-weight:700" x="${C.tx+c1+(C.tw-c1)/2}" y="${C.ty+C.trh/2}">จำนวน (${th3.unit})</text>`;
+  TB3=d3.map((d,i)=>{const y=C.ty+(i+1)*C.trh;h+=`<rect class="tbc" data-r="${i}" x="${C.tx}" y="${y}" width="${C.tw}" height="${C.trh}"/><line class="sep" style="stroke-width:1.5" x1="${C.tx+c1}" x2="${C.tx+c1}" y1="${y}" y2="${y+C.trh}"/><text class="tbt" x="${C.tx+c1/2}" y="${y+C.trh/2}">${d.name}</text><text class="tbt" x="${C.tx+c1+(C.tw-c1)/2}" y="${y+C.trh/2}">${d.h*k3/2}</text>`;return y});
+  tb.innerHTML=h;
+  PC3=pchart(el(s3,'g'),{x:C.x,w:C.w,y:C.y-6,nameW:C.nameW,rowH:C.rowH,iw:C.iw,sp:C.sp,icon:th3.icon,k:k3,th:th3,data:d3,hidden:true});
+  say3.textContent=`กำหนดให้ 1 รูป${keyText(th3,k3)}`;sub3.textContent='กด “ทีละแถว” เพื่อวาดแผนภูมิ';$('st3').disabled=false;
+}
+$('st3').addEventListener('click',async()=>{if(busy3||r3>=4)return;busy3=true;const me=tok3,alive=()=>me===tok3,i=r3,d=d3[i],v=d.h*k3/2,n=d.h/2;
+  s3.querySelectorAll('.tbc').forEach(r=>r.style.fill='');s3.querySelector(`.tbc[data-r="${i}"]`).style.fill='rgba(255,204,46,.45)';
+  say3.innerHTML=`${d.name} ${v} ${th3.unit} → <span class="c">${v} ÷ ${k3} = ${n} รูป</span>`;sub3.textContent=`วาด ${n} รูป แล้วนับทีละ ${k3} ตรวจว่าได้ ${v}`;say(say3.textContent);
+  if(!await PC3.count(i,alive,false,true))return;
+  r3++;if(r3>=4){$('st3').disabled=true;say3.textContent='ได้แผนภูมิรูปภาพแล้ว';sub3.textContent=`แผนภูมิต้องมีชื่อเรื่อง และบอกว่า 1 รูปแทนเท่าไร · ลองเปลี่ยนเป็น 1 รูปแทนเลขอื่นดู`;say(say3.textContent)}
+  busy3=false});
+$('nw3').addEventListener('click',()=>{new3();draw3()});
+document.querySelectorAll('#tabs3 [data-k]').forEach(b=>b.addEventListener('click',()=>{const old=k3;k3=+b.dataset.k;document.querySelectorAll('#tabs3 [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(d3){/* same table counts when they still divide evenly, else a new table */const ok=d3.every(d=>(d.h*old/2)%k3===0&&(d.h*old/2)/k3<=7&&(d.h*old/2)/k3>=1);if(ok)d3=d3.map(d=>({name:d.name,h:d.h*old/k3}));else new3()}draw3()}));
+th3=CH[3];d3=[{name:'ห้อง 1',h:12},{name:'ห้อง 2',h:8},{name:'ห้อง 3',h:14},{name:'ห้อง 4',h:6}];draw3();
+
+/* ---------- part 4: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['group','half','read','most','total','diff','draw','all'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=h=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const near=(r,c,lo=1)=>{const s=new Set([r]);for(const v of c)if(s.size<3&&v>=lo&&v!==r)s.add(v);for(let d=1;s.size<3;d++){s.add(r+d);if(s.size<3&&r-d>=lo)s.add(r-d)}return[...s].sort((x,y)=>x-y)};
+/* one centred row of pictures with the key under it */
+function rowPic(th,h,k,hidden){
+  const iw=V?38:46,sp=V?44:56,n=Math.ceil(h/2),L=VW/2-((n-1)*sp+iw)/2,cy=86,lay=el(g,'g'),fx=el(g,'g'),ic=[];
+  for(let j=0;j<n;j++){const u=el(lay,'use',{href:'#i-'+th.icon,x:L+j*sp,y:cy-iw/2,width:iw,height:iw});if(2*j+1===h)u.setAttribute('clip-path','url(#halfL)');if(hidden)u.style.opacity=0;ic.push(u)}
+  const kx=VW/2;lay.insertAdjacentHTML('beforeend',`<text class="lab" x="${kx-24}" y="${176}" style="text-anchor:end;font-size:16px">กำหนดให้</text>${useIc(th.icon,kx,170,30)}<text class="lab" x="${kx+22}" y="${176}" style="text-anchor:start;font-size:16px">${keyText(th,k)}</text>`);
+  return{async count(alive){for(let j=0;j<n;j++){ic[j].style.opacity=1;popE(ic[j]);fx.insertAdjacentHTML('beforeend',`<text class="cumB pop" x="${L+j*sp+iw/2}" y="${cy-iw/2-10}">${Math.min(2*j+2,h)*k/2}</text>`);await sleep(260);if(!alive())return false}return true}};
+}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q],th=pick(CH);cur={t,th,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns,labels;
+  if(t==='group'||t==='half'){const k=t==='half'?pick([2,10]):pick([2,5,10]),n=rnd(2,7),h=t==='half'?2*n+1:2*n,v=h*k/2;Object.assign(cur,{k,h,v});
+    stage(200);cur.R=rowPic(th,h,k);ask.textContent=`รูปนี้แทน${th.who}กี่${th.unit}`;
+    btns=near(v,t==='half'?[n*k,(n+1)*k]:[Math.ceil(h/2),v+k,v-k]);cur.right=String(v)}
+  else if(t==='draw'){const k=pick([2,5,10]),n=rnd(2,8),v=n*k;Object.assign(cur,{k,n,v});
+    stage(200);cur.R=rowPic(th,2*n,k,true);g.insertAdjacentHTML('beforeend',`<text class="big" x="${VW/2}" y="80">${th.who} ${v} ${th.unit} = ? รูป</text>`);cur.big=g.lastElementChild;
+    ask.textContent=`ถ้า 1 รูป${keyText(th,k)} ${th.who} ${v} ${th.unit} ต้องวาดกี่รูป`;btns=near(n,[n+1,n-1,k]);cur.right=String(n)}
+  else{const rows=t==='all'?3:4,k=pick([2,5,10]),d=genData(th,rows,k,k!==5&&t!=='all'&&Math.random()<.5,t==='all'?6:8);
+    const H=34+rows*CC.rowH+56;stage(H);const P=pchart(el(g,'g'),{...CC,y:0,title:th.title,icon:th.icon,k,th,data:d});Object.assign(cur,{k,d,P});
+    const v=i=>P.v(i),ic=i=>Math.ceil(d[i].h/2);
+    if(t==='read'){const i=rnd(0,rows-1);cur.i=i;ask.textContent=th.count(nb(d[i].name));btns=near(v(i),[ic(i),v(i)+k,v(i)-k]);cur.right=String(v(i))}
+    else if(t==='most'){const most=Math.random()<.5,vs=d.map((x,i)=>v(i)),best=vs.indexOf(most?Math.max(...vs):Math.min(...vs));cur.best=best;cur.w=most?'มากที่สุด':'น้อยที่สุด';
+      ask.textContent=th.most(cur.w);const others=shuffle(d.map((x,i)=>i).filter(i=>i!==best)).slice(0,2);btns=shuffle([best,...others]).map(String);labels=btns.map(i=>d[+i].name);cur.right=String(best)}
+    else if(t==='total'){const[a,c]=shuffle(d.map((x,i)=>i)).slice(0,2);Object.assign(cur,{a,c});ask.textContent=th.sum(nb(d[a].name),nb(d[c].name));const r=v(a)+v(c);btns=near(r,[ic(a)+ic(c),r+k,r-k]);cur.right=String(r)}
+    else if(t==='diff'){let[a,c]=shuffle(d.map((x,i)=>i)).slice(0,2);if(v(a)<v(c))[a,c]=[c,a];Object.assign(cur,{a,c});ask.textContent=th.diff(nb(d[a].name),nb(d[c].name));const r=v(a)-v(c);btns=near(r,[Math.abs(ic(a)-ic(c)),r+k,v(a)+v(c)]);cur.right=String(r)}
+    else{ask.textContent=th.all(rows);const r=d.reduce((s,x,i)=>s+v(i),0),ni=d.reduce((s,x,i)=>s+ic(i),0);btns=near(r,[ni,r+k,r-k]);cur.right=String(r)}}
+  btns=btns.map(String);labels=labels||btns;
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}">${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,{t,th}=cur,u=th.unit;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='group'||t==='half'){const{k,h,v}=cur,list=Array.from({length:Math.ceil(h/2)},(_,j)=>Math.min(2*j+2,h)*k/2).join(', ');
+    end(ok,`1 รูปแทน ${k} นับทีละ ${k}: ${list}`+(h%2?` (ครึ่งรูปแทน ${k/2})`:'')+` ได้ ${v} ${u}`);await cur.R.count(alive)}
+  else if(t==='draw'){const{k,n,v}=cur;end(ok,`${v} ÷ ${k} = ${n} วาด ${n} รูป แล้วนับทีละ ${k} ได้ ${v}`);cur.big.remove();await cur.R.count(alive)}
+  else{const{P,d}=cur;
+    if(t==='read'){{const h=d[cur.i].h;end(ok,`${nb(d[cur.i].name)}มี ${Math.floor(h/2)} รูป${h%2?'กับครึ่งรูป':''} นับทีละ ${cur.k}`+(h%2?` ครึ่งรูปแทน ${cur.k/2}`:'')+` ได้ ${P.v(cur.i)} ${u}`)}P.hl(cur.i);await P.count(cur.i,alive,true)}
+    else if(t==='most'){const b=cur.best;end(ok,`${d[b].name} ${P.v(b)} ${u} ${cur.w}`);for(let i=0;i<d.length;i++)if(!await P.count(i,alive,true))return;P.hl(b)}
+    else if(t==='total'){const{a,c}=cur;end(ok,`${P.v(a)} + ${P.v(c)} = ${P.v(a)+P.v(c)} ${u}`);P.hl(a);P.hl(c);if(!await P.count(a,alive,true))return;await P.count(c,alive,true)}
+    else if(t==='diff'){const{a,c}=cur;end(ok,`${P.v(a)} − ${P.v(c)} = ${P.v(a)-P.v(c)} ${u}`);P.hl(a);P.hl(c);if(!await P.count(a,alive,true)||!await P.count(c,alive,true))return;P.extra(a,c)}
+    else{const vs=d.map((x,i)=>P.v(i));end(ok,`${vs.join(' + ')} = ${vs.reduce((s,x)=>s+x,0)} ${u}`);for(let i=0;i<d.length;i++)if(!await P.count(i,alive,true))return}}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

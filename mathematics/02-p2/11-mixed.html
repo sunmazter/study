@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บวก ลบ คูณ หาร ระคน</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.2 หน่วยที่ 11 การบวก ลบ คูณ หารระคน บวกลบระคนทำจากซ้ายไปขวาบนเส้นจำนวน คำในโจทย์บอกว่าบวก ลบ คูณ หาร แยกบัตรคำลงกล่อง โจทย์ปัญหาสองขั้นตอนด้วยแผนภาพแท่ง เขียนประโยคสัญลักษณ์ทีละขั้นและประโยคเดียวมีวงเล็บ และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2f9e44,#69db7c);
+--stage:light-dark(#f8f0fc,#211627);--tile:light-dark(#fff,#2a2218);--bin:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.nl{stroke:var(--ink);stroke-width:2.5}
+.tk{stroke:var(--ink);stroke-width:1.5}
+.tv{font:600 12px Mali,sans-serif;text-anchor:middle;fill:var(--soft)}
+.hop{fill:none;stroke-width:3.5}
+.expr{font:700 32px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.expr .on{fill:var(--accent)}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.lab.s{font-size:15px;fill:var(--soft)}
+.lab.c{fill:var(--accent)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.tile{fill:var(--tile);stroke:var(--line);stroke-width:2.5}
+.ct{font:600 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.ct .kw{font-weight:700}
+.bin{fill:var(--bin);stroke:var(--line);stroke-width:2.5}
+.sign{font:700 40px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.story{font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.5;margin:10px 0;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.tabs button{padding:0 14px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:68px;border-radius:22px;padding:6px 20px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.2</a>
+    <h1>บวก ลบ คูณ หาร ระคน</h1>
+    <p class="lead">ประถมศึกษาปีที่ 2 · หน่วยที่ 11 · โจทย์ที่ต้องคิดสองขั้น อ่านโจทย์ หาคำที่บอกว่าต้อง <b>บวก ลบ คูณ</b> หรือ <b>หาร</b> วาดแผนภาพแท่ง แล้วเขียนประโยคสัญลักษณ์ทีละขั้น</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">บวกลบระคน ทำจากซ้ายไปขวา</h2>
+    <p>ประโยคที่มีทั้งบวกและลบ ให้ทำทีละขั้นจากซ้ายไปขวา ดูการกระโดดบนเส้นจำนวน</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 230" role="img" aria-label="เส้นจำนวน 0 ถึง 100 กระโดดบวกและลบทีละขั้น"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="nw1">โจทย์ใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">คำไหนบอกว่าทำอะไร</h2>
+    <p>คำในโจทย์ช่วยบอกวิธีคิด เพิ่มขึ้นหรือรวมกันคือบวก ให้ไปหรือเหลือคือลบ หลายกลุ่มกลุ่มละเท่ากันคือคูณ แบ่งเท่า ๆ กันคือหาร</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 320" role="img" aria-label="บัตรคำแยกลงกล่องบวก ลบ คูณ หาร"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">แยกทีละใบ</button><button id="all2">แยกทั้งหมด</button><button id="nw2">บัตรชุดใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">โจทย์สองขั้นตอน</h2>
+    <p>เลือกแบบโจทย์ กด “ทีละขั้น” ดูแผนภาพแท่งของขั้นที่ 1 และขั้นที่ 2 แล้วรวมเป็นประโยคเดียว ส่วนที่อยู่ในวงเล็บทำก่อน</p>
+    <div class="row tabs" id="tabs3"></div>
+    <p class="story" id="story3" aria-live="polite"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 250" role="img" aria-label="แผนภาพแท่งของโจทย์สองขั้นตอน"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="nw3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>บวกลบจากซ้ายไปขวา เติมเครื่องหมาย หาคำบอกวิธีคิด โจทย์สองขั้นตอน เลือกประโยคสัญลักษณ์ และเปรียบเทียบ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 250" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.2/6</b> หาผลลัพธ์การบวกลบระคน</li>
+          <li><b>ค 1.1 ป.2/7</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาสองขั้นตอนของการบวก ลบ คูณ หาร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>โจทย์นี้ต้องคิดกี่ขั้น ขั้นแรกต้องรู้อะไรก่อน</li>
+          <li>คำว่า “เหลือ” “รวม” “กล่องละ” “แบ่งเท่า ๆ กัน” บอกให้ทำอะไร</li>
+          <li>ตอบแล้ว ลองตรวจว่าคำตอบสมเหตุสมผลไหม มากขึ้นหรือน้อยลงอย่างที่โจทย์บอกหรือเปล่า</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>เล่นซื้อของด้วยเหรียญปลอม ซื้อหลายชิ้นแล้วถามเงินทอน</li>
+          <li>ให้เด็กแต่งโจทย์สองขั้นตอนจากของในบ้าน แล้วสลับกันแก้</li>
+          <li>วาดแผนภาพแท่งบนกระดาษก่อนคิดเลข</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="10-polygons.html">← หน่วยที่ 10 รูปหลายเหลี่ยมและวงกลม</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.2</a><a href="12-pictograph.html">หน่วยที่ 12 แผนภูมิรูปภาพ →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/[()]/g,' '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const calc=(a,op,b)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b;
+
+/* ----- number line 0–100 with hops, left to right ----- */
+function hopLine(layer,c){
+  const X=v=>c.x0+v*(c.x1-c.x0)/100,g=el(layer,'g');let h=`<line class="nl" x1="${X(0)-6}" y1="${c.y}" x2="${X(100)+6}" y2="${c.y}"/>`;
+  for(let v=0;v<=100;v+=5)h+=`<line class="tk" x1="${X(v)}" x2="${X(v)}" y1="${c.y-(v%10?3:7)}" y2="${c.y+(v%10?3:7)}"/>`+(v%10?'':`<text class="tv" x="${X(v)}" y="${c.y+20}">${v}</text>`);
+  g.innerHTML=h;const hops=el(layer,'g'),placed=[];
+  const dot=(v,col='#e5383b')=>{const lv=placed.filter(([x])=>Math.abs(X(x)-X(v))<26).reduce((m,[,l])=>Math.max(m,l+1),0);placed.push([v,lv]);
+    hops.insertAdjacentHTML('beforeend',`<g class="pop"><circle cx="${X(v)}" cy="${c.y}" r="6" fill="${col}"/><text class="lab c" x="${X(v)}" y="${c.y+38+lv*18}" style="font-size:16px;fill:${col}">${v}</text></g>`)};
+  return{X,dot,async hop(a,b,hh,col,txt,alive,fast){const x0=X(a),x1=X(b),xm=(x0+x1)/2,p=el(hops,'polyline',{class:'hop',stroke:col});
+    const pt=u=>[(1-u)*(1-u)*x0+2*u*(1-u)*xm+u*u*x1,c.y-2*u*(1-u)*hh*2];
+    await anim(fast?400:900,t=>{if(!alive())return false;const k=[];for(let i=0;i<=30*t;i++)k.push(pt(i/30).map(v=>v.toFixed(1)).join(','));p.setAttribute('points',k.join(' '))});if(!alive())return false;
+    const k=[];for(let i=0;i<=30;i++)k.push(pt(i/30).map(v=>v.toFixed(1)).join(','));p.setAttribute('points',k.join(' '));
+    hops.insertAdjacentHTML('beforeend',`<text class="lab pop" x="${xm}" y="${c.y-hh-8}" style="font-size:15px;fill:${col}">${txt}</text>`);dot(b,col);return true}};
+}
+function genLR(){for(;;){const o1=Math.random()<.5?'+':'−',o2=o1==='+'?'−':(Math.random()<.5?'+':'−'),a=rnd(15,70),b=rnd(5,35),c=rnd(5,35),m=calc(a,o1,b),r=calc(m,o2,c);if(m>=0&&m<=100&&r>=0&&r<=100&&Math.abs(m-a)>=5)return{a,o1,b,o2,c,m,r}}}
+function exprSvg(layer,x,y,toks,fs){const t=el(layer,'text',{class:'expr',x,y,style:`font-size:${fs}px`});t.innerHTML=toks.map((s,i)=>`<tspan data-k="${i}">${s}</tspan>`).join(' ');return t}
+
+/* ---------- part 1: left to right ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const C1=V?{x0:22,x1:VW-22,y:168,H:228,fs:28}:{x0:40,x1:VW-40,y:168,H:228,fs:34};
+let E1,L1,X1,q1=0,tok1=0,busy1=false;
+function draw1(){
+  tok1++;busy1=false;q1=0;const{a,o1,b,o2,c}=E1;s1.setAttribute('viewBox',`0 0 ${VW} ${C1.H}`);s1.innerHTML=`<rect class="stage" width="${VW}" height="${C1.H}"/>`;
+  X1=exprSvg(s1,VW/2,34,[a,o1,b,o2,c,'=','?'],C1.fs);L1=hopLine(el(s1,'g'),C1);L1.dot(a,'#495057');
+  say1.textContent=`${a} ${o1} ${b} ${o2} ${c} = ?`;sub1.textContent=`เริ่มที่ ${a} แล้วทำทีละขั้นจากซ้ายไปขวา`;$('st1').disabled=false;
+}
+const hl1=ks=>X1.querySelectorAll('tspan').forEach(t=>t.classList.toggle('on',ks.includes(+t.dataset.k)));
+$('st1').addEventListener('click',async()=>{if(busy1||q1>2)return;busy1=true;const me=tok1,alive=()=>me===tok1,{a,o1,b,o2,c,m,r}=E1;
+  if(q1===0){hl1([0,1,2]);if(!await L1.hop(a,m,40,o1==='+'?'#e8590c':'#1971c2',`${o1}${b}`,alive))return;say1.innerHTML=`ขั้นที่ 1: ${a} ${o1} ${b} = <span class="c">${m}</span>`;sub1.textContent=o1==='+'?`บวกคือกระโดดไปทางขวา ${b}`:`ลบคือกระโดดถอยไปทางซ้าย ${b}`}
+  else if(q1===1){hl1([3,4]);if(!await L1.hop(m,r,70,o2==='+'?'#e8590c':'#1971c2',`${o2}${c}`,alive))return;say1.innerHTML=`ขั้นที่ 2: ${m} ${o2} ${c} = <span class="c">${r}</span>`;sub1.textContent=`นำผลของขั้นที่ 1 (${m}) มาทำต่อ`}
+  else{hl1([6]);X1.querySelector('[data-k="6"]').textContent=r;say1.innerHTML=`<span class="c">${a} ${o1} ${b} ${o2} ${c} = ${r}</span>`;sub1.textContent=`ทำจากซ้ายไปขวา: ${a} ${o1} ${b} = ${m} แล้ว ${m} ${o2} ${c} = ${r}`;$('st1').disabled=true}
+  say(say1.textContent);q1++;busy1=false});
+$('nw1').addEventListener('click',()=>{E1=genLR();draw1()});
+E1={a:35,o1:'+',b:18,o2:'−',c:20,m:53,r:33};draw1();
+
+/* ---------- part 2: keyword cards ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const OPS=['+','−','×','÷'],OPC={'+':'#e8590c','−':'#1971c2','×':'#2f9e44','÷':'#ae3ec9'},OPN={'+':'บวก','−':'ลบ','×':'คูณ','÷':'หาร'};
+const KW=[
+  ['+',['ซื้อมา','เพิ่ม','อีก 5 ชิ้น'],'เพิ่มขึ้น'],['+',['','รวม','กันทั้งหมด'],'นำมารวมกัน'],['+',['แม่ให้มา','อีก',' 10 บาท'],'ได้มาเพิ่ม'],['+',['ฝากเงิน','เพิ่ม','อีก 20 บาท'],'เงินเพิ่มขึ้น'],
+  ['−',['ให้เพื่อน','ไป',' 4 ผล'],'ของออกไป'],['−',['','เหลือ','กี่บาท'],'เอาออกแล้วดูที่เหลือ'],['−',['กิน','ไป',' 3 ชิ้น'],'ลดลง'],['−',['','มากกว่ากัน','อยู่เท่าไร'],'หาผลต่าง'],
+  ['×',['','กล่องละ',' 6 ชิ้น 4 กล่อง'],'หลายกลุ่ม กลุ่มละเท่ากัน'],['×',['','คนละ',' 3 ผล 5 คน'],'ทุกคนได้เท่ากัน'],['×',['','แถวละ',' 8 คน 3 แถว'],'หลายแถว แถวละเท่ากัน'],
+  ['÷',['แบ่งให้ 4 คน','เท่า ๆ กัน',''],'แบ่งเท่า ๆ กัน'],['÷',['ใส่ถุงละ 5 ผล','ได้กี่ถุง',''],'จัดเป็นกลุ่มละเท่า ๆ กัน'],['÷',['','แบ่งเป็นกลุ่ม',' กลุ่มละ 3 คน'],'จัดกลุ่มละเท่า ๆ กัน']];
+const C2=V?{tile:i=>[VW/2+((i%2)-.5)*192,30+Math.floor(i/2)*42],tw:182,th:34,bin:i=>[VW/2+((i%2)-.5)*192,236+Math.floor(i/2)*112],bw:182,bh:100,H:400,fs:13}
+          :{tile:i=>[VW/2+((i%4)-1.5)*164,34+Math.floor(i/4)*46],tw:156,th:36,bin:i=>[VW/2+(i-1.5)*164,220],bw:154,bh:150,H:310,fs:14};
+let set2,T2,i2=0,tok2=0,busy2=false,cnt2;
+function pick2(){const s=[];OPS.forEach(o=>s.push(...shuffle(KW.filter(k=>k[0]===o)).slice(0,2)));return shuffle(s)}
+const cardSvg=(k,fs)=>`<text class="ct" style="font-size:${fs}px">${k[1].map((p,j)=>p?`<tspan class="${j===1?'kw':''}">${p}</tspan>`:'').join('')}</text>`;
+function draw2(){
+  tok2++;busy2=false;i2=0;cnt2=[0,0,0,0];const C=C2;s2.setAttribute('viewBox',`0 0 ${VW} ${C.H}`);
+  let h=`<rect class="stage" width="${VW}" height="${C.H}"/>`;
+  OPS.forEach((o,i)=>{const[x,y]=C.bin(i);h+=`<rect class="bin" x="${x-C.bw/2}" y="${y-C.bh/2}" width="${C.bw}" height="${C.bh}" rx="14" style="stroke:${OPC[o]}"/><text class="sign" x="${x-C.bw/2+26}" y="${y-C.bh/2+28}" style="fill:${OPC[o]};font-size:34px">${o}</text><text class="lab s" x="${x+14}" y="${y-C.bh/2+32}" style="fill:${OPC[o]}">${OPN[o]}</text>`});
+  s2.innerHTML=h;const tl=el(s2,'g');
+  T2=set2.map((k,i)=>{const[x,y]=C.tile(i),g=el(tl,'g');g.innerHTML=`<rect class="tile" x="${-C.tw/2}" y="${-C.th/2}" width="${C.tw}" height="${C.th}" rx="10"/>${cardSvg(k,C.fs)}`;const m={g,k,x,y,s:1};put2(m);return m});
+  say2.textContent='บัตรแต่ละใบบอกให้ทำอะไร';sub2.textContent='กด “แยกทีละใบ”';$('st2').disabled=false;$('all2').disabled=false;
+}
+const put2=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(3)})`);
+async function sort2(fast){
+  const me=tok2,alive=()=>me===tok2,m=T2[i2],[o,parts,why]=m.k,bi=OPS.indexOf(o),C=C2;
+  const kw=m.g.querySelector('.kw');if(kw){kw.style.fill=OPC[o];popE(kw)}m.g.querySelector('rect').style.stroke=OPC[o];
+  say2.innerHTML=`“${parts.join('')}” → <span class="c">${OPN[o]}</span>`;sub2.textContent=why;
+  await sleep(fast?250:800);if(!alive())return false;
+  const[bx,by]=C.bin(bi),k=cnt2[bi]++,ts=V?.92:.86,tx=bx,ty=by-C.bh/2+(V?60:66)+k*(V?28:36),fx=m.x,fy=m.y;
+  await anim(fast?300:600,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*30;m.s=1+(ts-1)*e;put2(m)});if(!alive())return false;
+  i2++;if(i2>=T2.length){$('st2').disabled=true;$('all2').disabled=true;say2.textContent='แยกครบแล้ว';sub2.textContent='อ่านโจทย์แล้วหาคำสำคัญ จะรู้ว่าควรบวก ลบ คูณ หรือหาร';say(sub2.textContent)}
+  else say(say2.textContent);
+  return true;
+}
+$('st2').addEventListener('click',async()=>{if(busy2||i2>=T2.length)return;busy2=true;if(await sort2(false))busy2=false});
+$('all2').addEventListener('click',async()=>{if(busy2)return;busy2=true;$('st2').disabled=true;const me=tok2;while(i2<T2.length&&me===tok2){if(!await sort2(true))return}busy2=false});
+$('nw2').addEventListener('click',()=>{set2=pick2();draw2()});
+set2=[KW[0],KW[4],KW[8],KW[11],KW[1],KW[5],KW[9],KW[12]];draw2();
+
+/* ----- two-step stories with bar models ----- */
+const TYPES={
+  as:{tab:'+ แล้ว −',gen(){for(;;){const a=rnd(20,60),b=rnd(10,40),c=rnd(10,a+b-8);if(a+b<=100)return{a,b,c}}},
+    story:({a,b,c})=>`แม่มีไข่ ${a} ฟอง ซื้อมาเพิ่มอีก ${b} ฟอง ทำไข่เจียวไป ${c} ฟอง แม่เหลือไข่กี่ฟอง`,u:'ฟอง',
+    s1:({a,b})=>[`${a} + ${b}`,a+b,'ซื้อเพิ่ม ใช้การบวก'],s2:({a,b,c})=>[`${a+b} − ${c}`,a+b-c,'ทำไป ใช้การลบ'],one:({a,b,c})=>`${a} + ${b} − ${c}`,
+    wrong:({a,b,c})=>[`${a} − ${b} + ${c}`,`${a} + ${b} + ${c}`],max:({a,b})=>a+b},
+  ss:{tab:'− แล้ว −',gen(){const a=rnd(50,99),b=rnd(10,30),c=rnd(8,Math.min(40,a-b-5));return{a,b,c}},
+    story:({a,b,c})=>`ต้นมีเงิน ${a} บาท ซื้อสมุด ${b} บาท ซื้อดินสอ ${c} บาท ต้นเหลือเงินกี่บาท`,u:'บาท',
+    s1:({a,b})=>[`${a} − ${b}`,a-b,'จ่ายค่าสมุด ใช้การลบ'],s2:({a,b,c})=>[`${a-b} − ${c}`,a-b-c,'จ่ายค่าดินสอต่อ ใช้การลบ'],one:({a,b,c})=>`${a} − ${b} − ${c}`,
+    wrong:({a,b,c})=>[`${a} − ${b} + ${c}`,`${a} + ${b} − ${c}`],max:({a})=>a},
+  ma:{tab:'× แล้ว +',gen(){return{n:rnd(2,5),k:rnd(3,9),e:rnd(2,15)}},
+    story:({n,k,e})=>`ครูซื้อดินสอ ${n} กล่อง กล่องละ ${k} แท่ง และมีอยู่แล้ว ${e} แท่ง ครูมีดินสอทั้งหมดกี่แท่ง`,u:'แท่ง',
+    s1:({n,k})=>[`${n} × ${k}`,n*k,`${n} กล่อง กล่องละ ${k} ใช้การคูณ`],s2:({n,k,e})=>[`${n*k} + ${e}`,n*k+e,'รวมกับที่มีอยู่ ใช้การบวก'],one:({n,k,e})=>`(${n} × ${k}) + ${e}`,
+    wrong:({n,k,e})=>[`(${n} + ${k}) + ${e}`,`(${n} × ${k}) − ${e}`],max:({n,k,e})=>n*k+e},
+  ms:{tab:'× แล้ว −',gen(){for(;;){const n=rnd(2,4),k=rnd(5,15),M=[20,50,100][rnd(0,2)];if(M-n*k>=3)return{n,k,M}}},
+    story:({n,k,M})=>`มีเงิน ${M} บาท ซื้อขนม ${n} ชิ้น ชิ้นละ ${k} บาท จะเหลือเงินกี่บาท`,u:'บาท',
+    s1:({n,k})=>[`${n} × ${k}`,n*k,`ค่าขนม ${n} ชิ้น ชิ้นละ ${k} ใช้การคูณ`],s2:({n,k,M})=>[`${M} − ${n*k}`,M-n*k,'จ่ายไปแล้วดูที่เหลือ ใช้การลบ'],one:({n,k,M})=>`${M} − (${n} × ${k})`,
+    wrong:({n,k,M})=>[`${M} − (${n} + ${k})`,`${M} + (${n} × ${k})`],max:({M})=>M},
+  da:{tab:'÷ แล้ว +',gen(){const n=rnd(2,5),k=rnd(3,9);return{n,k,T:n*k,e:rnd(2,9)}},
+    story:({n,T,e})=>`มีขนม ${T} ชิ้น แบ่งให้เด็ก ${n} คนเท่า ๆ กัน แล้วแม่ให้น้องเพิ่มอีก ${e} ชิ้น น้องมีขนมกี่ชิ้น`,u:'ชิ้น',
+    s1:({n,T})=>[`${T} ÷ ${n}`,T/n,'แบ่งเท่า ๆ กัน ใช้การหาร'],s2:({k,e})=>[`${k} + ${e}`,k+e,'ได้เพิ่ม ใช้การบวก'],one:({n,T,e})=>`(${T} ÷ ${n}) + ${e}`,
+    wrong:({n,T,e})=>[`(${T} − ${n}) + ${e}`,`(${T} ÷ ${n}) − ${e}`],max:({T})=>T}};
+const TK=Object.keys(TYPES);
+/* bar drawing helpers */
+function barKit(layer,c,max){
+  const sc=(c.x1-c.x0)/max,X=v=>c.x0+v*sc;
+  const seg=async(v0,v1,row,col,label,alive,fast,cls='')=>{const y=c.rows[row],r=el(layer,'rect',{x:X(v0),y,width:0,height:c.bh,rx:4,fill:col,class:cls,stroke:'#fff','stroke-width':1.5});
+    await anim(fast?250:500,t=>{if(!alive())return false;r.setAttribute('width',Math.max(0,(X(v1)-X(v0))*t))});if(!alive())return false;r.setAttribute('width',X(v1)-X(v0));
+    const w=X(v1)-X(v0),L=[].concat(label??[]).find(s=>String(s).length*8.5+8<w);
+    if(L!=null)layer.insertAdjacentHTML('beforeend',`<text class="bv pop" x="${(X(v0)+X(v1))/2}" y="${y+c.bh/2}"${cls==='out'?' style="fill:var(--accent)"':''}>${L}</text>`);return true};
+  const brace=(v0,v1,row,txt,below=true,col='var(--ink)')=>{const y=below?c.rows[row]+c.bh+6:c.rows[row]-6,d=below?8:-8,x0=X(v0),x1=X(v1);
+    layer.insertAdjacentHTML('beforeend',`<g class="pop"><path class="br" style="stroke:${col}" d="M${x0} ${y}v${d/2}H${x1}v${-d/2}"/><text class="lab" x="${(x0+x1)/2}" y="${below?y+24:y-10}" style="font-size:16px;fill:${col}">${txt}</text></g>`)};
+  return{X,seg,brace};
+}
+const BC=['#4dabf7','#74c0fc'];
+async function barStep(layer,T,P,step,c,alive,fast){
+  const t=TYPES[T],max=t.max(P),B=layer.__kit||(layer.__kit=barKit(layer,c,max));
+  if(T==='as'){const{a,b,c:cc}=P;if(step===1){if(!await B.seg(0,a,0,'#4dabf7',a,alive,fast))return false;if(!await B.seg(a,a+b,0,'#ff922b',b,alive,fast))return false;B.brace(0,a+b,0,`${a} + ${b} = ${a+b}`)}
+    else{if(!await B.seg(0,a+b,1,'#69db7c',null,alive,fast))return false;if(!await B.seg(a+b-cc,a+b,1,'rgba(229,56,59,.15)',[`ทำไป ${cc}`,cc],alive,fast,'out'))return false;B.brace(0,a+b-cc,1,`${a+b} − ${cc} = ${a+b-cc}`,true,'#2f9e44')}}
+  else if(T==='ss'){const{a,b,c:cc}=P;if(step===1){if(!await B.seg(0,a,0,'#69db7c',null,alive,fast))return false;if(!await B.seg(a-b,a,0,'rgba(229,56,59,.15)',[`สมุด ${b}`,b],alive,fast,'out'))return false;B.brace(0,a-b,0,`${a} − ${b} = ${a-b}`)}
+    else{if(!await B.seg(0,a-b,1,'#69db7c',null,alive,fast))return false;if(!await B.seg(a-b-cc,a-b,1,'rgba(229,56,59,.15)',[`ดินสอ ${cc}`,cc],alive,fast,'out'))return false;B.brace(0,a-b-cc,1,`${a-b} − ${cc} = ${a-b-cc}`,true,'#2f9e44')}}
+  else if(T==='ma'){const{n,k,e}=P;if(step===1){for(let i=0;i<n;i++)if(!await B.seg(i*k,(i+1)*k,0,BC[i%2],k,alive,fast))return false;B.brace(0,n*k,0,`${n} × ${k} = ${n*k}`)}
+    else{if(!await B.seg(0,n*k,1,'#4dabf7',n*k,alive,fast))return false;if(!await B.seg(n*k,n*k+e,1,'#ff922b',e,alive,fast))return false;B.brace(0,n*k+e,1,`${n*k} + ${e} = ${n*k+e}`,true,'#2f9e44')}}
+  else if(T==='ms'){const{n,k,M}=P;if(step===1){if(!await B.seg(0,M,0,'#ced4da',null,alive,fast))return false;B.brace(0,M,0,`${M} บาท`,false);for(let i=0;i<n;i++)if(!await B.seg(i*k,(i+1)*k,0,['#ff8787','#ffa8a8'][i%2],k,alive,fast))return false;B.brace(0,n*k,0,`${n} × ${k} = ${n*k}`)}
+    else{if(!await B.seg(n*k,M,0,'#69db7c',M-n*k,alive,fast))return false;B.brace(n*k,M,0,'',true);layer.insertAdjacentHTML('beforeend',`<text class="lab pop" x="${Math.min(c.x1-70,Math.max(c.x0+150,B.X((n*k+M)/2)))}" y="${c.rows[1]+20}" style="font-size:16px;fill:#2f9e44">${M} − ${n*k} = ${M-n*k}</text>`)}}
+  else{const{n,k,T:TT,e}=P;if(step===1){if(!await B.seg(0,TT,0,'#ced4da',null,alive,fast))return false;B.brace(0,TT,0,`${TT} ชิ้น`,false);for(let i=0;i<n;i++)if(!await B.seg(i*k,(i+1)*k,0,BC[i%2],k,alive,fast))return false;B.brace(0,k,0,`${TT} ÷ ${n} = ${k}`)}
+    else{if(!await B.seg(0,k,1,'#4dabf7',k,alive,fast))return false;if(!await B.seg(k,k+e,1,'#ff922b',e,alive,fast))return false;B.brace(0,k+e,1,`${k} + ${e} = ${k+e}`,true,'#2f9e44')}}
+  return true;
+}
+
+/* ---------- part 3: two-step stories ---------- */
+const s3=$('s3'),story3=$('story3'),say3=$('say3'),sub3=$('sub3');
+const C3=V?{x0:20,x1:VW-20,rows:[44,148],bh:40,H:236}:{x0:40,x1:VW-40,rows:[46,150],bh:44,H:240};
+let T3='as',P3,q3=0,tok3=0,busy3=false,L3;
+$('tabs3').innerHTML=TK.map(k=>`<button data-t="${k}" aria-pressed="${k==='as'}">${TYPES[k].tab}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{T3=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));P3=TYPES[T3].gen();draw3()}));
+function draw3(){
+  tok3++;busy3=false;q3=0;s3.setAttribute('viewBox',`0 0 ${VW} ${C3.H}`);s3.innerHTML=`<rect class="stage" width="${VW}" height="${C3.H}"/>`;L3=el(s3,'g');
+  story3.textContent=TYPES[T3].story(P3);say3.textContent='โจทย์นี้ต้องคิดสองขั้น';sub3.textContent='กด “ทีละขั้น”';$('st3').disabled=false;
+}
+$('st3').addEventListener('click',async()=>{if(busy3||q3>2)return;busy3=true;const me=tok3,alive=()=>me===tok3,t=TYPES[T3];
+  if(q3<2){const[e,v,why]=(q3?t.s2:t.s1)(P3);if(!await barStep(L3,T3,P3,q3+1,C3,alive))return;say3.innerHTML=`ขั้นที่ ${q3+1}: ${e} = <span class="c">${v}</span>`;sub3.textContent=why}
+  else{const r=t.s2(P3)[1];say3.innerHTML=`ประโยคเดียว: <span class="c">${t.one(P3)} = ${r}</span>`;sub3.textContent=`ตอบ ${r} ${t.u}`+(t.one(P3).includes('(')?' · ทำในวงเล็บก่อน':' · ทำจากซ้ายไปขวา');$('st3').disabled=true}
+  say(say3.textContent+' '+sub3.textContent);q3++;busy3=false});
+$('nw3').addEventListener('click',()=>{P3=TYPES[T3].gen();draw3()});
+P3={a:35,b:18,c:20};draw3();
+
+/* ---------- part 4: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const GH=V?250:250,GL=V?{x0:22,x1:VW-22,y:160}:{x0:40,x1:VW-40,y:160},GB=V?{x0:20,x1:VW-20,rows:[50,150],bh:40}:{x0:40,x1:VW-40,rows:[50,150],bh:44};
+const PLAN=['leftright','missingOp','keyword','twoAdd','oneLine','twoMul','compare','twoDiv'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=(h=GH)=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const near=(r,c,lo=0)=>{const s=new Set([r]);for(const v of c)if(s.size<3&&v>=lo&&v!==r)s.add(v);for(let d=1;s.size<3;d++){s.add(r+d);if(s.size<3&&r-d>=lo)s.add(r-d)}return[...s].sort((x,y)=>x-y)};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  stage();let btns,labels;
+  if(t==='leftright'){const E=genLR();cur.E=E;exprSvg(g,VW/2,40,[E.a,E.o1,E.b,E.o2,E.c,'=','?'],V?28:34);
+    const wrong=E.o2==='+'?calc(E.a,E.o1,E.b)-E.c:E.o1==='−'?E.a-(E.b-E.c):E.a+E.b+E.c;
+    ask.textContent=`${E.a} ${E.o1} ${E.b} ${E.o2} ${E.c} เท่ากับเท่าไร`;cur.right=String(E.r);btns=near(E.r,[wrong,E.r+10,E.r-10]);labels=btns.map(String)}
+  else if(t==='missingOp'){let a,b,op,c,cand;for(;;){op=OPS[rnd(0,3)];if(op==='+'){a=rnd(10,50);b=rnd(5,40)}else if(op==='−'){a=rnd(20,90);b=rnd(5,a-5)}else if(op==='×'){a=rnd(2,9);b=rnd(2,9)}else{b=rnd(2,9);a=b*rnd(2,9)}
+      c=calc(a,op,b);cand=OPS.filter(o=>o!==op&&calc(a,o,b)!==c);if(cand.length>=2)break}
+    Object.assign(cur,{a,b,op,c});exprSvg(g,VW/2,GH/2-20,[a,'□',b,'=',c],V?36:44);cur.fx=el(g,'g');
+    ask.textContent=`${a} □ ${b} = ${c} ใน □ ควรเป็นเครื่องหมายอะไร`;btns=shuffle([op,...shuffle(cand).slice(0,2)]);labels=btns;cur.right=op}
+  else if(t==='keyword'){const k=KW[rnd(0,KW.length-1)];cur.k=k;cur.card=el(g,'g',{transform:`translate(${VW/2} ${GH/2}) scale(${V?1.6:1.9})`});
+    cur.card.innerHTML=`<rect class="tile" x="-95" y="-22" width="190" height="44" rx="12"/>${cardSvg(k,15)}`;
+    ask.textContent=`“${k[1].join('')}” ควรใช้วิธีใด`;btns=shuffle([k[0],...shuffle(OPS.filter(o=>o!==k[0])).slice(0,2)]);labels=btns.map(o=>`${o} ${OPN[o]}`);cur.right=k[0]}
+  else if(t==='oneLine'){const T=TK[rnd(0,TK.length-1)],P=TYPES[T].gen();Object.assign(cur,{T,P});
+    g.insertAdjacentHTML('beforeend',`<text class="lab s" x="${VW/2}" y="${GH/2}" style="font-size:18px">เลือกประโยคที่ตรงกับโจทย์</text>`);cur.fx=el(g,'g');
+    ask.textContent=TYPES[T].story(P)+' เขียนเป็นประโยคเดียวได้อย่างไร';const ri=TYPES[T].one(P);btns=shuffle([ri,...TYPES[T].wrong(P)]);labels=btns;cur.right=ri}
+  else if(t==='compare'){let E;do{E=[genLR(),genLR(),genLR()]}while(new Set(E.map(e=>e.r)).size<3);cur.E=E;
+    E.forEach((e,i)=>g.insertAdjacentHTML('beforeend',`<text class="expr" x="${VW/2}" y="${50+i*70}" style="font-size:${V?24:30}px">${'กขค'[i]})  ${e.a} ${e.o1} ${e.b} ${e.o2} ${e.c}</text>`));
+    ask.textContent='ข้อใดมีค่ามากที่สุด';const mx=Math.max(...E.map(e=>e.r));btns=['0','1','2'];labels=['ก','ข','ค'];cur.right=String(E.findIndex(e=>e.r===mx))}
+  else{const T=t==='twoAdd'?['as','ss'][rnd(0,1)]:t==='twoMul'?['ma','ms'][rnd(0,1)]:'da',P=TYPES[T].gen();Object.assign(cur,{T,P});
+    g.insertAdjacentHTML('beforeend',`<text class="expr" x="${VW/2}" y="${GH/2}" style="font-size:60px;fill:var(--soft);opacity:.5">?</text>`);
+    ask.textContent=TYPES[T].story(P);const r=TYPES[T].s2(P)[1],s1=TYPES[T].s1(P)[1];btns=near(r,[s1,r+10,Math.abs(r-10)]);labels=btns.map(String);cur.right=String(r)}
+  choices.innerHTML=btns.map((v,i)=>`<button data-v="${v}">${labels[i]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+async function barsAll(T,P,alive){stage();const L=el(g,'g');if(!await barStep(L,T,P,1,GB,alive,true))return;await sleep(300);if(!alive())return;await barStep(L,T,P,2,GB,alive,true)}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='leftright'){const{a,o1,b,o2,c,m,r}=cur.E;end(ok,`ทำจากซ้ายไปขวา: ${a} ${o1} ${b} = ${m} แล้ว ${m} ${o2} ${c} = ${r}`);
+    const L=hopLine(el(g,'g'),GL);L.dot(a,'#495057');if(!await L.hop(a,m,30,o1==='+'?'#e8590c':'#1971c2',`${o1}${b}`,alive,true))return;await L.hop(m,r,56,o2==='+'?'#e8590c':'#1971c2',`${o2}${c}`,alive,true)}
+  else if(t==='missingOp'){const{a,b,op,c,fx}=cur;end(ok,`${a} ${op} ${b} = ${c}`);
+    [...choices.children].forEach((x,i)=>{const o=x.dataset.v,v=calc(a,o,b),good=o===op;fx.insertAdjacentHTML('beforeend',`<text class="lab pop" x="${VW/2+(i-1)*(V?124:180)}" y="${GH-50}" style="font-size:${V?16:20}px;fill:${good?'#2f9e44':'var(--soft)'}">${a} ${o} ${b} = ${Number.isInteger(v)?v:'—'}</text>`)})}
+  else if(t==='keyword'){const k=cur.k,kw=cur.card.querySelector('.kw');end(ok,`คำว่า “${k[1][1]}” บอกว่า${k[2]} จึงใช้การ${OPN[k[0]]}`);if(kw){kw.style.fill=OPC[k[0]];popE(kw)}cur.card.querySelector('rect').style.stroke=OPC[k[0]]}
+  else if(t==='oneLine'){const{T,P}=cur,TT=TYPES[T],[e1,v1]=TT.s1(P),[e2,v2]=TT.s2(P);end(ok,`ขั้นที่ 1: ${e1} = ${v1} · ขั้นที่ 2: ${e2} = ${v2} · รวมเป็น ${TT.one(P)} = ${v2}`);await barsAll(T,P,alive)}
+  else if(t==='compare'){const E=cur.E;end(ok,E.map((e,i)=>`${'กขค'[i]}) ${e.r}`).join(' · '));
+    E.forEach((e,i)=>g.insertAdjacentHTML('beforeend',`<text class="lab c pop" x="${VW-(V?28:60)}" y="${50+i*70+6}" style="font-size:${V?20:24}px">= ${e.r}</text>`))}
+  else{const{T,P}=cur,TT=TYPES[T],[e1,v1]=TT.s1(P),[e2,v2]=TT.s2(P);end(ok,`ขั้นที่ 1: ${e1} = ${v1} · ขั้นที่ 2: ${e2} = ${v2} ตอบ ${v2} ${TT.u}`);await barsAll(T,P,alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
