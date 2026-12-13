@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การคูณ</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 4 การคูณ คูณด้วย 10 100 1,000 เลขโดดเลื่อนหลักในตารางหลัก คูณด้วยพหุคูณของสิบ สี่เหลี่ยมพื้นที่แบ่งตามหลัก ผลคูณย่อยบวกกัน วิธีตั้งคูณมีตัวทด หนึ่งหลักคูณสองถึงสี่หลัก สองหลักคูณสองหลักสี่ส่วน หาค่าของตัวไม่ทราบค่าในประโยคการคูณด้วยการเติมสี่เหลี่ยมทีละก้อน และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--colh:light-dark(#ffe8cc,#4a3520);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.col{fill:var(--col);stroke:var(--cl);stroke-width:2}.colh{fill:var(--colh);stroke:var(--cl);stroke-width:2}
+.ch{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 14px Mali,sans-serif;fill:var(--soft);dominant-baseline:central}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.cy{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--accent)}
+.vline{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.cell{stroke-width:2}
+.hlbox{fill:none;stroke:var(--accent);stroke-width:4;rx:6}
+.wk{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.chunk{stroke-width:2}
+.rest{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.big{font:700 34px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:28px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>การคูณ</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 4 · คูณด้วย 10 และ 100 แบบเลื่อนหลัก แยกตัวตั้งตามหลักแล้วคูณทีละส่วนด้วย <b>สี่เหลี่ยมพื้นที่</b> ย่อเป็นวิธีตั้งคูณ แล้วหาตัวไม่ทราบค่าในประโยคการคูณ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">คูณด้วย 10, 100, 1,000</h2>
+    <p>คูณด้วย 10 ทุกเลขโดดมีค่าเพิ่มขึ้น 10 เท่า จึงเลื่อนไปทางซ้าย 1 หลัก แล้วเติม 0 ในหลักหน่วย คูณด้วย 100 เลื่อน 2 หลัก ถ้าคูณด้วย 30 ให้คูณ 3 ก่อน แล้วจึงคูณด้วย 10</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 242" role="img" aria-label="ตารางหลัก เลขโดดเลื่อนไปทางซ้ายเมื่อคูณด้วย 10 หรือ 100"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">ทีละขั้น</button>
+      <button data-m="10">× 10</button>
+      <button data-m="100">× 100</button>
+      <button data-m="1000">× 1,000</button>
+      <button data-m="m10">× 20 ถึง 90</button>
+      <button data-m="m100">× 200 ถึง 900</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">หนึ่งหลักคูณจำนวนหลายหลัก</h2>
+    <p>แยกตัวคูณหลายหลักตามหลัก เช่น 2,347 = 2,000 + 300 + 40 + 7 สี่เหลี่ยมพื้นที่จึงแบ่งเป็นช่องตามหลัก คูณทีละช่องแล้วนำผลคูณย่อยมาบวกกัน จากนั้นย่อเป็น <b>วิธีตั้งคูณ</b> ที่คูณทีละหลักจากหลักหน่วย แล้วทดไปหลักถัดไป</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 380" role="img" aria-label="สี่เหลี่ยมพื้นที่แบ่งตามหลัก ผลคูณย่อยบวกกัน และวิธีตั้งคูณที่มีตัวทด"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row">
+      <button class="main" id="st2">ทีละขั้น</button>
+      <button id="re2">เริ่มใหม่</button>
+      <button data-l="2">× สองหลัก</button>
+      <button data-l="3">× สามหลัก</button>
+      <button data-l="4">× สี่หลัก</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สองหลักคูณสองหลัก</h2>
+    <p>แยกทั้งสองจำนวน เช่น 23 = 20 + 3 และ 45 = 40 + 5 สี่เหลี่ยมจึงแบ่งเป็นสี่ช่อง แถวบนคือ 23 × 5 ได้ผลคูณแถวแรก แถวล่างคือ 23 × 40 ได้ผลคูณแถวที่สอง ซึ่งลงท้ายด้วย 0 เพราะคูณด้วยจำนวนสิบ แล้วบวกสองแถวเข้าด้วยกัน</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 290" role="img" aria-label="สี่เหลี่ยมพื้นที่แบ่งสี่ช่อง คู่กับวิธีตั้งคูณสองแถว"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="re3">เริ่มใหม่</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">หาตัวไม่ทราบค่า</h2>
+    <p>□ × 6 = 84 คือสี่เหลี่ยมสูง 6 มีพื้นที่ 84 แต่ไม่รู้ว่ากว้างเท่าไร เติมสี่เหลี่ยมทีละก้อนจากก้อนใหญ่ไปก้อนเล็ก เช่น 6 × 10 = 60 เหลือ 24 แล้ว 6 × 4 = 24 พอดี ความกว้างจึงเป็น 10 + 4 = 14</p>
+    <p class="story" id="story4" aria-live="polite"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 330" role="img" aria-label="สี่เหลี่ยมพื้นที่ที่เติมทีละก้อนจนเต็ม เพื่อหาความกว้างที่ไม่รู้"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4a">โจทย์ใหม่ (หนึ่งหลัก)</button><button id="new4b">โจทย์ใหม่ (สองหลัก)</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>คูณด้วย 10 และ 100 คูณมีตัวทด ช่องในสี่เหลี่ยมพื้นที่ สองหลักคูณสองหลัก หาตัวไม่ทราบค่า และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.3/6</b> หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์แสดงการคูณของจำนวน 1 หลักกับจำนวนไม่เกิน 4 หลัก และจำนวน 2 หลักกับจำนวน 2 หลัก</li>
+        </ul>
+        <p>การเติมสี่เหลี่ยมทีละก้อนในส่วนสุดท้าย คือการหารแบบลบออกทีละส่วน ซึ่งปูทางไปสู่การหารยาวในหน่วยที่ 5</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไม 345 × 10 ต้องเติม 0 ข้างหลัง (เลข 5 ย้ายไปหลักสิบ หลักหน่วยจึงว่าง)</li>
+          <li>ตัวทด 2 ที่เขียนเหนือหลักร้อย มาจากไหนในสี่เหลี่ยมพื้นที่</li>
+          <li>23 × 45 แถวที่สองทำไมลงท้ายด้วย 0 ถ้าลืมเขียน 0 คำตอบจะผิดไปเท่าไร</li>
+          <li>□ × 7 = 2,436 ประมาณก่อนได้ไหมว่า □ อยู่ระหว่าง 300 กับ 400</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>วาดสี่เหลี่ยมบนกระดาษตาราง แบ่งตามหลักแล้วให้เด็กเติมผลคูณในแต่ละช่องก่อนตั้งคูณ</li>
+          <li>เขียนโจทย์ 6 × 1,248 แล้วให้เด็กชี้ว่าตัวทดแต่ละตัวมาจากช่องไหน</li>
+          <li>เล่นทายจำนวน: ผู้ใหญ่บอกผลคูณกับตัวคูณหนึ่งตัว เด็กเติมก้อนทีละก้อนจนหาอีกตัวได้</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="03-pictograph-table.html">← หน่วยที่ 3 แผนภูมิรูปภาพและตาราง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a><a href="05-division.html">หน่วยที่ 5 การหาร →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* ----- numbers and places (index 0 = ten-thousands … 4 = ones) ----- */
+const fmt=n=>n>=1000?n.toLocaleString('en-US'):String(n);
+const PN=['หลักหมื่น','หลักพัน','หลักร้อย','หลักสิบ','หลักหน่วย'],PU=['หมื่น','พัน','ร้อย','สิบ','หน่วย'],PM=[10000,1000,100,10,1];
+const PC=['var(--ce)','var(--cd)','var(--cc)','var(--ca)','var(--cb)'],PX=['#c2255c','#7048e8','#2b8a3e','#1971c2','#e8590c'],CF=['#f783ac','#b197fc','#69db7c','#4dabf7','#ff922b'];
+const digs=n=>PM.map(m=>Math.floor(n/m)%10);
+const len=n=>String(n).length;
+const pk=v=>5-len(v);
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(\d),(\d)/g,'$1$2').replace(/×/g,' คูณ ').replace(/÷/g,' หารด้วย ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/□/g,' ตัวไม่ทราบค่า ').replace(/\?/g,' อะไร ').replace(/✓/g,''));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const show=e=>{e.setAttribute('opacity',1);popE(e)};
+function mkB(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s};putB(m);return m}
+const putB=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(4)})`);
+function moveB(m,tx,ty,ts,dur,alive,lift=0){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putB(m)})}
+
+/* ----- written numbers on place columns: XF(k) is the x of place k ----- */
+const mkXF=(cx,fs)=>{const dx=fs*.62,cg=fs*.3,X0=cx-(4*dx+cg)/2;const f=k=>X0+k*dx+(k>=2?cg:0);f.dx=dx;return f};
+function numAt(layer,n,XF,y,fs,o={}){
+  const s=String(n),L=s.length,els=[],g=el(layer,'g');
+  for(let i=0;i<L;i++){const k=5-L+i,e=el(g,'text',{x:XF(k),y,class:'vd',style:`font-size:${fs}px;fill:${o.col||(o.place?PC[k]:'var(--ink)')}`});e.textContent=s[i];els[k]=e}
+  let comma=null;if(n>=1000){comma=el(g,'text',{x:(XF(1)+XF(2))/2,y:y+fs*.22,class:'vd',style:`font-size:${fs}px;fill:${o.col||'var(--ink)'}`});comma.textContent=','}
+  if(o.hidden)g.setAttribute('opacity',0);
+  return{g,els,comma};
+}
+/* one-digit × many-digit written form, carries above */
+function vOne(layer,N,a,XF,Y,fs){
+  const sx=XF(0)-XF.dx-6,T=(x,y,t,sz=fs,c)=>{const e=el(layer,'text',{x,y,class:'vd',style:`font-size:${sz}px${c?';fill:'+c:''}`});e.textContent=t;return e};
+  numAt(layer,N,XF,Y.a,fs,{place:true});T(XF(4),Y.b,a);T(sx,Y.b,'×');
+  el(layer,'line',{class:'vline',x1:sx-fs*.4,x2:XF(4)+fs*.45,y1:Y.line,y2:Y.line});
+  const res=a*N,R=numAt(layer,res,XF,Y.r,fs),d=digs(N),L=len(N),steps=[];
+  Object.values(R.els).forEach(e=>e.setAttribute('opacity',0));if(R.comma)R.comma.setAttribute('opacity',0);
+  let c=0;for(let k=4;k>=5-L;k--){const t=a*d[k]+c,last=k===5-L;steps.push({k,d:d[k],c,t,last,nc:last?0:Math.floor(t/10)});c=Math.floor(t/10)}
+  return{steps,res,
+    write(i){const s=steps[i];
+      if(s.last){R.els.forEach((e,k)=>{if(e&&k<=s.k)show(e)});if(R.comma)show(R.comma)}else show(R.els[s.k]);
+      if(s.nc){const e=T(XF(s.k-1),Y.c,s.nc,fs*.5,'var(--accent)');popE(e)}},
+    msg(i){const s=steps[i],u=PU[s.k];return[`${a} × ${s.d} ${u} = ${a*s.d} ${u}`+(s.c?` บวกทด ${s.c} = ${s.t} ${u}`:''),
+      s.last?`เขียน ${s.t} ได้ผลคูณ ${fmt(res)}`:`เขียน ${s.t%10} ใน${PN[s.k]}`+(s.nc?` ทด ${s.nc} ไป${PN[s.k-1]}`:'')]}};
+}
+/* two-digit × two-digit written form: two partial rows then the sum */
+function vTwo(layer,P,Q,XF,Y,fs){
+  const sx=XF(1)-XF.dx-4,T=(x,y,t)=>{const e=el(layer,'text',{x,y,class:'vd',style:`font-size:${fs}px`});e.textContent=t;return e};
+  numAt(layer,P,XF,Y.a,fs,{place:true});numAt(layer,Q,XF,Y.b,fs);T(sx,Y.b,'×');
+  el(layer,'line',{class:'vline',x1:sx-fs*.4,x2:XF(4)+fs*.45,y1:Y.line,y2:Y.line});
+  const q0=Math.floor(Q/10),q1=Q%10,r1=P*q1,r2=P*q0*10;
+  const A=numAt(layer,r1,XF,Y.r1,fs,{hidden:true}),B=numAt(layer,r2,XF,Y.r2,fs,{hidden:true});B.els[4].style.fill='var(--accent)';
+  const plus=T(XF(0)-XF.dx*.6,Y.r2,'+');plus.setAttribute('opacity',0);B.g.append(plus);
+  const ln=el(layer,'line',{class:'vline',x1:sx-fs*.4,x2:XF(4)+fs*.45,y1:Y.line2,y2:Y.line2,opacity:0});
+  const S=numAt(layer,P*Q,XF,Y.s,fs,{hidden:true,col:'var(--accent)'});
+  return{r1,r2,res:P*Q,show(i){if(i===0)show(A.g);else if(i===1){show(B.g);plus.setAttribute('opacity',1)}else{ln.setAttribute('opacity',1);show(S.g)}}};
+}
+/* area model split by place: rows × cols, a cell (i,j) is rows[i] × cols[j] */
+function areaGrid(layer,o){
+  const nc=o.cols.length,nr=o.rows.length,wts=v=>1+.4*(len(v)-1);
+  const cw=o.cw||o.cols.map(wts),rw=o.rw||o.rows.map(wts),cs=cw.reduce((a,b)=>a+b),rs=rw.reduce((a,b)=>a+b);
+  const xs=[o.x],ys=[o.y];cw.forEach(v=>xs.push(xs[xs.length-1]+o.w*v/cs));rw.forEach(v=>ys.push(ys[ys.length-1]+o.h*v/rs));
+  const g=el(layer,'g'),cells=[];let h='';
+  o.cols.forEach((c,j)=>h+=`<text class="vd" x="${(xs[j]+xs[j+1])/2}" y="${o.y-14}" style="font-size:${o.fs}px;fill:${PC[pk(c)]}">${fmt(c)}</text>`);
+  o.rows.forEach((r,i)=>h+=`<text class="vd" x="${o.x-10}" y="${(ys[i]+ys[i+1])/2}" style="font-size:${o.fs*1.1}px;text-anchor:end;fill:${nr>1?PC[pk(r)]:'var(--ink)'}">${fmt(r)}</text>`);
+  g.innerHTML=h;
+  for(let i=0;i<nr;i++)for(let j=0;j<nc;j++){const x=xs[j],y=ys[i],w=xs[j+1]-x,hh=ys[i+1]-y,k=pk(o.cols[j]),r=o.rows[i],c=o.cols[j];
+    const rc=el(g,'rect',{class:'cell',x,y,width:w,height:hh,style:`fill:${CF[k]};fill-opacity:${.2+.14*(i%2)};stroke:${PX[k]}`});
+    const e=el(g,'text',{class:'vd',x:x+w/2,y:y+hh/2-o.fs*.6,style:`font-size:${o.fs*.8}px;font-weight:600`,opacity:0});e.textContent=o.order==='cr'?`${fmt(c)} × ${fmt(r)}`:`${fmt(r)} × ${fmt(c)}`;
+    const p=el(g,'text',{class:'vd',x:x+w/2,y:y+hh/2+o.fs*.62,style:`font-size:${o.fs*1.08}px;fill:${PX[k]}`,opacity:0});p.textContent=fmt(r*c);
+    cells.push({rc,e,p,x,y,w,h:hh,v:r*c})}
+  const hlG=el(g,'g'),fx=el(g,'g');
+  return{xs,ys,fx,cell:(i,j)=>cells[i*nc+j],
+    exprAll(){cells.forEach(c=>show(c.e))},
+    prod(i,j){const c=cells[i*nc+j];c.p.textContent=fmt(c.v);c.p.style.fill=PX[pk(o.cols[j])];show(c.p)},
+    ask(i,j){const c=cells[i*nc+j];show(c.e);c.p.textContent='?';c.p.style.fill='var(--accent)';show(c.p)},
+    hl(i,j){hlG.innerHTML=i==null?'':`<rect class="hlbox" x="${cells[i*nc+j].x+2}" y="${cells[i*nc+j].y+2}" width="${cells[i*nc+j].w-4}" height="${cells[i*nc+j].h-4}"/>`},
+    hlRow(i){hlG.innerHTML=i==null?'':`<rect class="hlbox" x="${o.x+2}" y="${ys[i]+2}" width="${o.w-4}" height="${ys[i+1]-ys[i]-4}"/>`}};
+}
+/* fill an a-tall rectangle of area c chunk by chunk to find the unknown width */
+function chunks(b,c){const out=[];let rest=c;for(let k=0;k<5;k++){const p=PM[k],d=Math.floor(rest/(b*p));if(d>0){out.push({q:d*p,v:b*d*p,before:rest});rest-=b*d*p}}return out}
+function chunker(layer,o){ /* o:{x,y,w,h,b,c,fs,wy0,wgap} */
+  const C=chunks(o.b,o.c),tot=C.reduce((s,x)=>s+x.v,0),wr=C.map(x=>Math.max(x.v/tot,.15)),ws=wr.reduce((a,b)=>a+b),W=wr.map(v=>o.w*v/ws);
+  const g=el(layer,'g');
+  g.innerHTML=`<text class="vd" x="${o.x-10}" y="${o.y+o.h/2}" style="font-size:${o.fs*1.25}px;text-anchor:end">${o.b}</text>`;
+  const rest=el(g,'rect',{class:'rest',x:o.x,y:o.y,width:o.w,height:o.h,rx:4}),rl=el(g,'text',{class:'vd',x:o.x+o.w/2,y:o.y+o.h/2,style:`font-size:${o.fs}px;fill:var(--accent)`});rl.textContent=`พื้นที่ ${fmt(o.c)}`;
+  const top=el(g,'text',{class:'vd',x:o.x+o.w/2,y:o.y-34,style:`font-size:${o.fs*1.1}px;fill:var(--accent)`});top.textContent='ความกว้าง □ = ?';
+  const fx=el(g,'g'),lines=[];let x=o.x;
+  return{C,
+    async step(i,alive){const ch=C[i],w=W[i],k=pk(ch.q),r=el(fx,'rect',{class:'chunk',x,y:o.y,width:0,height:o.h,rx:4,style:`fill:${CF[k]};fill-opacity:.45;stroke:${PX[k]}`});
+      await anim(380,t=>{if(!alive())return false;r.setAttribute('width',w*ease(t))});if(!alive())return false;
+      fx.insertAdjacentHTML('beforeend',`<g class="pop"><text class="vd" x="${x+w/2}" y="${o.y+o.h/2-o.fs*.55}" style="font-size:${o.fs*.8}px;font-weight:600">${o.b} × ${fmt(ch.q)}</text><text class="vd" x="${x+w/2}" y="${o.y+o.h/2+o.fs*.6}" style="font-size:${o.fs}px;fill:${PX[k]}">${fmt(ch.v)}</text><text class="vd" x="${x+w/2}" y="${o.y-12}" style="font-size:${o.fs}px;fill:${PX[k]}">${fmt(ch.q)}</text></g>`);
+      x+=w;const left=ch.before-ch.v;rest.setAttribute('x',x);rest.setAttribute('width',Math.max(0,o.x+o.w-x));rl.setAttribute('x',x+(o.x+o.w-x)/2);rl.textContent=left&&o.x+o.w-x>50?`เหลือ ${fmt(left)}`:'';
+      const ln=el(fx,'text',{class:'wk',x:VW/2,y:o.wy0+i*o.wgap,style:`font-size:${o.fs}px`});ln.innerHTML=`${fmt(ch.before)} − ${o.b} × ${fmt(ch.q)} = ${fmt(ch.before)} − ${fmt(ch.v)} = <tspan style="fill:var(--accent)">${fmt(left)}</tspan>`;popE(ln);
+      top.textContent=`ความกว้าง □ = ${C.slice(0,i+1).map(x=>fmt(x.q)).join(' + ')}${i+1===C.length?' = '+fmt(C.reduce((s,x)=>s+x.q,0)):' + …'}`;popE(top);return true},
+    total:C.reduce((s,x)=>s+x.q,0)};
+}
+
+/* ---------- part 1: × 10, 100, 1000 and multiples of ten ---------- */
+function MT(svg,o){
+  const C=V?{x0:6,lw:88,cw:60,top:8,hh:32,rh:58,cd:[42,48],fs:26,lf:12}:{x0:40,lw:150,cw:96,top:8,hh:32,rh:64,cd:[50,54],fs:32,lf:15};
+  const cx=k=>C.x0+C.lw+k*C.cw+C.cw/2,ry=r=>C.top+C.hh+r*C.rh+C.rh/2,H=C.top+C.hh+3*C.rh+10;
+  const card=(dig,col)=>`<rect x="${-C.cd[0]/2}" y="${-C.cd[1]/2}" width="${C.cd[0]}" height="${C.cd[1]}" rx="9" style="fill:var(--card);stroke:${col};stroke-width:2.5"/><text class="vd" style="font-size:${C.fs}px;fill:${col}">${dig}</text>`;
+  const recol=(m,col)=>{m.g.querySelector('rect').style.stroke=col;m.g.querySelector('text').style.fill=col};
+  let n,m,d,s,Q,qi,tok=0,busy=false,L,src;
+  const msg=(a,b)=>{if(o.sayE){o.sayE.innerHTML=a;o.subE.textContent=b;say(o.sayE.textContent)}};
+  function draw(nn,mm){
+    n=nn;m=mm;s=len(m)-1;d=m/10**s;tok++;busy=false;qi=0;Q=(d>1?['mul']:[]).concat(['slide','zero']);
+    svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+    let h=`<rect class="stage" width="${VW}" height="${H}"/>`;
+    for(let k=0;k<5;k++){const x=C.x0+C.lw+k*C.cw;h+=`<rect class="colh" x="${x}" y="${C.top}" width="${C.cw}" height="${C.hh}"/><text class="ch" x="${cx(k)}" y="${C.top+C.hh/2}" style="fill:${PC[k]};font-size:${V?13:15}px">${(V?PU:PN)[k]}</text>`;
+      for(let r=0;r<3;r++)h+=`<rect class="col" x="${x}" y="${C.top+C.hh+r*C.rh}" width="${C.cw}" height="${C.rh}" style="fill-opacity:${d===1&&r===1?.35:.85}"/>`}
+    const labs=[fmt(n),d>1?`${fmt(n)} × ${d}`:'',`${fmt(n)} × ${fmt(m)}`];
+    labs.forEach((t,r)=>h+=`<text class="rl" x="${C.x0+C.lw-8}" y="${ry(r)}" style="text-anchor:end;font-size:${C.lf}px">${t}</text>`);
+    svg.innerHTML=h+'<g class="cards"></g>';L=svg.querySelector('.cards');
+    const ds=String(n);[...ds].forEach((c,i)=>{const k=5-ds.length+i;mkB(L,card(c,PX[k]),cx(k),ry(0))});
+    src={row:0,num:n};
+    msg(`${fmt(n)} × ${fmt(m)} = ?`,d>1?`${fmt(m)} = ${d} × ${fmt(10**s)} คูณ ${d} ก่อน แล้วคูณด้วย ${fmt(10**s)} · กด “ทีละขั้น”`:`กด “ทีละขั้น” ดูเลขโดดเลื่อนหลัก`);
+    if(o.btn)o.btn.disabled=false;
+  }
+  async function step(alive){
+    const t=Q[qi];
+    if(t==='mul'){const p=n*d,ps=String(p);[...ps].forEach((c,i)=>{const k=5-ps.length+i,b=mkB(L,`<g class="pop">${card(c,PX[k])}</g>`,cx(k),ry(1))});src={row:1,num:p};
+      msg(`${fmt(n)} × ${d} = <span class="c">${fmt(p)}</span>`,`ต่อไปนำ ${fmt(p)} คูณด้วย ${fmt(10**s)}`);await sleep(300)}
+    else if(t==='slide'){const ps=String(src.num),mv=[];
+      msg(`คูณด้วย ${fmt(10**s)}: ทุกเลขโดดเลื่อนไปทางซ้าย ${s} หลัก`,`${PU[4-0]}กลายเป็น${PU[4-s]} ค่าของเลขโดดเพิ่มขึ้น ${fmt(10**s)} เท่า`);
+      [...ps].forEach((c,i)=>{const k=5-ps.length+i,b=mkB(L,card(c,PX[k]),cx(k),ry(src.row));mv.push(moveB(b,cx(k-s),ry(2),1,800,alive,14).then(()=>recol(b,PX[k-s])))});
+      await Promise.all(mv)}
+    else{for(let k=5-s;k<5;k++){mkB(L,`<g class="pop">${card('0','var(--accent)')}</g>`,cx(k),ry(2));await sleep(220);if(!alive())return false}
+      msg(`${fmt(n)} × ${fmt(m)} = <span class="c">${fmt(n*m)}</span>`,`หลักที่ว่าง ${s} หลักเติม 0`+(d>1?` · ${fmt(n)} × ${fmt(m)} = ${fmt(n)} × ${d} × ${fmt(10**s)}`:''))}
+    return alive();
+  }
+  return{draw,H,
+    async next(){if(busy||qi>=Q.length)return;busy=true;if(o.btn)o.btn.disabled=true;const me=tok,alive=()=>me===tok;if(!await step(alive))return;qi++;busy=false;if(o.btn&&qi<Q.length)o.btn.disabled=false},
+    async all(alive){for(qi=0;qi<Q.length;qi++){if(!await step(alive))return;await sleep(350)}}};
+}
+const genMT=t=>{if(t==='10')return[rnd(12,9999),10];if(t==='100')return[rnd(12,999),100];if(t==='1000')return[rnd(2,99),1000];
+  const d=rnd(2,9),n=rnd(11,Math.floor(999/d));return[n,d*(t==='m10'?10:100)]};
+const P1=MT($('s1'),{sayE:$('say1'),subE:$('sub1'),btn:$('st1')});
+$('st1').addEventListener('click',()=>P1.next());
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>P1.draw(...genMT(b.dataset.m))));
+P1.draw(345,10);
+
+/* ---------- part 2: one digit × 2–4 digits ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),st2=$('st2');
+const A2=V?{x:40,w:VW-48,y:58,h:92,fs:15,vf:22}:{x:76,w:VW-104,y:58,h:100,fs:19,vf:28};
+let a2,N2,Q2,qi2,tok2=0,busy2=false,AG2,PP2,VO2;
+function gen2(L){const a=rnd(3,9);let N=0;for(let i=0;i<L;i++)N=N*10+rnd(1,9);return[a,N]}
+function draw2(a,N){
+  a2=a;N2=N;tok2++;busy2=false;qi2=0;const A=A2,fs=A.vf,L=len(N),d=digs(N),parts=[];for(let k=5-L;k<5;k++)parts.push(d[k]*PM[k]);
+  const TY=A.y+A.h+30,pr=i=>TY+fs*1.05+i*fs*1.1,pl=pr(L-1)+fs*.62,ps=pl+fs*.75;
+  const Y={c:TY+fs*.5,a:TY+fs*1.2,b:TY+fs*2.3,line:TY+fs*2.92,r:TY+fs*3.67},H=Math.max(ps,Y.r)+fs*.9;
+  s2.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+  s2.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/><text class="wk sp" x="${A.x+A.w/2}" y="20" style="font-size:${A.fs*1.05}px" opacity="0">${fmt(N)} = ${parts.map(fmt).join(' + ')}</text>`+
+    `<text class="rl" x="${VW*.27}" y="${TY}" style="text-anchor:middle">แยกคูณแล้วบวก</text><text class="rl" x="${VW*.74}" y="${TY}" style="text-anchor:middle">ตั้งคูณแบบย่อ</text>`;
+  AG2=areaGrid(el(s2,'g'),{x:A.x,y:A.y,w:A.w,h:A.h,cols:parts,rows:[a],fs:A.fs});
+  const XL=mkXF(VW*.27,fs),pg=el(s2,'g');
+  PP2={rows:parts.slice().reverse().map((p,i)=>{const R=numAt(pg,a*p,XL,pr(i),fs,{hidden:true,col:PC[pk(p)]});return R}),
+    plus:null,line:el(pg,'line',{class:'vline',x1:XL(0)-XL.dx*1.6,x2:XL(4)+fs*.45,y1:pl,y2:pl,opacity:0}),sum:numAt(pg,a*N,XL,ps,fs,{hidden:true,col:'var(--accent)'})};
+  PP2.plus=el(pg,'text',{class:'vd',x:XL(0)-XL.dx*1.25,y:pr(L-1),style:`font-size:${fs}px`,opacity:0});PP2.plus.textContent='+';
+  VO2=vOne(el(s2,'g'),N,a,mkXF(VW*.74,fs),Y,fs);
+  Q2=['split',...parts.map((p,i)=>L-1-i),'sum',...VO2.steps.map((s,i)=>'v'+i)];
+  say2.textContent=`${a} × ${fmt(N)} = ?`;sub2.textContent='กด “ทีละขั้น” แยกตัวคูณตามหลักก่อน';st2.disabled=false;
+}
+async function step2(){
+  if(busy2||qi2>=Q2.length)return;busy2=true;st2.disabled=true;const me=tok2,alive=()=>me===tok2,t=Q2[qi2],a=a2,N=N2,L=len(N);
+  const parts=[];for(let k=5-L;k<5;k++)parts.push(digs(N)[k]*PM[k]);
+  if(t==='split'){show(s2.querySelector('.sp'));AG2.exprAll();say2.innerHTML=`${fmt(N)} = ${parts.map(fmt).join(' + ')}`;sub2.textContent=`สี่เหลี่ยมสูง ${a} แบ่งเป็น ${L} ช่องตามหลัก เริ่มคูณจากช่องหลักหน่วย`}
+  else if(typeof t==='number'){const j=t,p=parts[j],i=L-1-j;AG2.hl(0,j);AG2.prod(0,j);show(PP2.rows[i].g);if(i===L-1)PP2.plus.setAttribute('opacity',1);
+    say2.innerHTML=`${a} × ${fmt(p)} = <span class="c">${fmt(a*p)}</span>`;sub2.textContent=`${a} × ${digs(p)[pk(p)]} ${PU[pk(p)]} = ${a*digs(p)[pk(p)]} ${PU[pk(p)]} = ${fmt(a*p)}`}
+  else if(t==='sum'){AG2.hl();PP2.line.setAttribute('opacity',1);show(PP2.sum.g);
+    say2.innerHTML=`${parts.slice().reverse().map(p=>fmt(a*p)).join(' + ')} = <span class="c">${fmt(a*N)}</span>`;sub2.textContent='บวกผลคูณย่อยทุกช่อง ต่อไปดูวิธีตั้งคูณแบบย่อที่ได้คำตอบเท่ากัน'}
+  else{const i=+t.slice(1),s=VO2.steps[i],j=s.k-(5-L);AG2.hl(0,j);VO2.write(i);const[m1,m2]=VO2.msg(i);say2.innerHTML=m1;sub2.textContent=m2;
+    if(s.last){say2.innerHTML=`${a} × ${fmt(N)} = <span class="c">${fmt(a*N)}</span>`;sub2.textContent=`${m1} · ${m2} · ทั้งสองวิธีได้เท่ากัน ตัวทดคือส่วนที่ล้นจากช่องหนึ่งไปช่องถัดไป`;AG2.hl()}}
+  say(say2.textContent);await sleep(250);if(!alive())return;
+  qi2++;busy2=false;if(qi2<Q2.length)st2.disabled=false;
+}
+st2.addEventListener('click',step2);$('re2').addEventListener('click',()=>draw2(a2,N2));
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>draw2(...gen2(+b.dataset.l))));
+draw2(6,2347);
+
+/* ---------- part 3: two digits × two digits ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+let P3,Q3,qi3,tok3=0,busy3=false,AG3,VT3,LB3;
+const gen3=()=>{const f=()=>rnd(1,9)*10+rnd(1,9);return[f(),f()]};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function draw3(P,Q){
+  P3=P;Q3=Q;tok3++;busy3=false;qi3=0;
+  const p0=Math.floor(P/10)*10,p1=P%10,q0=Math.floor(Q/10)*10,q1=Q%10,fs=V?24:28;
+  const A=V?{x:62,y:72,w:226,h:170,fs:15}:{x:100,y:72,w:300,h:196,fs:18};
+  const vy=V?A.y+A.h+30:A.y-6,XF=mkXF(V?VW/2+16:590,fs),Y={a:vy+fs*.5,b:vy+fs*1.6,line:vy+fs*2.22,r1:vy+fs*2.95,r2:vy+fs*4.05,line2:vy+fs*4.67,s:vy+fs*5.42},H=Math.max(A.y+A.h+16,Y.s+fs*.9);
+  s3.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+  s3.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/><text class="wk sp" x="${V?VW/2:A.x+A.w/2+20}" y="22" style="font-size:${A.fs*1.05}px" opacity="0">${P} × ${Q} = (${p0} + ${p1}) × (${q0} + ${q1})</text>`;
+  const cw=[clamp(p0/P,.62,.74),0],rw=[clamp(q1/Q,.28,.4),0];cw[1]=1-cw[0];rw[1]=1-rw[0];
+  AG3=areaGrid(el(s3,'g'),{x:A.x,y:A.y,w:A.w,h:A.h,cols:[p0,p1],rows:[q1,q0],cw,rw,fs:A.fs,order:'cr'});
+  LB3=[0,1].map(i=>{const t=el(s3,'text',{class:'vd',x:A.x+A.w+8,y:(AG3.ys[i]+AG3.ys[i+1])/2,style:`font-size:${A.fs}px;text-anchor:start;fill:var(--accent)`,opacity:0});return t});
+  VT3=vTwo(el(s3,'g'),P,Q,XF,Y,fs);
+  say3.textContent=`${P} × ${Q} = ?`;sub3.textContent='กด “ทีละขั้น” แยกทั้งสองจำนวนตามหลัก';st3.disabled=false;
+}
+async function step3(){
+  if(busy3||qi3>3)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3,P=P3,Q=Q3;
+  const p0=Math.floor(P/10)*10,p1=P%10,q0=Math.floor(Q/10)*10,q1=Q%10;
+  if(qi3===0){show(s3.querySelector('.sp'));AG3.exprAll();say3.innerHTML=`${P} = ${p0} + ${p1} · ${Q} = ${q0} + ${q1}`;sub3.textContent='สี่เหลี่ยมแบ่งเป็นสี่ช่อง แถวบนคูณด้วย '+q1+' แถวล่างคูณด้วย '+q0}
+  else if(qi3<3){const i=qi3-1,q=i?q0:q1,r=P*q;AG3.hlRow(i);AG3.prod(i,0);AG3.prod(i,1);LB3[i].textContent=`= ${fmt(r)}`;show(LB3[i]);VT3.show(i);
+    say3.innerHTML=`${P} × ${q} = ${fmt(p0*q)} + ${fmt(p1*q)} = <span class="c">${fmt(r)}</span>`;
+    sub3.textContent=i?`แถวที่สอง ${fmt(r)} ลงท้ายด้วย 0 เพราะคูณด้วย ${q0} (${q0/10} สิบ)`:`เขียน ${fmt(r)} เป็นแถวแรก`}
+  else{AG3.hlRow();VT3.show(2);say3.innerHTML=`${fmt(VT3.r1)} + ${fmt(VT3.r2)} = <span class="c">${fmt(P*Q)}</span>`;sub3.textContent=`${P} × ${Q} = ${fmt(P*Q)} เท่ากับผลรวมของทั้งสี่ช่อง`}
+  say(say3.textContent);await sleep(250);if(!alive())return;qi3++;busy3=false;if(qi3<=3)st3.disabled=false;
+}
+st3.addEventListener('click',step3);$('re3').addEventListener('click',()=>draw3(P3,Q3));$('new3').addEventListener('click',()=>draw3(...gen3()));
+draw3(23,45);
+
+/* ---------- part 4: unknown factor ---------- */
+const s4=$('s4'),story4=$('story4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');
+let U4,qi4,tok4=0,busy4=false,CK4;
+function genU(two){
+  if(two){const b=rnd(12,39),x=rnd(12,99);return{b,x,c:b*x,left:Math.random()<.5}}
+  const b=rnd(3,9),L=rnd(2,4),x=L===2?rnd(12,99):L===3?rnd(102,999):rnd(1002,Math.min(9999,Math.floor(99999/b)));return{b,x,c:b*x,left:Math.random()<.5};
+}
+const uSent=U=>U.left?`□ × ${U.b} = ${fmt(U.c)}`:`${U.b} × □ = ${fmt(U.c)}`;
+function drawChunks(svg,U,big){
+  const fs=V?15:19,R=V?{x:44,w:VW-56,y:74,h:76}:{x:80,w:VW-120,y:78,h:84},n=chunks(U.b,U.c).length,wy0=R.y+R.h+fs*1.9,wgap=fs*1.7,H=wy0+(n+1)*wgap;
+  svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  const C=chunker(el(svg,'g'),{...R,b:U.b,c:U.c,fs,wy0,wgap});C.fin=el(svg,'text',{class:'wk',x:VW/2,y:wy0+n*wgap,style:`font-size:${fs}px;fill:var(--accent)`});return C;
+}
+function draw4(U){
+  U4=U;tok4++;busy4=false;qi4=0;CK4=drawChunks(s4,U);
+  story4.innerHTML=`หาค่า □ ในประโยค <b>${uSent(U)}</b>`;say4.textContent='';
+  sub4.textContent=`สี่เหลี่ยมสูง ${U.b} มีพื้นที่ ${fmt(U.c)} ความกว้างคือ □ · กด “ทีละขั้น” เติมก้อนใหญ่ก่อน`;st4.disabled=false;
+}
+async function step4(){
+  const n=CK4.C.length;if(busy4||qi4>n)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4,U=U4;
+  if(qi4<n){const ch=CK4.C[qi4];say4.innerHTML=`${U.b} × ${fmt(ch.q)} = ${fmt(ch.v)}`;sub4.textContent=`ก้อนใหญ่ที่สุดที่ยังใส่ได้ เหลือ ${fmt(ch.before)} − ${fmt(ch.v)} = ${fmt(ch.before-ch.v)}`;say(say4.textContent);
+    if(!await CK4.step(qi4,alive))return}
+  else{CK4.fin.textContent=`ตรวจ: ${uSent(U).replace('□',fmt(U.x))} ✓`;popE(CK4.fin);
+    say4.innerHTML=`□ = <span class="c">${fmt(U.x)}</span>`;sub4.textContent=`เต็มพอดี ไม่เหลือ · เขียนเป็นการหารได้ว่า ${fmt(U.c)} ÷ ${U.b} = ${fmt(U.x)} (วิธีหารยาวเรียนในหน่วยที่ 5)`;say(say4.textContent+' '+sub4.textContent)}
+  qi4++;busy4=false;if(qi4<=n)st4.disabled=false;
+}
+st4.addEventListener('click',step4);$('new4a').addEventListener('click',()=>draw4(genU(false)));$('new4b').addEventListener('click',()=>draw4(genU(true)));
+draw4({b:6,x:14,c:84,left:true});
+
+/* ---------- part 5: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['x10','mten','m2','cell','m4','m22','unk','story'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=h=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const opts=(n,c,k=3)=>{const s=new Set([n]);for(const v of c)if(s.size<k&&v!==n&&v>0&&v<1e6)s.add(v);for(const v of shuffle([n+10,n-10,n+100,n-100,n+1000,n*10]))if(s.size<k&&v>0&&v!==n)s.add(v);return[...s].sort((a,b)=>a-b)};
+const noCarry=(a,N)=>{const s=String(N);let out='';for(let i=s.length-1;i>=0;i--){const p=a*+s[i];out=(i?String(p%10):String(p))+out}return +out};
+const big=(t,y,fs)=>{const e=el(g,'text',{class:'big',x:VW/2,y,style:`font-size:${fs}px`});e.textContent=t;return e};
+const GMT=MT(g,{});
+function gVOne(a,N){const fs=V?34:42;stage(fs*5.2);const XF=mkXF(VW/2,fs);return vOne(el(g,'g'),N,a,XF,{c:fs*.6,a:fs*1.4,b:fs*2.55,line:fs*3.2,r:fs*4.1},fs)}
+function gVTwo(P,Q){const fs=V?28:32;stage(fs*6.4);const XF=mkXF(VW/2,fs),y=fs*.1;return vTwo(el(g,'g'),P,Q,XF,{a:y+fs*.5,b:y+fs*1.6,line:y+fs*2.22,r1:y+fs*2.95,r2:y+fs*4.05,line2:y+fs*4.67,s:y+fs*5.42},fs)}
+async function runOne(V1,alive){for(let i=0;i<V1.steps.length;i++){V1.write(i);await sleep(650);if(!alive())return false}return true}
+async function runTwo(V2,alive){for(let i=0;i<3;i++){V2.show(i);await sleep(650);if(!alive())return false}return true}
+const STORY=[
+  (g1,p)=>`โรงเรียนซื้อสมุด ${g1} ลัง ลังละ ${fmt(p)} เล่ม ซื้อสมุดทั้งหมดกี่เล่ม`,
+  (g1,p)=>`หอประชุมมีเก้าอี้ ${g1} แถว แถวละ ${fmt(p)} ตัว มีเก้าอี้ทั้งหมดกี่ตัว`,
+  (g1,p)=>`ฟาร์มส่งไข่ไก่ ${g1} วัน วันละ ${fmt(p)} ฟอง ส่งไข่ไก่ทั้งหมดกี่ฟอง`,
+  (g1,p)=>`โรงงานบรรจุน้ำดื่ม ${g1} กล่อง กล่องละ ${fmt(p)} ขวด บรรจุได้ทั้งหมดกี่ขวด`];
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns;
+  if(t==='x10'||t==='mten'){const[n,m]=t==='x10'?genMT(pick(['10','100','1000'])):genMT(pick(['m10','m100'])),r=n*m;Object.assign(cur,{n,m});
+    GMT.draw(n,m);ask.textContent=`${fmt(n)} × ${fmt(m)} = ?`;cur.right=String(r);
+    btns=t==='x10'?opts(r,[r/10,r*10]):opts(r,[n*(m/10**(len(m)-1)),r*10])}
+  else if(t==='m2'||t==='m4'){const[a,N]=gen2(t==='m2'?2:4),r=a*N;Object.assign(cur,{a,N});cur.V1=gVOne(a,N);ask.textContent=`${a} × ${fmt(N)} = ?`;cur.right=String(r);
+    btns=opts(r,[noCarry(a,N)!==r?noCarry(a,N):r+100,r-a*10>0?r+a*10:r+10])}
+  else if(t==='cell'){const[a,N]=gen2(rnd(3,4)),L=len(N),parts=[];for(let k=5-L;k<5;k++)parts.push(digs(N)[k]*PM[k]);const j=rnd(0,L-2),p=parts[j];
+    stage(V?200:210);const A=V?{x:40,w:VW-48,y:60,h:96,fs:15}:{x:76,w:VW-104,y:64,h:110,fs:19};
+    big(`${a} × ${fmt(N)}`,24,V?20:24);cur.AG=areaGrid(el(g,'g'),{...A,cols:parts,rows:[a]});cur.AG.exprAll();cur.AG.ask(0,j);
+    Object.assign(cur,{a,N,parts,j});cur.right=String(a*p);ask.textContent=`ช่องที่มี ? มีค่าเท่าไร`;btns=opts(a*p,[a*digs(p)[pk(p)],a*p*10])}
+  else if(t==='m22'){const[P,Q]=gen3(),r=P*Q;Object.assign(cur,{P,Q});cur.V2=gVTwo(P,Q);ask.textContent=`${P} × ${Q} = ?`;cur.right=String(r);
+    btns=opts(r,[P*(Q%10)+P*Math.floor(Q/10),Math.floor(P/10)*Math.floor(Q/10)*100+(P%10)*(Q%10)])}
+  else if(t==='unk'){const U=genU(Math.random()<.35);cur.U=U;stage(V?150:160);big(uSent(U),V?70:76,V?30:40);ask.textContent=`${uSent(U)} □ คือจำนวนใด`;cur.right=String(U.x);
+    btns=opts(U.x,[U.x%10?U.x-U.x%10:U.x+100,U.x+10])}
+  else{const two=Math.random()<.5,g1=two?rnd(12,48):rnd(3,9),p=two?rnd(12,65):rnd(120,2400),r=g1*p;Object.assign(cur,{g1,p,two});
+    ask.textContent=pick(STORY)(g1,p);stage(V?150:160);cur.big=big(`${g1} × ${fmt(p)} = ?`,V?70:76,V?30:40);cur.right=String(r);
+    btns=opts(r,[two?p*(g1%10)+p*Math.floor(g1/10):noCarry(g1,p),g1+p])}
+  choices.innerHTML=btns.map(v=>`<button data-v="${v}">${fmt(v)}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='x10'||t==='mten'){const{n,m}=cur,s=len(m)-1,d=m/10**s;
+    end(ok,(d>1?`${fmt(n)} × ${d} = ${fmt(n*d)} แล้ว`:'')+`เลื่อนไปทางซ้าย ${s} หลัก เติม 0 ${s} ตัว ได้ ${fmt(n*m)}`);await GMT.all(alive)}
+  else if(t==='m2'||t==='m4'){const{a,N,V1}=cur;end(ok,`${a} × ${fmt(N)} = ${fmt(a*N)} · คูณทีละหลักจากหลักหน่วย อย่าลืมบวกตัวทด`);await runOne(V1,alive)}
+  else if(t==='cell'){const{a,parts,j,AG}=cur,p=parts[j];end(ok,`${a} × ${fmt(p)} = ${a} × ${digs(p)[pk(p)]} ${PU[pk(p)]} = ${fmt(a*p)} · ทุกช่องรวมกันได้ ${fmt(a*cur.N)}`);
+    for(let i=0;i<parts.length;i++){AG.hl(0,i);AG.prod(0,i);await sleep(400);if(!alive())return}AG.hl()}
+  else if(t==='m22'){const{P,Q,V2}=cur;end(ok,`${P} × ${Q%10} = ${fmt(V2.r1)} · ${P} × ${Math.floor(Q/10)*10} = ${fmt(V2.r2)} · ${fmt(V2.r1)} + ${fmt(V2.r2)} = ${fmt(P*Q)}`);await runTwo(V2,alive)}
+  else if(t==='unk'){const U=cur.U;end(ok,`เติมก้อน ${chunks(U.b,U.c).map(c=>`${U.b} × ${fmt(c.q)}`).join(', ')} จนเต็ม □ = ${fmt(U.x)} · ตรวจ ${uSent(U).replace('□',fmt(U.x))}`);
+    const C=drawChunks(g,U);for(let i=0;i<C.C.length;i++){if(!await C.step(i,alive))return;await sleep(350);if(!alive())return}C.fin.textContent=`□ = ${fmt(U.x)}`;popE(C.fin)}
+  else{const{g1,p,two}=cur;end(ok,`${g1} กลุ่ม กลุ่มละ ${fmt(p)} เขียนเป็น ${g1} × ${fmt(p)} = ${fmt(g1*p)}`);
+    if(two)await runTwo(gVTwo(p,g1),alive);else await runOne(gVOne(g1,p),alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

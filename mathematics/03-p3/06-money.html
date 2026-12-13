@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เงิน</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 6 เงิน นับเหรียญและธนบัตร เรียงจากค่ามากไปน้อย เขียนจำนวนเงินแบบใช้จุด บาทและสตางค์ 1 บาท เท่ากับ 100 สตางค์ แลกเงิน เปรียบเทียบจำนวนเงิน ทอนเงินด้วยการนับเพิ่ม บันทึกรายรับรายจ่าย คงเหลือ โจทย์ปัญหาเกี่ยวกับเงิน และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--colh:light-dark(#ffe8cc,#4a3520);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.col{fill:var(--col);stroke:var(--cl);stroke-width:2}.colh{fill:var(--colh);stroke:var(--cl);stroke-width:2}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.vline{stroke:var(--ink);stroke-width:3;stroke-linecap:round;fill:none}
+.hlbox{fill:none;stroke:var(--accent);stroke-width:3}
+.jump{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>เงิน</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 6 · นับเหรียญและธนบัตร เขียนจำนวนเงิน <b>แบบใช้จุด</b> แลกเงิน เปรียบเทียบจำนวนเงิน ทอนเงินด้วยการนับเพิ่ม และบันทึกรายรับรายจ่าย</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">นับเงิน แล้วเขียนแบบใช้จุด</h2>
+    <p>เทเงินออกจากกระเป๋า แล้ว <b>เรียงจากค่ามากไปค่าน้อย</b> ก่อนนับ นับธนบัตรและเหรียญบาทก่อน แล้วนับเหรียญสตางค์แยกไว้ต่างหาก เขียนจำนวนเงินแบบใช้จุดได้ หน้าจุดเป็นบาท หลังจุดเป็นสตางค์ เช่น 147 บาท 50 สตางค์ เขียนว่า 147.50 บาท</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 330" role="img" aria-label="ธนบัตรและเหรียญที่เรียงจากค่ามากไปค่าน้อย นับเพิ่มทีละชนิด แล้วเขียนจำนวนเงินแบบใช้จุด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">ทีละขั้น</button>
+      <button id="re1">เริ่มใหม่</button>
+      <button id="new1">เงินชุดใหม่</button>
+      <button id="sat1">มีเหรียญสตางค์</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">แลกเงิน</h2>
+    <p>เงินเท่ากันมีได้หลายแบบ <b>1 บาท = 100 สตางค์</b> เหรียญ 50 สตางค์ 2 เหรียญ หรือเหรียญ 25 สตางค์ 4 เหรียญ แลกเป็น 1 บาทได้พอดี ธนบัตรและเหรียญอื่นก็แลกกันได้ นับเพิ่มทีละเท่า ๆ กันจนครบ</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 200" role="img" aria-label="ธนบัตรหรือเหรียญหนึ่งชิ้น แลกเป็นเงินชิ้นเล็กกว่าหลายชิ้น พร้อมตัวเลขนับเพิ่ม"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">แลก</button><button id="new2">แบบต่อไป</button><button id="sat2">แลกเป็นสตางค์</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เปรียบเทียบจำนวนเงิน</h2>
+    <p>นับเงินในกระเป๋าทั้งสองใบแล้วเขียนแบบใช้จุด จากนั้นเทียบ <b>บาทก่อน</b> บาทไม่เท่ากันก็ตอบได้เลย ถ้าบาทเท่ากันจึงเทียบสตางค์</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="กระเป๋าเงินสองใบ นับแล้วเทียบบาทก่อน แล้วเทียบสตางค์"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">กระเป๋าคู่ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ทอนเงินด้วยการนับเพิ่ม</h2>
+    <p>ซื้อของราคา 37 บาท จ่าย 100 บาท แม่ค้าทอนเงินด้วยการ <b>นับเพิ่ม</b> จากราคาไปจนถึงเงินที่จ่าย นับให้ถึงจำนวนกลม ๆ ก่อน แล้วนับต่อ เงินที่นับเพิ่มทั้งหมดคือเงินทอน ซึ่งเท่ากับ 100 − 37</p>
+    <p class="story" id="story4" aria-live="polite"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="img" aria-label="เส้นนับเพิ่มจากราคาไปถึงเงินที่จ่าย และเหรียญกับธนบัตรที่ทอนในแต่ละช่วง"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button><button id="sat4">ราคามีสตางค์</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">บันทึกรายรับรายจ่าย</h2>
+    <p><b>รายรับ</b> คือเงินที่ได้มา <b>รายจ่าย</b> คือเงินที่จ่ายไป ทุกแถวคิด <b>คงเหลือ</b> ใหม่จากคงเหลือแถวก่อน ได้เงินมาให้บวก จ่ายเงินไปให้ลบ</p>
+    <div class="scene"><svg id="s5" viewBox="0 0 680 300" role="img" aria-label="ตารางบันทึกรายรับรายจ่าย เติมทีละแถว พร้อมการคิดคงเหลือ"></svg></div>
+    <p class="say1" id="say5" aria-live="polite"></p>
+    <p class="sub" id="sub5"></p>
+    <div class="row"><button class="main" id="st5">ทีละแถว</button><button id="new5">บันทึกใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">ฝึกคิด 8 ข้อ</h2>
+    <p>นับเงิน เขียนแบบใช้จุด แลกเงิน แลกเป็นสตางค์ เปรียบเทียบ ทอนเงิน บันทึกรายรับรายจ่าย และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t7">
+  <div class="wrap">
+    <h2 id="t7">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.3/1</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับเงิน</li>
+        </ul>
+        <p>เนื้อหาที่ใช้ตอบตัวชี้วัดนี้: บอกจำนวนเงินจากเหรียญและธนบัตร เขียนจำนวนเงินแบบใช้จุด เปรียบเทียบจำนวนเงินและแลกเงิน อ่านและเขียนบันทึกรายรับรายจ่าย และโจทย์ปัญหาการบวกการลบเกี่ยวกับเงิน</p>
+        <p>ภาพเหรียญและธนบัตรในบทวาดอย่างง่าย ใช้สีใกล้ของจริง (20 เขียว 50 น้ำเงิน 100 แดง 500 ม่วง 1,000 น้ำตาล) แต่ไม่ใช่ลวดลายจริง ควรให้เด็กดูเงินจริงประกอบ เส้นนับเพิ่มตอนทอนเงินไม่ได้วาดตามมาตราส่วน</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไมต้องเรียงเงินจากค่ามากไปค่าน้อยก่อนนับ</li>
+          <li>35 บาท 5 สตางค์ กับ 35 บาท 50 สตางค์ เขียนแบบใช้จุดต่างกันอย่างไร</li>
+          <li>45.50 บาท กับ 45.25 บาท ดูบาทก่อนหรือสตางค์ก่อน ถ้าบาทเท่ากันต้องทำอย่างไร</li>
+          <li>ถ้าคงเหลือแถวสุดท้ายไม่เท่ากับรายรับรวม − รายจ่ายรวม แปลว่าอะไร</li>
+        </ul>
+        <p>การบวกลบในบทนี้คิดบาทกับสตางค์แยกกัน การบวกลบทศนิยมโดยตรงจะเรียนใน ป.4</p>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>เทเหรียญจากกระปุก เรียงจากค่ามากไปค่าน้อย นับรวม แล้วเขียนแบบใช้จุด</li>
+          <li>เล่นขายของ ติดราคาสินค้า ให้เด็กเป็นแม่ค้าทอนเงินด้วยการนับเพิ่ม</li>
+          <li>จดรายรับรายจ่ายค่าขนมหนึ่งสัปดาห์ แล้วตรวจคงเหลือกับเงินที่มีจริง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="05-division.html">← หน่วยที่ 5 การหาร</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* ----- numbers ----- */
+const fmt=n=>n>=1000?n.toLocaleString('en-US'):String(n);
+const PU=['หมื่น','พัน','ร้อย','สิบ','หน่วย'],PM=[10000,1000,100,10,1];
+const digs=n=>PM.map(m=>Math.floor(n/m)%10);
+const WD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const piece=(n,k)=>{const d=digs(n),v=d[k];if(k===3)return v===1?'สิบ':v===2?'ยี่สิบ':WD[v]+'สิบ';if(k===4)return v===1&&d[3]?'เอ็ด':WD[v];return WD[v]+PU[k]};
+const readTh=n=>n===0?'ศูนย์':[0,1,2,3,4].filter(k=>digs(n)[k]).map(k=>piece(n,k)).join('');
+
+/* ----- money: every amount is kept in สตางค์ (1 บาท = 100) so there is no rounding ----- */
+const VAL=[100000,50000,10000,5000,2000,1000,500,200,100,50,25];
+const isNote=v=>v>=2000;
+const pad2=n=>String(n).padStart(2,'0');
+const dot=s=>`${fmt(Math.floor(s/100))}.${pad2(s%100)}`;
+const bs=s=>{const b=Math.floor(s/100),t=s%100;return[b?`${fmt(b)} บาท`:'',t?`${t} สตางค์`:''].filter(Boolean).join(' ')||'0 บาท'};
+const readMoney=s=>{const b=Math.floor(s/100),t=s%100;return(b?readTh(b)+'บาท':'')+(t?readTh(t)+'สตางค์':'')};
+const unitOf=v=>isNote(v)?'ใบ':'เหรียญ';
+const vName=v=>v>=100?`${isNote(v)?'ธนบัตร':'เหรียญ'} ${fmt(v/100)} บาท`:`เหรียญ ${v} สตางค์`;
+const vShort=v=>v>=100?`${fmt(v/100)} บาท`:`${v} สต.`;
+const NC={2000:['#dcf2df','#2b7d43'],5000:['#dde8fa','#2459ad'],10000:['#fde0e3','#b8233a'],50000:['#ebe0fa','#6a3db8'],100000:['#eee4d6','#74502e']};
+const CC={1000:[16,'#c9ced6','#7d838c','#e3bb4c'],500:[15,'#d5d9df','#7d838c'],200:[13.5,'#e6c25a','#94711a'],100:[12.5,'#d5d9df','#7d838c'],50:[11,'#dca24f','#8c5a18'],25:[10.5,'#c98446','#7f4b1c']};
+const FF='font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central';
+function moneyH(v){ /* drawn at the centre (0,0): notes 86 × 44, coins by size */
+  if(isNote(v)){const[f,s]=NC[v],t=fmt(v/100);
+    return `<rect x="-43" y="-22" width="86" height="44" rx="5" style="fill:${f};stroke:${s};stroke-width:2"/><rect x="-38" y="-17" width="76" height="34" rx="3" style="fill:none;stroke:${s};stroke-width:1;opacity:.45"/><circle cx="23" r="11" style="fill:${s};opacity:.16"/><circle cx="23" r="6.5" style="fill:none;stroke:${s};stroke-width:1.2;opacity:.5"/><text x="-11" y="-4" style="${FF};font-size:${t.length>3?16:20}px;fill:${s}">${t}</text><text x="-11" y="12" style="${FF};font-size:9px;fill:${s}">บาท</text>`}
+  const[r,f,s,inner]=CC[v],sat=v<100,t=sat?String(v):String(v/100);
+  return `<circle r="${r}" style="fill:${f};stroke:${s};stroke-width:1.6"/>`+(inner?`<circle r="${(r*.66).toFixed(1)}" style="fill:${inner};stroke:${s};stroke-width:1"/>`:`<circle r="${(r*.8).toFixed(1)}" style="fill:none;stroke:${s};stroke-width:.8;opacity:.6"/>`)
+    +`<text y="${sat?(-r*.2).toFixed(1):0}" style="${FF};font-size:${(r*(t.length>1?.8:1.05)).toFixed(1)}px;fill:#3a2e1a">${t}</text>`+(sat?`<text y="${(r*.48).toFixed(1)}" style="${FF};font-size:${(r*.46).toFixed(1)}px;fill:#3a2e1a">สต.</text>`:'');
+}
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(\d),(\d)/g,'$1$2').replace(/(\d+)\.(\d\d) บาท/g,(m,b,s)=>`${b} บาท`+(+s?` ${+s} สตางค์`:'')).replace(/สต\./g,'สตางค์').replace(/×/g,' คูณ ').replace(/÷/g,' หารด้วย ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/→/g,' ถึง ').replace(/\?/g,' เท่าไร ').replace(/[✓✗·]/g,' '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const show=e=>{e.setAttribute('opacity',1);popE(e)};
+function mkB(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s,r:0};putB(m);return m}
+const putB=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.r.toFixed(1)}) scale(${m.s.toFixed(4)})`);
+function moveB(m,tx,ty,ts,dur,alive,lift=0,tr=m.r){const fx=m.x,fy=m.y,fs=m.s,fr=m.r;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;m.r=fr+(tr-fr)*e;putB(m)})}
+const setH=(svg,h)=>{svg.setAttribute('viewBox',`0 0 ${VW} ${h}`);const s=svg.querySelector('.stage');if(s)s.setAttribute('height',h)};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const money=(layer,v,x,y,s=1)=>mkB(layer,`<g>${moneyH(v)}</g>`,x,y,s);
+const popM=m=>popE(m.g.firstElementChild);
+
+/* ----- a wallet: notes in rows, then coins, largest first ----- */
+function wLay(items,x,y,w,nsp=94){
+  const csp=38,nN=items.filter(isNote).length,nC=items.length-nN,npr=Math.max(1,Math.floor((w+8)/nsp)),cpr=Math.max(1,Math.floor((w+2)/csp));
+  const nr=Math.ceil(nN/npr),cr=Math.ceil(nC/cpr),H=nr*66+cr*54;
+  const pos=items.map((v,i)=>{if(isNote(v)){const r=Math.floor(i/npr),n=Math.min(npr,nN-r*npr),c=i%npr;return[x+(w-n*nsp)/2+nsp/2+c*nsp,y+24+r*66]}
+    const j=i-nN,r=Math.floor(j/cpr),n=Math.min(cpr,nC-r*cpr),c=j%cpr;return[x+(w-n*csp)/2+csp/2+c*csp,y+nr*66+19+r*54]});
+  return{pos,H,lab:i=>[pos[i][0],pos[i][1]+(isNote(items[i])?33:28)]};
+}
+function Wallet(layer,vals,o){ /* o:{x,y,w,scatter} */
+  const items=[...vals].sort((a,b)=>b-a),L=wLay(items,o.x,o.y,o.w),pos=L.pos,H=L.H;
+  let start=pos;
+  if(o.scatter){const pl=[];start=items.map(v=>{const n=isNote(v),rx=n?44:17,ry=n?24:17;let best=null,bd=-1e9;
+    for(let t=0;t<80;t++){const x=o.x+rx+Math.random()*(o.w-2*rx),y=o.y+ry+Math.random()*Math.max(1,H-2*ry),d=Math.min(1e9,...pl.map(p=>Math.hypot(p[0]-x,p[1]-y)-p[2]-(n?34:16)));if(d>bd){bd=d;best=[x,y]}if(d>6)break}
+    pl.push([...best,n?34:16]);return best})}
+  const lay=el(layer,'g'),lab=el(layer,'g');
+  const ms=items.map((v,i)=>{const m=money(lay,v,...start[i]);if(o.scatter&&isNote(v)){m.r=rnd(-20,20);putB(m)}return m});
+  const groups=[];items.forEach((v,i)=>{const G=groups[groups.length-1];if(G&&G.v===v)G.idx.push(i);else groups.push({v,idx:[i]})});
+  const B=sum(items.filter(v=>v>=100)),S=sum(items.filter(v=>v<100));
+  let cb=0,cs=0;
+  return{items,groups,H,B,S,total:B+S,ms,pos,
+    get cb(){return cb},get cs(){return cs},
+    async sort(alive){await Promise.all(ms.map((m,i)=>moveB(m,...pos[i],1,650,alive,24,0)));return alive()},
+    async count(gi,alive,ms_=300){for(const i of groups[gi].idx){const v=items[i];let t;if(v>=100){cb+=v;t=fmt(cb/100)}else{cs+=v;t=String(cs)}
+      const e=T(lab,...L.lab(i),t,13,`fill:${v<100?'var(--cb)':'var(--accent)'}`);popE(e);popM(ms[i]);await sleep(ms_);if(!alive())return false}return true},
+    async countAll(alive,ms_=200){for(let g=0;g<groups.length;g++)if(!await this.count(g,alive,ms_))return false;return true}};
+}
+function genWallet(sat,nMax=5,cMax=6){
+  for(let t=0;t<800;t++){const v=[];
+    shuffle([50000,10000,10000,5000,2000,2000]).slice(0,rnd(1,3)).forEach(d=>{for(let i=rnd(1,2);i--;)v.push(d)});
+    shuffle([1000,500,200,100]).slice(0,rnd(1,3)).forEach(d=>{for(let i=rnd(1,2);i--;)v.push(d)});
+    if(sat)v.push(...pick([[50],[25],[50,25],[25,25],[50,25,25],[50,50,25],[25,25,25]]));
+    const N=v.filter(isNote).length;if(N>nMax||v.length-N>cMax)continue;return shuffle(v)}
+  return[10000,2000,2000,500,100,100,50];
+}
+/* an amount written with a dot, lined up on the dot: บาท to the left, สตางค์ to the right */
+function DotAmt(layer,cx,y,s,fs,o={}){
+  const g=el(layer,'g'),b=Math.floor(s/100),t=s%100;
+  const e1=T(g,cx-fs*.16,y,fmt(b),fs,'text-anchor:end'),e2=T(g,cx,y,'.',fs,'fill:var(--accent)'),e3=T(g,cx+fs*.16,y,pad2(t),fs,'text-anchor:start;fill:var(--cb)');
+  T(g,cx+fs*1.62,y,'บาท',fs*.6,'text-anchor:start');
+  if(o.labels!==false){T(g,cx-fs*.16,y+fs*.86,'บาท',fs*.38,'text-anchor:end;fill:var(--soft)');T(g,cx+fs*.16,y+fs*.86,'สตางค์',fs*.38,'text-anchor:start;fill:var(--soft)')}
+  popE(g);return{g,e1,e3};
+}
+
+/* ---------- part 1: sort, count up, write with a dot ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');
+let W1,vals1,qi1,tok1=0,busy1=false,steps1,TL1,DA1;
+function draw1(v){vals1=v;tok1++;busy1=false;qi1=0;
+  s1.innerHTML=`<rect class="stage" width="${VW}" height="400"/>`;
+  W1=Wallet(el(s1,'g'),v,{x:10,y:10,w:VW-20,scatter:true});
+  const ty=10+W1.H+24,fs=V?38:46;TL1=T(s1,VW/2,ty,'',V?19:22);DA1={y:ty+fs*.9+16,fs};setH(s1,DA1.y+fs*.86+20);
+  steps1=[{t:'sort'},...W1.groups.map((G,i)=>({t:'g',i,v:G.v,n:G.idx.length})),...(W1.S>=100?[{t:'x'}]:[]),{t:'dot'}];
+  say1.textContent='ในกระเป๋ามีเงินเท่าไร';sub1.textContent='กด “ทีละขั้น” เรียงเงินจากค่ามากไปค่าน้อยก่อน แล้วนับเพิ่มทีละชนิด';st1.disabled=false}
+async function step1(){
+  if(busy1||qi1>=steps1.length)return;busy1=true;st1.disabled=true;const me=tok1,alive=()=>me===tok1,s=steps1[qi1],W=W1;
+  if(s.t==='sort'){say1.textContent='เรียงจากค่ามากไปค่าน้อย';sub1.textContent='ธนบัตรก่อน แล้วเหรียญบาท แล้วเหรียญสตางค์ ชนิดเดียวกันวางติดกัน';if(!await W.sort(alive))return}
+  else if(s.t==='g'){const v=s.v,first=v<100&&W.cs===0;if(!await W.count(s.i,alive))return;
+    say1.textContent=`${vName(v)} ${s.n} ${unitOf(v)}`+(s.n>1?` นับเพิ่มทีละ ${vShort(v)}`:'');
+    if(v>=100){TL1.textContent=`รวม ${fmt(W.cb/100)} บาท`;sub1.textContent=(s.n>1?`${vShort(v)} × ${s.n} = ${fmt(v*s.n/100)} บาท · `:'')+`รวมแล้ว ${fmt(W.cb/100)} บาท`}
+    else{TL1.textContent=`${fmt(W.cb/100)} บาท ${W.cs} สตางค์`;sub1.textContent=first?`นับบาทได้ ${fmt(W.cb/100)} บาท แล้วนับสตางค์แยกต่างหาก ได้ ${W.cs} สตางค์`:`สตางค์รวม ${W.cs} สตางค์`}
+    popE(TL1)}
+  else if(s.t==='x'){const r=W.cs-100;say1.textContent=`${W.cs} สตางค์ = 1 บาท`+(r?` ${r} สตางค์`:'');sub1.textContent=`100 สตางค์ แลกเป็น 1 บาท · รวม ${bs(W.total)}`;TL1.textContent=bs(W.total);popE(TL1)}
+  else{const tot=W.total;DA1.o=DotAmt(s1,VW/2,DA1.y,tot,DA1.fs);TL1.textContent=bs(tot);
+    say1.innerHTML=`เขียนว่า <span class="c">${dot(tot)} บาท</span>`;
+    sub1.textContent=`หน้าจุดคือบาท หลังจุดคือสตางค์ เขียนสองหลักเสมอ`+(tot%100?'':' ไม่มีสตางค์เขียน 00')+` · อ่านว่า ${readMoney(tot)}`}
+  say(say1.textContent+' '+sub1.textContent);await sleep(150);if(!alive())return;
+  qi1++;busy1=false;if(qi1<steps1.length)st1.disabled=false;
+}
+st1.addEventListener('click',step1);$('re1').addEventListener('click',()=>draw1(vals1));
+$('new1').addEventListener('click',()=>draw1(genWallet(Math.random()<.4)));$('sat1').addEventListener('click',()=>draw1(genWallet(true)));
+draw1([100,10000,500,2000,50,100,2000]);
+
+/* ---------- part 2: exchange one piece for smaller pieces ---------- */
+const rep=(v,n)=>Array(n).fill(v);
+const EX=[[10000,rep(2000,5)],[100,rep(25,4)],[100000,rep(50000,2)],[1000,rep(500,2)],[50000,rep(10000,5)],[200,rep(50,4)],[10000,[5000,2000,2000,1000]],[5000,rep(1000,5)],[100,[50,25,25]],[500,rep(100,5)],[2000,[1000,500,500]],[10000,rep(1000,10)]];
+const SATX=[[100,rep(50,2)],[100,rep(25,4)],[200,rep(50,4)],[100,[50,25,25]],[500,rep(50,10)],[200,rep(25,8)]];
+function Exchanger(svg,src,tg){
+  const sat=tg.some(v=>v<100),same=tg.every(v=>v===tg[0]),tw=V?VW-20:420,tx=V?10:VW-tw-12,L0=wLay(tg,tx,0,tw);
+  const Hc=Math.max(L0.H,100),top=V?104:12+(Hc-L0.H)/2,L=wLay(tg,tx,top,tw),sx=V?VW/2:100,sy=V?44:12+Hc/2,eqY=V?top+L0.H+22:12+Hc+24,H=eqY+24;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;setH(svg,H);
+  const S=money(svg,src,sx,sy,isNote(src)?1.25:1.6);
+  if(V)el(svg,'path',{class:'vline',d:`M${sx} 76 V94 M${sx-6} 87 L${sx} 94 L${sx+6} 87`,style:'stroke-width:2.5'});
+  else{el(svg,'path',{class:'vline',d:`M178 ${sy} H226 M218 ${sy-7} L226 ${sy} L218 ${sy+7}`,style:'stroke-width:2.5'});T(svg,202,sy-16,'แลก',14,'fill:var(--soft)')}
+  const lay=el(svg,'g'),lab=el(svg,'g'),ms=tg.map(v=>{const m=money(lay,v,sx,sy,.5);m.g.setAttribute('opacity',0);return m});
+  const eq=`${vShort(src)} = `+(same?`${vShort(tg[0])} × ${tg.length}`:tg.map(vShort).join(' + '))+(sat?` = ${src} สตางค์`:'');
+  const eqE=T(svg,VW/2,eqY,eq,V?17:20);eqE.setAttribute('opacity',0);
+  const seq=[];let c=0;tg.forEach(v=>{c+=v;seq.push(sat?String(c):fmt(c/100))});
+  return{sat,same,n:tg.length,eq,seq,
+    async run(alive){S.g.setAttribute('opacity',.3);let cum=0;
+      for(let i=0;i<tg.length;i++){const m=ms[i];m.g.setAttribute('opacity',1);await moveB(m,...L.pos[i],1,reduce?0:380,alive,26);if(!alive())return false;
+        cum+=tg[i];const e=T(lab,...L.lab(i),sat?String(cum):fmt(cum/100),13,`fill:${sat?'var(--cb)':'var(--accent)'}`);popE(e);await sleep(110);if(!alive())return false}
+      show(eqE);return true}};
+}
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),st2=$('st2');
+let X2,E2,ei2=0,tok2=0;
+function draw2(e){E2=e;tok2++;const[src,tg]=e;X2=Exchanger(s2,src,tg);st2.disabled=false;
+  say2.textContent=X2.same?`${vName(src)} 1 ${unitOf(src)} แลกเป็น${vName(tg[0])} ได้กี่${unitOf(tg[0])}`:`${vName(src)} 1 ${unitOf(src)} แลกเป็นเงินหลายชนิดรวมกัน`;
+  sub2.textContent='กด “แลก” แล้วนับเพิ่มไปพร้อมกัน'}
+st2.addEventListener('click',async()=>{const me=tok2,alive=()=>me===tok2,[src,tg]=E2;st2.disabled=true;
+  if(!await X2.run(alive))return;
+  say2.innerHTML=X2.same?`ได้ <span class="c">${tg.length} ${unitOf(tg[0])}</span>`:`ได้ ${tg.map(vShort).join(' + ')}`;
+  sub2.textContent=`นับเพิ่ม${X2.same?'ทีละ '+vShort(tg[0]):''}: ${X2.seq.join(', ')}${X2.sat?' สตางค์':''} ครบ ${vShort(src)} พอดี · ${X2.eq}`;say(say2.textContent+' '+sub2.textContent)});
+$('new2').addEventListener('click',()=>{ei2=(ei2+1)%EX.length;draw2(EX[ei2])});
+$('sat2').addEventListener('click',()=>{const c=E2;let e;do e=pick(SATX);while(e===c);draw2(e)});
+draw2(EX[0]);
+
+/* ---------- part 3: compare two wallets ---------- */
+const SPLIT={10000:[5000,5000],5000:[2000,2000,1000],2000:[1000,1000],1000:[500,500],500:[200,200,100],200:[100,100]};
+function genCmp(){
+  for(let t=0;t<800;t++){const a=genWallet(true,3,5),Sa=sum(a.filter(v=>v<100));if(Sa>=100)continue;let b;
+    if(Math.random()<.5){b=a.filter(v=>v>=100);const j=b.findIndex(v=>SPLIT[v]);if(j<0)continue;b.splice(j,1,...SPLIT[b[j]]);let sb;do sb=pick([[25],[50],[50,25],[25,25,25],[]]);while(sum(sb)===Sa);b.push(...sb)}
+    else{b=genWallet(Math.random()<.6,3,5);const d=Math.abs(sum(a)-sum(b));if(sum(b.filter(v=>v<100))>=100||d<100||d>6000||Math.floor(sum(a)/100)===Math.floor(sum(b)/100))continue}
+    const N=b.filter(isNote).length;if(N>3||b.length-N>6)continue;return[shuffle(a),shuffle(b)]}
+  return[[10000,2000,500,50],[10000,1000,1000,500,25,25,25]];
+}
+const NAMES=[['ต้น','ฝน'],['มะลิ','ภู'],['ข้าวหอม','ปลื้ม'],['นนท์','แพรว']];
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+let K3,qi3,tok3=0,busy3=false;
+function Compare(svg,va,vb,nm){
+  const half=V?VW-20:VW/2-14,xs=V?[10,10]:[8,VW/2+6],fs=V?34:32;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="600"/>`;
+  const Wa0=wLay([...va].sort((a,b)=>b-a),0,0,half),Wb0=wLay([...vb].sort((a,b)=>b-a),0,0,half),wh=Math.max(Wa0.H,Wb0.H);
+  const blk=wh+34+fs*1.1+30,ys=V?[8,8+blk+10]:[8,8],ws=[],ds=[],amt=[];
+  [va,vb].forEach((v,k)=>{const y=ys[k];T(svg,xs[k]+half/2,y+12,`กระเป๋าของ${nm[k]}`,V?16:17,'fill:var(--soft)');
+    ws.push(Wallet(el(svg,'g'),v,{x:xs[k],y:y+26,w:half}));amt.push({cx:xs[k]+half/2-fs*.4,y:y+26+wh+fs*.75+8})});
+  const vy=(V?ys[1]+blk:8+blk)+28,H=vy+30;setH(svg,H);
+  const A=ws[0].total,B=ws[1].total,ba=Math.floor(A/100),bb=Math.floor(B/100),sameB=ba===bb,big=A>B?0:1;
+  const steps=['A','B','baht',...(sameB?['sat']:[]),'end'],paint=(e,c)=>{e.style.fill=c;popE(e)};
+  return{A,B,ba,bb,sameB,big,steps,
+    async step(t,alive){
+      if(t==='A'||t==='B'){const k=t==='A'?0:1;if(!await ws[k].countAll(alive,150))return false;ds[k]=DotAmt(svg,amt[k].cx,amt[k].y,ws[k].total,fs);return true}
+      if(t==='baht'){ds.forEach(d=>paint(d.e1,sameB?'var(--ok)':'var(--accent)'));return true}
+      if(t==='sat'){ds.forEach(d=>paint(d.e3,'var(--accent)'));return true}
+      const e=T(svg,VW/2,vy,`${dot(A)} บาท ${A>B?'>':'<'} ${dot(B)} บาท`,V?24:28,'fill:var(--accent)');popE(e);return true},
+    async all(alive){for(const t of steps){if(!await this.step(t,alive))return false;await sleep(400);if(!alive())return false}return true}};
+}
+function draw3(pair){tok3++;busy3=false;qi3=0;const nm=pick(NAMES);K3=Compare(s3,...pair,nm);K3.nm=nm;
+  say3.textContent=`กระเป๋าของ${nm[0]}กับ${nm[1]} ใบไหนมีเงินมากกว่า`;sub3.textContent='กด “ทีละขั้น” นับทีละกระเป๋าก่อน';st3.disabled=false}
+async function step3(){
+  if(busy3||qi3>=K3.steps.length)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3,K=K3,t=K.steps[qi3],nm=K.nm;
+  if(!await K.step(t,alive))return;
+  if(t==='A'||t==='B'){const k=t==='A'?0:1,v=k?K.B:K.A;say3.textContent=`กระเป๋าของ${nm[k]} มี ${dot(v)} บาท`;sub3.textContent=bs(v)}
+  else if(t==='baht'){if(K.sameB){say3.textContent=`ดูบาทก่อน: ${fmt(K.ba)} = ${fmt(K.bb)} บาทเท่ากัน`;sub3.textContent='บาทเท่ากัน จึงต้องดูสตางค์ต่อ'}
+    else{say3.textContent=`ดูบาทก่อน: ${fmt(K.ba)} ${K.ba>K.bb?'>':'<'} ${fmt(K.bb)}`;sub3.textContent='บาทไม่เท่ากัน ตัดสินได้เลย ไม่ต้องดูสตางค์'}}
+  else if(t==='sat'){const sa=K.A%100,sb=K.B%100;say3.textContent=`ดูสตางค์: ${pad2(sa)} ${sa>sb?'>':'<'} ${pad2(sb)}`;sub3.textContent=`${sa} สตางค์ ${sa>sb?'มากกว่า':'น้อยกว่า'} ${sb} สตางค์`}
+  else{say3.innerHTML=`กระเป๋าของ${nm[K.big]} <span class="c">มีเงินมากกว่า</span>`;sub3.textContent=`${dot(K.A)} บาท ${K.A>K.B?'>':'<'} ${dot(K.B)} บาท`+(K.sameB?' · บาทเท่ากัน สตางค์ต่างกัน':'')+' · จำนวนชิ้นของเงินไม่ได้บอกว่าใครมีมากกว่า ต้องนับค่า'}
+  say(say3.textContent+' '+sub3.textContent);await sleep(150);if(!alive())return;
+  qi3++;busy3=false;if(qi3<K3.steps.length)st3.disabled=false;
+}
+st3.addEventListener('click',step3);$('new3').addEventListener('click',()=>draw3(genCmp()));
+draw3([[2000,2000,10000,500,50],[10000,1000,1000,500,500,25,25,25]]);
+
+/* ---------- part 4: give change by counting up ---------- */
+const greedy=j=>{const out=[];for(const d of VAL)while(j>=d){out.push(d);j-=d}return out};
+function stops(P,M){const s=[P];let c=P;for(const u of[100,1000,5000,10000,50000,100000]){const t=Math.ceil(c/u)*u;if(t>c&&t<M){s.push(t);c=t}}if(c<M)s.push(M);return s}
+function Changer(svg,P,M,o={}){
+  const st=stops(P,M),n=st.length,sat=st.some(v=>v%100),lb=v=>sat?dot(v):fmt(v/100),x0=V?44:76,x1=VW-x0,dx=(x1-x0)/(n-1),X=i=>x0+i*dx,LY=V?92:96;
+  const jumps=st.slice(1).map((v,i)=>v-st[i]),cols=jumps.map(greedy),C=M-P,ns=dx<96?Math.max(.62,(dx-10)/86):1;
+  const colH=c=>sum(c.map(v=>isNote(v)?44*ns+8:34)),cy0=LY+58,Hc=Math.max(...cols.map(colH)),ty=cy0+Hc+28,H=ty+24;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;setH(svg,H);
+  T(svg,VW/2,20,o.head||`ราคา ${bs(P)} · จ่าย ${bs(M)}`,V?16:19);
+  el(svg,'line',{class:'vline',x1:x0-18,x2:x1+18,y1:LY,y2:LY});
+  st.forEach((v,i)=>{el(svg,'line',{class:'vline',x1:X(i),x2:X(i),y1:LY-7,y2:LY+7});T(svg,X(i),LY+21,lb(v),V?14:17,i===0||i===n-1?'':'fill:var(--soft)')});
+  T(svg,X(0),LY+40,'ราคา',13,'fill:var(--soft)');T(svg,X(n-1),LY+40,'เงินที่จ่าย',13,'fill:var(--soft)');
+  const lay=el(svg,'g'),jt=j=>j<100?`+${j} สต.`:`+${fmt(j/100)}`;
+  const tot=T(svg,VW/2,ty,sat?`เงินทอนรวม ${bs(C)} = ${dot(C)} บาท`:`เงินทอน ${jumps.map(j=>fmt(j/100)).join(' + ')} = ${fmt(C/100)} บาท`,V?17:21,'fill:var(--accent)');tot.setAttribute('opacity',0);
+  return{st,n:jumps.length,jumps,cols,C,sat,lb,jt,
+    async jump(i,alive){const a=X(i),b=X(i+1),m=(a+b)/2,h=Math.min(40,dx*.45);
+      const p=el(lay,'path',{class:'jump',d:`M${a+3} ${LY-6} Q${m} ${LY-6-h*2} ${b-3} ${LY-6}`,pathLength:1,style:'stroke-dasharray:1;stroke-dashoffset:1'});
+      await anim(420,t=>{if(!alive())return false;p.style.strokeDashoffset=1-t});if(!alive())return false;
+      el(lay,'path',{d:`M${b-3} ${LY-6} l-8 -5 M${b-3} ${LY-6} l-2 -9`,class:'jump'});
+      popE(T(lay,m,LY-12-h,jt(jumps[i]),V?14:16,'fill:var(--accent)'));
+      let y=cy0;for(const v of cols[i]){const hh=isNote(v)?22*ns:15;y+=hh;const it=money(lay,v,m,y,isNote(v)?ns:1);popM(it);y+=hh+(isNote(v)?8:4);await sleep(160);if(!alive())return false}
+      return true},
+    fin(){show(tot)},
+    async all(alive){for(let i=0;i<jumps.length;i++){if(!await this.jump(i,alive))return false;await sleep(250)}this.fin();return true}};
+}
+function genChange(sat){
+  for(let t=0;t<500;t++){const M=pick([2000,5000,10000,10000,50000,100000]),mb=M/100;let b=rnd(Math.ceil(mb*.12),mb-1);if(b%10===0)continue;
+    const P=b*100+(sat?pick([25,50,75]):0);if(P>=M)continue;return[P,M]}
+  return[3700,10000];
+}
+const ITEM=['ขนมปัง','สมุด','ดินสอสี','ลูกบอล','หมวก','กระเป๋า','ตุ๊กตา','นม'];
+const s4=$('s4'),story4=$('story4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');
+let K4,P4,M4,qi4,tok4=0,busy4=false;
+function draw4(P,M){P4=P;M4=M;tok4++;busy4=false;qi4=0;K4=Changer(s4,P,M);
+  story4.innerHTML=`ซื้อ${pick(ITEM)}ราคา <b>${bs(P)}</b> จ่าย${vName(M)} ได้เงินทอนเท่าไร`;say4.textContent='';sub4.textContent='กด “ทีละขั้น” นับเพิ่มจากราคา';st4.disabled=false}
+async function step4(){
+  const K=K4;if(busy4||qi4>K.n)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4;
+  if(qi4<K.n){const i=qi4,a=K.st[i],b=K.st[i+1];if(!await K.jump(i,alive))return;
+    say4.textContent=`${K.lb(a)} → ${K.lb(b)} นับเพิ่ม ${K.jumps[i]<100?K.jumps[i]+' สตางค์':fmt(K.jumps[i]/100)+' บาท'}`;
+    sub4.textContent=(i===K.n-1?`ถึงเงินที่จ่าย ${K.lb(b)} พอดี`:a%100?'นับเพิ่มให้เป็นบาทเต็มก่อน':'นับเพิ่มให้ถึงจำนวนกลม ๆ ก่อน')+` · ทอน ${K.cols[i].map(vShort).join(' + ')}`}
+  else{K.fin();const C=K.C;say4.innerHTML=`เงินทอน <span class="c">${K.sat?dot(C)+' บาท':fmt(C/100)+' บาท'}</span>`;
+    sub4.textContent=K.sat?`ตรวจ: ราคา ${bs(P4)} กับเงินทอน ${bs(C)} รวมกันได้ ${bs(M4)} พอดี`:`ตรวจด้วยการลบ ${fmt(M4/100)} − ${fmt(P4/100)} = ${fmt(C/100)} ✓`}
+  say(say4.textContent+' '+sub4.textContent);await sleep(150);if(!alive())return;
+  qi4++;busy4=false;if(qi4<=K.n)st4.disabled=false;
+}
+st4.addEventListener('click',step4);$('new4').addEventListener('click',()=>draw4(...genChange(false)));$('sat4').addEventListener('click',()=>draw4(...genChange(true)));
+draw4(3700,10000);story4.innerHTML='ซื้อขนมปังราคา <b>37 บาท</b> จ่ายธนบัตร 100 บาท ได้เงินทอนเท่าไร';
+
+/* ---------- part 5: income and expense record ---------- */
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const INC=['แม่ให้ค่าขนม','ช่วยงานบ้าน','ขายขนมได้','ยายให้','พ่อให้ค่าขนม'],EXP=['ซื้อสมุด','ซื้อขนม','ซื้อดินสอสี','ค่ารถ','ซื้อยางลบ','ซื้อน้ำ','ซื้อหนังสือ'];
+const withBal=rows=>{let b=0;return rows.map(r=>{const R={d:r.d,t:r.t,i:r.i||0,o:r.o||0};b+=R.i-R.o;R.b=b;return R})};
+function genLedger(n){const m=pick(MON);let d=rnd(1,4),b=0,ti=shuffle([...INC]),te=shuffle([...EXP]);const rows=[];
+  for(let k=0;k<n;k++){const inc=k===0||b<20||(Math.random()<.3&&!rows[k-1].i);
+    if(inc){const a=rnd(2,15)*10;b+=a;rows.push({d:`${d} ${m}`,t:ti[k%ti.length],i:a})}else{const a=rnd(3,Math.min(b,80));b-=a;rows.push({d:`${d} ${m}`,t:te[k%te.length],o:a})}
+    d+=rnd(1,4)}
+  return withBal(rows)}
+function Ledger(svg,rows,o={}){
+  const cw=V?[54,120,70,70,80]:[92,226,110,110,120],fs=V?14.5:16,hh=V?44:46,rh=V?32:34,x0=(VW-sum(cw))/2,y0=8,cx=[];let ac=x0;cw.forEach(w=>{cx.push(ac);ac+=w});
+  const wy=y0+hh+(rows.length+1)*rh+24,H=wy+22;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;setH(svg,H);
+  [['วันที่'],['รายการ'],['รายรับ','(บาท)'],['รายจ่าย','(บาท)'],['คงเหลือ','(บาท)']].forEach((h,c)=>{el(svg,'rect',{class:'colh',x:cx[c],y:y0,width:cw[c],height:hh});
+    h.forEach((t,j)=>T(svg,cx[c]+cw[c]/2,y0+hh/2+(h.length>1?(j-.5)*fs*1.15:0),t,j?fs*.8:fs,j?'fill:var(--soft)':''))});
+  const ry=i=>y0+hh+i*rh,tc=(c,i,t,st='')=>{const a=c<2?(c?cx[c]+8:cx[c]+cw[c]/2):cx[c]+cw[c]-10;const e=T(svg,a,ry(i)+rh/2,t,fs,(c===1?'text-anchor:start;':c>1?'text-anchor:end;':'')+st);return e};
+  const cells=rows.map((R,i)=>{cw.forEach((w,c)=>el(svg,'rect',{class:'col',x:cx[c],y:ry(i),width:w,height:rh}));
+    const E=[tc(0,i,R.d),tc(1,i,R.t),tc(2,i,R.i?fmt(R.i):'','fill:var(--ok)'),tc(3,i,R.o?fmt(R.o):'','fill:var(--accent)'),tc(4,i,fmt(R.b))];
+    E.forEach((e,c)=>{if(!o.pre||c===4)e.setAttribute('opacity',0)});return E});
+  const n=rows.length;el(svg,'rect',{class:'colh',x:cx[0],y:ry(n),width:cw[0]+cw[1],height:rh});[2,3,4].forEach(c=>el(svg,'rect',{class:'colh',x:cx[c],y:ry(n),width:cw[c],height:rh}));
+  const sIn=sum(rows.map(r=>r.i)),sOut=sum(rows.map(r=>r.o)),TR=[T(svg,cx[0]+(cw[0]+cw[1])/2,ry(n)+rh/2,'รวม',fs),tc(2,n,fmt(sIn),'fill:var(--ok)'),tc(3,n,fmt(sOut),'fill:var(--accent)')];
+  TR.forEach(e=>e.setAttribute('opacity',0));
+  let q=null;if(o.pre)q=tc(4,n-1,'?','fill:var(--accent)');
+  const work=T(svg,VW/2,wy,'',V?16:20),hl=[],box=(c,i)=>hl.push(el(svg,'rect',{class:'hlbox',x:cx[c]+2,y:ry(i)+2,width:cw[c]-4,height:rh-4,rx:5})),clr=()=>{hl.splice(0).forEach(e=>e.remove())};
+  return{H,rows,sIn,sOut,
+    async fill(i,alive){const R=rows[i],E=cells[i];clr();if(!o.pre){[0,1,2,3].forEach(c=>show(E[c]));await sleep(350);if(!alive())return false}
+      box(R.i?2:3,i);if(i>0)box(4,i-1);
+      work.textContent=i===0?`คงเหลือ = ${fmt(R.i)}`:R.i?`${fmt(rows[i-1].b)} + ${fmt(R.i)} = ${fmt(R.b)}`:`${fmt(rows[i-1].b)} − ${fmt(R.o)} = ${fmt(R.b)}`;popE(work);
+      await sleep(550);if(!alive())return false;if(q&&i===n-1)q.remove();show(E[4]);box(4,i);return true},
+    async total(alive){clr();TR.forEach(show);await sleep(350);if(!alive())return false;box(4,n-1);
+      work.textContent=`${fmt(sIn)} − ${fmt(sOut)} = ${fmt(sIn-sOut)} ✓`;popE(work);return true},
+    async all(alive,tot=true){for(let i=0;i<n;i++){if(!await this.fill(i,alive))return false;await sleep(300)}return tot?await this.total(alive):true}};
+}
+const s5=$('s5'),say5=$('say5'),sub5=$('sub5'),st5=$('st5');
+let K5,qi5,tok5=0,busy5=false;
+function draw5(rows){tok5++;busy5=false;qi5=0;K5=Ledger(s5,rows);say5.textContent='บันทึกรายรับรายจ่ายของน้ำใส';sub5.textContent='กด “ทีละแถว” เติมรายการ แล้วคิดคงเหลือ';st5.disabled=false}
+async function step5(){
+  const K=K5,n=K.rows.length;if(busy5||qi5>n)return;busy5=true;st5.disabled=true;const me=tok5,alive=()=>me===tok5;
+  if(qi5<n){const i=qi5,R=K.rows[i];if(!await K.fill(i,alive))return;
+    say5.textContent=`${R.d} ${R.t} · ${R.i?'รายรับ '+fmt(R.i):'รายจ่าย '+fmt(R.o)} บาท`;
+    sub5.textContent=i===0?`แถวแรก คงเหลือเท่ากับเงินที่ได้มา ${fmt(R.b)} บาท`:R.i?`ได้เงินมา ให้บวก: คงเหลือ ${fmt(K.rows[i-1].b)} + ${fmt(R.i)} = ${fmt(R.b)} บาท`:`จ่ายเงินไป ให้ลบ: คงเหลือ ${fmt(K.rows[i-1].b)} − ${fmt(R.o)} = ${fmt(R.b)} บาท`}
+  else{if(!await K.total(alive))return;say5.textContent=`รายรับรวม ${fmt(K.sIn)} บาท · รายจ่ายรวม ${fmt(K.sOut)} บาท`;
+    sub5.textContent=`รายรับรวม − รายจ่ายรวม = ${fmt(K.sIn)} − ${fmt(K.sOut)} = ${fmt(K.sIn-K.sOut)} เท่ากับคงเหลือแถวสุดท้ายพอดี ใช้ตรวจบันทึกได้`}
+  say(say5.textContent+' '+sub5.textContent);await sleep(150);if(!alive())return;
+  qi5++;busy5=false;if(qi5<=n)st5.disabled=false;
+}
+st5.addEventListener('click',step5);$('new5').addEventListener('click',()=>draw5(genLedger(rnd(5,6))));
+draw5(withBal([{d:'1 มิ.ย.',t:'แม่ให้ค่าขนม',i:100},{d:'2 มิ.ย.',t:'ซื้อสมุด',o:25},{d:'3 มิ.ย.',t:'ซื้อขนม',o:12},{d:'5 มิ.ย.',t:'ช่วยงานบ้าน',i:20},{d:'6 มิ.ย.',t:'ซื้อดินสอสี',o:45}]));
+
+/* ---------- part 6: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['count','dot','exch','satang','cmp','change','ledger','story'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=h=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const opts=(n,c,k=3)=>{const s=new Set([n]);for(const v of c)if(s.size<k&&v!==n&&v>0&&v<1e6)s.add(v);for(const v of shuffle([n+10,n-10,n+1,n-1,n+5,n*2]))if(s.size<k&&v>0&&v!==n)s.add(v);return[...s].sort((a,b)=>a-b)};
+const strOpts=(right,c)=>{const s=[right];for(const v of c)if(s.length<3&&v&&!s.includes(v))s.push(v);return shuffle(s)};
+const XP=[],XS=[];for(const s of VAL)for(const t of VAL)if(t<s&&s%t===0&&s/t<=10){(t>=100?XP:XS).push([s,t])}
+const XS2=XS.filter(([s])=>s<=500);
+const digitErr=(M,P)=>{const a=String(M),b=String(P).padStart(a.length,'0');return+[...a].map((c,i)=>Math.abs(+c-+b[i])).join('')};
+function tagScene(list,M){stage(V?150:130);const n=list.length,w=V?150:180,gp=16,x0=V?10:(VW-(n*w+(n-1)*gp)-130)/2;
+  list.forEach(([nm,p],i)=>{const x=x0+i*(w+gp),y=V?16:32;el(g,'rect',{x,y,width:w,height:60,rx:12,class:'col'});el(g,'circle',{cx:x+16,cy:y+30,r:5,style:'fill:var(--stage);stroke:var(--cl);stroke-width:2'});
+    T(g,x+w/2+8,y+19,nm,V?15:17,'fill:var(--soft)');T(g,x+w/2+8,y+42,`${bs(p)}`,V?18:21)});
+  const m=money(g,M,V?VW/2:VW-80,V?112:62,V?1:1.25);popM(m)}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns;
+  if(t==='count'){const v=genWallet(false,4,6);stage(400);const W=Wallet(el(g,'g'),v,{x:10,y:8,w:VW-20});setH(g,W.H+14);cur.W=W;const Tb=W.total/100;
+    ask.textContent='มีเงินทั้งหมดกี่บาท';cur.right=String(Tb);btns=opts(Tb,[Tb-W.items[W.items.length-1]/100,Tb+W.items[0]/100])}
+  else if(t==='dot'){let v;do v=genWallet(true,3,6);while(sum(v.filter(x=>x<100))>=100);stage(400);const W=Wallet(el(g,'g'),v,{x:10,y:8,w:VW-20});setH(g,W.H+14);cur.W=W;
+    const T0=W.total,b=Math.floor(T0/100),s=T0%100,nS=W.items.filter(x=>x<100).length;
+    ask.textContent='เงินทั้งหมดเขียนแบบใช้จุดได้อย่างไร';cur.right=dot(T0);
+    btns=strOpts(dot(T0),[dot(W.B+nS*100),b<100?`${pad2(s)}.${pad2(b)}`:'',dot(s>25?T0-25:T0+25)].filter(Boolean)).map(d=>[d,`${d} บาท`])}
+  else if(t==='exch'||t==='satang'){const[s,tt]=pick(t==='exch'?XP:XS2),n=s/tt;cur.s=s;cur.tt=tt;cur.X=Exchanger(g,s,rep(tt,n));
+    ask.textContent=`${vName(s)} 1 ${unitOf(s)} แลกเป็น${vName(tt)} ได้กี่${unitOf(tt)}`;cur.right=String(n);btns=opts(n,[n*2,n+1,Math.max(1,n-1)].filter(x=>x!==n))}
+  else if(t==='cmp'){const b1=rnd(20,400),s1=pick([0,25,50,75]);let b2,s2;
+    if(Math.random()<.5){b2=b1;do s2=pick([0,25,50,75]);while(s2===s1)}else{do b2=b1+pick([-9,-5,-3,-1,1,2,4,10]);while(b2<=0);s2=b2<b1?Math.max(s1,pick([50,75])):pick([0,25])}
+    const A=b1*100+s1,B=b2*100+s2;cur.A=A;cur.B=B;stage(V?210:200);const fs=V?40:44,cxx=VW/2-fs*.3;
+    cur.D=[DotAmt(g,cxx,50,A,fs,{labels:false}),DotAmt(g,cxx,115,B,fs,{labels:false})];
+    ask.textContent='จำนวนเงินใดมากกว่า';cur.right=A>B?'a':'b';btns=[['a',`${dot(A)} บาท`],['b',`${dot(B)} บาท`],['e','เท่ากัน']]}
+  else if(t==='change'){const sat=Math.random()<.35,[P,M]=genChange(sat),C=M-P;cur.P=P;cur.M=M;const nm=pick(ITEM);tagScene([[nm,P]],M);
+    ask.textContent=`ซื้อ${nm}ราคา ${bs(P)} จ่าย${vName(M)} ได้เงินทอนเท่าไร`;
+    if(sat){cur.right=dot(C);btns=strOpts(dot(C),[dot(C+100),dot(C>50?C-50:C+50),dot(C+50)]).map(d=>[d,`${d} บาท`])}
+    else{const Cb=C/100,e=digitErr(M/100,P/100);cur.right=String(Cb);btns=opts(Cb,[e,Cb+10])}}
+  else if(t==='ledger'){const rows=genLedger(rnd(3,4)),L=rows[rows.length-1];cur.L=Ledger(g,rows,{pre:true});cur.rows=rows;
+    ask.textContent=`คงเหลือในวันที่ ${L.d} เท่าไร`;cur.right=String(L.b);const wrong=sum(rows.map(r=>r.i+r.o));btns=opts(L.b,[wrong,L.b+10])}
+  else{const it=shuffle([['สมุด',rnd(15,45)],['ปากกา',rnd(8,25)],['ไม้บรรทัด',rnd(10,20)],['ขนม',rnd(5,20)],['น้ำผลไม้',rnd(10,25)]]).slice(0,2),p1=it[0][1],p2=it[1][1],tot=p1+p2,M=tot<45?pick([5000,10000]):10000;
+    it.forEach(x=>x[1]*=100);cur.p=[p1,p2];cur.M=M;tagScene(it,M);
+    ask.textContent=`ซื้อ${it[0][0]} ${p1} บาท และ${it[1][0]} ${p2} บาท จ่าย${vName(M)} ได้เงินทอนกี่บาท`;const C=M/100-tot;cur.right=String(C);btns=opts(C,[M/100-p1,tot])}
+  choices.innerHTML=btns.map(v=>Array.isArray(v)?`<button data-v="${v[0]}">${v[1]}</button>`:`<button data-v="${v}">${fmt(v)}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='count'||t==='dot'){const W=cur.W,seq=[];let c=0;W.items.filter(v=>v>=100).forEach(v=>{c+=v;seq.push(fmt(c/100))});
+    if(t==='count')end(ok,`นับเพิ่มจากค่ามากไปน้อย: ${seq.join(', ')} รวม ${fmt(W.total/100)} บาท`);
+    else end(ok,`บาท ${fmt(W.B/100)} สตางค์ ${W.S} เขียนว่า ${dot(W.total)} บาท · หน้าจุดคือบาท หลังจุดคือสตางค์`);
+    if(t==='dot'){const fs=V?36:40;setH(g,W.H+14+fs*2.1)}
+    if(!await W.countAll(alive,180))return;if(t==='dot'){const fs=V?36:40;DotAmt(g,VW/2,W.H+14+fs*.65,W.total,fs)}}
+  else if(t==='exch'||t==='satang'){const{s,tt,X}=cur,n=s/tt;
+    end(ok,(t==='satang'&&s>=100?`${vShort(s)} = ${s} สตางค์ · `:'')+`นับเพิ่มทีละ ${vShort(tt)}: ${X.seq.join(', ')} ได้ ${n} ${unitOf(tt)}`);await X.run(alive)}
+  else if(t==='cmp'){const{A,B,D}=cur,ba=Math.floor(A/100),bb=Math.floor(B/100),sa=A%100,sb=B%100;
+    end(ok,ba!==bb?`ดูบาทก่อน ${fmt(ba)} ${ba>bb?'>':'<'} ${fmt(bb)} ตอบได้เลย · ${dot(Math.max(A,B))} บาท มากกว่า`:`บาทเท่ากัน ดูสตางค์ ${pad2(sa)} ${sa>sb?'>':'<'} ${pad2(sb)} · ${dot(Math.max(A,B))} บาท มากกว่า`);
+    D.forEach(d=>{d.e1.style.fill=ba===bb?'var(--ok)':'var(--accent)';popE(d.e1)});await sleep(600);if(!alive())return;
+    if(ba===bb){D.forEach(d=>{d.e3.style.fill='var(--accent)';popE(d.e3)});await sleep(500);if(!alive())return}
+    popE(T(g,VW/2,V?178:172,`${dot(A)} ${A>B?'>':'<'} ${dot(B)}`,V?24:28,'fill:var(--accent)'))}
+  else if(t==='change'){const{P,M}=cur,K=Changer(g,P,M);
+    end(ok,`นับเพิ่มจากราคา ${K.st.map(K.lb).join(' → ')} ได้เงินทอน ${K.sat?dot(K.C)+' บาท':fmt(K.C/100)+' บาท'}`+(K.sat?'':` · ตรวจ ${fmt(M/100)} − ${fmt(P/100)} = ${fmt(K.C/100)}`));await K.all(alive)}
+  else if(t==='ledger'){const r=cur.rows,L=r[r.length-1];end(ok,`${fmt(r[0].i)} ${r.slice(1).map(x=>x.i?'+ '+fmt(x.i):'− '+fmt(x.o)).join(' ')} = ${fmt(L.b)} บาท · ได้มาให้บวก จ่ายไปให้ลบ`);await cur.L.all(alive,false)}
+  else{const[p1,p2]=cur.p,M=cur.M,tot=p1+p2,K=Changer(g,tot*100,M,{head:`ราคารวม ${p1} + ${p2} = ${tot} บาท · จ่าย ${fmt(M/100)} บาท`});
+    end(ok,`ราคารวม ${p1} + ${p2} = ${tot} บาท · เงินทอน ${fmt(M/100)} − ${tot} = ${M/100-tot} บาท`);await K.all(alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนภูมิรูปภาพและตาราง</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 3 แผนภูมิรูปภาพและตารางทางเดียว เก็บข้อมูลด้วยรอยขีด ขีดที่ห้าขีดขวาง นับรวมเป็นตาราง ชื่อตาราง หัวตาราง แถวรวม เลือกข้อกำหนดหนึ่งรูปแทนสอง ห้า สิบ ครึ่งรูป ชื่อแผนภูมิ ตัวแผนภูมิ ข้อกำหนด ตอบโจทย์จากตาราง มากที่สุด รวม ผลต่าง หาจำนวนที่หายไปจากแถวรวม และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--stage:light-dark(#f1f8ff,#111b26);--row0:light-dark(#fff,#1d2733);--row1:light-dark(#f8fbff,#18212c);--grid:light-dark(#cfdfee,#34475a);--tsum:light-dark(#fff3bf,#3b3208)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.lab{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.rl{font:700 14px Mali,sans-serif;fill:var(--soft)}
+.ttl{font:700 18px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.nm{font:600 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.tot{font:700 14px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--accent)}
+.cum{font:700 11px Mali,sans-serif;text-anchor:middle;fill:var(--accent)}
+.cumB{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--accent)}
+.r0{fill:var(--row0)}.r1{fill:var(--row1)}
+.frame{fill:none;stroke:var(--grid);stroke-width:2}
+.sep{stroke:var(--grid);stroke-width:2}
+.hlr{fill:rgba(255,204,46,.42)}
+.ext{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.vl{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 4}
+.pill{fill:var(--accent)}
+.pillt{font:700 13px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.tbh{fill:var(--sun)}
+.tbc{fill:var(--row0);stroke:var(--grid);stroke-width:1.5}
+.tbc.tbs{fill:var(--tsum)}
+.tbt{font:600 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.tm{stroke-width:3.2;stroke-linecap:round}
+.wk{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.big{font:700 34px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.row .lbl{font-weight:700;margin-right:2px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:28px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:21px;min-width:0;padding:6px 18px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>แผนภูมิรูปภาพและตาราง</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 3 · เก็บข้อมูลด้วย <b>รอยขีด</b> นับรวมเป็น <b>ตารางทางเดียว</b> เลือกว่า 1 รูปแทนเท่าไรแล้วเขียน <b>แผนภูมิรูปภาพ</b> จากนั้นใช้ข้อมูลตอบโจทย์</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เก็บข้อมูลด้วยรอยขีด</h2>
+    <p>ถามนักเรียนทีละคน แล้วขีด 1 ขีดในแถวที่คนนั้นตอบ ขีดที่ 5 ให้ขีดขวางทับสี่ขีดแรก จะได้กลุ่มละ 5 ซึ่งนับง่าย เมื่อขีดครบทุกคน ให้นับรวมทีละแถว แล้วเขียนเป็น <b>ตารางทางเดียว</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 420" role="img" aria-label="นักเรียนที่สำรวจ และตารางรอยขีดที่เพิ่มขึ้นทีละขีด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="one1">ถามทีละคน</button>
+      <button id="five1">ทีละ 5 คน</button>
+      <button id="all1">ขีดให้ครบ</button>
+      <button class="main" id="cnt1">นับรวมทีละแถว</button>
+      <button id="new1">สำรวจเรื่องใหม่</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เขียนแผนภูมิรูปภาพ</h2>
+    <p>ก่อนวาด ต้องเลือกว่า 1 รูปแทนเท่าไร ข้อกำหนดที่ดีต้องหารข้อมูลได้ลงตัวทุกจำนวน หรือเหลือครึ่งรูปพอดี และไม่ทำให้แถวยาวเกินไป แผนภูมิรูปภาพต้องมีครบสามส่วน คือ <b>ชื่อแผนภูมิ</b> <b>ตัวแผนภูมิ</b> และ <b>ข้อกำหนด</b></p>
+    <div class="row" id="keys2"><span class="lbl">กำหนดให้ 1 รูปแทน</span><button data-k="2" aria-pressed="false">2</button><button data-k="5" aria-pressed="true">5</button><button data-k="10" aria-pressed="false">10</button></div>
+    <div class="scene" style="margin-top:12px"><svg id="s2" viewBox="0 0 680 300" role="img" aria-label="ตารางข้อมูล และแผนภูมิรูปภาพที่วาดตามข้อกำหนดที่เลือก"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row">
+      <button class="main" id="st2">ทีละแถว</button>
+      <button id="q2">ถามจากแผนภูมิ</button>
+      <button id="nw2">ข้อมูลใหม่</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ใช้ข้อมูลในตารางตอบโจทย์</h2>
+    <p>อ่านโจทย์ หาแถวที่เกี่ยวข้องในตาราง แล้วเขียนประโยคสัญลักษณ์ บางข้อต้องเปรียบเทียบ บางข้อต้องบวกหรือลบ และบางข้อต้องหาจำนวนที่หายไปจากแถวรวม</p>
+    <p class="story" id="story3" aria-live="polite"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 380" role="img" aria-label="ตารางทางเดียว และประโยคสัญลักษณ์ที่ใช้หาคำตอบ"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="qn3">โจทย์ต่อไป</button><button id="nw3">ตารางใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>นับรอยขีด อ่านตาราง อ่านแผนภูมิรูปภาพ เลือกจำนวนรูป และตอบโจทย์จากข้อมูล</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 320" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 3.1 ป.3/1</b> เขียนแผนภูมิรูปภาพ และใช้ข้อมูลจากแผนภูมิรูปภาพในการหาคำตอบของโจทย์ปัญหา</li>
+          <li><b>ค 3.1 ป.3/2</b> เขียนตารางทางเดียวจากข้อมูลที่เป็นจำนวนนับ และใช้ข้อมูลจากตารางทางเดียวในการหาคำตอบของโจทย์ปัญหา</li>
+        </ul>
+        <p>การบวกลบในโจทย์ใช้วิธีจากหน่วยที่ 2 จำนวนในตารางไม่เกิน 100,000</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไมขีดที่ 5 ต้องขีดขวาง ถ้าขีดตั้งทั้งหมด 23 ขีด นับยากกว่าอย่างไร</li>
+          <li>รวมทุกแถวในตารางแล้ว ต้องเท่ากับจำนวนคนที่สำรวจ ถ้าไม่เท่าแปลว่าอะไร</li>
+          <li>ข้อมูล 12, 18, 6, 14 ควรให้ 1 รูปแทน 2, 5 หรือ 10 เพราะอะไร</li>
+          <li>ครึ่งรูปแทนเท่าไร ถ้า 1 รูปแทน 5 คน วาดครึ่งรูปได้หรือไม่</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>สำรวจเพื่อนในห้องเรื่องที่เด็กเลือกเอง บันทึกด้วยรอยขีดบนกระดาน แล้วเขียนตารางทางเดียวพร้อมแถวรวม</li>
+          <li>ตัดรูปกระดาษขนาดเท่ากันมาติดเป็นแผนภูมิรูปภาพ อย่าลืมชื่อแผนภูมิและข้อกำหนด</li>
+          <li>ผลัดกันตั้งโจทย์จากตารางให้อีกฝ่ายตอบ ให้มีทั้งข้อรวม ข้อผลต่าง และข้อมากที่สุด</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="02-add-sub.html">← หน่วยที่ 2 การบวก การลบ</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a><a href="04-multiplication.html">หน่วยที่ 4 การคูณ →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const fmt=n=>n>=1000?n.toLocaleString('en-US'):String(n);
+const PM=[10000,1000,100,10,1],digs=n=>PM.map(m=>Math.floor(n/m)%10);
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(\d),(\d)/g,'$1$2').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/÷/g,' หารด้วย ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/\?/g,' อะไร ').replace(/→/g,' '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+function mkB(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s};putB(m);return m}
+const putB=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(4)})`);
+function moveB(m,tx,ty,ts,dur,alive,lift=0){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putB(m)})}
+
+/* ----- icons (from ป.2 unit 12, drawn around 0,0 in a 40×40 box) ----- */
+const starPts=(R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return(q*Math.cos(a)).toFixed(1)+','+(q*Math.sin(a)).toFixed(1)}).join(' ');
+const SYM={
+  face:'<circle r="17" fill="#ffd43b" stroke="#e8a400" stroke-width="2"/><circle cx="-6" cy="-4" r="2.4" fill="#5c3d1e"/><circle cx="6" cy="-4" r="2.4" fill="#5c3d1e"/><path d="M-8 5Q0 13 8 5" fill="none" stroke="#5c3d1e" stroke-width="2.4" stroke-linecap="round"/>',
+  apple:'<path d="M0-9C-6-15-18-12-17 0-16 12-8 18 0 15 8 18 16 12 17 0 18-12 6-15 0-9Z" fill="#e03131"/><path d="M0-9Q0-15 4-18" fill="none" stroke="#6b4423" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="7" cy="-14" rx="5" ry="2.6" transform="rotate(-25 7 -14)" fill="#40c057"/><ellipse cx="-8" cy="-2" rx="3" ry="5" fill="#fff" opacity=".35"/>',
+  book:'<rect x="-14" y="-17" width="28" height="34" rx="3" fill="#4dabf7"/><rect x="-14" y="-17" width="7" height="34" rx="2" fill="#1971c2"/><rect x="-3" y="-9" width="13" height="3" rx="1.5" fill="#fff"/><rect x="-3" y="-3" width="10" height="3" rx="1.5" fill="#fff"/>',
+  fish:'<path d="M-17 0C-12-10 4-11 10 0 4 11-12 10-17 0Z" fill="#ff922b"/><path d="M8 0 18-9V9Z" fill="#f76707"/><circle cx="-9" cy="-2" r="2.2" fill="#2a2013"/>',
+  star:`<polygon points="${starPts(18,7.5)}" fill="#fcc419" stroke="#f08c00" stroke-width="1.5" stroke-linejoin="round"/>`,
+  tree:'<rect x="-3" y="3" width="6" height="15" rx="1" fill="#8d5a2b"/><circle cy="-6" r="11" fill="#40c057"/><circle cx="-8" cy="1" r="8" fill="#2f9e44"/><circle cx="8" cy="1" r="8" fill="#2f9e44"/>',
+  car:'<path d="M-18 6V-1Q-18-4-15-5L-10-6-6-13Q-5-14-3-14H7Q9-14 10-12L13-6 16-5Q18-4 18-1V6Z" fill="#e8590c"/><path d="M-5-12H0V-6H-8ZM3-12H8L11-6H3Z" fill="#d0ebff"/><circle cx="-10" cy="7" r="5" fill="#343a40"/><circle cx="10" cy="7" r="5" fill="#343a40"/><circle cx="-10" cy="7" r="2" fill="#adb5bd"/><circle cx="10" cy="7" r="2" fill="#adb5bd"/>'};
+$('defs').innerHTML='<clipPath id="halfL" clipPathUnits="objectBoundingBox"><rect width=".5" height="1"/></clipPath>'+Object.entries(SYM).map(([k,v])=>`<symbol id="i-${k}" viewBox="-20 -20 40 40" overflow="visible">${v}</symbol>`).join('');
+const useIc=(ic,cx,cy,s,half,cls='')=>`<use${cls?` class="${cls}"`:''} href="#i-${ic}" x="${(cx-s/2).toFixed(1)}" y="${(cy-s/2).toFixed(1)}" width="${s}" height="${s}"${half?' clip-path="url(#halfL)"':''}/>`;
+
+/* ----- pictograph themes (from ป.2) ----- */
+const CH=[
+  {icon:'face',title:'ผลไม้ที่นักเรียนชอบ',who:'นักเรียน',unit:'คน',names:['ส้ม','มะม่วง','กล้วย','แตงโม','องุ่น','มังคุด'],
+    count:n=>`นักเรียนที่ชอบ${n}มีกี่คน`,most:w=>`ผลไม้ใดมีนักเรียนชอบ${w}`,sum:(a,b)=>`นักเรียนที่ชอบ${a}และ${b}รวมกันมีกี่คน`,diff:(a,b)=>`นักเรียนที่ชอบ${a}มากกว่าที่ชอบ${b}กี่คน`},
+  {icon:'fish',title:'ปลาที่แต่ละคนจับได้',who:'ปลา',unit:'ตัว',names:['ต้น','ฝน','ภูมิ','ข้าว','มด','บีม'],
+    count:n=>`${n}จับปลาได้กี่ตัว`,most:w=>`ใครจับปลาได้${w}`,sum:(a,b)=>`${a}และ${b}จับปลาได้รวมกันกี่ตัว`,diff:(a,b)=>`${a}จับปลาได้มากกว่า${b}กี่ตัว`},
+  {icon:'book',title:'หนังสือที่แต่ละชั้นยืมจากห้องสมุด',who:'หนังสือ',unit:'เล่ม',names:['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6'],ordered:true,
+    count:n=>`${n}ยืมหนังสือกี่เล่ม`,most:w=>`ชั้นใดยืมหนังสือ${w}`,sum:(a,b)=>`${a}และ${b}ยืมหนังสือรวมกันกี่เล่ม`,diff:(a,b)=>`${a}ยืมหนังสือมากกว่า${b}กี่เล่ม`},
+  {icon:'tree',title:'ต้นไม้ที่แต่ละห้องปลูก',who:'ต้นไม้',unit:'ต้น',names:['ห้อง 1','ห้อง 2','ห้อง 3','ห้อง 4','ห้อง 5'],ordered:true,
+    count:n=>`${n}ปลูกต้นไม้กี่ต้น`,most:w=>`ห้องใดปลูกต้นไม้${w}`,sum:(a,b)=>`${a}และ${b}ปลูกต้นไม้รวมกันกี่ต้น`,diff:(a,b)=>`${a}ปลูกต้นไม้มากกว่า${b}กี่ต้น`},
+  {icon:'star',title:'ดาวที่แต่ละทีมได้',who:'ดาว',unit:'ดวง',names:['ทีมแดง','ทีมฟ้า','ทีมเขียว','ทีมเหลือง','ทีมม่วง'],
+    count:n=>`${n}ได้ดาวกี่ดวง`,most:w=>`ทีมใดได้ดาว${w}`,sum:(a,b)=>`${a}และ${b}ได้ดาวรวมกันกี่ดวง`,diff:(a,b)=>`${a}ได้ดาวมากกว่า${b}กี่ดวง`},
+  {icon:'car',title:'รถที่ผ่านหน้าโรงเรียน',who:'รถ',unit:'คัน',names:['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'],ordered:true,pre:'วัน',
+    count:n=>`วัน${n}มีรถผ่านกี่คัน`,most:w=>`วันใดมีรถผ่าน${w}`,sum:(a,b)=>`วัน${a}และวัน${b}มีรถผ่านรวมกันกี่คัน`,diff:(a,b)=>`วัน${a}มีรถผ่านมากกว่าวัน${b}กี่คัน`}];
+const nb=n=>/\d$/.test(n)?n+' ':n;
+const keyText=(th,k)=>`แทน${th.who} ${k} ${th.unit}`;
+const picTxt=n=>Number.isInteger(n)?`${n} รูป`:`${Math.floor(n)} รูปครึ่ง`;
+const rowNames=(th,n)=>{if(th.ordered){const s=rnd(0,th.names.length-n);return th.names.slice(s,s+n)}return shuffle(th.names.slice()).slice(0,n)};
+/* data: h = number of half-pictures, so value = h × k ÷ 2 */
+function genData(th,rows,k,half,maxI,minI=1){
+  const names=rowNames(th,rows);
+  for(;;){const hs=new Set();while(hs.size<rows)hs.add(half&&Math.random()<.45?2*rnd(minI,maxI-1)+1:2*rnd(minI,maxI));const a=[...hs];if(!half||a.some(h=>h%2))return names.map((name,i)=>({name,h:a[i]}))}
+}
+
+/* ----- pictograph: title + name column + rows of icons + key ----- */
+function pchart(layer,o){
+  const n=o.data.length,top=o.y+(o.title?34:6),L=o.x+o.nameW+10,cy=i=>top+i*o.rowH+o.rowH/2,bot=top+n*o.rowH;
+  const bg=el(layer,'g'),hl=el(layer,'g'),ln=el(layer,'g'),fg=el(layer,'g'),fx=el(layer,'g'),ex=el(layer,'g');let h='';
+  if(o.title)h+=`<text class="ttl" x="${o.x+o.w/2}" y="${o.y+22}" style="font-size:${V?16:18}px">${o.title}</text>`;
+  o.data.forEach((d,i)=>{h+=`<rect class="r${i%2}" x="${o.x}" y="${top+i*o.rowH}" width="${o.w}" height="${o.rowH}"/>`});
+  bg.innerHTML=h;
+  ln.innerHTML=`<rect class="frame" x="${o.x}" y="${top}" width="${o.w}" height="${n*o.rowH}" rx="6"/><line class="sep" x1="${o.x+o.nameW}" x2="${o.x+o.nameW}" y1="${top}" y2="${bot}"/>`+o.data.slice(1).map((d,i)=>`<line class="sep" style="stroke-width:1" x1="${o.x}" x2="${o.x+o.w}" y1="${top+(i+1)*o.rowH}" y2="${top+(i+1)*o.rowH}"/>`).join('');
+  const names=[],icons=[],tots=[],counted=[];
+  o.data.forEach((d,i)=>{const t=el(fg,'text',{class:'nm',x:o.x+o.nameW/2,y:cy(i)});t.textContent=d.name;names.push(t);
+    const row=[];for(let j=0;j<Math.ceil(d.h/2);j++){const u=el(fg,'use',{href:'#i-'+o.icon,x:L+j*o.sp,y:cy(i)-o.iw/2,width:o.iw,height:o.iw});if(j*2+1===d.h)u.setAttribute('clip-path','url(#halfL)');if(o.hidden)u.style.opacity=0;row.push(u)}icons.push(row)});
+  const ky=bot+30,kx=o.x+o.w/2,key=el(fg,'g');
+  key.innerHTML=`<text class="lab" x="${kx-24}" y="${ky+6}" style="text-anchor:end;font-size:16px">กำหนดให้</text>${useIc(o.icon,kx,ky,30)}<text class="lab" x="${kx+22}" y="${ky+6}" style="text-anchor:start;font-size:16px">${keyText(o.th,o.k)}</text>`;
+  const v=i=>o.data[i].h*o.k/2;
+  const P=u=>L+Math.floor(u/2)*o.sp+(u%2)*o.iw/2;
+  const Pend=u=>u%2?L+Math.floor(u/2)*o.sp+o.iw/2:L+(u/2-1)*o.sp+o.iw;
+  const C={top,bot,cy,v,icons,ky,key,ex,
+    tot(i){if(tots[i])return;names[i].setAttribute('y',cy(i)-9);tots[i]=el(fx,'text',{class:'tot pop',x:o.x+o.nameW/2,y:cy(i)+11});tots[i].textContent=`${fmt(v(i))} ${o.th.unit}`},
+    async count(i,alive,fast,show){if(counted[i]){C.tot(i);return true}const d=o.data[i];
+      for(let j=0;j<icons[i].length;j++){const u=icons[i][j];if(show)u.style.opacity=1;popE(u);
+        const t=el(fx,'text',{class:'cum pop',x:L+j*o.sp+o.iw/2,y:cy(i)-o.iw/2-3});t.textContent=Math.min(2*j+2,d.h)*o.k/2;
+        await sleep(fast?110:340);if(!alive())return false}
+      counted[i]=true;C.tot(i);return true},
+    hl(i){el(hl,'rect',{class:'hlr',x:o.x,y:top+i*o.rowH,width:o.w,height:o.rowH})},
+    clr(){hl.innerHTML='';ex.innerHTML=''},
+    extra(ib,is){const hb=o.data[ib].h,hs=o.data[is].h,x0=P(hs)-3,x1=Pend(hb)+3,t=cy(ib)-o.iw/2-1,b=cy(ib)+o.iw/2+6,d=v(ib)-v(is);
+      ex.insertAdjacentHTML('beforeend',`<line class="vl" x1="${x0}" x2="${x0}" y1="${Math.min(cy(is),cy(ib))}" y2="${Math.max(cy(is),cy(ib))}"/><rect class="ext pop" x="${x0}" y="${t}" width="${x1-x0}" height="${b-t}" rx="6"/><g class="pop"><rect class="pill" x="${(x0+x1)/2-30}" y="${b-10}" width="60" height="20" rx="10"/><text class="pillt" x="${(x0+x1)/2}" y="${b}">+${d} ${o.th.unit}</text></g>`)}};
+  return C;
+}
+
+/* ----- one-way table: title, header, rows, optional total row ----- */
+function otable(layer,o){
+  const c1=Math.round(o.w*(o.split||.56)),g=el(layer,'g');let y=o.y,h='';
+  if(o.title){h+=`<text class="ttl" x="${o.x+o.w/2}" y="${y+18}" style="font-size:${o.fs+2}px">${o.title}</text>`;y+=32}
+  const top=y,vx=o.x+c1+(o.w-c1)/2,nx=o.x+c1/2;
+  const all=[...o.rows,...(o.total!=null?[{name:'รวม',v:o.total,tot:1}]:[])],bot=top+(all.length+1)*o.rh;
+  h+=`<rect class="tbh" x="${o.x}" y="${top}" width="${o.w}" height="${o.rh}"/>`+o.head.map((t,i)=>`<text class="tbt" style="font-weight:700;font-size:${o.fs}px" x="${i?vx:nx}" y="${top+o.rh/2}">${t}</text>`).join('');
+  all.forEach((r,i)=>{const ry=top+(i+1)*o.rh,b=r.tot?';font-weight:700':'';
+    h+=`<rect class="tbc${r.tot?' tbs':''}" x="${o.x}" y="${ry}" width="${o.w}" height="${o.rh}"/><text class="tbt" style="font-size:${o.fs}px${b}" x="${nx}" y="${ry+o.rh/2}">${r.name}</text><text class="tbt tv" style="font-size:${o.fs}px${b}${r.v==='?'?';fill:var(--accent)':''}" x="${vx}" y="${ry+o.rh/2}">${r.v==='?'?'?':fmt(r.v)}</text>`});
+  h+=`<rect class="frame" x="${o.x}" y="${top}" width="${o.w}" height="${bot-top}"/><line class="sep" x1="${o.x+c1}" x2="${o.x+c1}" y1="${top}" y2="${bot}"/>`;
+  g.innerHTML=h;
+  const rects=[...g.querySelectorAll('.tbc')],vals=[...g.querySelectorAll('.tv')];
+  return{g,top,bot,rects,vals,n:all.length,
+    hl(i,c){rects[i].style.fill=c==='ok'?'rgba(47,158,68,.28)':'rgba(255,204,46,.5)'},
+    clr(){rects.forEach(r=>r.style.fill='')},
+    set(i,v){vals[i].textContent=fmt(v);vals[i].style.fill='var(--accent)';popE(vals[i])}};
+}
+/* centred lines of working under a table */
+function workLines(layer,ys,fs){const t=ys.map(y=>el(layer,'text',{class:'wk',x:VW/2,y,style:`font-size:${fs}px`}));return(i,html)=>{t[i].innerHTML=html;popE(t[i])}}
+const A=s=>`<tspan style="fill:var(--accent)">${s}</tspan>`;
+
+/* ----- tally marks: j-th mark (0-based) in a row ----- */
+const markXY=(j,x0,cy,MS,GW,mh)=>{const g=Math.floor(j/5),q=j%5,b=x0+g*GW;return q<4?{x1:b+q*MS,y1:cy-mh/2,x2:b+q*MS,y2:cy+mh/2}:{x1:b-5,y1:cy+mh/2-3,x2:b+3*MS+5,y2:cy-mh/2+3}};
+function drawMark(layer,p,col,dur,alive){const l=el(layer,'line',{class:'tm',x1:p.x1,y1:p.y1,x2:p.x1,y2:p.y1,style:`stroke:${col}`});return anim(dur,t=>{if(alive&&!alive())return false;l.setAttribute('x2',p.x1+(p.x2-p.x1)*t);l.setAttribute('y2',p.y1+(p.y2-p.y1)*t)})}
+/* labels 5, 10, … over full groups, then one by one; returns the spoken sequence */
+async function countMarks(layer,c,x0,cy,MS,GW,mh,cls,alive,ms){
+  const seq=[];
+  for(let j=0;j<c;j++){const g=Math.floor(j/5),q=j%5,full=5*(g+1)<=c;
+    if(full&&q<4)continue;
+    seq.push(j+1);
+    if(full||j===c-1){const t=el(layer,'text',{class:cls+' pop',x:full?x0+g*GW+1.5*MS:x0+g*GW+q*MS,y:cy-mh/2-7});t.textContent=j+1}
+    await sleep(ms);if(alive&&!alive())return null}
+  return seq;
+}
+
+/* ---------- part 1: tally → one-way table ---------- */
+const SV=[
+  {title:'ผลไม้ที่นักเรียนชอบ',head:'ผลไม้',names:['ส้ม','มะม่วง','กล้วย','แตงโม'],verb:'ชอบ',cols:['#f76707','#f59f00','#e8b100','#e03131']},
+  {title:'กีฬาที่นักเรียนชอบ',head:'กีฬา',names:['ฟุตบอล','ว่ายน้ำ','แบดมินตัน','วิ่ง'],verb:'ชอบ',cols:['#2b8a3e','#1971c2','#7048e8','#e8590c']},
+  {title:'สัตว์ที่นักเรียนอยากเลี้ยง',head:'สัตว์',names:['แมว','สุนัข','ปลา','กระต่าย'],verb:'อยากเลี้ยง',cols:['#e8590c','#8d5a2b','#1971c2','#c2255c']},
+  {title:'สีที่นักเรียนชอบ',head:'สี',names:['แดง','ฟ้า','เขียว','เหลือง'],verb:'ชอบสี',cols:['#e03131','#339af0','#2f9e44','#f59f00']}];
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const C1=V?{per:10,sp:36,r:12,x0:10,cw:[92,190,98],hh:36,rh:44,MS:8,GW:50,mh:26,fs:15}:{per:15,sp:38,r:13,x0:40,cw:[140,340,120],hh:40,rh:46,MS:9,GW:56,mh:28,fs:16};
+let sv1=SV[0],cnt1,votes1,vi1=0,row1=0,tok1=0,busy1=false,L1,stu1,made1,TY1;
+function new1(keep){
+  if(!keep){let t;do t=pick(SV);while(t===sv1);sv1=t}
+  for(;;){const c=Array.from({length:4},()=>rnd(2,12)),N=c.reduce((a,b)=>a+b,0);if(N>=20&&N<=30&&new Set(c).size===4){cnt1=c;break}}
+  votes1=shuffle(cnt1.flatMap((c,i)=>Array(c).fill(i)));draw1();
+}
+const rowCy1=i=>TY1+32+C1.hh+i*C1.rh+C1.rh/2;
+const tx01=()=>C1.x0+C1.cw[0]+16;
+function draw1(){
+  tok1++;busy1=false;vi1=0;row1=0;made1=[0,0,0,0];
+  const C=C1,N=votes1.length,nrow=Math.ceil(N/C.per),sy=40;TY1=sy+(nrow-1)*C.sp+C.r+14;
+  const H=TY1+32+C.hh+5*C.rh+14,W=C.cw[0]+C.cw[1]+C.cw[2];
+  s1.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+  let h=`<rect class="stage" width="${VW}" height="${H}"/><text class="rl" x="${C.x0}" y="18">นักเรียนที่สำรวจ ${N} คน</text>`;
+  s1.innerHTML=h;
+  const sg=el(s1,'g'),X0=VW/2-(Math.min(N,C.per)-1)*C.sp/2;
+  stu1=votes1.map((c,i)=>{const x=X0+(i%C.per)*C.sp,y=sy+Math.floor(i/C.per)*C.sp,g=el(sg,'g');
+    g.innerHTML=`<circle r="${C.r+3}" cx="${x}" cy="${y}" fill="none" stroke-width="3.5" opacity="0"/>${useIc('face',x,y,2*C.r)}`;return{x,y,g,ring:g.firstChild}});
+  const tb=el(s1,'g');tb.setAttribute('class','tb1');
+  const x=C.x0,top=TY1+32,c0=x+C.cw[0],c1=c0+C.cw[1];
+  h=`<text class="ttl" x="${x+W/2}" y="${TY1+18}">${sv1.title}</text><rect class="tbh" x="${x}" y="${top}" width="${W}" height="${C.hh}"/>`+
+    [[sv1.head,x+C.cw[0]/2],['รอยขีด',c0+C.cw[1]/2],['จำนวน (คน)',c1+C.cw[2]/2]].map(([t,cx])=>`<text class="tbt" style="font-weight:700;font-size:${C.fs}px" x="${cx}" y="${top+C.hh/2}">${t}</text>`).join('');
+  for(let i=0;i<5;i++){const y=top+C.hh+i*C.rh,tot=i===4;
+    h+=`<rect class="tbc${tot?' tbs':''}" data-r="${i}" x="${x}" y="${y}" width="${W}" height="${C.rh}"/>`+
+      (tot?`<text class="tbt" style="font-weight:700;font-size:${C.fs}px" x="${x+C.cw[0]/2}" y="${y+C.rh/2}">รวม</text>`:`<circle cx="${x+12}" cy="${y+C.rh/2}" r="5" fill="${sv1.cols[i]}"/><text class="tbt" style="font-size:${C.fs}px" x="${x+C.cw[0]/2+6}" y="${y+C.rh/2}">${sv1.names[i]}</text>`)+
+      `<text class="tbt tv" style="font-size:${C.fs+2}px;font-weight:700" x="${c1+C.cw[2]/2}" y="${y+C.rh/2}"></text>`}
+  h+=`<rect class="frame" x="${x}" y="${top}" width="${W}" height="${C.hh+5*C.rh}"/><line class="sep" x1="${c0}" x2="${c0}" y1="${top}" y2="${top+C.hh+5*C.rh}"/><line class="sep" x1="${c1}" x2="${c1}" y1="${top}" y2="${top+C.hh+5*C.rh}"/>`;
+  tb.innerHTML=h;
+  L1={tb,marks:el(tb,'g'),fx:el(tb,'g'),fly:el(s1,'g')};
+  say1.textContent=`สำรวจ “${sv1.title}”`;sub1.textContent='กด “ถามทีละคน” ฟังคำตอบแล้วขีดลงตาราง';setB1();
+}
+function setB1(){const done=vi1>=votes1.length;['one1','five1','all1'].forEach(id=>$(id).disabled=busy1||done);$('cnt1').disabled=busy1||!done||row1>5}
+async function vote1(fast,alive){
+  const c=votes1[vi1],s=stu1[vi1],j=made1[c],C=C1,col=sv1.cols[c],name=sv1.names[c];
+  s.ring.setAttribute('stroke',col);s.ring.setAttribute('opacity',1);
+  say1.innerHTML=`คนที่ ${vi1+1} ${sv1.verb}${name}`;
+  sub1.textContent=j%5===4?'ขีดที่ 5 ขีดขวางทับสี่ขีด ได้ 1 กลุ่ม = 5 คน':`ขีด 1 ขีดในแถว${name}`;
+  if(!fast)say(say1.textContent);
+  const p=markXY(j,tx01(),rowCy1(c),C.MS,C.GW,C.mh),tk=mkB(L1.fly,`<circle r="6" fill="${col}"/>`,s.x,s.y);
+  await moveB(tk,(p.x1+p.x2)/2,(p.y1+p.y2)/2,1,fast?220:520,alive,30);tk.g.remove();if(!alive())return false;
+  await drawMark(L1.marks,p,col,fast?90:260,alive);if(!alive())return false;
+  s.g.style.opacity=.45;made1[c]++;vi1++;
+  if(!fast)await sleep(150);
+  return alive();
+}
+async function run1(n,fast){
+  if(busy1)return;busy1=true;setB1();const me=tok1,alive=()=>me===tok1;
+  for(let i=0;i<n&&vi1<votes1.length;i++)if(!await vote1(fast,alive))return;
+  busy1=false;
+  if(vi1>=votes1.length){say1.textContent=`ถามครบ ${votes1.length} คนแล้ว`;sub1.textContent='กด “นับรวมทีละแถว” นับรอยขีดทีละกลุ่ม กลุ่มละ 5'}
+  setB1();
+}
+async function count1(){
+  if(busy1||row1>5)return;busy1=true;setB1();const me=tok1,alive=()=>me===tok1,C=C1,rects=L1.tb.querySelectorAll('.tbc'),vals=L1.tb.querySelectorAll('.tv');
+  rects.forEach(r=>r.style.fill='');
+  if(row1<4){
+    const i=row1,c=cnt1[i];rects[i].style.fill='rgba(255,204,46,.5)';
+    say1.innerHTML=`${sv1.names[i]}: นับทีละ 5 ก่อน แล้วนับทีละ 1`;
+    const seq=await countMarks(L1.fx,c,tx01(),rowCy1(i),C.MS,C.GW,C.mh,'cumB',alive,380);if(!seq||!alive())return;
+    vals[i].textContent=c;popE(vals[i]);
+    say1.innerHTML=`${sv1.names[i]}: ${seq.join(', ')} → <span class="c">${c} คน</span>`;sub1.textContent=`เขียน ${c} ในช่องจำนวน`;say(say1.textContent);
+  }else if(row1===4){
+    const N=votes1.length;rects[4].style.fill='rgba(255,204,46,.5)';vals[4].textContent=N;popE(vals[4]);
+    say1.innerHTML=`รวม ${cnt1.join(' + ')} = <span class="c">${N} คน</span>`;sub1.textContent=`เท่ากับจำนวนนักเรียนที่สำรวจ ${N} คน แสดงว่าขีดครบทุกคน ไม่ตกหล่น`;say(say1.textContent);
+  }else{
+    L1.tb.remove();L1.fly.innerHTML='';
+    const w=V?300:400,T=otable(el(s1,'g'),{x:VW/2-w/2,y:TY1,w,rh:C.rh,fs:C.fs+1,title:sv1.title,head:[sv1.head,'จำนวน (คน)'],rows:sv1.names.map((name,i)=>({name,v:cnt1[i]})),total:votes1.length});
+    popE(T.g);
+    say1.innerHTML='ได้ <span class="c">ตารางทางเดียว</span>';
+    sub1.textContent='ตารางทางเดียวแยกข้อมูลตามหัวข้อเดียว มีชื่อตาราง หัวตาราง (รายการกับจำนวน) และแถวรวม';say(say1.textContent+' '+sub1.textContent);
+  }
+  row1++;busy1=false;setB1();
+}
+$('one1').addEventListener('click',()=>run1(1,false));
+$('five1').addEventListener('click',()=>run1(5,false));
+$('all1').addEventListener('click',()=>run1(99,true));
+$('cnt1').addEventListener('click',count1);
+$('new1').addEventListener('click',()=>new1(false));
+new1(true);
+
+/* ---------- part 2: table → pictograph, choosing the key ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2');
+const C2=V?{tx:VW/2-130,tw:260,ty:34,trh:28,x:8,w:VW-16,y:184,nameW:72,rowH:44,iw:26,sp:30,H:446}
+          :{tx:16,tw:196,ty:44,trh:40,x:226,w:VW-236,y:4,nameW:90,rowH:50,iw:28,sp:32,H:300};
+const MAXP=10;
+let th2,nm2,v2,k2=5,r2=0,tok2=0,busy2=false,PC2,ok2=false,qi2=0;
+function gen2(kind){
+  th2=pick(CH);nm2=rowNames(th2,4);
+  for(;;){let a;
+    if(kind===0){a=Array.from({length:4},()=>2*rnd(2,9));if(!a.some(v=>v%10))continue}
+    else if(kind===1){a=Array.from({length:4},()=>5*rnd(3,9));if(Math.max(...a)<=20)continue}
+    else{a=Array.from({length:4},()=>10*rnd(3,9));if(Math.max(...a)<=50)continue}
+    if(new Set(a).size===4){v2=a;return}}
+}
+const why2=k=>{for(const v of v2){if((2*v)%k)return`${v} ÷ ${k} ไม่ลงตัว และเหลือไม่ถึงครึ่งรูปพอดี`;if(v/k>MAXP)return`${v} ÷ ${k} = ${picTxt(v/k)} ยาวเกินไป`}return''};
+function draw2(){
+  tok2++;busy2=false;r2=0;const C=C2,bad=why2(k2);ok2=!bad;
+  s2.setAttribute('viewBox',`0 0 ${VW} ${C.H}`);
+  s2.innerHTML=`<rect class="stage" width="${VW}" height="${C.H}"/><text class="rl" x="${C.tx}" y="${C.ty-10}">ข้อมูลที่เก็บได้</text>`;
+  const c1=C.tw*.55;let h=`<rect class="tbh" x="${C.tx}" y="${C.ty}" width="${C.tw}" height="${C.trh}" rx="4"/><text class="tbt" style="font-weight:700" x="${C.tx+c1/2}" y="${C.ty+C.trh/2}">รายการ</text><text class="tbt" style="font-weight:700" x="${C.tx+c1+(C.tw-c1)/2}" y="${C.ty+C.trh/2}">จำนวน (${th2.unit})</text>`;
+  v2.forEach((v,i)=>{const y=C.ty+(i+1)*C.trh;h+=`<rect class="tbc" data-r="${i}" x="${C.tx}" y="${y}" width="${C.tw}" height="${C.trh}"/><line class="sep" style="stroke-width:1.5" x1="${C.tx+c1}" x2="${C.tx+c1}" y1="${y}" y2="${y+C.trh}"/><text class="tbt" x="${C.tx+c1/2}" y="${y+C.trh/2}">${nm2[i]}</text><text class="tbt" x="${C.tx+c1+(C.tw-c1)/2}" y="${y+C.trh/2}">${v}</text>`});
+  el(s2,'g').innerHTML=h;
+  PC2=pchart(el(s2,'g'),{x:C.x,w:C.w,y:C.y,nameW:C.nameW,rowH:C.rowH,iw:C.iw,sp:C.sp,icon:th2.icon,k:k2,th:th2,title:th2.title,data:v2.map((v,i)=>({name:nm2[i],h:ok2?2*v/k2:0})),hidden:true});
+  if(ok2){say2.textContent=`กำหนดให้ 1 รูป${keyText(th2,k2)}`;sub2.textContent='ข้อกำหนดนี้ใช้ได้ กด “ทีละแถว” เพื่อวาดแผนภูมิ'}
+  else{say2.innerHTML=`<span class="c">1 รูปแทน ${k2} ไม่เหมาะกับข้อมูลชุดนี้</span>`;sub2.textContent=`เพราะ ${bad} ลองเลือกข้อกำหนดอื่น`}
+  $('st2').disabled=!ok2;$('q2').disabled=true;say(say2.textContent);
+}
+async function step2(){
+  if(busy2||!ok2||r2>4)return;busy2=true;$('st2').disabled=true;const me=tok2,alive=()=>me===tok2;
+  if(r2<4){
+    const i=r2,v=v2[i],n=v/k2;
+    s2.querySelectorAll('.tbc').forEach(r=>r.style.fill='');s2.querySelector(`.tbc[data-r="${i}"]`).style.fill='rgba(255,204,46,.5)';
+    say2.innerHTML=`${nm2[i]} ${v} ${th2.unit} → <span class="c">${v} ÷ ${k2} = ${Number.isInteger(n)?n+' รูป':picTxt(n)}</span>`;
+    sub2.textContent=Number.isInteger(n)?`วาด ${n} รูป แล้วนับทีละ ${k2} ตรวจว่าได้ ${v}`:`ครึ่งรูปแทน ${k2/2} ${th2.unit} วาด ${Math.floor(n)} รูปกับอีกครึ่งรูป`;say(say2.textContent);
+    if(!await PC2.count(i,alive,false,true))return;
+  }else{
+    s2.querySelectorAll('.tbc').forEach(r=>r.style.fill='');
+    const C=C2,kb=(()=>{try{const b=PC2.key.getBBox();return[b.x-18,b.y-6,b.width+26,b.height+12]}catch(e){return[C.x+C.w/2-130,PC2.ky-20,260,40]}})();
+    const boxes=[[C.x,C.y+4,C.w,28,'ชื่อแผนภูมิ'],[C.x-3,PC2.top-3,C.w+6,PC2.bot-PC2.top+6,'ตัวแผนภูมิ'],[...kb,'ข้อกำหนด']],fx=el(s2,'g');
+    say2.innerHTML='แผนภูมิรูปภาพมีครบสามส่วน';
+    for(let b=0;b<3;b++){const[x,y,w,h,t]=boxes[b];
+      fx.insertAdjacentHTML('beforeend',`<rect class="ext" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:none"/><g class="pop"><circle cx="${Math.max(x,12)}" cy="${y+h/2}" r="11" class="pill"/><text class="pillt" x="${Math.max(x,12)}" y="${y+h/2}">${b+1}</text></g>`);
+      sub2.textContent=['① ชื่อแผนภูมิ บอกว่าเป็นข้อมูลเรื่องอะไร','① ชื่อแผนภูมิ ② ตัวแผนภูมิ รูปเรียงแถว ขนาดเท่ากัน ห่างเท่ากัน','① ชื่อแผนภูมิ ② ตัวแผนภูมิ ③ ข้อกำหนด บอกว่า 1 รูปแทนเท่าไร'][b];
+      await sleep(700);if(!alive())return}
+    say(say2.textContent+' '+sub2.textContent);$('q2').disabled=false;
+  }
+  r2++;busy2=false;if(r2<=4)$('st2').disabled=false;
+}
+async function ask2(){
+  if(busy2||r2<5)return;busy2=true;const me=tok2,alive=()=>me===tok2,t=['most','sum','diff','least'][qi2++%4],u=th2.unit;
+  PC2.clr();
+  if(t==='most'||t==='least'){const i=v2.indexOf(t==='most'?Math.max(...v2):Math.min(...v2)),w=t==='most'?'มากที่สุด':'น้อยที่สุด';
+    sub2.textContent=th2.most(w);PC2.hl(i);say2.innerHTML=`${th2.pre||''}${nm2[i]} ${w} <span class="c">${v2[i]} ${u}</span>`;sub2.textContent+=` · ดูแถวที่${t==='most'?'ยาว':'สั้น'}ที่สุด`}
+  else{const[a,b]=shuffle([0,1,2,3]),hi=v2[a]>=v2[b]?a:b,lo=hi===a?b:a;PC2.hl(a);PC2.hl(b);
+    if(t==='sum'){sub2.textContent=th2.sum(nb(nm2[a]),nb(nm2[b]));say2.innerHTML=`${v2[a]} + ${v2[b]} = <span class="c">${v2[a]+v2[b]} ${u}</span>`}
+    else{sub2.textContent=th2.diff(nb(nm2[hi]),nb(nm2[lo]));PC2.extra(hi,lo);say2.innerHTML=`${v2[hi]} − ${v2[lo]} = <span class="c">${v2[hi]-v2[lo]} ${u}</span>`}}
+  say(sub2.textContent+' '+say2.textContent);busy2=false;
+}
+document.querySelectorAll('#keys2 [data-k]').forEach(b=>b.addEventListener('click',()=>{k2=+b.dataset.k;document.querySelectorAll('#keys2 [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw2()}));
+$('st2').addEventListener('click',step2);$('q2').addEventListener('click',ask2);
+$('nw2').addEventListener('click',()=>{gen2(rnd(0,2));draw2()});
+th2=CH[3];nm2=['ห้อง 1','ห้อง 2','ห้อง 3','ห้อง 4'];v2=[25,40,15,30];draw2();
+
+/* ---------- part 3: answer questions from a table ---------- */
+const TN=['','','สอง','สาม','สี่','ห้า'];
+const TT=[
+  {title:'จำนวนผู้เข้าชมพิพิธภัณฑ์แต่ละวัน',head:'วัน',unit:'คน',names:['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'],S:n=>'วัน'+n,which:'วันใด',verb:'มีผู้เข้าชม',all:n=>`ทั้ง${TN[n]}วัน`},
+  {title:'จำนวนไข่ไก่ที่แต่ละฟาร์มเก็บได้ในหนึ่งเดือน',head:'ฟาร์ม',unit:'ฟอง',names:['ฟาร์มทองดี','ฟาร์มสุขใจ','ฟาร์มบ้านนา','ฟาร์มรุ่งเรือง'],S:n=>n,which:'ฟาร์มใด',verb:'เก็บไข่ไก่ได้',all:()=>'ทุกฟาร์ม'},
+  {title:'จำนวนหนังสือที่ร้านขายได้แต่ละเดือน',head:'เดือน',unit:'เล่ม',names:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน'],S:n=>'เดือน'+n,which:'เดือนใด',verb:'ขายหนังสือได้',all:n=>`ทั้ง${TN[n]}เดือน`},
+  {title:'จำนวนต้นกล้าที่แต่ละหมู่บ้านปลูก',head:'หมู่บ้าน',unit:'ต้น',names:['บ้านหนองบัว','บ้านดอนแก้ว','บ้านห้วยทราย','บ้านนาดี'],S:n=>n,which:'หมู่บ้านใด',verb:'ปลูกต้นกล้า',all:()=>'ทุกหมู่บ้าน'}];
+function genTable(th,n){
+  const s=rnd(0,th.names.length-n),names=th.names.slice(s,s+n);
+  for(;;){const v=names.map(()=>rnd(1050,9800));if(new Set(v).size===n&&new Set(v.map(x=>Math.floor(x/1000))).size>=n-1)return names.map((name,i)=>({name,v:v[i]}))}
+}
+/* question q on table rows R: {type, th, R, a, b, mi, ans, ask} */
+function mkQ(type,th,R){
+  const t=th,u=t.unit,n=R.length,vs=R.map(r=>r.v),q={type,th,R};
+  if(type==='most'||type==='least'){q.a=vs.indexOf(type==='most'?Math.max(...vs):Math.min(...vs));q.ask=`${t.which}${t.verb}${type==='most'?'มากที่สุด':'น้อยที่สุด'}`;q.ans=R[q.a].name}
+  else if(type==='val'){q.a=rnd(0,n-1);q.ans=vs[q.a];q.ask=`${t.S(R[q.a].name)}${t.verb}กี่${u}`}
+  else if(type==='sum'){[q.a,q.b]=shuffle([...Array(n).keys()]);q.ans=vs[q.a]+vs[q.b];q.ask=`${t.S(R[q.a].name)}และ${t.S(R[q.b].name)}${t.verb}รวมกันกี่${u}`}
+  else if(type==='diff'){let[a,b]=shuffle([...Array(n).keys()]);if(vs[a]<vs[b])[a,b]=[b,a];q.a=a;q.b=b;q.ans=vs[a]-vs[b];q.ask=`${t.S(R[a].name)}${t.verb}มากกว่า${t.S(R[b].name)}กี่${u}`}
+  else if(type==='all'){q.ans=vs.reduce((x,y)=>x+y,0);q.ask=`${t.all(n)}${t.verb}รวมกันกี่${u}`}
+  else{q.mi=rnd(0,n-1);q.T=vs.reduce((x,y)=>x+y,0);q.ans=vs[q.mi];q.ask=`${t.all(n)}${t.verb}รวม ${fmt(q.T)} ${u} ${t.S(R[q.mi].name)}${t.verb}กี่${u}`}
+  return q;
+}
+const tRows=q=>q.R.map((r,i)=>({name:r.name,v:q.type==='missing'&&i===q.mi?'?':r.v}));
+const tTotal=q=>q.type==='all'?'?':q.type==='missing'?q.T:null;
+/* two steps of working: 0 = find the rows and write the sentence, 1 = answer */
+async function tStep(q,tb,W,n,alive){
+  const R=q.R,u=q.th.unit,vs=R.map(r=>r.v);
+  if(q.type==='most'||q.type==='least'){
+    const most=q.type==='most';
+    if(n===0){let best=0;for(let i=0;i<R.length;i++){if(most?vs[i]>vs[best]:vs[i]<vs[best])best=i;tb.clr();tb.hl(best,'ok');if(i!==best)tb.hl(i);await sleep(420);if(!alive())return}
+      tb.clr();tb.hl(best,'ok');W(0,[...vs].sort((x,y)=>most?y-x:x-y).map((v,i)=>i?fmt(v):A(fmt(v))).join(most?' > ':' < '));
+      return `เทียบทีละแถว เริ่มจากหลักพัน ${fmt(vs[best])} ${most?'มาก':'น้อย'}ที่สุด`}
+    W(1,`ตอบ ${A(q.th.S(R[q.a].name))}`);return `${q.th.S(R[q.a].name)}${q.th.verb}${most?'มาก':'น้อย'}ที่สุด ${fmt(vs[q.a])} ${u}`;
+  }
+  if(q.type==='val'){if(n===0){tb.hl(q.a);return `หาแถว${R[q.a].name} แล้วอ่านช่องจำนวน`}tb.set(q.a,vs[q.a]);W(0,`ตอบ ${A(fmt(vs[q.a]))} ${u}`);return `${q.th.S(R[q.a].name)}${q.th.verb} ${fmt(vs[q.a])} ${u}`}
+  if(q.type==='sum'||q.type==='diff'){const op=q.type==='sum'?'+':'−',e=`${fmt(vs[q.a])} ${op} ${fmt(vs[q.b])} =`;
+    if(n===0){tb.hl(q.a);tb.hl(q.b);W(0,`${e} ?`);return q.type==='sum'?'“รวมกัน” ใช้การบวก':'“มากกว่ากี่” ใช้การลบ เอาจำนวนมากลบจำนวนน้อย'}
+    W(0,`${e} ${A(fmt(q.ans))}`);W(1,`ตอบ ${fmt(q.ans)} ${u}`);return `${e} ${fmt(q.ans)}`}
+  if(q.type==='all'){const ti=R.length;
+    if(n===0){R.forEach((r,i)=>tb.hl(i));W(0,vs.map(fmt).join(' + '));return 'บวกจำนวนทุกแถวเข้าด้วยกัน'}
+    W(1,`= ${A(fmt(q.ans))} ${u}`);tb.set(ti,q.ans);tb.hl(ti,'ok');return `รวมทั้งหมด ${fmt(q.ans)} ${u}`}
+  const ti=R.length,kn=vs.filter((v,i)=>i!==q.mi),s=kn.reduce((x,y)=>x+y,0);
+  if(n===0){R.forEach((r,i)=>{if(i!==q.mi)tb.hl(i)});tb.hl(ti,'ok');W(0,`${kn.map(fmt).join(' + ')} = ${fmt(s)}`);return `รวมแถวที่รู้ได้ ${fmt(s)} แต่แถวรวมคือ ${fmt(q.T)}`}
+  W(1,`? = ${fmt(q.T)} − ${fmt(s)} = ${A(fmt(q.ans))}`);tb.set(q.mi,q.ans);return `ที่หายไป = รวม − ที่รู้ = ${fmt(q.ans)} ${u}`;
+}
+const s3=$('s3'),story3=$('story3'),say3=$('say3'),sub3=$('sub3');
+const ORDER3=['most','sum','diff','all','least','missing'];
+let th3=TT[0],R3,q3,qi3=0,st3=0,tok3=0,busy3=false,TB3,W3;
+function new3(){th3=pick(TT.filter(t=>t!==th3));R3=genTable(th3,th3.names.length);qi3=0}
+function draw3(){
+  tok3++;busy3=false;st3=0;q3=mkQ(ORDER3[qi3%ORDER3.length],th3,R3);
+  const rh=V?32:36,w=V?360:440,rows=tRows(q3),tot=tTotal(q3),nr=rows.length+1+(tot!=null?1:0),bot=8+32+nr*rh,fs=V?16:22,ys=[bot+fs*1.6,bot+fs*3.2],H=bot+fs*4.2;
+  s3.setAttribute('viewBox',`0 0 ${VW} ${H}`);s3.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  TB3=otable(el(s3,'g'),{x:VW/2-w/2,y:8,w,rh,fs:V?15:17,title:th3.title,head:[th3.head,`จำนวน (${th3.unit})`],rows,total:tot});
+  W3=workLines(el(s3,'g'),ys,fs);
+  story3.textContent=q3.ask;say3.textContent='';sub3.textContent='กด “ทีละขั้น” หาแถวที่เกี่ยวข้องก่อน';$('st3').disabled=false;
+}
+async function step3(){
+  if(busy3||st3>1)return;busy3=true;$('st3').disabled=true;const me=tok3,alive=()=>me===tok3;
+  const m=await tStep(q3,TB3,W3,st3,alive);if(!alive())return;
+  if(st3===0){say3.textContent=m;sub3.textContent='กด “ทีละขั้น” อีกครั้งเพื่อหาคำตอบ'}
+  else{say3.innerHTML=`<span class="c">${m}</span>`;sub3.textContent='กด “โจทย์ต่อไป” ลองโจทย์แบบอื่นจากตารางเดิม'}
+  say(say3.textContent);st3++;busy3=false;if(st3<=1)$('st3').disabled=false;
+}
+$('st3').addEventListener('click',step3);
+$('qn3').addEventListener('click',()=>{qi3++;draw3()});
+$('nw3').addEventListener('click',()=>{new3();draw3()});
+R3=[{name:'จันทร์',v:2350},{name:'อังคาร',v:1875},{name:'พุธ',v:3420},{name:'พฤหัสบดี',v:2905},{name:'ศุกร์',v:4160}];draw3();
+
+/* ---------- part 4: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['tally','read','phalf','draw','most','psum','tdiff','missing'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=h=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const opts=(n,c,k=3)=>{const s=new Set([n]);for(const v of c)if(s.size<k&&v!==n&&v>0&&v<=100000)s.add(v);for(const v of shuffle([n+1,n-1,n+5,n+10,n+100,n-100,n+1000,n-1000]))if(s.size<k&&v>0)s.add(v);return[...s].sort((a,b)=>a-b)};
+const subAbs=(a,b)=>digs(a).reduce((s,d,k)=>s+Math.abs(d-digs(b)[k])*PM[k],0);
+const gTable=(q)=>{const rh=V?30:34,w=V?360:420,rows=tRows(q),tot=tTotal(q),nr=rows.length+1+(tot!=null?1:0),bot=8+32+nr*rh,fs=V?16:22,H=bot+fs*4.2;
+  stage(H);const tb=otable(el(g,'g'),{x:VW/2-w/2,y:8,w,rh,fs:V?14:16,title:q.th.title,head:[q.th.head,`จำนวน (${q.th.unit})`],rows,total:tot});return{tb,W:workLines(el(g,'g'),[bot+fs*1.6,bot+fs*3.2],fs)}};
+const gChart=(th,k,data)=>{const H=V?262:278;stage(H);return pchart(el(g,'g'),{x:V?8:40,w:VW-(V?16:80),y:4,nameW:V?76:100,rowH:V?44:48,iw:V?26:30,sp:V?30:36,icon:th.icon,k,th,data})};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns,words=false;
+  if(t==='tally'){
+    const sv=pick(SV),i=rnd(0,3),c=rnd(11,23),G=Math.floor(c/5),MS=V?13:16,GW=V?62:76,mh=V?52:62,n5=Math.ceil(c/5),x0=VW/2-((n5-1)*GW+3*MS)/2,cy=V?120:130;
+    stage(V?200:220);Object.assign(cur,{c,MS,GW,mh,x0,cy,col:sv.cols[i]});
+    g.insertAdjacentHTML('beforeend',`<circle cx="${VW/2-60}" cy="34" r="7" fill="${sv.cols[i]}"/><text class="lab" x="${VW/2-46}" y="40" style="text-anchor:start">${sv.names[i]}</text>`);
+    const ml=el(g,'g');for(let j=0;j<c;j++)drawMark(ml,markXY(j,x0,cy,MS,GW,mh),sv.cols[i],0);cur.fx=el(g,'g');
+    ask.textContent=`สำรวจ${sv.title} รอยขีดของ “${sv.names[i]}” แทนนักเรียนกี่คน`;
+    btns=opts(c,[G*4+c%5,c+5]);cur.right=String(c);
+  }else if(t==='read'||t==='most'||t==='tdiff'||t==='missing'){
+    const th=pick(TT),type=t==='read'?'val':t==='most'?pick(['most','least']):t==='tdiff'?'diff':'missing',Q=mkQ(type,th,genTable(th,4));
+    Object.assign(cur,{Q},gTable(Q));ask.textContent=Q.ask;
+    if(type==='most'||type==='least'){words=true;cur.right=Q.ans;btns=shuffle([Q.ans,...shuffle(Q.R.map(r=>r.name).filter(n=>n!==Q.ans)).slice(0,2)])}
+    else{cur.right=String(Q.ans);const vs=Q.R.map(r=>r.v);
+      btns=type==='val'?shuffle([...new Set([Q.ans,...shuffle(vs.filter(v=>v!==Q.ans)).slice(0,2)])]).sort((a,b)=>a-b)
+        :type==='diff'?opts(Q.ans,[subAbs(vs[Q.a],vs[Q.b]),vs[Q.a]+vs[Q.b]])
+        :opts(Q.ans,[vs.filter((v,i)=>i!==Q.mi).reduce((x,y)=>x+y,0),Q.ans+1000])}
+  }else if(t==='phalf'||t==='psum'){
+    const th=pick(CH),k=t==='phalf'?pick([2,10]):pick([2,5,10]),data=genData(th,4,k,k!==5,t==='phalf'?6:5);
+    cur.PC=gChart(th,k,data);Object.assign(cur,{th,k,data});
+    if(t==='phalf'){const i=data.findIndex(d=>d.h%2),v=data[i].h*k/2;cur.i=i;cur.right=String(v);ask.textContent=th.count(nb(data[i].name));btns=opts(v,[v+k/2,Math.ceil(data[i].h/2)])}
+    else{const[a,b]=shuffle([0,1,2,3]),va=data[a].h*k/2,vb=data[b].h*k/2;Object.assign(cur,{a,b});cur.right=String(va+vb);ask.textContent=th.sum(nb(data[a].name),nb(data[b].name));btns=opts(va+vb,[(Math.ceil(data[a].h/2)+Math.ceil(data[b].h/2))*k,va+vb+k])}
+  }else{
+    const th=pick(CH),k=pick([2,5,10]),v=k===2?2*rnd(3,8)+1:k===5?5*rnd(3,9):10*rnd(2,7)+5,n=v/k,f=Math.floor(n),name=pick(th.names);
+    Object.assign(cur,{th,k,v,n});stage(V?210:220);words=true;
+    g.insertAdjacentHTML('beforeend',`<text class="lab" x="${VW/2-24}" y="40" style="text-anchor:end;font-size:${V?16:19}px">กำหนดให้</text>${useIc(th.icon,VW/2,34,34)}<text class="lab" x="${VW/2+24}" y="40" style="text-anchor:start;font-size:${V?16:19}px">${keyText(th,k)}</text>`);
+    cur.big=el(g,'text',{class:'big',x:VW/2,y:V?110:116,style:`font-size:${V?24:30}px`});cur.big.textContent=`${v} ${th.unit} → ? รูป`;cur.fx=el(g,'g');
+    const st=th.count(nb(name)).replace(`กี่${th.unit}`,` ${v} ${th.unit}`);
+    ask.textContent=`ถ้า${st} ต้องวาดกี่รูป`;cur.right=picTxt(n);
+    btns=shuffle(Number.isInteger(n)?[`${n} รูป`,`${n+1} รูป`,`${v} รูป`]:[`${f} รูปครึ่ง`,`${f} รูป`,`${f+1} รูป`]);
+  }
+  choices.innerHTML=btns.map(v=>`<button data-v="${v}"${words?' class="w"':''}>${typeof v==='number'?fmt(v):v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='tally'){const{c,x0,cy,MS,GW,mh}=cur;
+    end(ok,`นับทีละกลุ่ม กลุ่มละ 5 แล้วนับต่อทีละ 1 ได้ ${c} คน · ขีดขวางก็นับเป็น 1 คน`);
+    await countMarks(cur.fx,c,x0,cy,MS,GW,mh,'cumB',alive,320);
+  }else if(cur.Q){const Q=cur.Q;
+    const m0=await tStep(Q,cur.tb,cur.W,0,alive);if(!alive())return;
+    const m1=await tStep(Q,cur.tb,cur.W,1,alive);
+    end(ok,Q.type==='most'||Q.type==='least'?m1:`${m0} · ${m1}`);
+  }else if(t==='phalf'){const{th,k,i,data}=cur,v=data[i].h*k/2;
+    end(ok,`1 รูปแทน ${k} ครึ่งรูปแทน ${k/2} · ${picTxt(data[i].h/2)} = ${v} ${th.unit}`);
+    cur.PC.hl(i);await cur.PC.count(i,alive,false,false);
+  }else if(t==='psum'){const{th,k,a,b,data}=cur,va=data[a].h*k/2,vb=data[b].h*k/2;
+    end(ok,`${data[a].name}: ${va} ${th.unit} · ${data[b].name}: ${vb} ${th.unit} · ${va} + ${vb} = ${va+vb} ${th.unit}`);
+    cur.PC.hl(a);cur.PC.hl(b);if(!await cur.PC.count(a,alive,false,false))return;await cur.PC.count(b,alive,false,false);
+  }else{const{th,k,v,n}=cur;
+    end(ok,`${v} ÷ ${k} = ${picTxt(n)}`+(Number.isInteger(n)?'':` · ครึ่งรูปแทน ${k/2} ${th.unit}`));
+    cur.big.textContent=`${v} ÷ ${k} = ${picTxt(n)}`;popE(cur.big);
+    const h=2*n,cnt=Math.ceil(n),iw=V?32:40,sp=V?38:48,L=VW/2-((cnt-1)*sp+iw)/2,cy=V?170:176;
+    for(let j=0;j<cnt;j++){cur.fx.insertAdjacentHTML('beforeend',useIc(th.icon,L+j*sp+iw/2,cy,iw,2*j+1===h,'pop')+`<text class="cumB pop" x="${L+j*sp+iw/2}" y="${cy-iw/2-6}">${Math.min(2*j+2,h)*k/2}</text>`);await sleep(260);if(!alive())return}
+  }
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
