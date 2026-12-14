@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จำนวนนับที่มากกว่า 100,000</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.4 หน่วยที่ 1 จำนวนนับที่มากกว่า 100,000 มาตรนับหมุนทดเลข สิบแสนเท่ากับหนึ่งล้าน หลักล้าน สิบล้าน ร้อยล้าน แสนล้าน อ่านจำนวนโดยแบ่งกลุ่มที่หลักล้าน ตัวเลขไทย รูปกระจาย ค่าของเลขโดด เปรียบเทียบทีละหลัก เรียงลำดับข้อมูล ค่าประมาณเป็นจำนวนเต็มสิบ ร้อย พัน หมื่น แสน ล้าน บนเส้นจำนวน และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--colh:light-dark(#fff0d6,#3a2b17);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.col{fill:var(--col);stroke:var(--cl);stroke-width:2}.colh{fill:var(--colh);stroke:var(--cl);stroke-width:2}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus-visible{outline:none;stroke:var(--accent);stroke-width:3}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.tabs button{padding:6px 14px}
+.stp button{min-width:64px;font-size:24px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.4</a>
+    <h1>จำนวนนับที่มากกว่า <span class="nw">100,000</span></h1>
+    <p class="lead">ประถมศึกษาปีที่ 4 · หน่วยที่ 1 · สิบแสนเป็นหนึ่งล้าน อ่านจำนวนที่มีหลักล้านโดยแบ่งเป็นสองกลุ่ม เปรียบเทียบ เรียงลำดับ และหาค่าประมาณเป็นจำนวนเต็มสิบ เต็มร้อย ไปจนถึงเต็มล้าน</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">มาตรนับ: ครบสิบ ทดไปหลักถัดไป</h2>
+    <p>มาตรนับมีวงล้อหลักละหนึ่งวง เลือกว่าจะเพิ่มทีละเท่าไร แล้วกด + หรือ − ถ้าหลักไหนครบสิบ วงล้อจะหมุนกลับเป็น 0 และหลักถัดไปทางซ้ายเพิ่ม 1 ลองดูว่า <b>สิบแสนเท่ากับหนึ่งล้าน</b> และสิบล้าน ร้อยล้าน มาจากไหน</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 260" role="img" aria-label="มาตรนับสิบหลัก วงล้อหมุนเมื่อเพิ่มหรือลดจำนวน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row tabs" id="steps1" aria-label="เพิ่มหรือลดทีละ"></div>
+    <div class="row stp"><button id="dn1" aria-label="ลด">−</button><button id="up1" class="main" aria-label="เพิ่ม">+</button></div>
+    <div class="row"><button id="pr1">ลองเลย: 999,999 + 1</button><button id="pr2">นับทีละแสนสิบครั้ง</button><button id="pr3">ลองเลย: 1,000,000 − 1</button><button id="pr4">ลองเลย: 99,999,999 + 1</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">อ่านและเขียนจำนวนที่มีหลักล้าน</h2>
+    <p>แบ่งจำนวนเป็นสองกลุ่มที่หลักล้าน กลุ่มซ้ายบอกว่ามี <b>กี่ล้าน</b> อ่านแล้วตามด้วยคำว่า “ล้าน” กลุ่มขวามีหกหลัก อ่านแบบจำนวนไม่เกินหกหลักที่เคยเรียน หลักที่เป็น 0 ไม่อ่าน แตะเลขโดดเพื่อดูค่าของเลขโดด</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 330" role="img" aria-label="ตารางหลักแสดงเลขโดดของจำนวน แบ่งกลุ่มที่หลักล้าน พร้อมคำอ่าน"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">อ่านทีละขั้น</button><button id="th2" aria-pressed="false">ตัวเลขไทย</button></div>
+    <div class="row"><button id="r7">เจ็ดหลัก</button><button id="r9">เก้าหลัก</button><button id="r12">สิบสองหลัก</button><button id="z2">มี 0 หลายตัว</button><button id="r6">หกหลัก</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">จำนวนไหนมากกว่า</h2>
+    <p>นับจำนวนหลักก่อน จำนวนที่มีหลักมากกว่าจะมากกว่า ถ้ามีจำนวนหลักเท่ากัน ให้เทียบเลขโดดทีละหลักจากซ้ายสุด หลักแรกที่ไม่เท่ากันเป็นตัวตัดสิน</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="ตารางหลักของสองจำนวน เทียบทีละหลักจากซ้าย"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">คู่ใหม่</button><button id="many3">หลักซ้ายเท่ากันหลายหลัก</button><button id="len3">จำนวนหลักไม่เท่ากัน</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">เรียงลำดับข้อมูล</h2>
+    <p>ข้อมูลสี่รายการ (ตัวเลขสมมุติ) ตั้งให้หลักตรงกันทางขวา ดูจำนวนหลักก่อน แล้วเทียบหลักซ้ายสุด ถ้าเท่ากันจึงดูหลักถัดไป เลขโดดสีแดงคือหลักที่ใช้ตัดสินแต่ละคู่</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 320" role="img" aria-label="แถวข้อมูลสี่แถว เลื่อนเรียงตามลำดับ"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">ชุดใหม่</button><button id="asc4" aria-pressed="true">น้อยไปมาก</button><button id="desc4" aria-pressed="false">มากไปน้อย</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ค่าประมาณ</h2>
+    <p>ค่าประมาณเป็นจำนวนเต็มพัน คือจำนวนเต็มพันที่ <b>ใกล้ที่สุด</b> ปักจำนวนบนเส้นจำนวนระหว่างจำนวนเต็มพันสองจำนวน ดูว่าใกล้ปลายไหน ถ้าอยู่กึ่งกลางพอดีให้ปัดขึ้น วิธีลัดคือดูเลขโดดในหลักทางขวาของหลักที่จะปัด ถ้าเป็น 0–4 ปัดลง ถ้าเป็น 5–9 ปัดขึ้น</p>
+    <div class="scene"><svg id="s5" viewBox="0 0 680 260" role="img" aria-label="เส้นจำนวนระหว่างจำนวนเต็มสองจำนวน ปักหมุดจำนวนที่จะหาค่าประมาณ"></svg></div>
+    <p class="say1" id="say5" aria-live="polite"></p>
+    <p class="sub" id="sub5"></p>
+    <div class="row tabs" id="tg5"></div>
+    <div class="row"><button class="main" id="st5">ทีละขั้น</button><button id="new5">จำนวนใหม่</button><button id="mid5">อยู่กึ่งกลางพอดี</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่าน เขียน ค่าของเลขโดด ตัวเลขไทยหรือรูปกระจาย เปรียบเทียบ เรียงลำดับ และค่าประมาณ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 200" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t7">
+  <div class="wrap">
+    <h2 id="t7">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.4/1</b> อ่านและเขียนตัวเลขฮินดูอารบิก ตัวเลขไทย และตัวหนังสือแสดงจำนวนนับที่มากกว่า 100,000</li>
+          <li><b>ค 1.1 ป.4/2</b> เปรียบเทียบและเรียงลำดับจำนวนนับที่มากกว่า 100,000 จากสถานการณ์ต่าง ๆ</li>
+          <li><b>ค 1.1 ป.4/7</b> ประมาณผลลัพธ์ของการบวก การลบ การคูณ การหาร จากสถานการณ์ต่าง ๆ อย่างสมเหตุสมผล (หน่วยนี้ปูพื้นเรื่องค่าประมาณเป็นจำนวนเต็มสิบ ร้อย พัน หมื่น แสน ล้าน หน่วยที่ 2–4 ใช้ประมาณผลลัพธ์)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>999,999 + 1 วงล้อหมุนกี่วง ทำไมถึงได้หนึ่งล้าน</li>
+          <li>5,020,300 อ่านว่าอะไร ถ้าเขียนเป็น 520,300 จะผิดตรงไหน</li>
+          <li>10,000,000 กับ 9,999,999 ต้องเทียบทีละหลักไหม</li>
+          <li>ผู้ชม 45,500 คน ค่าประมาณเป็นจำนวนเต็มพันคือเท่าไร ทำไมกึ่งกลางพอดีจึงปัดขึ้น</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>หาจำนวนที่มากกว่าแสนในข่าวหรือป้ายโฆษณา (ราคาบ้าน ยอดผู้ชม) แล้วฝึกอ่าน</li>
+          <li>ทำบัตรเลขโดด 0–9 สุ่มเรียงเป็นจำนวนเจ็ดหลัก ใครอ่านถูกได้คะแนน แล้วเรียงจากน้อยไปมาก</li>
+          <li>ประมาณราคาของในใบเสร็จเป็นจำนวนเต็มสิบหรือเต็มร้อย แล้วรวมดูคร่าว ๆ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="../03-p3/">← ทบทวนชุด ป.3</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.4</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+
+/* ----- numbers, places, words ----- */
+const W=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const TD='๐๑๒๓๔๕๖๗๘๙';
+const P6=['หน่วย','สิบ','ร้อย','พัน','หมื่น','แสน'];
+const pName=p=>p<6?P6[p]:p===6?'ล้าน':P6[p-6]+'ล้าน';
+const pLines=p=>p<6?[P6[p]]:p===6?['ล้าน']:[P6[p-6],'ล้าน'];
+const PCOL=['var(--cb)','var(--ca)','var(--cc)','var(--cd)','var(--ce)','var(--cf)'];
+const pc=p=>PCOL[p%6];
+const fmt=n=>n.toLocaleString('en-US');
+const thStr=s=>String(s).replace(/\d/g,d=>TD[d]);
+const nd=n=>String(n).length;
+const dAt=(n,p)=>Math.floor(n/10**p)%10;
+const read6=n=>{let s='';for(let p=5;p>=0;p--){const v=dAt(n,p);if(!v)continue;if(p===1)s+=v===1?'สิบ':v===2?'ยี่สิบ':W[v]+'สิบ';else if(p===0)s+=v===1&&dAt(n,1)?'เอ็ด':W[v];else s+=W[v]+P6[p]}return s};
+const readTh=n=>n===0?'ศูนย์':n>=1e6?read6(Math.floor(n/1e6))+'ล้าน'+read6(n%1e6):read6(n);
+const terms=n=>{const out=[];for(let p=nd(n)-1;p>=0;p--){const v=dAt(n,p);if(v)out.push(v*10**p)}return out};
+const expand=n=>terms(n).map(fmt).join(' + ');
+const genN=(L,zp=.12)=>{let s=String(rnd(1,9));for(let i=1;i<L;i++)s+=Math.random()<zp?'0':String(rnd(0,9));return +s};
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/≈/g,' ประมาณ ').replace(/</g,' น้อยกว่า ').replace(/>/g,' มากกว่า ').replace(/[·→]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{const w=t.getComputedTextLength();if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+const ring=(layer,x,y,r,col='var(--accent)')=>{const g=el(layer,'g'),c=el(g,'circle',{cx:x,cy:y,r,style:`fill:none;stroke:${col};stroke-width:3.5`});popE(c);return c};
+
+/* a number written with commas, right edge at xr; x(p) gives the centre of place p */
+function numAt(layer,n,xr,y,fs,{thai=false,color=true,st=''}={}){
+  const dw=fs*.62,cg=fs*.34,L=nd(n),x=p=>xr-(p+.5)*dw-Math.floor(p/3)*cg,els=[];
+  for(let p=0;p<L;p++){const e=T(layer,x(p),y,(thai?thStr:String)(dAt(n,p)),fs,(color?`fill:${pc(p)};`:'')+st);els[p]=e;
+    if(p%3===0&&p>0)T(layer,x(p)+dw/2+cg/2,y+fs*.12,',',fs*.8,st)}
+  return{x,els,w:L*dw+Math.floor((L-1)/3)*cg,dw}}
+const numW=(n,fs)=>nd(n)*fs*.62+Math.floor((nd(n)-1)/3)*fs*.34;
+const numC=(layer,n,cx,y,fs,o)=>numAt(layer,n,cx+numW(n,fs)/2,y,fs,o);
+
+/* place-value grid: np columns, header with place names, rows of digit cells */
+function Grid(layer,{np,y,cw,hh,bh,rows=1}){
+  const tot=np*cw,x0=(VW-tot)/2,X=p=>x0+(np-1-p)*cw+cw/2,g=el(layer,'g');
+  for(let p=0;p<np;p++){const x=X(p)-cw/2,cls=p>=6?'colh':'col';
+    el(g,'rect',{x,y,width:cw,height:hh,class:cls});const ls=pLines(p),fs=Math.min(V?11:14,cw*.36);ls.forEach((t,i)=>T(g,X(p),y+hh/2+(i-(ls.length-1)/2)*fs*1.15,t,fs,'font-weight:600'));
+    for(let r=0;r<rows;r++)el(g,'rect',{x,y:y+hh+r*bh,width:cw,height:bh,class:cls})}
+  return{g,X,x0,x1:x0+tot,cw,bottom:y+hh+rows*bh,rowY:r=>y+hh+r*bh+bh/2}}
+const putDigits=(layer,G,n,r,fs,thai)=>{const out=[];for(let p=0;p<nd(n);p++)out[p]=T(layer,G.X(p),G.rowY(r),(thai?thStr:String)(dAt(n,p)),fs,`fill:${pc(p)}`);return out};
+const brace=(layer,xa,xb,y,txt,fs,col='var(--soft)')=>{const g=el(layer,'g');el(g,'path',{d:`M${xa+3} ${y-6}V${y}H${xb-3}V${y-6}`,style:`fill:none;stroke:${col};stroke-width:2.5`});if(txt)T(g,(xa+xb)/2,y+fs*.9,txt,fs,`fill:${col}`);popE(g);return g};
+
+/* ================= part 1: odometer ================= */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1');
+const NW=10;let N1=999990,step1=0,O1,tok1=0,busy1=false;
+$('steps1').innerHTML='<span>ทีละ</span>'+Array.from({length:9},(_,s)=>`<button data-s="${s}" aria-pressed="${s===0}">${fmt(10**s)}</button>`).join('');
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{if(busy1)return;step1=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));info1()}));
+function build1(){
+  const cw=V?36:60,gap=V?6:12,wh=V?54:84,fs=V?32:52,tot=NW*cw+3*gap,x0=(VW-tot)/2,Y0=V?40:46,lfs=V?10.5:13.5;
+  const X=p=>x0+(NW-1-p)*cw+[3,6,9].filter(c=>c>p).length*gap+cw/2;
+  const H=Y0+wh+(V?90:108);stageOf(s1,H);const arcs=el(s1,'g'),wh2=el(s1,'g');O1={X,cw,wh,Y0,fs,W:[],commas:[],arcs};
+  for(let p=0;p<NW;p++){const x=X(p)-cw/2+2,id='w1c'+p;
+    el(wh2,'rect',{x,y:Y0,width:cw-4,height:wh,rx:8,class:p>=6?'colh':'col'});
+    el(el(el(wh2,'defs'),'clipPath',{id}),'rect',{x,y:Y0,width:cw-4,height:wh});
+    const g=el(el(wh2,'g',{'clip-path':`url(#${id})`}),'g'),txt=T(g,X(p),Y0+wh/2,String(dAt(N1,p)),fs,`fill:${pc(p)}`);
+    O1.W[p]={g,txt,X:X(p),cy:Y0+wh/2,wh,fs,p};
+    pLines(p).forEach((t,i,a)=>T(wh2,X(p),Y0+wh+14+i*lfs*1.15,t,lfs,'font-weight:600;fill:var(--soft)'))}
+  [3,6,9].forEach(c=>{O1.commas[c]=T(wh2,X(c)+cw/2+gap/2,Y0+wh*.78,',',fs*.7)});
+  const yb=Y0+wh+(V?46:52);brace(wh2,X(9)-cw/2,X(6)+cw/2,yb,'กี่ล้าน',V?13:16,'var(--accent)');brace(wh2,X(5)-cw/2,X(0)+cw/2,yb,'อ่านแบบจำนวนหกหลัก',V?13:16,'var(--ca)');
+  dim1()}
+function dim1(){const L=nd(N1);for(let p=0;p<NW;p++)O1.W[p].txt.style.opacity=p<L?1:.22;[3,6,9].forEach(c=>O1.commas[c].style.opacity=L>c?1:.15)}
+async function roll(w,to,dir,alive){const nt=T(w.g,w.X,w.cy+dir*w.wh,String(to),w.fs,`fill:${pc(w.p)}`);
+  await anim(280,t=>{if(!alive())return false;w.g.setAttribute('transform',`translate(0 ${(-dir*w.wh*ease(t)).toFixed(1)})`)});
+  w.txt.remove();nt.setAttribute('y',w.cy);w.g.removeAttribute('transform');w.txt=nt}
+function carryArc(p,dir){const{X,Y0,arcs}=O1,a=X(p),b=X(p+1),y=Y0-6,g=el(arcs,'g');
+  el(g,'path',{d:`M${a} ${y}Q${(a+b)/2} ${y-26} ${b} ${y}`,style:'fill:none;stroke:var(--accent);stroke-width:2.5'});
+  T(g,(a+b)/2,y-24,dir>0?'+1':'แลก',V?12:14,'fill:var(--accent)');popE(g);setTimeout(()=>g.remove(),reduce?2500:1600)}
+function lock1(b){document.querySelectorAll('#up1,#dn1,#pr1,#pr2,#pr3,#pr4').forEach(x=>x.disabled=b)}
+function info1(notes){say1.innerHTML=`<span class="a">${fmt(N1)}</span> อ่านว่า ${readTh(N1)}`;sub1.textContent=notes&&notes.length?notes.join(' · '):`กด + เพิ่มทีละ ${fmt(10**step1)} (1 ที่หลัก${pName(step1)})`}
+async function change1(dir,quiet){
+  const m=10**step1,nn=N1+dir*m;if(nn<0||nn>=10**NW){sub1.textContent=dir>0?'มาตรนับมีแค่สิบหลัก':'น้อยกว่า 0 ไม่ได้';return false}
+  busy1=true;lock1(true);const me=tok1,alive=()=>me===tok1,notes=[];let p=step1;
+  while(true){const old=dAt(N1,p),nw=(old+dir+10)%10,carry=dir>0?old===9:old===0;
+    await roll(O1.W[p],nw,dir,alive);if(!alive())return false;
+    if(!carry)break;
+    notes.push(dir>0?(p===5?'สิบแสน = หนึ่งล้าน':`หลัก${pName(p)}ครบสิบ ทด 1 ไปหลัก${pName(p+1)}`):(p===5?'แลก 1 ล้าน เป็น 10 แสน':`หลัก${pName(p)}เป็น 0 แลก 1 ${pName(p+1)} เป็น 10 ${pName(p)}`));
+    carryArc(p,dir);await sleep(120);p++}
+  N1=nn;dim1();info1(notes);if(!quiet)say(say1.innerHTML+' '+sub1.textContent);busy1=false;lock1(false);return true}
+$('up1').addEventListener('click',()=>{if(!busy1)change1(1)});
+$('dn1').addEventListener('click',()=>{if(!busy1)change1(-1)});
+const setStep=s=>{step1=s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===s))};
+async function preset(n,s,dir,times=1){if(busy1)return;tok1++;N1=n;setStep(s);build1();info1();await sleep(500);for(let i=0;i<times;i++){if(!await change1(dir,i<times-1))return;await sleep(times>1?250:0)}}
+$('pr1').addEventListener('click',()=>preset(999999,0,1));
+$('pr2').addEventListener('click',()=>preset(0,5,1,10));
+$('pr3').addEventListener('click',()=>preset(1000000,0,-1));
+$('pr4').addEventListener('click',()=>preset(99999999,0,1));
+
+/* ================= part 2: read and write ================= */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),st2=$('st2');
+let N2=12045300,q2=0,thai2=false,G2,D2,FX2,tok2=0;
+function draw2(){tok2++;q2=0;const np=Math.max(nd(N2),6),cw=Math.min(V?33:58,(VW-24)/np),hh=V?36:44,bh=V?50:64,fs=Math.min(V?26:40,cw*.8);
+  const yb0=16+hh+bh+(V?18:22),H=yb0+(V?150:164);stageOf(s2,H);
+  G2=Grid(s2,{np,y:16,cw,hh,bh});D2=putDigits(s2,G2,N2,0,fs,thai2);FX2=el(s2,'g');FX2.yb=yb0;
+  for(let p=0;p<np;p++){const h=el(s2,'rect',{class:'hit',x:G2.X(p)-cw/2,y:16,width:cw,height:hh+bh,tabindex:0,role:'button','aria-label':`เลขโดดในหลัก${pName(p)}`});
+    const go=()=>tap2(p);h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+  st2.disabled=false;say2.textContent=`${thai2?thStr(fmt(N2)):fmt(N2)} อ่านว่าอย่างไร`;sub2.textContent=nd(N2)>6?'กด “อ่านทีละขั้น” หรือแตะเลขโดดเพื่อดูค่า':'จำนวนหกหลัก ไม่มีหลักล้าน อ่านจากหลักแสนไปทางขวา'}
+let tapMark=null;
+function tap2(p){const v=dAt(N2,p);if(p>=nd(N2))return;if(tapMark)tapMark.remove();tapMark=el(s2,'g');const r=el(tapMark,'rect',{x:G2.X(p)-G2.cw/2+2,y:18,width:G2.cw-4,height:G2.bottom-20,rx:6,style:'fill:none;stroke:var(--accent);stroke-width:3.5'});popE(r);
+  say2.innerHTML=`เลข ${v} อยู่หลัก${pName(p)} มีค่า <span class="c">${fmt(v*10**p)}</span>`;sub2.textContent=v?`${v} × ${fmt(10**p)} = ${fmt(v*10**p)}`:'เลข 0 ไม่มีค่า แต่ต้องเขียนไว้เพื่อให้เลขโดดอื่นอยู่หลักที่ถูกต้อง';say(say2.innerHTML)}
+st2.addEventListener('click',()=>{const hi=Math.floor(N2/1e6),lo=N2%1e6,has=nd(N2)>6,yb=FX2.yb,lfs=V?14:17,rfs=V?17:21,cw=G2.cw;
+  const S=has?['split','hi','lo','all']:['lo','all'],s=S[q2];if(!s)return;
+  if(s==='split'){const x=G2.X(6)-cw/2;const ln=el(FX2,'line',{x1:x,x2:x,y1:8,y2:G2.bottom+8,style:'stroke:var(--accent);stroke-width:3;stroke-dasharray:7 5'});popE(ln);
+    brace(FX2,G2.X(nd(N2)-1)-cw/2,G2.X(6)+cw/2,yb-6,fmt(hi)+' ล้าน',lfs,'var(--accent)');brace(FX2,G2.X(5)-cw/2,G2.X(0)+cw/2,yb-6,lo?fmt(lo):'0',lfs,'var(--ca)');
+    say2.innerHTML=`แบ่งที่หลักล้าน: กลุ่มซ้ายมี <span class="c">${fmt(hi)}</span> ล้าน กลุ่มขวาคือ <span class="a">${String(lo).padStart(6,'0').replace(/(\d{3})(\d{3})/,'$1,$2')}</span>`;sub2.textContent='จุลภาคตัวที่สองนับจากขวาอยู่ตรงหลักล้านพอดี'}
+  if(s==='hi'){const t=T(FX2,VW/2,yb+46,`${fmt(hi)} ล้าน → ${read6(hi)}ล้าน`,rfs,'fill:var(--accent)');fit(t,VW-24);popE(t);say2.innerHTML=`กลุ่มซ้าย: <span class="c">${read6(hi)}ล้าน</span>`;sub2.textContent=`อ่าน ${fmt(hi)} แล้วตามด้วยคำว่า “ล้าน”`}
+  if(s==='lo'){const t=T(FX2,VW/2,yb+(has?82:46),lo?`${fmt(lo)} → ${read6(lo)}`:'กลุ่มขวาเป็น 0 ทั้งหมด ไม่ต้องอ่าน',rfs,'fill:var(--ca)');fit(t,VW-24);popE(t);
+    say2.innerHTML=has?(lo?`กลุ่มขวา: <span class="a">${read6(lo)}</span>`:'กลุ่มขวา: ไม่ต้องอ่าน'):`<span class="a">${read6(lo)}</span>`;sub2.textContent=lo?'หลักที่เป็น 0 ข้ามไป ไม่ต้องอ่าน':''}
+  if(s==='all'){const t=T(FX2,VW/2,yb+(has?118:82),`ตัวเลขไทย ${thStr(fmt(N2))}`,rfs,'fill:var(--soft)');popE(t);
+    say2.innerHTML=`${fmt(N2)} อ่านว่า <span class="g">${readTh(N2)}</span>`;sub2.textContent=`รูปกระจาย: ${expand(N2)}`;st2.disabled=true}
+  q2++;say(say2.innerHTML)});
+$('th2').addEventListener('click',()=>{thai2=!thai2;$('th2').setAttribute('aria-pressed',thai2);draw2()});
+const set2=n=>{N2=n;draw2()};
+$('r7').addEventListener('click',()=>set2(genN(7,.2)));$('r9').addEventListener('click',()=>set2(genN(9,.2)));$('r12').addEventListener('click',()=>set2(genN(12,.2)));
+$('z2').addEventListener('click',()=>set2(genN(rnd(7,9),.6)));$('r6').addEventListener('click',()=>set2(genN(6,.2)));
+
+/* ================= part 3: compare ================= */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+let A3,B3,q3,G3,D3,FX3,done3;
+function gen3(mode){
+  if(mode==='len'){const L=rnd(7,9),a=genN(L),la=dAt(a,L-1);const b=+(String(rnd(Math.min(la+1,9),9))+String(genN(L-1)).slice(1));return Math.random()<.5?[a,b]:[b,a]}
+  const L=rnd(7,V?10:11),k=mode==='many'?rnd(4,L-2):rnd(1,3);let s=String(genN(L)),t=s.slice(0,k);
+  let d=+s[k],e;do e=rnd(0,9);while(e===d);t+=e;for(let i=k+1;i<L;i++)t+=rnd(0,9);return[+s,+t]}
+const cmpS=(a,b)=>a>b?'>':a<b?'<':'=';
+function draw3(mode='new'){[A3,B3]=gen3(mode);q3=0;done3=false;const np=Math.max(nd(A3),nd(B3)),cw=Math.min(V?34:58,(VW-24)/np),hh=V?36:44,bh=V?48:58,fs=Math.min(V?26:38,cw*.8);
+  const H=16+hh+2*bh+(V?96:104);stageOf(s3,H);G3=Grid(s3,{np,y:16,cw,hh,bh,rows:2});D3=[putDigits(s3,G3,A3,0,fs),putDigits(s3,G3,B3,1,fs)];FX3=el(s3,'g');
+  st3.disabled=false;say3.textContent=`${fmt(A3)} กับ ${fmt(B3)} จำนวนไหนมากกว่า`;sub3.textContent='กด “ทีละขั้น”'}
+const result3=()=>{const s=cmpS(A3,B3),y=G3.bottom+(V?60:66),t=T(FX3,VW/2,y,`${fmt(A3)}  ${s}  ${fmt(B3)}`,V?22:30,'fill:var(--accent)');fit(t,VW-20);popE(t);done3=true;st3.disabled=true;return s};
+st3.addEventListener('click',()=>{if(done3)return;const la=nd(A3),lb=nd(B3),np=Math.max(la,lb),yM=G3.bottom+(V?20:22);
+  if(q3===0){say3.innerHTML=`${fmt(A3)} มี ${la} หลัก · ${fmt(B3)} มี ${lb} หลัก`;
+    if(la!==lb){const big=la>lb?0:1,p=np-1;ring(FX3,G3.X(p),G3.rowY(big),G3.cw*.42);const s=result3();
+      say3.innerHTML=`${fmt(la>lb?A3:B3)} มี ${np} หลัก ${fmt(la>lb?B3:A3)} มี ${Math.min(la,lb)} หลัก จึงได้ <span class="c">${fmt(A3)} ${s} ${fmt(B3)}</span>`;sub3.textContent='จำนวนที่มีหลักมากกว่าจะมากกว่าเสมอ ไม่ต้องเทียบทีละหลัก'}
+    else sub3.textContent='จำนวนหลักเท่ากัน เทียบทีละหลักจากซ้ายสุด';q3=1;say(say3.innerHTML+' '+sub3.textContent);return}
+  const p=np-q3,a=dAt(A3,p),b=dAt(B3,p),x=G3.X(p);
+  const bx=el(FX3,'rect',{x:x-G3.cw/2+2,y:G3.rowY(0)-G3.cw*.0-(V?24:29),width:G3.cw-4,height:(V?48:58)*2-2,rx:6,style:`fill:none;stroke:${a===b?'var(--ok)':'var(--accent)'};stroke-width:3`});popE(bx);
+  if(a===b){T(FX3,x,yM,'=',V?18:22,'fill:var(--ok)');say3.innerHTML=`หลัก${pName(p)}: ${a} เท่ากับ ${b}`;sub3.textContent='เท่ากัน ดูหลักถัดไปทางขวา'}
+  else{ring(FX3,x,G3.rowY(a>b?0:1),G3.cw*.42);T(FX3,x,yM,a>b?'↑':'↓',V?18:22,'fill:var(--accent)');const s=result3();
+    say3.innerHTML=`หลัก${pName(p)}: ${a} ${a>b?'มากกว่า':'น้อยกว่า'} ${b} จึงได้ <span class="c">${fmt(A3)} ${s} ${fmt(B3)}</span>`;sub3.textContent='หลักแรกที่ไม่เท่ากันเป็นตัวตัดสิน หลักที่เหลือไม่ต้องดู'}
+  q3++;say(say3.innerHTML+' '+sub3.textContent)});
+$('new3').addEventListener('click',()=>draw3('new'));$('many3').addEventListener('click',()=>draw3('many'));$('len3').addEventListener('click',()=>draw3('len'));
+
+/* ================= rows of data (part 4 and game) ================= */
+const firstDiff=(a,b)=>{if(nd(a)!==nd(b))return Math.max(nd(a),nd(b))-1;for(let p=nd(a)-1;p>=0;p--)if(dAt(a,p)!==dAt(b,p))return p;return-1};
+function Rows(layer,names,vals,{y0,rh,fs,nfs,xr,tag}){
+  const R=vals.map((v,i)=>{const g=el(layer,'g'),y=y0+i*rh;g.setAttribute('transform',`translate(0 ${y})`);
+    el(g,'rect',{x:12,y:-rh/2+4,width:VW-24,height:rh-8,rx:12,style:'fill:var(--col);stroke:var(--cl);stroke-width:2'});
+    const rk=T(g,30,0,tag?tag[i]:'',nfs,'fill:var(--accent)');const nm=T(g,tag?50:28,0,names[i],nfs,'text-anchor:start;font-weight:600');
+    const N=numAt(g,v,xr,0,fs);return{g,v,y,N,rk,nm,i}});
+  return{R,async sortBy(dir,alive){const ord=R.slice().sort((a,b)=>dir*(a.v-b.v));
+      await anim(700,t=>{if(!alive())return false;ord.forEach((r,j)=>{const ny=y0+j*rh,yy=r.y+(ny-r.y)*ease(t);r.g.setAttribute('transform',`translate(0 ${yy.toFixed(1)})`)})});
+      ord.forEach((r,j)=>{r.y=y0+j*rh;r.g.setAttribute('transform',`translate(0 ${r.y})`)});return ord},
+    lead(){R.forEach(r=>{const p=nd(r.v)-1;r.lr=ring(r.g,r.N.x(p),0,fs*.46,'var(--ca)')})},
+    decide(ord){R.forEach(r=>{if(r.lr){r.lr.parentNode.remove();r.lr=null}});const seen=new Set();for(let j=0;j+1<ord.length;j++){const a=ord[j],b=ord[j+1],p=firstDiff(a.v,b.v);if(p<0)continue;
+      [a,b].forEach(r=>{const k=r.i+':'+p;if(!r.N.els[p]||seen.has(k))return;seen.add(k);r.N.els[p].style.fill='var(--accent)';const u=el(r.g,'line',{x1:r.N.x(p)-fs*.28,x2:r.N.x(p)+fs*.28,y1:fs*.6,y2:fs*.6,style:'stroke:var(--accent);stroke-width:3.5;stroke-linecap:round'});popE(u)})}}}}
+
+/* ================= part 4: order ================= */
+const CTX=[{t:'ยอดผู้ชมคลิปของสี่ช่อง',u:'ครั้ง',n:['ช่องทำขนม','ช่องแมวเหมียว','ช่องเพลงเด็ก','ช่องการ์ตูน'],L:7},
+  {t:'ราคาที่ดินสี่แปลง',u:'บาท',n:['แปลง ก','แปลง ข','แปลง ค','แปลง ง'],L:7},
+  {t:'จำนวนประชากรของสี่เมือง',u:'คน',n:['เมืองดอกไม้','เมืองริมน้ำ','เมืองภูเขา','เมืองทะเล'],L:6,mix:1},
+  {t:'ยอดขายของสี่ร้านในหนึ่งปี',u:'บาท',n:['ร้านข้าวแกง','ร้านขนมปัง','ร้านผลไม้','ร้านน้ำปั่น'],L:8},
+  {t:'จำนวนต้นกล้าของสี่ฟาร์ม',u:'ต้น',n:['ฟาร์มเหนือ','ฟาร์มใต้','ฟาร์มตะวันออก','ฟาร์มตะวันตก'],L:6,mix:1}];
+function gen4(c){const L=c.L;for(;;){const a=genN(L),sw=(v,p)=>{let d;do d=rnd(0,9);while(d===dAt(v,p));const m=10**p;return Math.floor(v/(m*10))*m*10+d*m+rnd(0,m-1)};
+  const b=sw(a,L-2),cc=sw(a,rnd(L-4,L-3)),d=c.mix?genN(L+1):sw(a,L-1);const s=[a,b,cc,d];if(new Set(s).size===4&&s.every(v=>nd(v)>=L))return shuffle(s)}}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');
+let c4,v4,q4,RW4,dir4=1,tok4=0,busy4=false;
+function draw4(newSet=true){tok4++;busy4=false;if(newSet){c4=pick(CTX);v4=gen4(c4)}q4=0;const rh=V?58:64,H=24+4*rh;stageOf(s4,H);
+  RW4=Rows(s4,c4.n,v4,{y0:12+rh/2,rh,fs:V?20:28,nfs:V?15:19,xr:VW-28,tag:['','','','']});st4.disabled=false;
+  say4.textContent=`${c4.t} (${c4.u}) เรียงจาก${dir4>0?'น้อยไปมาก':'มากไปน้อย'}`;sub4.textContent='กด “ทีละขั้น”'}
+st4.addEventListener('click',async()=>{if(busy4)return;const me=tok4,alive=()=>me===tok4;busy4=true;
+  if(q4===0){RW4.lead();const ls=[...new Set(v4.map(nd))];say4.innerHTML=ls.length>1?`มีจำนวน ${Math.max(...ls)} หลักกับ ${Math.min(...ls)} หลัก`:`ทุกจำนวนมี ${ls[0]} หลัก`;
+    sub4.textContent=ls.length>1?`จำนวนที่มี ${Math.min(...ls)} หลักน้อยกว่าเสมอ ที่เหลือเทียบหลักซ้ายสุด (วงสีฟ้า)`:'เทียบหลักซ้ายสุด (วงสีฟ้า) ก่อน ถ้าเท่ากันจึงดูหลักถัดไป'}
+  else if(q4===1){const ord=await RW4.sortBy(dir4,alive);if(!alive())return;RW4.decide(ord);ord.forEach((r,j)=>{r.rk.textContent=j+1;popE(r.rk)});RW4.ord=ord;
+    say4.innerHTML=`เรียงจาก${dir4>0?'น้อยไปมาก':'มากไปน้อย'}แล้ว`;sub4.textContent='เลขสีแดงคือหลักแรกที่ต่างกันของแต่ละคู่ที่อยู่ติดกัน'}
+  else if(q4===2){const ord=RW4.ord;say4.innerHTML=ord.map(r=>`${r.nm.textContent} ${fmt(r.v)}`).join(` <span class="c">${dir4>0?'<':'>'}</span> `);
+    sub4.textContent=`${dir4>0?'มากที่สุด':'น้อยที่สุด'}คือ${ord[3].nm.textContent} · ${dir4>0?'น้อยที่สุด':'มากที่สุด'}คือ${ord[0].nm.textContent}`;st4.disabled=true}
+  q4++;busy4=false;say(say4.innerHTML+' '+sub4.textContent)});
+$('new4').addEventListener('click',()=>draw4(true));
+$('asc4').addEventListener('click',()=>{dir4=1;$('asc4').setAttribute('aria-pressed',true);$('desc4').setAttribute('aria-pressed',false);draw4(false)});
+$('desc4').addEventListener('click',()=>{dir4=-1;$('asc4').setAttribute('aria-pressed',false);$('desc4').setAttribute('aria-pressed',true);draw4(false)});
+
+/* ================= rounding on a number line (part 5 and game) ================= */
+const TGN=['','เต็มสิบ','เต็มร้อย','เต็มพัน','เต็มหมื่น','เต็มแสน','เต็มล้าน'];
+const roundTo=(n,t)=>{const m=10**t;return Math.floor(n/m)*m+(n%m>=m/2?m:0)};
+function RoundLine(layer,n,t,{x0,x1,y,lfs}){const m=10**t,L=Math.floor(n/m)*m,U=L+m,mid=L+m/2,R=roundTo(n,t),X=v=>x0+(v-L)/m*(x1-x0),g=el(layer,'g');let pinG;
+  return{L,U,mid,R,m,X,
+    line(){el(g,'line',{class:'nl',x1:x0,x2:x1,y1:y,y2:y});for(let i=0;i<=10;i++){const x=x0+(x1-x0)*i/10,h=i%10===0?14:i===5?10:6;el(g,'line',{x1:x,x2:x,y1:y-h,y2:y+h,style:'stroke:var(--ink);stroke-width:2'})}
+      [[L,x0],[U,x1]].forEach(([v,x])=>{const tt=T(g,x,y+lfs*1.5,fmt(v),lfs,'fill:var(--ca)');popE(tt)})},
+    async pin(alive){pinG=el(g,'g');const tri=el(pinG,'path',{d:`M0 ${y-8}l-8 -14h16z`,style:'fill:var(--accent)'}),lb=T(pinG,0,y-36,fmt(n),lfs*1.05,'fill:var(--accent)');
+      await anim(700,u=>{if(!alive())return false;pinG.setAttribute('transform',`translate(${(x0+(X(n)-x0)*ease(u)).toFixed(1)} 0)`)})},
+    half(){const xm=X(mid),ln=el(g,'line',{x1:xm,x2:xm,y1:y-22,y2:y+22,style:'stroke:var(--accent);stroke-width:3;stroke-dasharray:5 4'});popE(ln);
+      const tt=T(g,xm,y+lfs*1.5,'กึ่งกลาง '+fmt(mid),lfs*.9,'fill:var(--accent)');popE(tt);
+      const xr=X(R),seg=el(g,'line',{x1:X(n),x2:xr,y1:y,y2:y,style:'stroke:var(--ok);stroke-width:10;stroke-linecap:round;opacity:.55'});popE(seg);ring(g,xr,y,13,'var(--ok)')}}}
+const s5=$('s5'),say5=$('say5'),sub5=$('sub5'),st5=$('st5');
+const CT5=[['ผู้ชมฟุตบอลทั้งฤดูกาล','คน'],['ราคาบ้านหลังหนึ่ง','บาท'],['ยอดผู้ชมคลิป','ครั้ง'],['รายได้ของร้านในหนึ่งปี','บาท'],['จำนวนนักท่องเที่ยว','คน']];
+let n5,t5=3,c5,RL5,q5,tok5=0,busy5=false,NM5;
+$('tg5').innerHTML=TGN.slice(1).map((x,i)=>`<button data-t="${i+1}" aria-pressed="${i+1===3}">${x}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{t5=+b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw5()}));
+const gen5=t=>{const m=10**t;let n;do n=genN(rnd(Math.max(t+2,6),Math.max(t+3,7)));while(n%m===0||n%m===m/2);return n};
+function draw5(mid){tok5++;busy5=false;q5=0;const m=10**t5;n5=mid?Math.floor(genN(rnd(Math.max(t5+2,6),Math.max(t5+3,7)))/m)*m+m/2:gen5(t5);c5=pick(CT5);
+  const H=V?236:250;stageOf(s5,H);NM5=numC(s5,n5,VW/2,V?36:42,V?30:40);
+  RL5=RoundLine(el(s5,'g'),n5,t5,{x0:V?52:84,x1:VW-(V?52:84),y:V?168:178,lfs:V?14:17});s5.fx=el(s5,'g');st5.disabled=false;
+  say5.innerHTML=`${c5[0]} ${fmt(n5)} ${c5[1]} · ค่าประมาณเป็นจำนวน${TGN[t5]}เท่าไร`;sub5.textContent='กด “ทีละขั้น”'}
+st5.addEventListener('click',async()=>{if(busy5)return;busy5=true;const me=tok5,alive=()=>me===tok5,R=RL5,tn=TGN[t5].replace('เต็ม','');
+  if(q5===0){R.line();say5.innerHTML=`${fmt(n5)} อยู่ระหว่าง <span class="a">${fmt(R.L)}</span> กับ <span class="a">${fmt(R.U)}</span>`;sub5.textContent=`สองจำนวน${TGN[t5]}ที่อยู่ข้าง ๆ ห่างกัน ${fmt(R.m)}`}
+  else if(q5===1){await R.pin(alive);if(!alive())return;say5.innerHTML=`ปัก ${fmt(n5)} บนเส้นจำนวน`;sub5.textContent='ขีดเล็กแบ่งช่วงเป็นสิบช่องเท่า ๆ กัน'}
+  else if(q5===2){R.half();const at=n5===R.mid;say5.innerHTML=at?`${fmt(n5)} อยู่กึ่งกลางพอดี จึง<span class="g">ปัดขึ้น</span>เป็น ${fmt(R.U)}`:`${fmt(n5)} ใกล้ <span class="g">${fmt(R.R)}</span> มากกว่า`;
+    sub5.textContent=at?'ตกลงกันว่ากึ่งกลางพอดีให้ปัดขึ้น':(R.R===R.U?`เลยกึ่งกลาง ${fmt(R.mid)} ไปแล้ว`:`ยังไม่ถึงกึ่งกลาง ${fmt(R.mid)}`)}
+  else if(q5===3){const d=dAt(n5,t5-1),fs=V?30:40;const bx=el(s5.fx,'rect',{x:NM5.x(t5)-NM5.dw/2-2,y:(V?36:42)-fs*.62,width:NM5.dw+4,height:fs*1.24,rx:6,style:'fill:none;stroke:var(--ca);stroke-width:3'});popE(bx);
+    ring(s5.fx,NM5.x(t5-1),V?36:42,fs*.5,'var(--cb)');const lb=T(s5.fx,NM5.x(t5-1),(V?36:42)+fs*.95,d>=5?'≥ 5 ปัดขึ้น':'< 5 ปัดลง',V?13:15,'fill:var(--cb)');popE(lb);
+    say5.innerHTML=`${fmt(n5)} <span class="g">≈ ${fmt(R.R)}</span>`;sub5.textContent=`ปัดหลัก${pName(t5)} ดูเลขโดดหลัก${pName(t5-1)}ทางขวาซึ่งเป็น ${d} ${d>=5?'ตั้งแต่ 5 ขึ้นไป จึงปัดขึ้น':'น้อยกว่า 5 จึงปัดลง'} ได้ผลตรงกับเส้นจำนวน`;st5.disabled=true}
+  q5++;busy5=false;say(say5.innerHTML+' '+sub5.textContent)});
+$('new5').addEventListener('click',()=>draw5(false));$('mid5').addEventListener('click',()=>draw5(true));
+
+/* ================= game ================= */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['read','write','value','thaiOrExp','cmp','order','round','round2'];
+let q=0,score=0,cur=null,gtok=0;
+const KK=['ก','ข','ค','ง'];
+function variants(n,k,fn){const out=new Set([n]);let guard=0;while(out.size<k+1&&guard++<400){const v=fn(n);if(v>0&&nd(v)>=6)out.add(v)}return[...out].slice(1)}
+const swapAdj=n=>{const s=String(n).split(''),i=rnd(0,s.length-2);if(s[i]===s[i+1]||(i===0&&s[1]==='0'))return n;[s[i],s[i+1]]=[s[i+1],s[i]];return +s.join('')};
+const chg1=n=>{const p=rnd(0,nd(n)-2);let d;do d=rnd(0,9);while(d===dAt(n,p));return n+(d-dAt(n,p))*10**p};
+const zeroShift=n=>{const s=String(n),i=s.indexOf('0',1);if(i<0)return n;return +(s.slice(0,i)+s.slice(i+1)+'0')};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  let t=PLAN[q];if(t==='thaiOrExp')t=Math.random()<.5?'thai':'exp';
+  cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let opts,wide=false;const big=V?30:46,H0=V?120:140;
+  if(t==='read'){const n=genN(rnd(7,9),.35);cur.n=n;stageOf(g,H0);cur.N=numC(g,n,VW/2,H0/2,big);
+    opts=[n,...variants(n,2,v=>pick([swapAdj,zeroShift,chg1])(v))].map(readTh);ask.textContent='จำนวนนี้อ่านว่าอย่างไร';wide=true}
+  else if(t==='write'){const hi=rnd(2,99),lo=rnd(1,9)*10**rnd(2,4)+rnd(0,9)*(Math.random()<.5?1:0),n=hi*1e6+lo;cur.n=n;stageOf(g,V?70:80);
+    const tt=T(g,VW/2,V?35:40,readTh(n),V?20:26);fit(tt,VW-20);const forgot=+(String(hi)+String(lo)),extra=+(String(hi)+'0'+String(lo).padStart(6,'0'));
+    opts=[n,...[forgot,extra,chg1(n)].filter((v,i,a)=>v!==n&&a.indexOf(v)===i).slice(0,2)].map(fmt);ask.textContent='เขียนเป็นตัวเลขได้อย่างไร'}
+  else if(t==='value'){let n,p;for(;;){n=genN(rnd(7,9),.15);const ps=[];for(let i=0;i<nd(n);i++){const v=dAt(n,i);if(v&&String(n).split('').filter(c=>+c===v).length===1&&i>=1)ps.push(i)}if(ps.length){p=pick(ps);break}}
+    cur.n=n;cur.p=p;stageOf(g,H0);cur.N=numC(g,n,VW/2,H0/2-6,big);const e=cur.N.els[p];e.style.fill='var(--accent)';el(g,'line',{x1:cur.N.x(p)-big*.3,x2:cur.N.x(p)+big*.3,y1:H0/2-6+big*.62,y2:H0/2-6+big*.62,style:'stroke:var(--accent);stroke-width:4',class:'u'});
+    const v=dAt(n,p);ask.textContent=`เลข ${v} ที่ขีดเส้นใต้มีค่าเท่าไร`;opts=[v*10**p,v*10**(p+1),v*10**(p-1)].map(fmt)}
+  else if(t==='thai'){const n=genN(rnd(7,9),.25);cur.n=n;stageOf(g,H0);cur.N=numC(g,n,VW/2,H0/2,big,{thai:true});
+    opts=[n,...variants(n,2,v=>pick([swapAdj,chg1])(v))].map(fmt);ask.textContent='เขียนเป็นตัวเลขฮินดูอารบิกได้อย่างไร'}
+  else if(t==='exp'){let n;do n=genN(rnd(7,8),.55);while(terms(n).length>5||terms(n).length<3);cur.n=n;stageOf(g,H0);cur.N=numC(g,n,VW/2,H0/2,big);
+    const tm=terms(n),bad1=tm.map((v,i)=>i===1?v/10:v),bad2=tm.map((v,i)=>i===0?v/10:v);opts=[tm,bad1,bad2].map(a=>a.map(fmt).join(' + '));ask.textContent='รูปกระจายของจำนวนนี้คือข้อใด';wide=true}
+  else if(t==='cmp'){const[a,b]=gen3(Math.random()<.3?'len':Math.random()<.5?'many':'new');cur.a=a;cur.b=b;const fs=V?26:38,H=V?130:150;stageOf(g,H);
+    const xr=VW/2+Math.max(numW(a,fs),numW(b,fs))/2;cur.NA=numAt(g,a,xr,H*.3,fs);cur.NB=numAt(g,b,xr,H*.7,fs);T(g,V?28:60,H*.3,'ก',V?18:22,'fill:var(--soft)');T(g,V?28:60,H*.7,'ข',V?18:22,'fill:var(--soft)');
+    ask.textContent='เติมเครื่องหมาย  ก ___ ข';opts=['>','<','='];cur.fixed=true}
+  else if(t==='order'){const c=pick(CTX),v=gen4(c),rh=V?50:54,H=12+4*rh;cur.v=v;cur.c=c;cur.dir=Math.random()<.5?1:-1;stageOf(g,H);
+    cur.RW=Rows(g,KK.map((k,i)=>k),v,{y0:6+rh/2,rh,fs:V?20:26,nfs:V?17:20,xr:VW-28});
+    const ord=v.map((x,i)=>i).sort((i,j)=>cur.dir*(v[i]-v[j])),seq=o=>o.map(i=>KK[i]).join(', ');const right=seq(ord),r2=ord.slice().reverse(),r3=ord.slice();[r3[1],r3[2]]=[r3[2],r3[1]];const r4=ord.slice();[r4[0],r4[1]]=[r4[1],r4[0]];
+    opts=[right,...[seq(r2),seq(r3),seq(r4)].filter((x,i,a)=>x!==right&&a.indexOf(x)===i).slice(0,2)];ask.textContent=`${c.t} (${c.u}) ข้อใดเรียงจาก${cur.dir>0?'น้อยไปมาก':'มากไปน้อย'}`;wide=true}
+  else{const tt=t==='round'?rnd(2,4):rnd(4,6),n=gen5(tt),R=roundTo(n,tt),m=10**tt,other=R===Math.floor(n/m)*m?R+m:R-m,near=roundTo(n,tt===6?5:tt+1);cur.n=n;cur.tt=tt;
+    const H=V?200:214;stageOf(g,H);cur.N=numC(g,n,VW/2,V?34:40,V?30:40);cur.lay=el(g,'g');const c=pick(CT5);
+    ask.textContent=`${c[0]} ${fmt(n)} ${c[1]} ค่าประมาณเป็นจำนวน${TGN[tt]}คือข้อใด`;opts=[R,other,...(near!==R&&near!==other?[near]:[roundTo(n,tt-1)!==R&&roundTo(n,tt-1)!==other?roundTo(n,tt-1):R+2*m])].map(fmt)}
+  cur.right=opts[0];if(!cur.fixed)opts=shuffle(opts.slice());
+  choices.innerHTML=opts.map(v=>`<button class="${wide?'w':''}" data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  if(cur.t==='cmp')cur.right=cmpS(cur.a,cur.b);
+  gtok++;const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='read'||t==='write'||t==='thai'){const n=cur.n,hi=Math.floor(n/1e6),lo=n%1e6;
+    end(ok,`${fmt(n)} อ่านว่า ${readTh(n)} · แบ่งที่หลักล้าน: ${fmt(hi)} ล้าน กับ ${lo?fmt(lo):'0'}`+(t==='thai'?` · ${thStr(fmt(n))} = ${fmt(n)}`:''));
+    if(cur.N){const N=cur.N,y=parseFloat(N.els[0].getAttribute('y')),fs=parseFloat(N.els[0].style.fontSize);const x=(N.x(6)+N.x(5))/2;const ln=el(g,'line',{x1:x,x2:x,y1:y-fs*.7,y2:y+fs*.7,style:'stroke:var(--accent);stroke-width:3;stroke-dasharray:6 4'});popE(ln)}}
+  else if(t==='value'){const v=dAt(cur.n,cur.p);end(ok,`เลข ${v} อยู่หลัก${pName(cur.p)} มีค่า ${v} × ${fmt(10**cur.p)} = ${fmt(v*10**cur.p)}`);
+    const tt=T(g,cur.N.x(cur.p),(V?120:140)-12,'หลัก'+pName(cur.p),V?14:16,'fill:var(--accent)');popE(tt)}
+  else if(t==='exp'){end(ok,`${fmt(cur.n)} = ${expand(cur.n)} (หลักที่เป็น 0 ไม่ต้องเขียน)`);for(let p=0;p<nd(cur.n);p++)if(dAt(cur.n,p)){ring(g,cur.N.x(p),parseFloat(cur.N.els[p].getAttribute('y')),(V?30:46)*.34,pc(p));await sleep(200);if(!alive())return}}
+  else if(t==='cmp'){const a=cur.a,b=cur.b,s=cmpS(a,b);
+    if(nd(a)!==nd(b)){end(ok,`${fmt(nd(a)>nd(b)?a:b)} มีหลักมากกว่า จึงได้ ${fmt(a)} ${s} ${fmt(b)}`);const N=nd(a)>nd(b)?cur.NA:cur.NB,p=Math.max(nd(a),nd(b))-1;ring(g,N.x(p),parseFloat(N.els[p].getAttribute('y')),(V?26:38)*.46)}
+    else{const p=firstDiff(a,b);end(ok,`เทียบจากซ้าย หลักแรกที่ต่างกันคือหลัก${pName(p)} ${dAt(a,p)} กับ ${dAt(b,p)} จึงได้ ${fmt(a)} ${s} ${fmt(b)}`);
+      for(let k=nd(a)-1;k>=p;k--){[cur.NA,cur.NB].forEach(N=>{N.els[k].style.fill=k===p?'var(--accent)':'var(--ok)'});await sleep(180);if(!alive())return}
+      [cur.NA,cur.NB].forEach(N=>ring(g,N.x(p),parseFloat(N.els[p].getAttribute('y')),(V?26:38)*.46))}}
+  else if(t==='order'){const ord=cur.v.map((x,i)=>i).sort((i,j)=>cur.dir*(cur.v[i]-cur.v[j]));
+    end(ok,ord.map(i=>`${KK[i]} ${fmt(cur.v[i])}`).join(cur.dir>0?' < ':' > '));const o=await cur.RW.sortBy(cur.dir,alive);if(!alive())return;cur.RW.decide(o)}
+  else{const n=cur.n,tt=cur.tt,R=roundTo(n,tt),d=dAt(n,tt-1);end(ok,`${fmt(n)} ≈ ${fmt(R)} · ดูหลัก${pName(tt-1)}ซึ่งเป็น ${d} ${d>=5?'ปัดขึ้น':'ปัดลง'}`);
+    const RL=RoundLine(cur.lay,n,tt,{x0:V?52:84,x1:VW-(V?52:84),y:V?150:160,lfs:V?14:16});RL.line();await RL.pin(alive);if(!alive())return;RL.half()}
+});
+nextBtn.addEventListener('click',askQ);
+
+document.fonts.ready.then(()=>{build1();info1();draw2();draw3('new');draw4(true);draw5(false);askQ()});
+}
+</script>
+</body>
+</html>
