@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ความยาว</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 10 ความยาว วัดด้วยไม้บรรทัด แว่นขยายนับมิลลิเมตร 10 มิลลิเมตรเท่ากับ 1 เซนติเมตร ไม้บรรทัดไม่เริ่มที่ 0 เลือกเครื่องมือ ไม้บรรทัด ไม้เมตร สายวัด คาดคะเนแล้ววัดจริง เปลี่ยนหน่วย เซนติเมตร มิลลิเมตร เมตร กิโลเมตร เปรียบเทียบความยาว โจทย์บวกลบความยาวแบบตั้งหลักมีทดและกระจาย และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rul{fill:#fff3bf;stroke:#d9a400;stroke-width:2}
+.tick{stroke:#5c4400;stroke-width:1.2;fill:none;vector-effect:non-scaling-stroke}
+.guide{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4;fill:none;vector-effect:non-scaling-stroke}
+.spot{fill:none;stroke:#495057;stroke-width:2.5}
+.br{fill:none;stroke-width:2.5}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .a{color:var(--ca)}.say1 .b{color:var(--cb)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.7;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.est{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:20px;font-weight:700;margin-top:12px}
+.est output{color:var(--accent);font-size:26px;min-width:2.5em;display:inline-block;text-align:right}
+.est input{width:min(420px,100%);accent-color:var(--accent);height:40px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>ความยาว</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 10 · วัดเป็นเซนติเมตรและมิลลิเมตร เลือกเครื่องมือ คาดคะเนแล้ววัดจริง เปลี่ยนหน่วย มิลลิเมตร เซนติเมตร เมตร กิโลเมตร เปรียบเทียบ และโจทย์บวกลบ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">วัดด้วยไม้บรรทัด</h2>
+    <p>วางปลายของให้ตรงกับขีด 0 นับช่อง <b>เซนติเมตร</b> ที่เต็มก่อน ส่วนที่เกินมาไม่ถึง 1 ซม. ใช้แว่นขยายนับช่องเล็ก ช่องละ 1 <b>มิลลิเมตร</b> 1 ซม. แบ่งเป็น 10 ช่องเล็ก จึงได้ว่า <b>1 ซม. = 10 มม.</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 380" role="img" aria-label="ของวางบนไม้บรรทัด และแว่นขยายที่ปลาย"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">ทีละขั้น</button><button id="new1">ของใหม่</button>
+      <button id="off1" aria-pressed="false">ไม่เริ่มที่ 0</button><button id="unit1">1 ซม. มีกี่ มม.</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เลือกเครื่องมือ คาดคะเน แล้ววัดจริง</h2>
+    <p><b>ไม้บรรทัด</b> (30 ซม.) เหมาะกับของสั้น <b>ไม้เมตร</b> (100 ซม.) เหมาะกับของยาวไม่เกิน 1 เมตร <b>สายวัด</b> ยาวหลายเมตรและงอได้ จึงวัดของยาวและวัดรอบได้ ลองเลือกเครื่องมือ ดูเครื่องมือวางข้างของในขนาดจริงตามสัดส่วน แล้วเลื่อนแถบบอกว่าคิดว่ายาวเท่าไร ก่อนกด “วัดจริง”</p>
+    <p class="story" id="story2" aria-live="polite"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 260" role="img" aria-label="ของที่ต้องวัด และเครื่องมือที่เลือกวางข้างกันตามสัดส่วน"></svg></div>
+    <div class="row" id="tools2"></div>
+    <label class="est">ฉันคาดว่ายาว <output id="gv">0</output> ซม. <input type="range" id="gr" min="1" max="40" step="1" value="10"></label>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="go2">วัดจริง</button><button id="new2">ของใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เปลี่ยนหน่วยแล้วเปรียบเทียบ</h2>
+    <p><b>1 ซม. = 10 มม.</b> · <b>1 ม. = 100 ซม.</b> · <b>1 กม. = 1,000 ม.</b> ความยาวที่เขียนคนละแบบ ให้เปลี่ยนเป็นหน่วยเดียวกันก่อน แบ่งแถบเป็นท่อนละ 1 หน่วยใหญ่ แล้วนับเพิ่มทีละท่อน</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 260" role="img" aria-label="แถบความยาวสองแถบ แบ่งเป็นท่อนละหนึ่งหน่วยใหญ่ แล้ววางเทียบกัน"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button data-p="cmm">ซม. กับ มม.</button><button data-p="mcm">ม. กับ ซม.</button><button data-p="kmm">กม. กับ ม.</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ปัญหาความยาว</h2>
+    <p>ตั้งหลักแยกช่องหน่วยใหญ่กับหน่วยเล็ก คิดช่องหน่วยเล็กก่อน ถ้าบวกแล้วครบ 100 ซม. (หรือ 10 มม. หรือ 1,000 ม.) ให้ทดเป็น 1 หน่วยใหญ่ ถ้าลบแล้วไม่พอ ให้กระจาย 1 หน่วยใหญ่ลงมา</p>
+    <p class="story" id="story4" aria-live="polite"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 400" role="img" aria-label="แถบความยาวที่ต่อกันหรือตัดออก และการตั้งหลักแยกหน่วย"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button data-o="add">โจทย์บวก</button><button data-o="sub">โจทย์ลบ</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านไม้บรรทัด เลือกเครื่องมือ เลือกหน่วย เปลี่ยนหน่วย เปรียบเทียบ และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 220" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.3/3</b> เลือกใช้เครื่องมือวัดความยาวที่เหมาะสม วัดและบอกความยาวของสิ่งต่าง ๆ เป็นเซนติเมตรและมิลลิเมตร เมตรและเซนติเมตร</li>
+          <li><b>ค 2.1 ป.3/4</b> คาดคะเนความยาวเป็นเมตรและเป็นเซนติเมตร</li>
+          <li><b>ค 2.1 ป.3/5</b> เปรียบเทียบความยาวระหว่างเซนติเมตรกับมิลลิเมตร เมตรกับเซนติเมตร กิโลเมตรกับเมตร จากสถานการณ์ต่าง ๆ</li>
+          <li><b>ค 2.1 ป.3/6</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับความยาวที่มีหน่วยเป็นเซนติเมตรและมิลลิเมตร เมตรและเซนติเมตร กิโลเมตรและเมตร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ถ้าวางดินสอเริ่มที่ขีด 2 อ่านปลายได้ 14 ดินสอยาวเท่าไร</li>
+          <li>3 ม. 5 ซม. เท่ากับ 35 ซม. หรือ 305 ซม.</li>
+          <li>จะวัดรอบเอวหรือรอบต้นไม้ ใช้ไม้บรรทัดได้ไหม เพราะอะไร</li>
+          <li>จากบ้านไปโรงเรียนไกลกี่เมตร กี่กิโลเมตร ใช้เวลาเดินนานเท่าไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>วัดคืบ ก้าว และความยาวกางแขนของตัวเอง ใช้เป็นตัวช่วยคาดคะเน</li>
+          <li>คาดคะเนความยาวของห้าสิ่งในบ้าน จดไว้ แล้ววัดจริงด้วยไม้บรรทัดหรือสายวัด ดูว่าใกล้แค่ไหน</li>
+          <li>ดูป้ายบอกระยะทางริมถนน เช่น 12 กม. แล้วคุยกันว่าเท่ากับกี่เมตร</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="09-mixed.html">← หน่วยที่ 9 บวก ลบ คูณ หาร ระคน</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a><a href="11-weight.html">หน่วยที่ 11 การชั่ง →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/(\d),(?=\d{3})/g,'$1').replace(/กม\./g,'กิโลเมตร').replace(/มม\./g,'มิลลิเมตร').replace(/ซม\./g,'เซนติเมตร').replace(/ม\./g,'เมตร').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/×/g,' คูณ ').replace(/=/g,' เท่ากับ ').replace(/>/g,' ยาวกว่า ').replace(/</g,' สั้นกว่า ').replace(/[✓✗·→]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+const est=(s,fs)=>[...String(s)].reduce((w,ch)=>w+(/[0-9]/.test(ch)?.6:/[,.]/.test(ch)?.3:ch===' '?.3:.62)*fs,0);
+
+/* ----- units: lengths are whole numbers of the small unit of a pair ----- */
+const PR={cmm:{B:'ซม.',S:'มม.',k:10},mcm:{B:'ม.',S:'ซม.',k:100},kmm:{B:'กม.',S:'ม.',k:1000}};
+const mix=(v,p)=>{const P=PR[p],b=Math.floor(v/P.k),s=v%P.k;return b&&s?`${f(b)} ${P.B} ${f(s)} ${P.S}`:b?`${f(b)} ${P.B}`:`${f(s)} ${P.S}`};
+const one=(v,p)=>`${f(v)} ${PR[p].S}`;
+/* lengths in mm, written as cm & mm (short things) or m & cm (long things) */
+const lenTxt=mm=>mm<1000&&mm%10?mix(mm,'cmm'):mix(Math.round(mm/10),'mcm');
+
+/* ----- ruler, objects, magnifier ----- */
+function ruler(layer,o){const g=el(layer,'g'),w=o.n*o.ppc;
+  el(g,'rect',{class:'rul',x:o.x0-14,y:o.y,width:w+28,height:o.h,rx:6});
+  let d='';for(let k=0;k<=o.n*10;k++){const x=o.x0+k*o.ppc/10,L=k%10?(k%5?.17:.27):.4;d+=`M${x.toFixed(2)} ${o.y}v${(o.h*L).toFixed(1)}`}
+  el(g,'path',{class:'tick',d});
+  for(let c=0;c<=o.n;c++)T(g,o.x0+c*o.ppc,o.y+o.h*.68,c,o.fs,'fill:#5c4400');
+  T(g,o.x0+w+12,o.y+o.h*.9,'ซม.',o.fs*.72,'fill:#5c4400;text-anchor:end');return g}
+const pencil=(len,h)=>`<rect x="0" y="0" width="12" height="${h}" rx="5" fill="#f783ac"/><rect x="10" y="0" width="9" height="${h}" fill="#adb5bd"/><rect x="19" y="0" width="${len-41}" height="${h}" fill="#fab005"/><path d="M${len-22} 0L${len} ${h/2}L${len-22} ${h}Z" fill="#f1d3a6"/><path d="M${len-7} ${h/2-3}L${len} ${h/2}L${len-7} ${h/2+3}Z" fill="#343a40"/>`;
+const crayon=(len,h)=>`<path d="M3 0H${len-14}L${len} ${h*.36}V${h*.64}L${len-14} ${h}H3Q0 ${h} 0 ${h-3}V3Q0 0 3 0Z" fill="#4c6ef5"/><rect x="${len*.12}" y="0" width="${len*.56}" height="${h}" fill="#bac8ff"/><rect x="${len*.12}" y="${h*.42}" width="${len*.56}" height="${h*.16}" fill="#4c6ef5"/>`;
+const eraser=(len,h)=>`<rect x="0" y="0" width="${len}" height="${h}" rx="4" fill="#4dabf7"/><rect x="0" y="0" width="${len*.42}" height="${h}" rx="4" fill="#f783ac"/><rect x="${len*.38}" y="0" width="${len*.08}" height="${h}" fill="#f783ac"/>`;
+const OB1={eraser:{n:'ยางลบ',r:[28,58],d:eraser},crayon:{n:'สีเทียน',r:[55,95],d:crayon},pencil:{n:'ดินสอ',r:[92,V?112:142],d:pencil}};
+let lensN=0;
+function lens(layer,{fx,fy,cx,cy,R,z},draw){
+  const id='lc'+(++lensN),g=el(layer,'g'),cp=el(el(g,'defs'),'clipPath',{id});el(cp,'circle',{cx,cy,r:R});
+  el(g,'circle',{class:'spot',cx:fx,cy:fy,r:R/z});el(g,'line',{class:'spot',x1:fx,y1:fy-R/z,x2:cx,y2:cy+R});
+  el(g,'circle',{cx,cy,r:R,style:'fill:var(--stage)'});
+  const zg=el(el(g,'g',{'clip-path':`url(#${id})`}),'g',{transform:`translate(${cx} ${cy}) scale(${z}) translate(${-fx} ${-fy})`});draw(zg);
+  el(g,'circle',{cx,cy,r:R,style:'fill:none;stroke:#495057;stroke-width:7'});popE(g);return{g,zg};
+}
+/* object on a ruler, read step by step: whole cm, then mm in the magnifier */
+function RulerScene(svg,o){ /* o:{kind,L (mm),s (start cm),unit} */
+  const ppc=V?30:40,n=V?12:15,x0=V?20:40,ry=V?222:232,rh=V?50:56,oh=V?24:30,H=ry+rh+(V?84:90),fs=V?13:15,R=V?86:84,z=V?3.6:3;
+  stageOf(svg,H);const X=mm=>x0+(o.s*10+mm)*ppc/10,Xc=Math.floor(o.L/10),Yc=o.L%10,top=el(svg,'g');
+  const drawAll=g=>{ruler(g,{x0,y:ry,ppc,n,h:rh,fs});if(!o.unit){const og=el(g,'g',{transform:`translate(${X(0)} ${ry-oh-4})`});og.innerHTML=OB1[o.kind].d(o.L*ppc/10,oh)}};
+  drawAll(svg);
+  if(!o.unit){el(svg,'line',{class:'guide',x1:X(0),x2:X(0),y1:ry-oh-12,y2:ry+rh*.45});el(svg,'line',{class:'guide',x1:X(o.L),x2:X(o.L),y1:ry-oh-12,y2:ry+rh*.45})}
+  svg.append(top);
+  const res=(t)=>{const e=T(top,VW/2,H-24,t,V?19:22,'fill:var(--accent)');popE(e)};
+  const zoom=async(from,cnt,alive,fast)=>{const fx=(X(from)+X(from+cnt))/2,cx=Math.max(R+10,Math.min(VW-R-10,fx)),L=lens(top,{fx,fy:ry-2,cx,cy:R+12,R,z},drawAll);
+    for(let m=1;m<=cnt;m++){const x=X(from+m);el(L.zg,'line',{x1:x,x2:x,y1:ry,y2:ry+rh*.2,style:'stroke:var(--cb);stroke-width:3.5;vector-effect:non-scaling-stroke'});
+      const t=T(L.zg,x-ppc/20,ry+rh*.2+8/z,m,(V?12:14)/z,'fill:var(--cb)');popE(t);await sleep(fast?60:260);if(!alive())return false}return true};
+  const steps=o.unit?['unit']:['cm',...(Yc?['mm']:[]),'end'];
+  return{steps,Xc,Yc,X,
+    async step(s,alive,fast){
+      if(s==='unit'){if(!await zoom(0,10,alive,fast))return false;res('1 ซม. = 10 มม.');return true}
+      if(s==='cm'){for(let c=1;c<=Xc;c++){el(top,'circle',{cx:X(c*10),cy:ry,r:4,style:'fill:var(--accent)'});const b=el(top,'g');el(b,'circle',{cx:X(c*10-5),cy:ry+rh+16,r:11,style:'fill:var(--ca)'});T(b,X(c*10-5),ry+rh+16,c,13,'fill:#fff');popE(b);await sleep(fast?70:240);if(!alive())return false}return true}
+      if(s==='mm')return zoom(Xc*10,Yc,alive,fast);
+      res(`${OB1[o.kind].n}ยาว ${mix(o.L,'cmm')}`+(Yc?` = ${o.L} มม.`:''));return true},
+    async all(alive){for(const s of this.steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const genR=(kind,off)=>{const k=kind||pick(Object.keys(OB1)),N=(V?12:15)*10,L=rnd(OB1[k].r[0],off?Math.min(OB1[k].r[1],N-14):OB1[k].r[1]),max=N-L-4;return{kind:k,L,s:off?rnd(1,Math.max(1,Math.min(4,Math.floor(max/10)))):0}};
+
+/* ---------- part 1 ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1'),off1=$('off1');
+let K1,O1,q1=0,tok1=0,busy1=false,off=false;
+function draw1(o){tok1++;busy1=false;q1=0;O1=o;K1=RulerScene(s1,o);st1.disabled=false;
+  if(o.unit){say1.textContent='1 เซนติเมตร แบ่งเป็นกี่ช่องเล็ก';sub1.textContent='กด “ทีละขั้น” ดูช่อง 0 ถึง 1 ด้วยแว่นขยาย'}
+  else{say1.textContent=`${OB1[o.kind].n}ยาวเท่าไร`;sub1.textContent=o.s?`ปลายด้านซ้ายอยู่ที่ขีด ${o.s} ไม่ใช่ 0 · กด “ทีละขั้น”`:'ปลายด้านซ้ายตรงกับขีด 0 · กด “ทีละขั้น”'}}
+st1.addEventListener('click',async()=>{const K=K1,o=O1;if(!K||busy1||q1>=K.steps.length)return;busy1=true;st1.disabled=true;const me=tok1,alive=()=>me===tok1,s=K.steps[q1];
+  if(!await K.step(s,alive,false))return;
+  if(s==='unit'){say1.innerHTML='1 ซม. มี 10 ช่องเล็ก ช่องละ 1 มม.';sub1.textContent='1 ซม. = 10 มม. · 2 ซม. = 20 มม. · 5 ซม. = 50 มม.'}
+  else if(s==='cm'){say1.innerHTML=`นับช่องเซนติเมตรเต็มได้ <span class="a">${K.Xc} ช่อง = ${K.Xc} ซม.</span>`;sub1.textContent=o.s?`เริ่มนับช่องจากขีด ${o.s} เพราะปลายไม่ได้อยู่ที่ 0`:'นับช่อง ไม่ใช่นับขีด ช่องแรกคือ 0 ถึง 1'}
+  else if(s==='mm'){say1.innerHTML=`ส่วนที่เกินมานับช่องเล็กได้ <span class="b">${K.Yc} ช่อง = ${K.Yc} มม.</span>`;sub1.textContent='ช่องเล็กแต่ละช่องยาว 1 มม. สิบช่องเล็กรวมเป็น 1 ซม.'}
+  else{say1.innerHTML=`${OB1[o.kind].n}ยาว <span class="c">${mix(o.L,'cmm')}</span>`;
+    sub1.textContent=(K.Yc?`${K.Xc} ซม. = ${K.Xc*10} มม. รวมกับ ${K.Yc} มม. ได้ ${o.L} มม.`:`${K.Xc} ซม. = ${o.L} มม.`)+(o.s?` · หรืออ่านปลายได้ ${mix(o.s*10+o.L,'cmm')} แล้วลบ ${o.s} ซม.`:'')}
+  say(say1.innerHTML+' '+sub1.textContent);q1++;busy1=false;if(q1<K.steps.length)st1.disabled=false});
+$('new1').addEventListener('click',()=>draw1(genR(null,off)));
+off1.addEventListener('click',()=>{off=!off;off1.setAttribute('aria-pressed',off);draw1(genR(O1.unit?null:O1.kind,off))});
+$('unit1').addEventListener('click',()=>draw1({unit:true,s:0,L:10,kind:'eraser'}));
+draw1({kind:'pencil',L:V?107:126,s:0});
+
+/* ---------- tools, estimating ---------- */
+const TOOLS={ruler:{n:'ไม้บรรทัด',len:300,c:'#fff3bf',s:'#d9a400'},meter:{n:'ไม้เมตร',len:1000,c:'#e6b980',s:'#a0682a'},tape:{n:'สายวัด',len:5000,c:'#ffe066',s:'#e67700'}};
+const OBJ2=[{n:'ยางลบ',r:[35,60],c:'#f783ac'},{n:'ดินสอ',r:[120,180],c:'#fab005'},{n:'หนังสือเรียน',r:[240,290],c:'#74c0fc'},
+  {n:'โต๊ะนักเรียน',r:[60,90],cm:1,c:'#c08552'},{n:'ความสูงประตู',r:[190,220],cm:1,c:'#8ce99a'},{n:'กระดานหน้าห้อง',r:[300,500],cm:1,c:'#2b8a3e'},
+  {n:'รอบเอว',r:[50,70],cm:1,round:1,c:'#ffa8a8'},{n:'รอบลำต้นไม้',r:[80,200],cm:1,round:1,c:'#a9774b'}];
+const genO=(i)=>{const ob=i!=null?OBJ2[i]:pick(OBJ2),v=rnd(...ob.r);return{ob,L:ob.cm?v*10:v}};
+function rate(t,ob,L){
+  if(ob.round)return t==='tape'?['best','สายวัดงอได้ พันรอบได้พอดี']:['bad',`${TOOLS[t].n}งอไม่ได้ วัดรอบไม่ได้`];
+  if(L<=300)return t==='ruler'?['best','ของสั้น ไม้บรรทัดวางครั้งเดียวก็พอ']:['ok',`ใช้ได้ แต่${TOOLS[t].n}ยาวเกินของมาก ไม่สะดวก`];
+  if(L<=1000)return t==='meter'?['best','ยาวไม่เกิน 1 เมตร ไม้เมตรวางครั้งเดียวพอดี']:t==='tape'?['ok','สายวัดก็ใช้ได้']:['bad',`ไม้บรรทัดสั้นกว่า${''} ต้องวางต่อกัน ${Math.ceil(L/300)} ครั้ง อาจคลาดเคลื่อน`];
+  return t==='tape'?['best','ยาวหลายเมตร สายวัดดึงออกครั้งเดียวพอ']:t==='meter'?['ok',`ใช้ได้ แต่ต้องวางไม้เมตรต่อกัน ${Math.ceil(L/1000)} ครั้ง`]:['bad',`ไม้บรรทัดสั้นมาก ต้องวางต่อกัน ${Math.ceil(L/300)} ครั้ง`];
+}
+const bestTool=(ob,L)=>Object.keys(TOOLS).find(t=>rate(t,ob,L)[0]==='best');
+function toolDraw(layer,t,x,y,w,h,sc){ /* sc px per mm */
+  const T0=TOOLS[t],g=el(layer,'g');el(g,'rect',{x,y,width:w,height:h,rx:t==='tape'?2:4,style:`fill:${T0.c};stroke:${T0.s};stroke-width:1.5`});
+  const step=sc*10>=4?10:sc*100>=5?100:1000;let d='';for(let m=step;m<w/sc;m+=step){const xx=x+m*sc,big=(m%(step*10)===0)||step===1000;d+=`M${xx.toFixed(1)} ${y}v${h*(big?.55:.3)}`}
+  el(g,'path',{d,style:'stroke:#5c4400;stroke-width:1;fill:none'});return g}
+function ToolScene(svg,ob,L){
+  const x0=V?20:40,W=VW-2*x0,round=!!ob.round,sc=round?W*.86/L:W*.78/L,r=round?L*sc/(2*Math.PI):0;
+  const oy=V?36:40,oh=V?46:56,cy=oy+r,ty=round?oy+2*r+40:oy+oh+44,th=V?20:24,H=ty+th+(V?70:74);
+  stageOf(svg,H);const og=el(svg,'g'),tl=el(svg,'g'),ml=el(svg,'g');
+  if(round){el(og,'circle',{cx:VW/2,cy,r,style:`fill:${ob.c};stroke:#5c4400;stroke-width:2`});el(og,'circle',{cx:VW/2,cy,r:r*.62,style:'fill:none;stroke:#00000022;stroke-width:2'});T(og,VW/2,cy,ob.n,V?17:20,'fill:#1b1408')}
+  else{el(og,'rect',{x:x0,y:oy,width:L*sc,height:oh,rx:8,style:`fill:${ob.c}`});T(og,x0+L*sc/2,oy+oh/2,ob.n,V?17:20,'fill:#1b1408')}
+  const ex=x0+L*sc;
+  return{H,
+    show(t){tl.innerHTML='';ml.innerHTML='';const len=TOOLS[t].len*sc,w=Math.min(len,VW-x0+30);
+      if(round){const g=toolDraw(tl,t,t==='tape'?x0:VW/2-Math.min(w,VW)/2,ty,t==='tape'?Math.min(len,W):Math.min(w,VW-2*x0),th,sc);popE(g)}
+      else{const g=toolDraw(tl,t,x0,ty,w,th,sc);popE(g)}
+      const lab=T(tl,x0,ty+th+20,`${TOOLS[t].n} ยาว ${lenTxt(TOOLS[t].len)}`+(len>VW?' (ยาวเกินภาพ)':''),V?14:16,'fill:var(--soft);text-anchor:start');popE(lab)},
+    async measure(t,guess,alive){tl.innerHTML='';ml.innerHTML='';const len=TOOLS[t].len*sc;
+      if(round){const c=el(ml,'circle',{cx:VW/2,cy,r:r+4,pathLength:1,style:`fill:none;stroke:${TOOLS.tape.s};stroke-width:8;stroke-dasharray:1;stroke-dashoffset:1`});
+        await anim(900,u=>{if(!alive())return false;c.style.strokeDashoffset=1-u});if(!alive())return false;await sleep(300);if(!alive())return false;
+        const cp='mc'+(++lensN),cr=el(el(ml,'defs'),'clipPath',{id:cp}),rc=el(cr,'rect',{x:x0,y:ty-4,width:0,height:th+8}),g=el(ml,'g',{'clip-path':`url(#${cp})`});toolDraw(g,'tape',x0,ty,L*sc,th,sc);
+        await anim(800,u=>{if(!alive())return false;rc.setAttribute('width',L*sc*u)});if(!alive())return false}
+      else{const n=Math.ceil(L/TOOLS[t].len);for(let i=0;i<n;i++){const xs=x0+i*len,w=Math.min(len,VW-xs+30),cp='mc'+(++lensN),cr=el(el(ml,'defs'),'clipPath',{id:cp}),rc=el(cr,'rect',{x:xs,y:ty-4,width:0,height:th+8}),g=el(ml,'g',{'clip-path':`url(#${cp})`});toolDraw(g,t,xs,ty,w,th,sc);
+          await anim(n>1?350:700,u=>{if(!alive())return false;rc.setAttribute('width',w*u)});if(!alive())return false;
+          if(n>1){const b=T(ml,xs+Math.min(len,ex-xs)/2,ty-12,i+1,15,'fill:var(--ca)');popE(b)}}}
+      const xe=round?x0+L*sc:ex;el(ml,'line',{class:'guide',x1:xe,x2:xe,y1:round?ty-16:oy-6,y2:ty+th+6,style:'stroke:var(--ca);stroke-dasharray:none;stroke-width:3'});
+      const rl=T(ml,Math.min(VW-50,xe),round?ty-30:oy-16,lenTxt(L),V?17:19,'fill:var(--ca)');popE(rl);
+      if(guess){const xg=x0+guess*sc,yy=ty+th+12;el(ml,'line',{class:'guide',x1:xg,x2:xg,y1:round?ty-10:oy,y2:yy+8});
+        const lo=Math.min(xg,xe),hi=Math.max(xg,xe);const b=el(ml,'rect',{x:lo,y:yy,width:Math.max(2,hi-lo),height:10,style:'fill:var(--accent);opacity:.35'});popE(b);
+        const gl=T(ml,Math.max(60,Math.min(VW-60,xg)),yy+30,`คาดไว้ ${lenTxt(guess)}`,V?15:17,'fill:var(--accent)');popE(gl)}
+      return true}};
+}
+
+/* ---------- part 2 ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),story2=$('story2'),gr=$('gr'),gv=$('gv'),go2=$('go2');
+let K2,O2,tool2=null,tok2=0,busy2=false;
+$('tools2').innerHTML=Object.keys(TOOLS).map(t=>`<button data-tool="${t}" aria-pressed="false">${TOOLS[t].n}</button>`).join('');
+function draw2(o){tok2++;busy2=false;O2=o;tool2=null;K2=ToolScene(s2,o.ob,o.L);go2.disabled=false;
+  document.querySelectorAll('[data-tool]').forEach(b=>{b.setAttribute('aria-pressed',false);b.disabled=false});
+  const cmMax=o.L<=300?40:o.L<=1000?150:o.ob.round?300:600,stp=o.L<=300?1:5;gr.min=stp;gr.max=cmMax;gr.step=stp;gr.value=Math.round(cmMax/2/stp)*stp;gv.textContent=gr.value;gr.disabled=false;
+  story2.textContent=`${o.ob.n}${o.ob.round?' (วัดรอบ)':''} ยาวเท่าไร`;say2.textContent='เลือกเครื่องมือก่อน';sub2.textContent='เครื่องมือที่เลือกจะวางข้างของตามสัดส่วน ใช้ช่วยคาดคะเน'}
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{if(busy2)return;tool2=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  K2.show(tool2);const[r,why]=rate(tool2,O2.ob,O2.L);say2.innerHTML=(r==='best'?'✓ เหมาะที่สุด':r==='ok'?'ใช้ได้':'✗ ไม่เหมาะ')+` · ${why}`;sub2.textContent='เทียบความยาวของกับเครื่องมือ แล้วเลื่อนแถบบอกว่าคิดว่ายาวเท่าไร';say(say2.textContent)}));
+gr.addEventListener('input',()=>{gv.textContent=gr.value});
+go2.addEventListener('click',async()=>{if(busy2)return;busy2=true;go2.disabled=true;gr.disabled=true;const me=tok2,alive=()=>me===tok2,o=O2;
+  document.querySelectorAll('[data-tool]').forEach(b=>b.disabled=true);
+  const t=tool2&&rate(tool2,o.ob,o.L)[0]!=='bad'?tool2:bestTool(o.ob,o.L),g=+gr.value*10;
+  if(!await K2.measure(t,g,alive))return;
+  const d=Math.abs(g-o.L),p=d/o.L;
+  say2.innerHTML=`วัดด้วย${TOOLS[t].n}ได้ <span class="c">${lenTxt(o.L)}</span> · คาดไว้ ${lenTxt(g)}`;
+  sub2.textContent=(d===0?'ตรงพอดี!':`ต่างกัน ${lenTxt(d)} · `+(p<=.1?'ใกล้มาก เก่งมาก':p<=.25?'ใกล้แล้ว':'ยังห่างอยู่ ลองเทียบกับเครื่องมือก่อนคาดคะเน'))+(tool2&&t!==tool2?` · ${TOOLS[tool2].n}ไม่เหมาะ จึงวัดด้วย${TOOLS[t].n}แทน`:'');
+  say(say2.innerHTML+' '+sub2.textContent);busy2=false});
+$('new2').addEventListener('click',()=>draw2(genO()));
+draw2(genO(4));
+
+/* ---------- part 3: change units, compare ---------- */
+const NM={cmm:['ริบบิ้นแดง','ริบบิ้นฟ้า'],mcm:['เชือกแดง','เชือกฟ้า'],kmm:['ทางไปตลาด','ทางไปวัด']};
+function genC(p){const k=PR[p].k,lo=p==='cmm'?25:p==='mcm'?110:1100,hi=p==='cmm'?(V?95:99):p==='mcm'?(V?590:690):(V?5900:6900);
+  const a=rnd(lo,hi);let b=Math.random()<.15?a:a+pick([-1,1])*rnd(1,Math.round(k*.6));b=Math.max(lo,Math.min(hi,b));if(p!=='cmm'&&Math.random()<.4)b=Math.round(b/k)*k+(b===a?0:rnd(0,9));
+  return Math.random()<.5?{p,v:[a,b]}:{p,v:[b,a]}}
+function ConvScene(svg,p,vals,o={}){ /* row 0 written mixed, row 1 written in the small unit */
+  const P=PR[p],k=P.k,x0=V?16:40,x1=VW-(V?16:40),mx=Math.max(...vals),sc=(x1-x0)/mx,bh=V?30:36,rows=vals.map((_,i)=>(V?44:48)+i*(V?104:110)),H=rows[rows.length-1]+bh+(o.cmp===false?52:60);
+  stageOf(svg,H);const nm=o.names||NM[p],cols=['#ff8787','#74c0fc'],labs=[];
+  vals.forEach((v,i)=>{const y=rows[i];if(p==='kmm'){el(svg,'rect',{x:x0,y,width:v*sc,height:bh,rx:4,style:'fill:#868e96'});el(svg,'line',{x1:x0+4,x2:x0+v*sc-4,y1:y+bh/2,y2:y+bh/2,style:'stroke:#fff;stroke-width:2;stroke-dasharray:10 8'})}
+    else el(svg,'path',{d:`M${x0} ${y}H${x0+v*sc}l-8 ${bh/2}l8 ${bh/2}H${x0}l6 ${-bh/2}Z`,style:`fill:${cols[i]}`});
+    const lab=el(svg,'text',{class:'vd',x:x0,y:y-14,style:`font-size:${V?16:18}px;text-anchor:start`});lab.textContent=`${nm[i]} ${o.forms?o.forms[i]:i===0?mix(v,p):one(v,p)}`;labs.push(lab)});
+  const L=el(svg,'g'),X=v=>x0+v*sc;
+  const chunk=async(i,alive,fast,mode)=>{const v=vals[i],y=rows[i],nb=Math.floor(v/k),r=v%k;
+    for(let j=1;j<=nb;j++){el(L,'line',{x1:X(j*k),x2:X(j*k),y1:y-4,y2:y+bh+4,style:'stroke:var(--ink);stroke-width:2.5'});
+      const t=T(L,X((j-.5)*k),y+bh/2,`1 ${P.B}`,V?13:15,'fill:#fff');popE(t);
+      const sm=T(L,X(j*k),y+bh+15,mode==='sum'?f(j*k):j,V?12:14,`fill:${mode==='sum'?'var(--accent)':'var(--ca)'}`);popE(sm);await sleep(fast?80:350);if(!alive())return false}
+    if(r){const t=T(L,X(nb*k+r/2)-4,y+bh/2,X(r)-x0>est(f(r),13)+16?f(r):'',V?12:14,'fill:#fff');popE(t);if(mode==='sum'){const near=nb&&X(v)-X(nb*k)<(est(f(v),14)+est(f(nb*k),14))/2+6,sm=T(L,X(v),y+bh+(near?32:15),f(v),V?12:14,'fill:var(--accent)');popE(sm)}}
+    labs[i].textContent+=mode==='sum'?` = ${one(v,p)}`:` = ${mix(v,p)}`;popE(labs[i]);return true};
+  const steps=vals.length>1&&o.cmp!==false?['A','B','cmp']:['A'];
+  return{steps,
+    async step(s,alive,fast){
+      if(s==='A')return chunk(0,alive,fast,o.mode0||'sum');
+      if(s==='B')return chunk(1,alive,fast,'group');
+      const[a,b]=vals;[a,b].forEach(v=>el(L,'line',{class:'guide',x1:X(v),x2:X(v),y1:rows[0]-6,y2:rows[1]+bh+6}));
+      if(a!==b){const lo=Math.min(a,b),hi=Math.max(a,b),i=a<b?0:1,bx=el(L,'rect',{x:X(lo),y:rows[i]+3,width:X(hi)-X(lo),height:bh-6,style:'fill:var(--accent);opacity:.25;stroke:var(--accent);stroke-width:2'});popE(bx);
+        const t=T(L,Math.min(x1-30,Math.max(x0+30,(X(lo)+X(hi))/2)),rows[1]+bh+38,`ต่างกัน ${mix(hi-lo,p)}`,V?15:17,'fill:var(--accent)');popE(t)}
+      else{const t=T(L,VW/2,rows[1]+bh+38,'ยาวเท่ากัน',V?16:18,'fill:var(--ok)');popE(t)}return true},
+    async all(alive){for(const s of steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+let K3,C3,q3=0,tok3=0,busy3=false;
+function draw3(c){tok3++;busy3=false;q3=0;C3=c;K3=ConvScene(s3,c.p,c.v);st3.disabled=false;
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===c.p));
+  say3.innerHTML=`${NM[c.p][0]} ${mix(c.v[0],c.p)} กับ ${NM[c.p][1]} ${one(c.v[1],c.p)} อันไหนยาวกว่า`;sub3.textContent='เขียนคนละแบบ เทียบกันตรง ๆ ไม่ได้ · กด “ทีละขั้น”'}
+st3.addEventListener('click',async()=>{const K=K3,c=C3,P=PR[c.p];if(!K||busy3||q3>=K.steps.length)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3,s=K.steps[q3];
+  if(!await K.step(s,alive,false))return;const[a,b]=c.v,ab=Math.floor(a/P.k),bb=Math.floor(b/P.k);
+  if(s==='A'){say3.innerHTML=`${mix(a,c.p)} = <span class="c">${one(a,c.p)}</span>`;sub3.textContent=`1 ${P.B} = ${f(P.k)} ${P.S} นับเพิ่มทีละ ${f(P.k)}`+(a%P.k?` แล้วบวกอีก ${f(a%P.k)}`:'')+(ab?` (${ab} × ${f(P.k)} = ${f(ab*P.k)})`:'')}
+  else if(s==='B'){say3.innerHTML=`${one(b,c.p)} = <span class="c">${mix(b,c.p)}</span>`;sub3.textContent=`จัดเป็นกลุ่มละ ${f(P.k)} ${P.S} ได้ ${bb} กลุ่ม`+(b%P.k?` เหลือ ${f(b%P.k)} ${P.S}`:'')}
+  else{say3.innerHTML=a===b?`ยาวเท่ากัน ${one(a,c.p)}`:`${a>b?NM[c.p][0]:NM[c.p][1]}ยาวกว่า · <span class="c">${one(a,c.p)} ${a>b?'>':'<'} ${one(b,c.p)}</span>`;sub3.textContent=a===b?'เขียนต่างกัน แต่ยาวเท่ากัน':`ยาวกว่ากัน ${f(Math.abs(a-b))} ${P.S}`+(Math.abs(a-b)>=P.k?` = ${mix(Math.abs(a-b),c.p)}`:'')}
+  say(say3.innerHTML+' '+sub3.textContent);q3++;busy3=false;if(q3<K.steps.length)st3.disabled=false});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>draw3(genC(b.dataset.p))));
+draw3({p:'mcm',v:[345,350]});
+
+/* ---------- part 4: word problems in columns ---------- */
+const STO={
+  add:{mcm:(a,b)=>`ต่อเชือกสองเส้น เส้นแรกยาว ${a} เส้นที่สองยาว ${b} ต่อกันแล้วยาวเท่าไร`,kmm:(a,b)=>`พ่อขับรถจากบ้านไปตลาด ${a} แล้วขับต่อไปโรงเรียนอีก ${b} รวมระยะทางเท่าไร`,cmm:(a,b)=>`นำแท่งไม้สองแท่งมาต่อกัน แท่งแรกยาว ${a} แท่งที่สองยาว ${b} ต่อกันแล้วยาวเท่าไร`},
+  sub:{mcm:(a,b)=>`ผ้าผืนหนึ่งยาว ${a} ตัดไปทำผ้าม่าน ${b} ผ้าเหลือยาวเท่าไร`,kmm:(a,b)=>`บ้านอยู่ห่างโรงเรียน ${a} ปั่นจักรยานมาแล้ว ${b} ต้องปั่นอีกเท่าไรจึงถึงโรงเรียน`,cmm:(a,b)=>`ดินสอยาว ${a} ใช้ไปจนสั้นลง ${b} ดินสอเหลือยาวเท่าไร`}};
+function genQ(op,p){p=p||pick(['mcm','mcm','kmm','cmm']);const k=PR[p].k,rg=Math.random()<.65;
+  for(let t=0;t<500;t++){const ab=p==='cmm'?(op==='add'?[rnd(5,15),rnd(3,12)]:[rnd(8,18),rnd(1,6)]):[rnd(1,8),rnd(1,5)],as=rnd(1,k-1),bs=rnd(1,k-1);
+    const a=ab[0]*k+as,b=ab[1]*k+bs;
+    if(op==='add'){if((as+bs>=k)!==rg)continue;return{op,p,a,b,r:a+b}}
+    if(b>=a||Math.floor((a-b)/k)<1&&p!=='cmm')continue;if((as<bs)!==rg)continue;return{op,p,a,b,r:a-b}}
+  return{op,p,a:3*k+20,b:k+50,r:op==='add'?4*k+70:2*k-30}}
+function ColScene(svg,Q){
+  const{op,p,a,b,r}=Q,P=PR[p],k=P.k,x0=V?16:40,x1=VW-(V?16:40),mx=op==='add'?a+b:a,sc=(x1-x0)/mx,bh=V?26:30,by=V?40:44,fs=V?24:28,lh=fs*1.55;
+  const cy0=by+bh*2+(V?62:66),H=cy0+lh*4.3+fs*.6;stageOf(svg,H);const X=v=>x0+v*sc,pic=el(svg,'g'),col=el(svg,'g');
+  const dig=String(k-1).length,sw=dig*fs*.62+fs*.2,bw=fs*1.9,cxm=VW/2+(V?10:0),bR=cxm-6,sR=cxm+16+sw,uw=fs*1.3;
+  const hy=cy0,y1=cy0+lh*1.3,y2=y1+lh,y3=y2+lh+fs*.25,nt=(x,y,t,st='')=>{const e=el(col,'text',{class:'vd',x,y,style:`font-size:${fs}px;text-anchor:end;${st}`});e.textContent=t;return e};
+  T(col,bR-bw/2+fs*.3,hy,P.B,fs*.7,'fill:var(--ca)');T(col,sR-sw/2,hy,P.S,fs*.7,'fill:var(--cb)');
+  const aB=Math.floor(a/k),aS=a%k,bB=Math.floor(b/k),bS=b%k,rB=Math.floor(r/k),rS=r%k;
+  const tA=[nt(bR,y1,f(aB)),nt(sR,y1,aS,'fill:var(--cb)')],tB=[nt(bR,y2,f(bB)),nt(sR,y2,bS,'fill:var(--cb)')];T(col,bR-bw-fs*.2,y2,op==='add'?'+':'−',fs);
+  el(col,'line',{x1:bR-bw-fs*.6,x2:sR+fs*.2,y1:y2+fs*.75,y2:y2+fs*.75,style:'stroke:var(--ink);stroke-width:2.5'});
+  el(col,'line',{x1:bR+5,x2:bR+5,y1:hy-fs*.5,y2:y3+fs*.6,style:'stroke:var(--line);stroke-width:2'});
+  const resG=el(col,'g');
+  return{steps:['pic','small','big'],Q,
+    async step(s,alive,fast){
+      if(s==='pic'){const r1=el(pic,'rect',{x:x0,y:by,width:0,height:bh,rx:4,style:'fill:#74c0fc'});await anim(fast?200:500,u=>{if(!alive())return false;r1.setAttribute('width',a*sc*u)});if(!alive())return false;
+        T(pic,X(a/2),by+bh/2,mix(a,p),V?13:15,'fill:#1b1408');
+        if(op==='add'){const r2=el(pic,'rect',{x:X(a),y:by,width:0,height:bh,rx:4,style:'fill:#ff922b'});await anim(fast?200:500,u=>{if(!alive())return false;r2.setAttribute('width',b*sc*u)});if(!alive())return false;
+          if(b*sc>est(mix(b,p),13)+6)T(pic,X(a+b/2),by+bh/2,mix(b,p),V?13:15,'fill:#1b1408')}
+        else{const o2=el(pic,'rect',{x:X(a-b),y:by+bh+10,width:b*sc,height:bh,rx:4,style:'fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4'});popE(o2);{const tt=`ตัดออก ${mix(b,p)}`,hw=est(tt,15)/2+4;T(pic,Math.max(x0+hw,Math.min(x1-hw,X(a-b/2))),by+bh*2+26,tt,V?13:15,'fill:var(--accent)')}}
+        const g=el(pic,'g'),ry=by+bh+8,re=op==='add'?a+b:a-b;el(g,'path',{class:'br',d:`M${x0} ${ry}v6H${X(re)}v-6`,style:'stroke:var(--ok)'});
+        const tl=el(g,'text',{class:'vd',x:Math.max(x0+40,X(re)/2+x0/2),y:ry+22,style:`font-size:${V?15:17}px;fill:var(--ok)`});tl.textContent='?';popE(g);Q.qMark=tl;return true}
+      if(s==='small'){
+        if(op==='add'){const sum=aS+bS;if(sum>=k){const c=T(col,bR-fs*.3,y1-fs*.95,'1',fs*.6,'fill:var(--accent)');popE(c);Q.note=`${aS} + ${bS} = ${sum} ครบ ${f(k)} ${P.S} ทดเป็น 1 ${P.B} เหลือ ${sum-k} ${P.S}`}else Q.note=`${aS} + ${bS} = ${sum} ${P.S}`}
+        else{if(aS<bS){el(col,'line',{x1:bR-est(f(aB),fs)-2,x2:bR+2,y1:y1+fs*.3,y2:y1-fs*.3,style:'stroke:var(--accent);stroke-width:2.5'});el(col,'line',{x1:sR-est(aS,fs)-2,x2:sR+2,y1:y1+fs*.3,y2:y1-fs*.3,style:'stroke:var(--accent);stroke-width:2.5'});
+            const c1=T(col,bR-est(f(aB-1),fs*.6)/2,y1-fs*.95,f(aB-1),fs*.6,'fill:var(--accent)'),c2=T(col,sR-est(aS+k,fs*.6)/2,y1-fs*.95,aS+k,fs*.6,'fill:var(--accent)');popE(c1);popE(c2);
+            Q.note=`${aS} ลบ ${bS} ไม่พอ กระจาย 1 ${P.B} = ${f(k)} ${P.S} ได้ ${aS+k} − ${bS} = ${aS+k-bS} ${P.S}`}else Q.note=`${aS} − ${bS} = ${aS-bS} ${P.S}`}
+        await sleep(fast?150:500);if(!alive())return false;const e=nt(sR,y3,rS,'fill:var(--cb)');e.parentNode.removeChild(e);resG.append(e);popE(e);return true}
+      const e=nt(bR,y3,f(rB));e.remove();resG.append(e);popE(e);if(Q.qMark){Q.qMark.textContent=mix(r,p);popE(Q.qMark)}
+      Q.note=op==='add'?`${aB} + ${bB}`+(aS+bS>=k?' + 1 (ที่ทดมา)':'')+` = ${rB} ${P.B}`:(aS<bS?`${aB-1} − ${bB}`:`${aB} − ${bB}`)+` = ${rB} ${P.B}`;return true},
+    async all(alive){for(const s of this.steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),story4=$('story4'),st4=$('st4');
+let K4,Q4,q4=0,tok4=0,busy4=false;
+function draw4(Q){tok4++;busy4=false;q4=0;Q4=Q;K4=ColScene(s4,Q);st4.disabled=false;story4.textContent=STO[Q.op][Q.p](mix(Q.a,Q.p),mix(Q.b,Q.p));
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===Q.op));say4.textContent='โจทย์ต้องการหาอะไร';sub4.textContent='กด “ทีละขั้น”'}
+st4.addEventListener('click',async()=>{const K=K4,Q=Q4;if(!K||busy4||q4>=K.steps.length)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4,s=K.steps[q4];
+  if(!await K.step(s,alive,false))return;
+  if(s==='pic'){say4.innerHTML=Q.op==='add'?`ต่อกัน ใช้การบวก: ${mix(Q.a,Q.p)} + ${mix(Q.b,Q.p)}`:`ตัดออก ใช้การลบ: ${mix(Q.a,Q.p)} − ${mix(Q.b,Q.p)}`;sub4.textContent='ตั้งหลัก ช่องหน่วยใหญ่ตรงกัน ช่องหน่วยเล็กตรงกัน'}
+  else if(s==='small'){say4.innerHTML=`ช่อง${PR[Q.p].S} ก่อน`;sub4.textContent=Q.note}
+  else{say4.innerHTML=`ช่อง${PR[Q.p].B}: ${Q.note} · ตอบ <span class="c">${mix(Q.r,Q.p)}</span>`;sub4.textContent=`ตรวจ: ${one(Q.a,Q.p)} ${Q.op==='add'?'+':'−'} ${one(Q.b,Q.p)} = ${one(Q.r,Q.p)} = ${mix(Q.r,Q.p)}`}
+  say(say4.innerHTML+' '+sub4.textContent);q4++;busy4=false;if(q4<K.steps.length)st4.disabled=false});
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>draw4(genQ(b.dataset.o))));
+draw4({op:'add',p:'mcm',a:265,b:180,r:445});
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['read','off','tool','unit','toS','toM','cmp','story'];
+const UQ=[['ดินสอ','ยาวประมาณ 15','ซม.'],['ประตูห้องเรียน','สูงประมาณ 2','ม.'],['ระยะทางจากบ้านไปตัวอำเภอ','ประมาณ 12','กม.'],['มดตัวหนึ่ง','ยาวประมาณ 4','มม.'],['ห้องเรียน','ยาวประมาณ 8','ม.'],
+  ['เหรียญ 10 บาท','หนาประมาณ 2','มม.'],['นิ้วโป้ง','กว้างประมาณ 2','ซม.'],['สนามฟุตบอล','ยาวประมาณ 100','ม.'],['ระยะทางวิ่งมาราธอน','ประมาณ 42','กม.'],['หนังสือเรียน','ยาวประมาณ 26','ซม.']];
+const UNITS=[['มม.','ความหนาเหรียญ'],['ซม.','ความกว้างนิ้ว'],['ม.','กางแขนผู้ใหญ่'],['กม.','เดินราว 15 นาที']];
+let q=0,score=0,cur=null,gtok=0;
+const lenOpts=(right,c,fmt)=>{const s=[right];for(const v of c)if(s.length<3&&Number.isInteger(v)&&v>0&&!s.includes(v))s.push(v);for(const d of shuffle([1,-1,10,-10,2]))if(s.length<3&&right+d>0&&!s.includes(right+d))s.push(right+d);return shuffle(s).map(v=>[String(v),fmt(v)])};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns;
+  if(t==='read'||t==='off'){const o=genR(null,t==='off');if(t==='read'&&o.L%10===0)o.L+=rnd(1,4);cur.o=o;const K=RulerScene(g,o);cur.K=K;
+    if(t==='read'){const me=gtok;K.step('mm',()=>me===gtok,true)}
+    ask.textContent=t==='read'?`${OB1[o.kind].n}ยาวเท่าไร (ดูขีดเล็กในแว่นขยาย)`:`${OB1[o.kind].n}ไม่ได้วางที่ขีด 0 ยาวเท่าไร`;cur.right=String(o.L);
+    const X=Math.floor(o.L/10),Y=o.L%10;btns=lenOpts(o.L,t==='off'?[o.L+o.s*10,o.L-10,o.L+10]:[X*10+(10-Y),o.L+10,o.L-10],v=>mix(v,'cmm'))}
+  else if(t==='tool'){let o;do o=genO();while(o.L<=300&&Math.random()<.5);cur.o=o;cur.K=ToolScene(g,o.ob,o.L);const b=bestTool(o.ob,o.L);cur.right=b;
+    ask.textContent=`จะวัด${o.ob.n} ควรใช้เครื่องมือใดจึงเหมาะที่สุด`;btns=Object.keys(TOOLS).map(k=>[k,TOOLS[k].n])}
+  else if(t==='unit'){const u=pick(UQ);cur.u=u;stageOf(g,100);T(g,VW/2,50,`${u[0]} ${u[1]} ___`,V?22:30);
+    ask.textContent='ควรเติมหน่วยใด';cur.right=u[2];const others=shuffle(UNITS.map(x=>x[0]).filter(x=>x!==u[2])).slice(0,2);btns=shuffle([u[2],...others]).map(x=>[x,x])}
+  else if(t==='toS'||t==='toM'){const p=pick(['mcm','kmm','cmm']),k=PR[p].k,v=Math.floor(rnd(k+1,(p==='cmm'?15:8)*k)/1)%((p==='cmm'?15:8)*k)||k+5;const vv=Math.random()<.4?Math.floor(v/k)*k+rnd(1,9):v;cur.p=p;cur.v=vv;
+    stageOf(g,100);T(g,VW/2,50,t==='toS'?`${mix(vv,p)} = ? ${PR[p].S}`:`${one(vv,p)} = ? ${PR[p].B} ? ${PR[p].S}`,V?26:34);
+    ask.textContent=t==='toS'?`เปลี่ยนเป็น${PR[p].S === 'ม.'?'เมตร':PR[p].S==='ซม.'?'เซนติเมตร':'มิลลิเมตร'}`:'เขียนเป็นหน่วยใหญ่และหน่วยเล็ก';cur.right=String(vv);
+    const B=Math.floor(vv/k),S=vv%k,cat=+(`${B}${S}`);btns=t==='toS'?lenOpts(vv,[cat,B*k+S*10,B*k*10+S],x=>one(x,p)):lenOpts(vv,[S*k+B,(B+1)*k+S,B*k+S*10],x=>mix(x,p))}
+  else if(t==='cmp'){const c=genC(pick(['cmm','mcm','kmm']));cur.c=c;stageOf(g,100);T(g,VW/2,50,`${mix(c.v[0],c.p)}  กับ  ${one(c.v[1],c.p)}`,V?24:32);
+    ask.textContent='ความยาวใดยาวกว่า';cur.right=c.v[0]>c.v[1]?'0':c.v[0]<c.v[1]?'1':'eq';btns=[['0',mix(c.v[0],c.p)],['1',one(c.v[1],c.p)],['eq','ยาวเท่ากัน']]}
+  else{const Q=genQ(pick(['add','sub']));cur.Q=Q;stageOf(g,60);T(g,VW/2,30,`${PR[Q.p].B} │ ${PR[Q.p].S}`,24,'fill:var(--soft)');ask.textContent=STO[Q.op][Q.p](mix(Q.a,Q.p),mix(Q.b,Q.p));cur.right=String(Q.r);
+    const k=PR[Q.p].k;btns=lenOpts(Q.r,Q.op==='add'?[Q.r-k,Q.r+k,Q.r%k+Math.floor(Q.r/k)*k-k]:[Q.r+k,Q.r-k,Q.a+Q.b],x=>mix(x,Q.p))}
+  choices.innerHTML=btns.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='read'||t==='off'){const o=cur.o,X=Math.floor(o.L/10),Y=o.L%10;end(ok,`นับช่องเซนติเมตรเต็มได้ ${X} ช่อง`+(Y?` ช่องเล็กอีก ${Y} ช่อง`:'')+` จึงยาว ${mix(o.L,'cmm')}`+(o.s?` (ปลายอยู่ที่ ${mix(o.s*10+o.L,'cmm')} ลบจุดเริ่ม ${o.s} ซม.)`:''));
+    await RulerScene(g,o).all(alive)}
+  else if(t==='tool'){const o=cur.o,b=cur.right;end(ok,`${TOOLS[b].n} · ${rate(b,o.ob,o.L)[1]}`);cur.K.show(b);await sleep(700);if(!alive())return;await cur.K.measure(b,0,alive)}
+  else if(t==='unit'){const u=cur.u;end(ok,`${u[0]} ${u[1]} ${u[2]}`);stageOf(g,V?200:120);
+    UNITS.forEach((x,i)=>{const cx=V?VW/2+((i%2)-.5)*190:VW/2+(i-1.5)*160,cy=V?50+Math.floor(i/2)*90:60,on=x[0]===u[2],gg=el(g,'g');el(gg,'rect',{x:cx-75,y:cy-36,width:150,height:72,rx:16,style:`fill:${on?'var(--ok)':'var(--col)'};stroke:var(--line);stroke-width:2`});
+      T(gg,cx,cy-12,'1 '+x[0],22,on?'fill:#fff':'');T(gg,cx,cy+16,x[1],14,on?'fill:#fff':'fill:var(--soft)');if(on)popE(gg)})}
+  else if(t==='toS'||t==='toM'){const{p,v}=cur,k=PR[p].k,B=Math.floor(v/k),S=v%k;end(ok,t==='toS'?`${mix(v,p)} = ${one(v,p)} · 1 ${PR[p].B} = ${f(k)} ${PR[p].S} ${B} × ${f(k)} = ${f(B*k)}`+(S?` บวก ${S} ได้ ${f(v)}`:''):`${one(v,p)} = ${mix(v,p)} · จัดกลุ่มละ ${f(k)} ${PR[p].S} ได้ ${B} กลุ่ม = ${B} ${PR[p].B}`+(S?` เหลือ ${S} ${PR[p].S}`:''));
+    await ConvScene(g,p,[v],{mode0:t==='toS'?'sum':'group',names:[''],forms:[t==='toS'?mix(v,p):one(v,p)]}).all(alive)}
+  else if(t==='cmp'){const c=cur.c,[a,b]=c.v;end(ok,`${mix(a,c.p)} = ${one(a,c.p)} ` +(a===b?'เท่ากับ':a>b?'ยาวกว่า':'สั้นกว่า')+` ${one(b,c.p)}`);await ConvScene(g,c.p,c.v).all(alive)}
+  else{const Q=cur.Q;end(ok,`${mix(Q.a,Q.p)} ${Q.op==='add'?'+':'−'} ${mix(Q.b,Q.p)} = ${mix(Q.r,Q.p)}`);await ColScene(g,Q).all(alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เวลา</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 7 เวลา อ่านนาฬิกาเข็มละเอียดถึงนาที เขียนเวลาแบบ 24 ชั่วโมงด้วยจุดหรือทวิภาค ตอนบ่ายบวก 12 เปลี่ยนหน่วย ชั่วโมงกับนาที วันกับชั่วโมง หาระยะเวลาและเวลาเสร็จด้วยเส้นเวลา นับถึงชั่วโมงเต็มก่อน อ่านตารางเวลา และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--colh:light-dark(#ffe8cc,#4a3520);--cl:light-dark(#e8c9a0,#5c4630);
+--hlc:light-dark(rgba(255,212,59,.5),rgba(255,212,59,.3));--bm:light-dark(#ffd8a8,#7a4a1a);--bh:light-dark(#a5d8ff,#1d4a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.col{fill:var(--col);stroke:var(--cl);stroke-width:2}.colh{fill:var(--colh);stroke:var(--cl);stroke-width:2}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.vline{stroke:var(--ink);stroke-width:3;stroke-linecap:round;fill:none}
+.hlbox{fill:none;stroke:var(--accent);stroke-width:3}
+.jump{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.ck-ring{fill:#ff922b}.ck-face{fill:#fff}
+.ck-t{stroke:#495057;stroke-width:1.2}.ck-t.M{stroke-width:3}
+.ck-n{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#212529}
+.ck-m{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--cb)}
+.ck-hh{fill:#1971c2}.ck-mh{fill:#e8590c}
+.ck-sec{fill:var(--hlc)}
+.ck-arc{fill:none;stroke:#ff922b;stroke-width:10;opacity:.45;stroke-linecap:round}
+.dig{fill:var(--col);stroke:var(--cl);stroke-width:3}
+.blk{stroke-width:1.5}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .h{color:var(--ca)}.say1 .m{color:var(--cb)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.45;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>เวลา</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 7 · อ่านนาฬิกาละเอียดถึงนาที เขียนเวลาแบบ 24 ชั่วโมง เปลี่ยนหน่วยชั่วโมงกับนาที วันกับชั่วโมง หาระยะเวลาด้วย <b>เส้นเวลา</b> และอ่านตารางเวลา</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">อ่านนาฬิกาละเอียดถึงนาที</h2>
+    <p>ช่องเล็กรอบหน้าปัดมี 60 ช่อง ช่องละ 1 นาที เข็มยาวนับทีละ 5 นาทีถึงเลขที่เลยมา แล้วนับต่อทีละ 1 ช่อง ตอนบ่ายและตอนค่ำ เวลาแบบ 24 ชั่วโมงต้อง <b>บวก 12</b> กับเลขที่เข็มสั้นชี้ เขียนเวลาใช้จุดหรือทวิภาคก็ได้ เช่น 14.37 น. หรือ 14:37 น. ลากเข็มยาวเพื่อเปลี่ยนเวลาได้</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 350" role="img" aria-label="นาฬิกาเข็ม เวลาแบบตัวเลข และแถบหนึ่งวัน 24 ชั่วโมง"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">อ่านทีละขั้น</button>
+      <button id="p1">+1 นาที</button>
+      <button id="p10">+10 นาที</button>
+      <button id="ph">+1 ชั่วโมง</button>
+      <button id="rand1">สุ่มเวลา</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เปลี่ยนหน่วยเวลา</h2>
+    <p><b>1 ชั่วโมง = 60 นาที</b> และ <b>1 วัน = 24 ชั่วโมง</b> ในภาพ ช่องสีส้มช่องละ 5 นาที ครบ 12 ช่องเป็น 1 ชั่วโมง ช่องสีฟ้าช่องละ 1 ชั่วโมง ครบ 24 ช่องเป็น 1 วัน จัดเป็นกลุ่มให้ครบก่อน ที่ไม่ครบกลุ่มคือส่วนที่เหลือ</p>
+    <p class="story" id="story2" aria-live="polite"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 220" role="img" aria-label="ช่องเวลาจัดเป็นกลุ่ม กลุ่มละ 60 นาที หรือ 24 ชั่วโมง"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button data-c="mh">นาที → ชั่วโมง</button><button data-c="hm">ชั่วโมง → นาที</button><button data-c="hd">ชั่วโมง → วัน</button><button data-c="dh">วัน → ชั่วโมง</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">หาระยะเวลาด้วยเส้นเวลา</h2>
+    <p>เริ่ม 8.45 น. เสร็จ 10.20 น. ใช้เวลานานเท่าไร นับเพิ่มบนเส้นเวลา <b>ไปให้ถึงชั่วโมงเต็มก่อน</b> (8.45 → 9.00 คือ 15 นาที) แล้วนับทีละชั่วโมง แล้วนับนาทีที่เหลือ รวมทุกช่วงคือระยะเวลา ถ้ารู้เวลาเริ่มกับระยะเวลา ก็นับแบบเดียวกันเพื่อหาเวลาเสร็จ</p>
+    <p class="story" id="story3" aria-live="polite"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 250" role="img" aria-label="เส้นเวลาจากเวลาเริ่มถึงเวลาเสร็จ แบ่งเป็นช่วงถึงชั่วโมงเต็ม ช่วงชั่วโมง และช่วงนาทีที่เหลือ"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">หาระยะเวลา</button><button id="end3">หาเวลาเสร็จ</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">อ่านตารางเวลา</h2>
+    <p>ตารางบอกว่าแต่ละกิจกรรมเริ่มและเสร็จกี่โมง หาว่าแต่ละกิจกรรมใช้เวลานานเท่าไรด้วยการนับเพิ่มแบบเส้นเวลา แล้วเปรียบเทียบว่ากิจกรรมใดนานที่สุด</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 280" role="img" aria-label="ตารางกิจกรรม เวลาเริ่ม เวลาเสร็จ และระยะเวลาที่เติมทีละแถว"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละแถว</button><button id="new4">ตารางใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านนาฬิกา เวลาตอนบ่าย ชั่วโมงเป็นนาที นาทีเป็นชั่วโมง วันกับชั่วโมง ระยะเวลา เวลาเสร็จ และตารางเวลา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.3/2</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับเวลา</li>
+        </ul>
+        <p>เนื้อหาที่ใช้ตอบตัวชี้วัดนี้: บอกเวลาเป็นนาฬิกาและนาที เขียนเวลาโดยใช้จุดหรือทวิภาค อ่านและเขียนบันทึกกิจกรรมที่ระบุเวลา เปลี่ยนหน่วยและเปรียบเทียบระยะเวลา และโจทย์ปัญหาการบวกการลบเกี่ยวกับเวลา</p>
+        <p>ต่อยอดจาก ป.2 ที่อ่านนาฬิกาทีละ 5 นาที บทนี้อ่านละเอียดถึง 1 นาที เส้นเวลาในบทไม่ได้วาดตามมาตราส่วน</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไม 8.45 น. ถึง 10.20 น. ไม่ใช่ 10.20 − 8.45 = 1.75</li>
+          <li>เข็มสั้นชี้เลข 3 ตอนบ่าย เขียนแบบ 24 ชั่วโมงอย่างไร รู้ได้อย่างไรว่าเป็นตอนบ่าย</li>
+          <li>135 นาทีเปลี่ยนเป็นชั่วโมงกับนาทีได้อย่างไร ใช้การหารที่เรียนมาช่วยได้ไหม</li>
+          <li>วันนี้เราใช้เวลากับกิจกรรมไหนนานที่สุด</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ถามเวลาจากนาฬิกาเข็มในบ้านหลายครั้งต่อวัน ให้ตอบทั้งแบบ 24 ชั่วโมงและคำอ่าน</li>
+          <li>จดเวลาเริ่มและเวลาเสร็จของการบ้านหรือการเดินทาง แล้วหาระยะเวลาด้วยการนับเพิ่ม</li>
+          <li>ทำตารางกิจกรรมวันหยุดของตัวเอง แล้วหาว่ากิจกรรมไหนนานที่สุด</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="06-money.html">← หน่วยที่ 6 เงิน</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a><a href="08-fractions.html">หน่วยที่ 8 เศษส่วน →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const WD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=WD[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=WD[o];return s};
+
+/* ----- time: t = minutes after midnight ----- */
+const HH=t=>Math.floor(t/60)%24,MM=t=>((t%60)+60)%60,HF=t=>HH(t)%12||12;
+const ts=t=>`${HH(t)}.${String(MM(t)).padStart(2,'0')} น.`;
+const tc=t=>`${HH(t)}:${String(MM(t)).padStart(2,'0')} น.`;
+const tw=t=>`${rd(HH(t))}นาฬิกา${MM(t)?rd(MM(t))+'นาที':'ตรง'}`;
+const dw=d=>{const h=Math.floor(d/60),m=d%60;return h&&m?`${h} ชั่วโมง ${m} นาที`:h?`${h} ชั่วโมง`:`${m} นาที`};
+const dws=d=>{const h=Math.floor(d/60),m=d%60;return h&&m?`${h} ชม. ${m} นาที`:h?`${h} ชม.`:`${m} นาที`};
+const period=t=>{const h=HH(t);return h<6?'กลางคืน':h<12?'ตอนเช้า':h===12&&MM(t)===0?'เที่ยงวัน':h<18?'ตอนบ่าย':'ตอนค่ำ'};
+const norm=t=>((t%1440)+1440)%1440;
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(\d+)[.:](\d\d) น\./g,(_,h,m)=>`${rd(+h)}นาฬิกา${+m?rd(+m)+'นาที':'ตรง'}`).replace(/ชม\./g,'ชั่วโมง').replace(/×/g,' คูณ ').replace(/÷/g,' หารด้วย ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/→/g,' ถึง ').replace(/□/g,' เท่าไร ').replace(/[✓·]/g,' '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const show=e=>{e.setAttribute('opacity',1);popE(e)};
+const setH=(svg,h)=>{svg.setAttribute('viewBox',`0 0 ${VW} ${h}`);const s=svg.querySelector('.stage');if(s)s.setAttribute('height',h)};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const sunMoon=(x,y,day,s=1)=>day?`<g transform="translate(${x} ${y}) scale(${s})"><circle r="11" fill="#fcc419"/>${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return`<line x1="${(15*Math.cos(a)).toFixed(1)}" y1="${(15*Math.sin(a)).toFixed(1)}" x2="${(20*Math.cos(a)).toFixed(1)}" y2="${(20*Math.sin(a)).toFixed(1)}" stroke="#fcc419" stroke-width="3" stroke-linecap="round"/>`}).join('')}</g>`:`<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 -14A14 14 0 1 0 14 6A11 11 0 1 1 4 -14Z" fill="#748ffc"/></g>`;
+
+/* ----- analog clock (from ป.2 unit 7, minute tags can sit further out) ----- */
+const P=(cx,cy,a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+function faceStr(cx,cy,R,mins){
+  let h=`<circle class="ck-ring" cx="${cx}" cy="${cy}" r="${R+8}"/><circle class="ck-face" cx="${cx}" cy="${cy}" r="${R}"/><g class="ck-under"></g>`;
+  for(let i=0;i<60;i++){const M=i%5===0,[x1,y1]=P(cx,cy,i*6,R-3),[x2,y2]=P(cx,cy,i*6,R-(M?13:7));h+=`<line class="ck-t${M?' M':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
+  for(let n=1;n<=12;n++){const[x,y]=P(cx,cy,n*30,R*.74);h+=`<text class="ck-n" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${(R*.19).toFixed(1)}px">${n}</text>`}
+  if(mins)for(let n=0;n<12;n++){const[x,y]=P(cx,cy,n*30,R+22);h+=`<text class="ck-m" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${R<90?10:12}px">${n?n*5:'00'}</text>`}
+  return h;
+}
+const handsStr=(cx,cy,R,t)=>{const ha=((t/60)%12)*30,ma=MM(t)*6;return`<g transform="rotate(${ha} ${cx} ${cy})"><rect class="ck-hh" x="${cx-4}" y="${cy-R*.5}" width="8" height="${R*.5+8}" rx="4"/></g><g transform="rotate(${ma} ${cx} ${cy})"><rect class="ck-mh" x="${cx-2.5}" y="${cy-R*.84}" width="5" height="${R*.84+10}" rx="2.5"/></g><circle cx="${cx}" cy="${cy}" r="6" fill="#343a40"/>`};
+const miniAt=(layer,x,y,t,s)=>{const o=el(layer,'g',{transform:`translate(${x-s/2} ${y-s/2}) scale(${s/110})`}),g=el(o,'g');g.innerHTML=faceStr(55,55,44,false)+handsStr(55,55,44,t);return g};
+function clock(layer,c,mins=false){
+  const{cx,cy,R}=c,g=el(layer,'g');g.innerHTML=faceStr(cx,cy,R,mins);
+  const under=g.querySelector('.ck-under'),minG=el(g,'g'),hh=el(g,'g'),mh=el(g,'g');
+  hh.innerHTML=`<rect class="ck-hh" x="${cx-4.5}" y="${cy-R*.5}" width="9" height="${R*.5+10}" rx="4.5"/>`;
+  mh.innerHTML=`<rect class="ck-mh" x="${cx-3}" y="${cy-R*.84}" width="6" height="${R*.84+12}" rx="3"/>`;
+  el(g,'circle',{cx,cy,r:7,fill:'#343a40'});
+  let cur=0;
+  const set=t=>{cur=t;hh.setAttribute('transform',`rotate(${(((t/60)%12)*30).toFixed(2)} ${cx} ${cy})`);mh.setAttribute('transform',`rotate(${((((t%60)+60)%60)*6).toFixed(2)} ${cx} ${cy})`)};
+  const arcD=(m0,m1,r)=>{if(m1-m0>=60)return`M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx} ${cy+r}A${r} ${r} 0 1 1 ${cx} ${cy-r}`;const[x0,y0]=P(cx,cy,m0*6,r),[x1,y1]=P(cx,cy,m1*6,r);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${(m1-m0)>30?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+  const tagAt=(m,txt,rr,col)=>{const[x,y]=P(cx,cy,m*6,rr),r0=R<90?10:12;minG.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="pop"><circle r="${txt.length>2?r0+3:r0}" fill="${col}"/><text class="ck-n" style="font-size:${R<90?9:11}px;fill:#fff">${txt}</text></g></g>`)};
+  return{g,c,get cur(){return cur},set,
+    async go(t1,alive,dur){const t0=cur;dur=dur??Math.min(1800,300+Math.abs(t1-t0)*10);await anim(dur,t=>{if(!alive())return false;set(t0+(t1-t0)*ease(t))});if(alive())set(t1);return alive()},
+    sector(t){const a=HF(t)%12*30,r=R-2,[x0,y0]=P(cx,cy,a,r),[x1,y1]=P(cx,cy,a+30,r);under.innerHTML=`<path class="ck-sec pop" d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z"/>`},
+    clear(){under.innerHTML='';minG.innerHTML=''},
+    tag(m,txt,far){tagAt(m,String(txt),far?R+48:R+22,far?'#e5383b':'#e8590c')},
+    async sweep(m0,m1,alive,dur,tags=true){let last=m0;await anim(dur??Math.max(400,(m1-m0)*40),t=>{if(!alive())return false;const m=m0+(m1-m0)*t;let p=minG.querySelector('.ck-arc');if(!p)p=el(minG,'path',{class:'ck-arc'});p.setAttribute('d',arcD(0,Math.max(.01,m),R-10));
+      if(tags)while(last+5<=m+1e-6&&last+5<=m1){last+=5;tagAt(last,String(last),R+22,'#e8590c')}});return alive()}};
+}
+/* read a clock step by step; used in part 1 and the game */
+function readPlan(t){const h=HH(t),m=MM(t),m5=Math.floor(m/5)*5,hf=HF(t);
+  const s=[{k:'hour',t:m?`เข็มสั้นเลยเลข ${hf} แต่ยังไม่ถึง ${hf%12+1}`:`เข็มสั้นชี้ที่เลข ${hf}`,
+    s:h>12?`${period(t)} ${hf} + 12 = ${h} จึงเป็น ${h} นาฬิกา`:h===12?'เที่ยงวัน เป็น 12 นาฬิกา':h===0?'เที่ยงคืน เป็น 0 นาฬิกา':`${period(t)} จึงเป็น ${h} นาฬิกา`}];
+  if(m5)s.push({k:'five',m5,t:`เข็มยาวเลยเลข ${m5/5} นับทีละ 5 ได้ ${m5} นาที`,s:m5===m?'':'ยังไม่ถึงเข็มยาว นับต่อ'});
+  if(m%5)s.push({k:'one',m5,m,t:`นับต่อทีละ 1 ช่องเล็ก อีก ${m-m5} ช่อง ได้ ${m} นาที`,s:m5?`${m5} + ${m-m5} = ${m}`:''});
+  if(!m)s.push({k:'zero',t:'เข็มยาวชี้ที่เลข 12 คือ 0 นาที',s:'เวลาตรง'});
+  s.push({k:'write',t:`${h} นาฬิกา ${m} นาที เขียน ${ts(t)}`,s:`หรือ ${tc(t)} · อ่านว่า ${tw(t)}`});return s}
+async function readStep(K,st,t,alive){
+  if(st.k==='hour'){K.clear();K.sector(t);return true}
+  if(st.k==='five')return await K.sweep(0,st.m5,alive,st.m5*40);
+  if(st.k==='one'){if(!await K.sweep(st.m5,st.m,alive,(st.m-st.m5)*160,false))return false;K.tag(st.m,st.m,true);return true}
+  return true}
+
+/* a 24-hour bar: night, morning, afternoon, evening */
+function dayBar(layer,o){ /* o:{x,y,w} */
+  const g=el(layer,'g'),X=t=>o.x+o.w*t/1440,bh=22,seg=[[0,6,'#3b5bdb','กลางคืน'],[6,12,'#ffd43b','เช้า'],[12,18,'#ff922b','บ่าย'],[18,24,'#5c7cfa','ค่ำ']];
+  seg.forEach(([a,b,c,n])=>{el(g,'rect',{x:X(a*60),y:o.y,width:X(b*60)-X(a*60),height:bh,style:`fill:${c};opacity:.55`});T(g,(X(a*60)+X(b*60))/2,o.y+bh/2,n,11)});
+  el(g,'rect',{x:o.x,y:o.y,width:o.w,height:bh,rx:4,style:'fill:none;stroke:var(--cl);stroke-width:2'});
+  for(let k=0;k<=24;k+=6)T(g,X(k*60),o.y+bh+12,String(k),12,'fill:var(--soft)');
+  const mk=el(g,'g');
+  return{set(t){mk.innerHTML=`<path d="M${X(t)-7} ${o.y-12}l7 10l7 -10z" fill="#e5383b"/><line x1="${X(t)}" y1="${o.y-2}" x2="${X(t)}" y2="${o.y+bh}" stroke="#e5383b" stroke-width="3"/>`}};
+}
+
+/* ---------- part 1: read a clock to the minute, 24-hour time ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');
+const C1=V?{cx:VW/2,cy:158,R:100}:{cx:200,cy:180,R:116};
+let t1=14*60+37,tgt1=t1,tok1=0,K1,D1,B1,plan1,qi1=0;
+function draw1(){
+  const H=V?478:360;setH(s1,H);s1.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;
+  K1=clock(el(s1,'g'),C1,true);D1=el(s1,'g');B1=dayBar(s1,V?{x:30,y:430,w:VW-60}:{x:380,y:262,w:270});K1.set(t1);show1();
+}
+function show1(reset=true){
+  const day=HH(t1)>=6&&HH(t1)<18,x=V?VW/2:495,y=V?334:92,w=V?200:250,h=V?60:84;
+  D1.innerHTML=`<rect class="dig" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="16"/><text class="vd" x="${x-8}" y="${y}" style="font-size:${V?34:46}px">${ts(t1)}</text>${sunMoon(x+w/2+(V?22:30),y,day,V?.8:1)}<text class="vd" x="${x}" y="${y+h/2+20}" style="font-size:16px;fill:var(--soft)">หรือ ${tc(t1)} · ${period(t1)}</text>`;
+  B1.set(t1);
+  if(reset){qi1=0;plan1=readPlan(t1);K1.clear();st1.disabled=false;
+    say1.innerHTML=`<span class="c">${ts(t1)}</span> อ่านว่า ${tw(t1)}`;sub1.textContent='เข็มสั้นสีน้ำเงินบอกนาฬิกา เข็มยาวสีส้มบอกนาที · กด “อ่านทีละขั้น” ดูวิธีอ่าน'}
+}
+async function stepTo(d,abs){const me=++tok1,alive=()=>me===tok1;K1.clear();tgt1=abs?d:tgt1+d;t1=norm(tgt1);if(!await K1.go(tgt1,alive))return;show1()}
+$('p1').addEventListener('click',()=>stepTo(1));$('p10').addEventListener('click',()=>stepTo(10));$('ph').addEventListener('click',()=>stepTo(60));
+$('rand1').addEventListener('click',()=>{let t;do t=rnd(6,21)*60+rnd(0,59);while(t%5===0&&Math.random()<.8);stepTo(t,true)});
+st1.addEventListener('click',async()=>{if(qi1>=plan1.length)return;const me=++tok1,alive=()=>me===tok1,s=plan1[qi1];st1.disabled=true;K1.set(t1);tgt1=t1;
+  say1.innerHTML=`ขั้นที่ ${qi1+1} `+s.t.replace(/(\d+) นาฬิกา/,'<span class="h">$1 นาฬิกา</span>');sub1.textContent=s.s;say(say1.textContent+' '+s.s);
+  if(!await readStep(K1,s,t1,alive))return;qi1++;if(qi1<plan1.length)st1.disabled=false});
+/* drag the minute hand, one minute at a time */
+let drag=null;
+const angOf=e=>{const r=s1.getBoundingClientRect(),sx=VW/r.width,x=(e.clientX-r.left)*sx-C1.cx,y=(e.clientY-r.top)*sx-C1.cy;return{a:(Math.atan2(x,-y)*180/Math.PI+360)%360,d:Math.hypot(x,y)}};
+s1.addEventListener('pointerdown',e=>{const{d}=angOf(e);if(d>C1.R+10)return;tok1++;K1.clear();tgt1=t1;K1.set(t1);drag={h:Math.floor(t1/60),m:MM(t1)};s1.setPointerCapture(e.pointerId)});
+s1.addEventListener('pointermove',e=>{if(!drag)return;const{a}=angOf(e);const m=Math.round(a/6)%60;if(drag.m>=45&&m<=15)drag.h++;else if(drag.m<=15&&m>=45)drag.h--;drag.m=m;const nt=norm(drag.h*60+m);if(nt!==t1){t1=tgt1=nt;K1.set(t1);show1()}});
+const endDrag=()=>{if(drag){drag=null;say(ts(t1))}};
+s1.addEventListener('pointerup',endDrag);s1.addEventListener('pointercancel',endDrag);
+draw1();
+
+/* ---------- part 2: change units by making groups of 60 or 24 ---------- */
+const CV={mh:{k:'m',big:'ชั่วโมง',sm:'นาที',G:60,toBig:true},hm:{k:'m',big:'ชั่วโมง',sm:'นาที',G:60,toBig:false},hd:{k:'h',big:'วัน',sm:'ชั่วโมง',G:24,toBig:true},dh:{k:'h',big:'วัน',sm:'ชั่วโมง',G:24,toBig:false}};
+const bigTxt=(c,n,r)=>[n?`${n} ${c.big}`:'',r?`${r} ${c.sm}`:''].filter(Boolean).join(' ');
+const cvAsk=(c,tot)=>{const n=Math.floor(tot/c.G),r=tot%c.G;return c.toBig?`${tot} ${c.sm} = □ ${c.big} □ ${c.sm}`:`${bigTxt(c,n,r)} = □ ${c.sm}`};
+const cvAns=(c,tot)=>{const n=Math.floor(tot/c.G),r=tot%c.G;return c.toBig?bigTxt(c,n,r):`${tot} ${c.sm}`};
+function genCv(code){const c=CV[code];return c.k==='m'?rnd(1,3)*60+pick([5,10,15,20,25,30,35,40,45,50,55,0,15,30,45]):rnd(1,3)*24+rnd(0,23)}
+function Groups(svg,c,tot){
+  const m=c.k==='m',unit=m?5:1,per=m?12:(V?12:24),rpg=m?1:(V?2:1),bs=m?(V?20:26):(V?20:19),gp=3,gsp=8,x0=V?8:14,y0=10;
+  const nB=tot/unit,bpg=c.G/unit,nG=Math.floor(tot/c.G),rem=tot%c.G,abbr=c.sm==='ชั่วโมง'||V;
+  const pos=i=>{const gi=Math.floor(i/bpg),k=i-gi*bpg,rr=Math.floor(k/per),cc=k%per;return[x0+cc*(bs+gp),y0+(gi*rpg+rr)*(bs+gp)+gi*gsp,gi]};
+  const rows=nG*rpg+(rem?Math.ceil(rem/unit/per):0),gH=rpg*(bs+gp)-gp,H0=y0+rows*(bs+gp)+(nG+(rem?1:0))*gsp,eqY=H0+16,H=eqY+22;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;setH(svg,H);
+  const fill=m?'var(--bm)':'var(--bh)',stroke=m?'#e8590c':'#1971c2',blocks=[],lab=el(svg,'g');
+  for(let i=0;i<nB;i++){const[x,y]=pos(i);blocks.push(el(svg,'rect',{class:'blk',x,y,width:bs,height:bs,rx:4,style:`fill:var(--col);stroke:var(--cl)`}))}
+  const lx=x0+per*(bs+gp)+8,sm=abbr&&c.sm==='ชั่วโมง'?'ชม.':c.sm,bg=abbr&&c.big==='ชั่วโมง'?'ชม.':c.big,lf=V?12.5:14;
+  const groupY=gi=>y0+gi*rpg*(bs+gp)+gi*gsp+gH/2;
+  const eq=c.toBig?`${tot} ${c.sm} = ${bigTxt(c,nG,rem)}`:`${bigTxt(c,nG,rem)} = ${nG} × ${c.G}${rem?' + '+rem:''} = ${tot} ${c.sm}`;
+  const eqE=T(svg,VW/2,eqY,eq,V?15:19,'fill:var(--accent)');eqE.setAttribute('opacity',0);
+  const lit=async(i0,i1,alive)=>{for(let i=i0;i<i1;i++){const b=blocks[i];b.style.fill=fill;b.style.stroke=stroke;popE(b);await sleep(m?40:28);if(!alive())return false}return true};
+  const steps=[...Array.from({length:nG},(_,g)=>({k:'g',g})),...(rem?[{k:'r'}]:[]),{k:'eq'}];
+  return{nG,rem,steps,eq,
+    async step(s,alive){
+      if(s.k==='g'){if(!await lit(s.g*bpg,(s.g+1)*bpg,alive))return false;const e=T(lab,lx,groupY(s.g),`${(s.g+1)*c.G} ${sm} = ${s.g+1} ${bg}`,lf,'text-anchor:start;fill:var(--accent)');popE(e);return true}
+      if(s.k==='r'){if(!await lit(nG*bpg,nB,alive))return false;const lastRow=y0+(rows-1)*(bs+gp)+nG*gsp+bs/2,cnt=rem/unit,ex=x0+Math.min(cnt,per)*(bs+gp)+8;const e=T(lab,cnt>=per?lx:ex,lastRow,`เหลือ ${rem} ${sm}`,lf,'text-anchor:start;fill:var(--soft)');popE(e);return true}
+      show(eqE);return true},
+    async all(alive){for(const s of steps){if(!await this.step(s,alive))return false;await sleep(250)}return true}};
+}
+const s2=$('s2'),story2=$('story2'),say2=$('say2'),sub2=$('sub2'),st2=$('st2');
+let K2,C2,N2,qi2,tok2=0,busy2=false;
+function draw2(code,tot){C2=CV[code];N2=tot;tok2++;busy2=false;qi2=0;K2=Groups(s2,C2,tot);
+  document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===code));
+  story2.innerHTML=`<b>${cvAsk(C2,tot)}</b>`;say2.textContent='';
+  sub2.textContent=C2.k==='m'?`มีทั้งหมด ${tot} นาที = ${tot/5} ช่อง ช่องละ 5 นาที · กด “ทีละขั้น” จัดทีละ 60 นาที`:`มีทั้งหมด ${tot} ชั่วโมง ช่องละ 1 ชั่วโมง · กด “ทีละขั้น” จัดทีละ 24 ชั่วโมง`;st2.disabled=false}
+st2.addEventListener('click',async()=>{const K=K2,c=C2;if(busy2||qi2>=K.steps.length)return;busy2=true;st2.disabled=true;const me=tok2,alive=()=>me===tok2,s=K.steps[qi2];
+  if(!await K.step(s,alive))return;
+  if(s.k==='g'){say2.textContent=s.g===0?`ครบ ${c.G} ${c.sm} = 1 ${c.big}`:`ครบอีก ${c.G} ${c.sm} รวม ${(s.g+1)*c.G} ${c.sm} = ${s.g+1} ${c.big}`;sub2.textContent=c.toBig?'จัดครบหนึ่งกลุ่มได้ 1 '+c.big:`${s.g+1} ${c.big} = ${s.g+1} × ${c.G} = ${(s.g+1)*c.G} ${c.sm}`}
+  else if(s.k==='r'){say2.textContent=`เหลือ ${K.rem} ${c.sm} ไม่ครบ ${c.G}`;sub2.textContent=`ไม่ครบกลุ่มจึงยังเป็น${c.sm}`}
+  else{say2.innerHTML=`<span class="c">${K.eq}</span>`;sub2.textContent=c.toBig?`คิดด้วยการหารก็ได้: ${N2} ÷ ${c.G} = ${K.nG}${K.rem?' เศษ '+K.rem:''} ได้ ${K.nG} ${c.big}${K.rem?' เหลือ '+K.rem+' '+c.sm:''}`:`${c.big}ละ ${c.G} ${c.sm} คูณกับจำนวน${c.big} แล้วบวก${c.sm}ที่เหลือ`}
+  say(say2.textContent+' '+sub2.textContent);await sleep(150);if(!alive())return;qi2++;busy2=false;if(qi2<K.steps.length)st2.disabled=false});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>draw2(b.dataset.c,genCv(b.dataset.c))));
+draw2('mh',135);
+
+/* ---------- part 3: elapsed time on a time line ---------- */
+function tStops(S,E){const s=[S],h1=Math.ceil(S/60)*60,h2=Math.floor(E/60)*60;if(h1>S&&h1<E)s.push(h1);if(h2>s[s.length-1]&&h2<E)s.push(h2);if(E>s[s.length-1])s.push(E);return s}
+const jt=j=>j%60===0?`${j/60} ชั่วโมง`:`${j} นาที`;
+function TimeLine(svg,S,E,o={}){
+  const st=tStops(S,E),n=st.length,D=E-S,x0=V?50:90,x1=VW-x0,dx=(x1-x0)/Math.max(1,n-1),X=i=>x0+i*dx,LY=V?90:96,cs=V?52:58,hide=o.mode==='end';
+  const jumps=st.slice(1).map((v,i)=>v-st[i]),cy=LY+44+cs/2,ty=cy+cs/2+30,H=ty+22;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;setH(svg,H);
+  T(svg,VW/2,20,o.head||(hide?`เริ่ม ${ts(S)} · ใช้เวลา ${dw(D)}`:`เริ่ม ${ts(S)} · เสร็จ ${ts(E)}`),V?16:19);
+  el(svg,'line',{class:'vline',x1:x0-24,x2:x1+24,y1:LY,y2:LY});
+  const rev=st.map((v,i)=>{const last=i===n-1,end=i===0||last;el(svg,'line',{class:'vline',x1:X(i),x2:X(i),y1:LY-7,y2:LY+7});
+    const els=[T(svg,X(i),LY+20,ts(v),V?13:16,end?'':'fill:var(--soft)'),miniAt(svg,X(i),cy,v,end?cs:cs*.8)];
+    if(end)els.push(T(svg,X(i),cy+cs/2+11,last?'เสร็จ':'เริ่ม',12,'fill:var(--soft)'));
+    if(i>0&&(!last||hide)){els.forEach(e=>e.setAttribute('opacity',0));return els}return[]});
+  const lay=el(svg,'g'),tot=T(svg,VW/2,ty,hide?`เสร็จ ${ts(E)}`:`ใช้เวลา ${dw(D)}`,V?18:21,'fill:var(--accent)');tot.setAttribute('opacity',0);
+  return{st,jumps,D,n:jumps.length,
+    async jump(i,alive){const a=X(i),b=X(i+1),m=(a+b)/2,h=Math.min(38,dx*.4);
+      const p=el(lay,'path',{class:'jump',d:`M${a+3} ${LY-6} Q${m} ${LY-6-h*2} ${b-3} ${LY-6}`,pathLength:1,style:'stroke-dasharray:1;stroke-dashoffset:1'});
+      await anim(450,t=>{if(!alive())return false;p.style.strokeDashoffset=1-t});if(!alive())return false;
+      el(lay,'path',{d:`M${b-3} ${LY-6} l-8 -5 M${b-3} ${LY-6} l-2 -9`,class:'jump'});
+      popE(T(lay,m,LY-12-h,`+${jt(jumps[i])}`,V?13:16,'fill:var(--accent)'));
+      rev[i+1].forEach(show);return true},
+    fin(){show(tot)},
+    async all(alive){for(let i=0;i<jumps.length;i++){if(!await this.jump(i,alive))return false;await sleep(300)}this.fin();return true}};
+}
+const s3=$('s3'),story3=$('story3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+const TASK=['อ่านหนังสือ','ทำการบ้าน','ซ้อมดนตรี','เล่นฟุตบอล','นั่งรถไปบ้านยาย','ทำขนม','ปลูกต้นไม้'];
+let K3,M3,qi3,tok3=0,busy3=false;
+function genT(){let S,D;do{S=rnd(7,17)*60+rnd(1,59);D=rnd(25,170)}while(S%60===0||(S+D)%60===0||Math.floor((S+D)/60)===Math.floor(S/60));return[S,D]}
+function draw3(S,D,mode,task){tok3++;busy3=false;qi3=0;M3={S,D,mode,task};K3=TimeLine(s3,S,S+D,{mode});
+  story3.innerHTML=mode==='end'?`${task}เริ่ม <b>${ts(S)}</b> ใช้เวลา <b>${dw(D)}</b> เสร็จเวลาเท่าไร`:`${task}เริ่ม <b>${ts(S)}</b> เสร็จ <b>${ts(S+D)}</b> ใช้เวลานานเท่าไร`;
+  say3.textContent='';sub3.textContent=mode==='end'?'กด “ทีละขั้น” นับเพิ่มจากเวลาเริ่ม':'กด “ทีละขั้น” นับเพิ่มจากเวลาเริ่มให้ถึงชั่วโมงเต็มก่อน';st3.disabled=false}
+st3.addEventListener('click',async()=>{const K=K3,{S,D,mode}=M3;if(busy3||qi3>K.n)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3;
+  if(qi3<K.n){const i=qi3,a=K.st[i],b=K.st[i+1],j=K.jumps[i];if(!await K.jump(i,alive))return;const used=b-S;
+    say3.textContent=`${ts(a)} → ${ts(b)} นับเพิ่ม ${jt(j)}`;
+    sub3.textContent=(b%60===0&&a%60?'ถึงชั่วโมงเต็มแล้ว':j%60===0?'นับทีละชั่วโมง':'นับนาทีที่เหลือ')+(mode==='end'?` · ใช้ไปแล้ว ${dw(used)}`+(D-used?` เหลืออีก ${dw(D-used)}`:' ครบแล้ว'):'')}
+  else{K.fin();say3.innerHTML=mode==='end'?`เสร็จเวลา <span class="c">${ts(S+D)}</span>`:`ใช้เวลา <span class="c">${dw(D)}</span>`;
+    sub3.textContent=`${K.jumps.map(jt).join(' + ')} = ${dw(D)}`+(D>=60?` (= ${D} นาที)`:'')}
+  say(say3.textContent+' '+sub3.textContent);await sleep(150);if(!alive())return;qi3++;busy3=false;if(qi3<=K.n)st3.disabled=false});
+$('new3').addEventListener('click',()=>draw3(...genT(),'dur',pick(TASK)));$('end3').addEventListener('click',()=>draw3(...genT(),'end',pick(TASK)));
+draw3(8*60+45,95,'dur','อ่านหนังสือ');
+
+/* ---------- part 4: a timetable ---------- */
+const ACT=['ลงทะเบียน','เล่นเกมกลุ่ม','ฟังนิทาน','วาดภาพ','กินอาหารกลางวัน','ทำขนม','ปลูกต้นไม้','ร้องเพลง','ดูหนัง'];
+function genTable(n){for(let t=0;t<200;t++){let c=8*60+rnd(0,8)*5;const names=shuffle([...ACT]),rows=[];
+  for(let i=0;i<n;i++){const d=pick([15,20,25,30,35,40,45,50,55,65,70,75,80,90,105]);rows.push({a:names[i],s:c,e:c+d,d});c+=d+(Math.random()<.3?pick([5,10,15]):0)}
+  const ds=rows.map(r=>r.d),mx=Math.max(...ds);if(ds.filter(d=>d===mx).length===1&&rows.some(r=>Math.floor(r.e/60)>Math.floor(r.s/60)&&r.s%60))return rows}
+  return[{a:'ลงทะเบียน',s:510,e:530,d:20},{a:'เล่นเกมกลุ่ม',s:530,e:605,d:75},{a:'ฟังนิทาน',s:615,e:655,d:40},{a:'วาดภาพ',s:655,e:740,d:85}]}
+function TTable(svg,rows,o={}){
+  const cw=V?[126,72,72,120]:[250,120,120,170],fs=V?14:17,hh=V?36:42,rh=V?34:38,x0=(VW-cw.reduce((a,b)=>a+b))/2,y0=8,cx=[];let ac=x0;cw.forEach(w=>{cx.push(ac);ac+=w});
+  const wy=y0+hh+rows.length*rh+24,H=wy+22;
+  svg.innerHTML=`<rect class="stage" width="${VW}" height="${H}"/>`;setH(svg,H);
+  ['กิจกรรม','เริ่ม','เสร็จ','ใช้เวลา'].forEach((h,c)=>{el(svg,'rect',{class:'colh',x:cx[c],y:y0,width:cw[c],height:hh});T(svg,cx[c]+cw[c]/2,y0+hh/2,h,fs)});
+  const ry=i=>y0+hh+i*rh,cells=rows.map((r,i)=>{cw.forEach((w,c)=>el(svg,'rect',{class:'col',x:cx[c],y:ry(i),width:w,height:rh}));
+    T(svg,cx[0]+10,ry(i)+rh/2,r.a,fs,'text-anchor:start');T(svg,cx[1]+cw[1]/2,ry(i)+rh/2,ts(r.s),fs);T(svg,cx[2]+cw[2]/2,ry(i)+rh/2,ts(r.e),fs);
+    const d=T(svg,cx[3]+cw[3]/2,ry(i)+rh/2,dws(r.d),fs,'fill:var(--accent)');d.setAttribute('opacity',0);return d});
+  const work=T(svg,VW/2,wy,'',V?15:19),hl=[],clr=()=>hl.splice(0).forEach(e=>e.remove()),box=(i,c0,c1,dash)=>hl.push(el(svg,'rect',{class:'hlbox',x:cx[c0]+2,y:ry(i)+2,width:cx[c1]+cw[c1]-cx[c0]-4,height:rh-4,rx:6,style:dash?'stroke-dasharray:6 4':''}));
+  const ds=rows.map(r=>r.d),mx=Math.max(...ds),big=ds.indexOf(mx);
+  return{H,rows,big,
+    async fill(i,alive){clr();box(i,1,2);const r=rows[i],s=tStops(r.s,r.e),j=s.slice(1).map((v,k)=>v-s[k]);
+      work.textContent=`${s.map(ts).join(' → ')}`;popE(work);await sleep(600);if(!alive())return false;
+      work.textContent=`${j.map(jt).join(' + ')} = ${dw(r.d)}`;popE(work);show(cells[i]);return true},
+    async end(alive){clr();box(big,0,3);work.textContent=`${rows[big].a} นานที่สุด ${dw(mx)}`;popE(work);return true},
+    async all(alive){for(let i=0;i<rows.length;i++){if(!await this.fill(i,alive))return false;await sleep(350)}return this.end(alive)}};
+}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');
+let K4,qi4,tok4=0,busy4=false;
+function draw4(rows){tok4++;busy4=false;qi4=0;K4=TTable(s4,rows);say4.textContent='ตารางกิจกรรมค่ายวันเสาร์';sub4.textContent='กด “ทีละแถว” หาว่าแต่ละกิจกรรมใช้เวลานานเท่าไร';st4.disabled=false}
+st4.addEventListener('click',async()=>{const K=K4,n=K.rows.length;if(busy4||qi4>n)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4;
+  if(qi4<n){const r=K.rows[qi4];if(!await K.fill(qi4,alive))return;say4.textContent=`${r.a}: ${ts(r.s)} ถึง ${ts(r.e)} ใช้เวลา ${dw(r.d)}`;
+    const s=tStops(r.s,r.e);sub4.textContent=s.length>2?`นับเพิ่ม ${s.map(ts).join(' → ')}`:`นับเพิ่มจาก ${ts(r.s)} ถึง ${ts(r.e)}`}
+  else{await K.end(alive);const r=K.rows[K.big];say4.innerHTML=`${r.a} <span class="c">ใช้เวลานานที่สุด</span>`;sub4.textContent=`${dw(r.d)} = ${r.d} นาที มากกว่ากิจกรรมอื่น · เทียบระยะเวลาง่ายขึ้นถ้าเปลี่ยนเป็นนาทีทั้งหมด`}
+  say(say4.textContent+' '+sub4.textContent);await sleep(150);if(!alive())return;qi4++;busy4=false;if(qi4<=n)st4.disabled=false});
+$('new4').addEventListener('click',()=>draw4(genTable(rnd(4,5))));
+draw4([{a:'ลงทะเบียน',s:510,e:530,d:20},{a:'เล่นเกมกลุ่ม',s:530,e:605,d:75},{a:'ฟังนิทาน',s:615,e:655,d:40},{a:'วาดภาพ',s:655,e:740,d:85}]);
+
+/* ---------- part 5: game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['read','pm','toMin','toHr','day','dur','end','table'];
+let q=0,score=0,cur=null,gtok=0;
+const stage=h=>{g.setAttribute('viewBox',`0 0 ${VW} ${h}`);g.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`};
+const opts=(n,c,k=3)=>{const s=new Set([n]);for(const v of c)if(s.size<k&&v!==n&&v>0)s.add(v);for(const v of shuffle([n+10,n-10,n+60,n+1]))if(s.size<k&&v>0&&v!==n)s.add(v);return[...s].sort((a,b)=>a-b)};
+const strOpts=(right,c)=>{const s=[right];for(const v of c)if(s.length<3&&v&&!s.includes(v))s.push(v);return shuffle(s)};
+const GC=V?{cx:VW/2,cy:150,R:96}:{cx:VW/2,cy:150,R:96};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns;
+  if(t==='read'||t==='pm'){let tm;do tm=(t==='read'?rnd(6,11):rnd(13,21))*60+rnd(1,59);while(tm%5===0);cur.tm=tm;stage(300);cur.K=clock(el(g,'g'),GC,true);cur.K.set(tm);
+    if(t==='pm'){g.insertAdjacentHTML('beforeend',sunMoon(GC.cx+GC.R+60,40,HH(tm)<18,1));T(g,GC.cx+GC.R+60,74,period(tm),17)}
+    ask.textContent=t==='read'?'นาฬิกาบอกเวลาตอนเช้า เวลาเท่าไร':`นาฬิกาบอกเวลา${period(tm)} เขียนแบบ 24 ชั่วโมงได้อย่างไร`;cur.right=ts(tm);
+    btns=(t==='read'?strOpts(ts(tm),[ts(MM(tm)>=30?tm+60:tm-60),ts(MM(tm)>=5?tm-5:tm+5)]):strOpts(ts(tm),[`${HF(tm)}.${String(MM(tm)).padStart(2,'0')} น.`,ts(tm+60)])).map(v=>[v,v])}
+  else if(t==='toMin'||t==='toHr'||t==='day'){const code=t==='toMin'?'hm':t==='toHr'?'mh':pick(['hd','dh']),c=CV[code],tot=genCv(code);cur.code=code;cur.tot=tot;
+    const n=Math.floor(tot/c.G),r=tot%c.G;stage(140);T(g,VW/2,70,cvAsk(c,tot),V?22:32);ask.textContent=cvAsk(c,tot).replace(/□/g,'?');
+    cur.right=cvAns(c,tot);
+    btns=c.toBig?strOpts(bigTxt(c,n,r),(c.G===60?[[Math.floor(tot/100),tot%100],[n+1,r],[n,(r+10)%60||5]]:[[Math.floor(tot/10),tot%10],[n+1,r],[n,(r+5)%24||3]]).filter(([a,b])=>a*c.G+b!==tot).map(([a,b])=>bigTxt(c,a,b))).map(v=>[v,v])
+      :opts(tot,[n*100+r,n*c.G,tot+c.G]).map(v=>[`${v} ${c.sm}`,`${v} ${c.sm}`])}
+  else if(t==='dur'||t==='end'){const[S,D]=genT(),task=pick(TASK),E=S+D;cur.S=S;cur.D=D;stage(V?150:140);
+    miniAt(g,VW/2-(V?90:120),70,S,V?90:100);if(t==='dur')miniAt(g,VW/2+(V?90:120),70,E,V?90:100);else T(g,VW/2+(V?90:120),70,'?',48,'fill:var(--accent)');
+    T(g,VW/2,70,'→',30,'fill:var(--soft)');
+    if(t==='dur'){ask.textContent=`${task}เริ่ม ${ts(S)} เสร็จ ${ts(E)} ใช้เวลานานเท่าไร`;cur.right=dw(D);
+      const naive=Math.max(0,HH(E)-HH(S))*60+Math.abs(MM(E)-MM(S));btns=strOpts(dw(D),[dw(naive),dw(D+60),dw(D>=70?D-10:D+10)]).map(v=>[v,v])}
+    else{ask.textContent=`${task}เริ่ม ${ts(S)} ใช้เวลา ${dw(D)} เสร็จเวลาเท่าไร`;cur.right=ts(E);btns=strOpts(ts(E),[ts(E-60),ts(E+60),ts(E+10)]).map(v=>[v,v])}}
+  else{const rows=genTable(4);cur.K=TTable(g,rows);cur.rows=rows;ask.textContent='กิจกรรมใดใช้เวลานานที่สุด';const big=cur.K.big;cur.right=String(big);
+    const others=shuffle(rows.map((r,i)=>i).filter(i=>i!==big)).slice(0,2);btns=shuffle([big,...others]).map(i=>[String(i),rows[i].a])}
+  choices.innerHTML=btns.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.textContent=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.textContent);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='read'||t==='pm'){const tm=cur.tm,pl=readPlan(tm);end(ok,pl.filter(s=>s.k!=='write').map(s=>s.t+(s.k==='hour'&&HH(tm)>12?` (${HF(tm)} + 12 = ${HH(tm)})`:'')).join(' · ')+` เขียน ${ts(tm)}`);
+    for(const s of pl){if(!await readStep(cur.K,s,tm,alive))return;await sleep(500);if(!alive())return}}
+  else if(t==='toMin'||t==='toHr'||t==='day'){const c=CV[cur.code],K=Groups(g,c,cur.tot);end(ok,K.eq+(c.toBig?` · ${cur.tot} ÷ ${c.G} = ${K.nG}${K.rem?' เศษ '+K.rem:''}`:''));await K.all(alive)}
+  else if(t==='dur'||t==='end'){const{S,D}=cur,K=TimeLine(g,S,S+D,{mode:t==='end'?'end':'dur'});
+    end(ok,`${K.st.map(ts).join(' → ')} นับเพิ่ม ${K.jumps.map(jt).join(' + ')} = ${dw(D)}`+(t==='end'?` เสร็จ ${ts(S+D)}`:''));await K.all(alive)}
+  else{const K=cur.K,r=cur.rows[K.big];end(ok,`${r.a} ${ts(r.s)} ถึง ${ts(r.e)} ใช้เวลา ${dw(r.d)} นานที่สุด · ${cur.rows.map(x=>x.d+' นาที').join(', ')}`);await K.all(alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

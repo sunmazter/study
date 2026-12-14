@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การตวง</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 12 การตวง อ่านขีดบนเหยือกตวงเป็นลิตรและมิลลิลิตร 1 ลิตรเท่ากับ 1,000 มิลลิลิตร ถ้วยตวง ช้อนชา ช้อนโต๊ะ เลือกเครื่องตวง คาดคะเนความจุเป็นลิตรแล้วตวงจริง เปลี่ยนหน่วย เปรียบเทียบปริมาตร โจทย์บวกลบปริมาตรและความจุแบบตั้งหลักมีทดและกระจาย และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);
+--glass:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));--gl:light-dark(#868e96,#adb5bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.ctn{fill:var(--glass);stroke:var(--gl);stroke-width:3;stroke-linejoin:round}
+.ves{fill:var(--glass);stroke-width:2.5;stroke-linejoin:round}
+.water{fill:#74c0fc}.surf{stroke:#339af0;stroke-width:2.5}
+.stream{stroke-width:6;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:1.5}
+.vl{font:700 9px Mali,sans-serif;text-anchor:middle;fill:#1864ab}
+.guide{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.br{fill:none;stroke-width:2.5}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .a{color:var(--ca)}.say1 .b{color:var(--cb)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.7;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.est{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:20px;font-weight:700;margin-top:12px}
+.est output{color:var(--accent);font-size:26px;min-width:4em;display:inline-block}
+.est input{width:min(420px,100%);accent-color:var(--accent);height:40px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>การตวง</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 12 · อ่านขีดบนเหยือกตวงเป็นลิตรและมิลลิลิตร เลือกเครื่องตวง คาดคะเนเป็นลิตรแล้วตวงจริง เปลี่ยนหน่วย เปรียบเทียบ และโจทย์บวกลบ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">อ่านขีดบนเหยือกตวง</h2>
+    <p>เทน้ำลงเหยือกตวง แล้วอ่านขีดที่ระดับน้ำ ขีดยาวที่เขียน 1,000 คือ 1,000 <b>มิลลิลิตร</b> เท่ากับ 1 <b>ลิตร</b> นับลิตรเต็มก่อน แล้วนับช่องที่เหลือ<br><b>1 ลิตร = 1,000 มิลลิลิตร (มล.)</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 380" role="img" aria-label="เทน้ำลงเหยือกตวงที่มีขีดบอกปริมาตร"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">ทีละขั้น</button><button id="new1">เทใหม่</button>
+      <button data-m="L" aria-pressed="true">เหยือกตวง 2 ลิตร</button><button data-m="c" aria-pressed="false">ถ้วยตวง 500 มล.</button><button id="unit1">1 ลิตร กี่มิลลิลิตร</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เลือกเครื่องตวง</h2>
+    <p><b>ช้อนชา</b> 1 ช้อนจุ 5 มล. <b>ช้อนโต๊ะ</b> 1 ช้อนจุ 15 มล. เหมาะกับของที่ใช้น้อย เช่น ยาน้ำ น้ำปลา <b>ถ้วยตวง</b> ในภาพจุ 250 มล. เหมาะกับนมหรือกะทิสำหรับทำขนม ถ้าต้องการน้ำหลายลิตร ใช้<b>เหยือกตวง 1 ลิตร</b> เลือกเครื่องตวงแล้วกด “ตวงจริง”</p>
+    <p class="story" id="story2" aria-live="polite"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 320" role="img" aria-label="ของเหลวที่ต้องตวง เครื่องตวงที่เลือก และภาชนะที่รับ"></svg></div>
+    <div class="row" id="tools2"></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="go2">ตวงจริง</button><button id="new2">ของใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">คาดคะเนเป็นลิตร แล้วตวงจริง</h2>
+    <p>ขวดน้ำดื่มขวดใหญ่จุประมาณ 1 ลิตร ใช้นึกเทียบก่อนคาดคะเนว่าภาชนะจุกี่ลิตร เลื่อนแถบบอกค่าที่คาดไว้ แล้วกด “ตวงจริง” เทน้ำทีละ 1 ลิตรจนเต็ม</p>
+    <p class="story" id="story3" aria-live="polite"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 360" role="img" aria-label="ภาชนะที่ต้องตวง และเหยือกตวง 1 ลิตร"></svg></div>
+    <label class="est">ฉันคาดว่าจุ <output id="gv">0</output> <input type="range" id="gr" min="1" max="20" step="1" value="10"></label>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="go3">ตวงจริง</button><button id="new3">ภาชนะใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">เปลี่ยนหน่วยแล้วเปรียบเทียบ</h2>
+    <p><b>1 ลิตร = 1,000 มล.</b> ปริมาตรที่เขียนคนละแบบ ให้เปลี่ยนเป็นหน่วยเดียวกันก่อน แบ่งแถบเป็นท่อนละ 1 ลิตร แล้วนับเพิ่มทีละ 1,000</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 260" role="img" aria-label="แถบปริมาตรสองแถบ แบ่งเป็นท่อนละหนึ่งลิตร แล้ววางเทียบกัน"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">ข้อใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">โจทย์ปัญหาการตวง</h2>
+    <p>ตั้งหลักแยกช่องลิตรกับช่องมิลลิลิตร คิดช่องมิลลิลิตรก่อน ถ้าบวกแล้วครบ 1,000 มล. ให้ทดเป็น 1 ลิตร ถ้าลบแล้วไม่พอ ให้กระจาย 1 ลิตรลงมาเป็น 1,000 มล.</p>
+    <p class="story" id="story5" aria-live="polite"></p>
+    <div class="scene"><svg id="s5" viewBox="0 0 680 400" role="img" aria-label="แถบปริมาตรที่รวมกันหรือเอาออก และการตั้งหลักแยกหน่วย"></svg></div>
+    <p class="say1" id="say5" aria-live="polite"></p>
+    <p class="sub" id="sub5"></p>
+    <div class="row"><button class="main" id="st5">ทีละขั้น</button><button data-o="add">โจทย์บวก</button><button data-o="sub">โจทย์ลบ</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านขีด เลือกเครื่องตวง เลือกหน่วย เปลี่ยนหน่วย เปรียบเทียบ และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 220" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t7">
+  <div class="wrap">
+    <h2 id="t7">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.3/11</b> เลือกใช้เครื่องมือวัดปริมาตรและความจุที่เหมาะสม วัดและเปรียบเทียบปริมาตรและความจุเป็นลิตรและมิลลิลิตร</li>
+          <li><b>ค 2.1 ป.3/12</b> คาดคะเนปริมาตรและความจุเป็นลิตร</li>
+          <li><b>ค 2.1 ป.3/13</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับปริมาตรและความจุที่มีหน่วยเป็นลิตรและมิลลิลิตร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>1 ลิตร 50 มล. กับ 1,500 มล. อะไรมากกว่า</li>
+          <li>ป้อนยาน้องควรใช้ช้อนชาหรือแก้วน้ำ เพราะอะไร</li>
+          <li>ขวดน้ำ 600 มล. สองขวด ได้มากกว่า 1 ลิตรไหม มากกว่าเท่าไร</li>
+          <li>ถ้วยตวง 250 มล. กี่ถ้วยจึงได้ 1 ลิตร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>อ่านปริมาตรที่พิมพ์บนกล่องนม ขวดน้ำปลา ขวดน้ำดื่ม แล้วเรียงจากน้อยไปมาก</li>
+          <li>คาดคะเนว่าหม้อหรือถังน้ำในบ้านจุกี่ลิตร แล้วใช้ขวด 1 ลิตรเทนับจริง</li>
+          <li>ใช้ช้อนตวงและถ้วยตวงช่วยทำขนมหรือเครื่องดื่มด้วยกัน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="11-weight.html">← หน่วยที่ 11 การชั่ง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a><a href="13-symmetry.html">หน่วยที่ 13 รูปที่มีแกนสมมาตร →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/(\d),(?=\d{3})/g,'$1').replace(/มล\./g,'มิลลิลิตร').replace(/(\d) ล\./g,'$1 ลิตร').replace(/กก\./g,'กิโลกรัม').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/×/g,' คูณ ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[✓✗·→]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+const est=(s,fs)=>[...String(s)].reduce((w,ch)=>w+(/[0-9]/.test(ch)?.6:/[,.]/.test(ch)?.3:ch===' '?.3:.62)*fs,0);
+let uid=0;
+
+/* ----- volumes: millilitres ----- */
+const PR={lm:{B:'ล.',S:'มล.',k:1000,W:'ลิตร',WS:'มิลลิลิตร'}};
+const mix=(v,p='lm')=>{const P=PR[p],b=Math.floor(v/P.k),s=v%P.k;return b&&s?`${f(b)} ${P.B} ${f(s)} ${P.S}`:b?`${f(b)} ${P.B}`:`${f(s)} ${P.S}`};
+const one=(v,p='lm')=>`${f(v)} ${PR[p].S}`;
+
+/* ----- container with liquid; values in its own unit (millilitres) ----- */
+function tank(layer,c){
+  const{x,y,w,h}=c,b=y+h,r=Math.min(16,w/6),id='tk'+(++uid),g=el(layer,'g');
+  const d=`M${x} ${y}V${b-r}Q${x} ${b} ${x+r} ${b}H${x+w-r}Q${x+w} ${b} ${x+w} ${b-r}V${y}`;
+  g.innerHTML=`<defs><clipPath id="${id}"><path d="${d}Z"/></clipPath></defs><path class="ctn" d="${d}"/>`;
+  const wg=el(g,'g',{'clip-path':`url(#${id})`}),wat=el(wg,'rect',{class:'water',x,width:w,style:c.col?`fill:${c.col}`:''}),srf=el(wg,'line',{class:'surf',x1:x,x2:x+w});
+  if(c.handle)g.insertAdjacentHTML('beforeend',`<path d="M${x+w} ${y+h*.15}q${w*.28} ${h*.05} ${w*.26} ${h*.32}q-${w*.02} ${h*.26} -${w*.26} ${h*.3}" fill="none" stroke="var(--gl)" stroke-width="6"/>`);
+  g.insertAdjacentHTML('beforeend',`<path d="${d}" fill="none" stroke="var(--gl)" stroke-width="3" stroke-linejoin="round"/>`);
+  const sc=el(g,'g'),top=el(g,'g');let v=0;
+  const Y=val=>b-val/c.max*h;
+  const K={c,get v(){return v},Y,g,top,sc,b,
+    set(val){v=val;const yy=Y(Math.min(val,c.max));wat.setAttribute('y',yy);wat.setAttribute('height',Math.max(0,b-yy+2));srf.setAttribute('y1',yy);srf.setAttribute('y2',yy);srf.style.opacity=val>0?1:0},
+    async to(val,alive,dur){const f0=v;await anim(dur??Math.min(1600,300+Math.abs(val-f0)/c.max*1600),t=>{if(!alive())return false;K.set(f0+(val-f0)*ease(t))});if(alive())K.set(val);return alive()},
+    /* ticks on the inside of the left wall, labels to the right of the wall */
+    ticks(minor,lab,fmt,fs=12){for(let q=minor;q<=c.max;q+=minor){const yy=Y(q),L=q%lab===0;el(sc,'line',{class:'tk',x1:x+w,x2:x+w+(L?12:6),y1:yy,y2:yy,style:L?'stroke-width:2.4':''});
+        if(L){const t=el(sc,'text',{class:'vd',x:x+w+16,y:yy,style:`font-size:${fs}px;text-anchor:start;font-weight:600`});t.textContent=fmt(q)}}},
+    tick(val,txt){const yy=Y(val);el(sc,'line',{class:'tk',x1:x+w,x2:x+w+10,y1:yy,y2:yy});if(txt!=null){const t=el(sc,'text',{class:'vd',x:x+w+14,y:yy,style:'font-size:12px;text-anchor:start'});t.textContent=txt;popE(t)}},
+    mark(val,txt){const g2=el(top,'g'),yy=Y(val);el(g2,'line',{x1:x-8,x2:x+w+8,y1:yy,y2:yy,style:'stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4'});if(txt)T(g2,x-12,yy,txt,15,'fill:var(--accent);text-anchor:end');popE(g2)}};
+  if(c.name)T(g,x+w/2,b+20,c.name,c.nfs||15,'fill:var(--soft)');
+  K.set(0);return K;
+}
+
+/* ----- things that pour: bottom centre at (x,y), mouth at the top left ----- */
+const VS={bottle:{w:28,h:72,neck:1,col:'#1c7ed6',lab:'1 ลิตร'},jug:{w:46,h:64,col:'#7048e8',handle:1},jugL:{w:40,h:56,col:'#1c7ed6',lab:'1 ลิตร',handle:1},
+  cup:{w:30,h:30,col:'#e8590c',lab:'250 มล.',handle:1},tsp:{spoon:1,w:16,h:6,L:26,col:'#868e96'},tbsp:{spoon:1,w:26,h:10,L:36,col:'#868e96'}};
+function vessel(layer,kind,x,y,fill=1,lab,s=1,col){
+  const K=VS[kind],{w,h}=K,id='vs'+(++uid),g=el(layer,'g');
+  const d=K.spoon?`M${-w/2} ${-h}A${w/2} ${h} 0 0 0 ${w/2} ${-h}Z`:K.neck?`M${-w/2} ${-h+16}Q${-w/2} ${-h+10} ${-w/5} ${-h+8}V${-h}H${w/5}V${-h+8}Q${w/2} ${-h+10} ${w/2} ${-h+16}V-5Q${w/2} 0 ${w/2-5} 0H${-w/2+5}Q${-w/2} 0 ${-w/2} -5Z`:`M${-w/2} ${-h}H${w/2}V-6Q${w/2} 0 ${w/2-6} 0H${-w/2+6}Q${-w/2} 0 ${-w/2} -6Z`;
+  g.innerHTML=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`+(K.spoon?`<path d="M${w/2-2} ${-h}L${w/2+K.L} ${-h-7}" stroke="${K.col}" stroke-width="4" stroke-linecap="round"/>`:'')+`<path class="ves" d="${d}" style="stroke:${K.col}"/>`+(K.handle?`<path d="M${w/2} ${-h+8}q${w*.36} 3 ${w*.3} ${h*.32}q-2 ${h*.22} -${w*.3} ${h*.24}" fill="none" stroke="${K.col}" stroke-width="4"/>`:'');
+  const wat=el(el(g,'g',{'clip-path':`url(#${id})`}),'rect',{class:'water',x:-w/2,width:w,style:col?`fill:${col}`:''});
+  g.insertAdjacentHTML('beforeend',`<path d="${d}" fill="none" stroke="${K.col}" stroke-width="2.5"/>`+((lab??K.lab)?`<text x="0" y="${-h*.45}" style="font:700 ${kind==='cup'?7.5:9}px Mali,sans-serif;text-anchor:middle;fill:#1864ab">${lab??K.lab}</text>`:''));
+  const m={g,K,x,y,a:0,s,f:fill,col,mouth:[(K.neck?-w/5:-w/2)*s,-h*s]};
+  m.put=()=>g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.a.toFixed(1)}) scale(${m.s})`);
+  m.fill=q=>{m.f=q;const ih=(h-(K.neck?12:K.spoon?0:3))*q;wat.setAttribute('y',-ih-1);wat.setAttribute('height',ih+1)};
+  m.fill(fill);m.put();return m;
+}
+function moveV(m,tx,ty,ta,dur,alive,lift=0){const fx=m.x,fy=m.y,fa=m.a;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.a=fa+(ta-fa)*e;m.put()}).then(()=>alive())}
+const rot=([px,py],a)=>{const r=a*Math.PI/180;return[px*Math.cos(r)-py*Math.sin(r),px*Math.sin(r)+py*Math.cos(r)]};
+/* pour vessel m into tank K, adding amt; fx: layer for the stream */
+async function pour(m,K,amt,alive,fx,fast){
+  const A=-112,M=[K.c.x+K.c.w*.42,K.c.y-16],[rx,ry]=rot(m.mouth,A);
+  if(!await moveV(m,M[0]-rx,M[1]-ry,0,fast?260:520,alive,30))return false;
+  if(!await moveV(m,m.x,m.y,A,fast?180:380,alive))return false;
+  const s=el(fx,'line',{class:'stream',x1:M[0],y1:M[1],x2:M[0],y2:M[1],style:`stroke:${m.col||'#74c0fc'}`}),v0=K.v,f0=m.f;
+  await anim(fast?380:Math.min(1800,500+amt/K.c.max*1600),t=>{if(!alive())return false;K.set(v0+amt*t);m.fill(f0*(1-t));s.setAttribute('y2',K.Y(Math.min(K.v,K.c.max)))});
+  s.remove();if(!alive())return false;K.set(v0+amt);m.fill(0);
+  return moveV(m,m.x,m.y,0,fast?140:300,alive);
+}
+
+/* ---------- part 1: read the marks ---------- */
+const MODE={L:{max:2000,minor:100,lab:500,big:1000,step:100,name:'เหยือกตวง 2 ลิตร',fmt:q=>q%1000?f(q):`${f(q)} (${q/1000} ล.)`},
+            c:{max:500,minor:50,lab:100,big:100,step:50,name:'ถ้วยตวง 500 มล.',fmt:q=>f(q)}};
+const genV=(mode,min)=>{const M=MODE[mode];for(let t=0;t<200;t++){const v=rnd(Math.ceil((min||M.step)/M.step),M.max/M.step-1)*M.step;if(v%M.big)return{v,mode}}return{v:1300,mode}};
+function ReadScene(svg,c){ /* c:{v,mode,unit,instant} */
+  const M=MODE[c.mode],jx=V?92:160,jy=V?44:50,jw=V?118:150,jh=V?250:270,b=jy+jh,H=V?b+150:Math.max(b+46,370);
+  stageOf(svg,H);const J=tank(el(svg,'g'),{x:jx,y:jy,w:jw,h:jh,max:M.max,name:M.name,handle:0});J.ticks(M.minor,M.lab,M.fmt,V?11:12);
+  T(svg,jx+jw+16,jy-14,'มล.',12,'fill:var(--soft);text-anchor:start');
+  const fx=el(svg,'g'),ov=el(svg,'g'),txt=el(svg,'g');
+  const POS=V?[[VW/2-95,b+56],[VW/2+95,b+56],[VW/2,b+92],[VW/2,b+122],[VW/2,b+56]]:[[560,120],[560,192],[560,262],[560,304],[560,156]];
+  const line=(i,t,col,fs)=>{const e=T(txt,POS[i][0],POS[i][1],t,fs||(V?19:24),`fill:${col}`);popE(e);return e};
+  const v=c.unit?1000:c.v,B=Math.floor(v/M.big)*M.big,r=v-B;let src=null;
+  if(c.instant)J.set(v);
+  else{const sx=V?VW-50:440,sy=V?b-6:b;src=c.unit?vessel(svg,'bottle',sx,sy,1,'1 ลิตร',1.5):vessel(svg,'jug',sx,sy,Math.min(1,v/(c.mode==='L'?2000:500)+.15),'',V?1.25:1.5)}
+  const steps=c.unit?['u']:[...(B?['big']:[]),...(r?['small']:[]),'end'];
+  return{steps,v,B,r,J,
+    async put(alive){if(!src)return true;if(!await pour(src,J,v,alive,fx,false))return false;await anim(300,t=>{if(!alive())return false;src.g.style.opacity=1-t});if(!alive())return false;src.g.remove();return true},
+    async step(s,alive,fast){
+      if(s==='u'){J.mark(1000,'');line(0,'1 ลิตร','var(--ca)');line(4,'=','var(--ink)');line(1,'1,000 มล.','var(--cb)');return true}
+      if(s==='big'){const x=jx-10,br=el(ov,'path',{class:'br',d:`M${x+6} ${J.Y(0)}H${x}V${J.Y(B)}H${x+6}`,style:'stroke:var(--ca);stroke-width:4'});popE(br);
+        T(ov,x-8,(J.Y(0)+J.Y(B))/2,c.mode==='L'?`${B/1000} ล.`:`${B} มล.`,V?15:17,'fill:var(--ca);text-anchor:end');await sleep(fast?100:400);if(!alive())return false;
+        line(0,c.mode==='L'?`${B/1000} ล.`:`${B} มล.`,'var(--ca)');return true}
+      if(s==='small'){const n=r/M.minor;for(let i=1;i<=n;i++){const gg=el(ov,'g',{transform:`translate(${jx-22} ${J.Y(B+(i-.5)*M.minor)})`}),in1=el(gg,'g');el(in1,'circle',{r:Math.min(8,jh/(M.max/M.minor)/2-.5),style:'fill:var(--cb)'});T(in1,0,0,i,10,'fill:#fff');popE(in1);await sleep(fast?90:260);if(!alive())return false}
+        line(1,`${f(r)} มล.`,'var(--cb)');if(B)line(4,'+','var(--ink)');return true}
+      J.mark(v,'');line(2,`= ${c.mode==='L'?mix(v):one(v)}`,'var(--accent)');if(c.mode==='L')line(3,`= ${f(v)} มล.`,'var(--soft)',V?16:18);return true},
+    async all(alive){if(!await this.put(alive))return false;for(const s of this.steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');
+let K1,C1,q1=0,tok1=0,busy1=false,mode1='L';
+async function draw1(c){tok1++;const me=tok1,alive=()=>me===tok1;busy1=true;q1=0;C1=c;K1=ReadScene(s1,c);st1.disabled=true;
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===c.mode));
+  if(c.unit){say1.textContent='ขวด 1 ลิตร เทลงเหยือกตวง ได้กี่มิลลิลิตร';sub1.textContent='ดูระดับน้ำเมื่อเทหมดขวด'}
+  else{say1.textContent='น้ำในเหยือกมีเท่าไร';sub1.textContent=c.mode==='L'?'ช่องเล็กช่องละ 100 มล. · รอเทเสร็จแล้วกด “ทีละขั้น”':'ช่องเล็กช่องละ 50 มล. · รอเทเสร็จแล้วกด “ทีละขั้น”'}
+  if(!await K1.put(alive))return;busy1=false;st1.disabled=false}
+st1.addEventListener('click',async()=>{const K=K1,c=C1;if(!K||busy1||q1>=K.steps.length)return;busy1=true;st1.disabled=true;const me=tok1,alive=()=>me===tok1,s=K.steps[q1];
+  if(!await K.step(s,alive,false))return;const B=K.B,r=K.r,M=MODE[c.mode];
+  if(s==='u'){say1.innerHTML='น้ำ 1 ลิตร ขึ้นถึงขีด 1,000 พอดี <span class="c">1 ลิตร = 1,000 มล.</span>';sub1.textContent='2 ลิตร = 2,000 มล. · ครึ่งลิตร = 500 มล.'}
+  else if(s==='big'){say1.innerHTML=c.mode==='L'?`ระดับน้ำเลยขีด ${f(B)} มาแล้ว → <span class="a">${B/1000} ลิตร</span>`:`ระดับน้ำเลยขีด ${B} มาแล้ว → <span class="a">${B} มล.</span>`;sub1.textContent=c.mode==='L'?`${f(B)} มล. = ${B/1000} ลิตร`:'ขีดที่มีตัวเลขเพิ่มทีละ 100 มล.'}
+  else if(s==='small'){say1.innerHTML=`นับช่องเล็กต่อ${B?'':'จาก 0'} ได้ ${r/M.minor} ช่อง ช่องละ ${M.minor} มล. = <span class="b">${f(r)} มล.</span>`;sub1.textContent=c.mode==='L'?'สิบช่องเล็กรวมเป็น 1,000 มล. = 1 ลิตร':'สองช่องเล็กรวมเป็น 100 มล.'}
+  else{say1.innerHTML=`น้ำในเหยือกมี <span class="c">${c.mode==='L'?mix(K.v):one(K.v)}</span>`;sub1.textContent=c.mode==='L'?(B?`${B/1000} ลิตร = ${f(B)} มล. `+(r?`รวมกับ ${f(r)} มล. `:''):'')+`= ${f(K.v)} มล.`:`${B?B+' + ':''}${r} = ${K.v} มล.`}
+  say(say1.innerHTML+' '+sub1.textContent);q1++;busy1=false;if(q1<K.steps.length)st1.disabled=false});
+$('new1').addEventListener('click',()=>draw1(genV(mode1)));
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode1=b.dataset.m;draw1(genV(mode1))}));
+$('unit1').addEventListener('click',()=>{mode1='L';draw1({unit:true,mode:'L'})});
+draw1({v:1300,mode:'L'});
+
+/* ---------- part 2: choosing a measuring tool ---------- */
+const TL={tsp:{n:'ช้อนชา',ml:5,s:1.8},tbsp:{n:'ช้อนโต๊ะ',ml:15,s:1.5},cup:{n:'ถ้วยตวง',ml:250,s:1.7},jugL:{n:'เหยือกตวง 1 ลิตร',ml:1000,s:1.3}};
+const ITEMS=[{n:'ยาน้ำแก้ไอ 1 ครั้ง',a:[5,10],col:'#f06595',tg:'ถ้วยยา'},{n:'น้ำปลาใส่แกง',a:[15,30,45],col:'#a9611f',tg:'หม้อแกง'},{n:'น้ำมันพืชทอดไข่',a:[15,30],col:'#fcc419',tg:'กระทะ'},
+  {n:'นมสดทำขนม',a:[250,500,750],col:'#f1f3f5',tg:'ชามผสม'},{n:'กะทิทำแกง',a:[250,500],col:'#fff9db',tg:'หม้อแกง'},{n:'น้ำใส่หม้อต้ม',a:[2000,3000],col:'#74c0fc',tg:'หม้อ'},{n:'น้ำใส่ถังถูพื้น',a:[4000,5000],col:'#74c0fc',tg:'ถังน้ำ'}];
+const bestT=amt=>Object.keys(TL).filter(t=>TL[t].ml<=amt&&amt%TL[t].ml===0).pop();
+function rateT(t,amt){const b=bestT(amt),ml=TL[t].ml,n=amt/ml;
+  if(t===b)return['best',`ตวง ${n} ครั้งพอดี`];
+  if(ml>amt)return['bad',`${TL[t].n}จุ ${mix(ml)} มากกว่าที่ต้องการ ตวงให้พอดีไม่ได้`];
+  if(n>20)return['bad',`ต้องตวงถึงประมาณ ${Math.round(n)} ครั้ง นานและคลาดเคลื่อนง่าย`];
+  return['ok',`ตวงได้ แต่ต้องตวง${Number.isInteger(n)?'':'ประมาณ'} ${Math.round(n)} ครั้ง ${TL[b].n}สะดวกกว่า`]}
+function ToolScene(svg,it,amt){
+  const sx=V?56:110,hx=V?150:260,b=bestT(amt),cls=TL[b].ml;
+  const tw=cls<=15?(V?84:100):cls===250?(V?120:160):(V?120:150),th=cls<=15?(V?52:60):cls===250?(V?80:96):(V?130:150),tx=V?VW-tw-40:VW-tw-110,G=Math.max(VS.bottle.h*(V?1.5:1.8),th)+(V?78:92),H=G+(V?40:44);
+  stageOf(svg,H);el(svg,'rect',{x:0,y:G,width:VW,height:H-G,style:'fill:var(--line);opacity:.6'});
+  const src=vessel(svg,'bottle',sx,G,.85,'',V?1.5:1.8,it.col);T(svg,sx,G+20,it.n.length>12&&V?it.n.slice(0,12)+'…':it.n,V?13:15,'fill:var(--soft)');
+  const Tg=tank(el(svg,'g'),{x:tx,y:G-th,w:tw,h:th,max:amt*1.18,col:it.col,name:it.tg});
+  const tl=el(svg,'g'),fx=el(svg,'g'),cnt=T(svg,V?VW/2+40:tx+tw/2,V?26:34,'',V?19:24,'fill:var(--ca)');let m=null,cur=null;
+  const K={show(t){tl.innerHTML='';cur=t;m=vessel(tl,t,hx,G,0,undefined,TL[t].s*(V?.85:1),it.col);T(tl,hx,G+20,TL[t].n,V?13:15,'fill:var(--ink)');popE(tl)},
+    async measure(t,alive){if(cur!==t)K.show(t);tl.lastChild.remove();const n=Math.round(amt/TL[t].ml),stp=TL[t].ml;
+      for(let i=1;i<=n;i++){const fast=i>2;if(!await moveV(m,sx+(V?24:30),G-VS.bottle.h*(V?1.5:1.8)-6,0,fast?200:420,alive,20))return false;m.fill(1);await sleep(fast?60:200);if(!alive())return false;
+        if(!await pour(m,Tg,stp,alive,fx,fast))return false;cnt.textContent=`${i} ${TL[t].n.replace(' 1 ลิตร','')} = ${mix(i*stp)}`;popE(cnt)}
+      return moveV(m,hx,G,0,300,alive)}};
+  return K;
+}
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),story2=$('story2'),go2=$('go2');
+let K2,O2,tool2=null,tok2=0,busy2=false;
+$('tools2').innerHTML=Object.keys(TL).map(t=>`<button data-tool="${t}" aria-pressed="false">${TL[t].n}</button>`).join('');
+const tb=()=>document.querySelectorAll('[data-tool]');
+const genI=i=>{const it=i!=null?ITEMS[i]:pick(ITEMS);return{it,amt:pick(it.a)}};
+function draw2(o){tok2++;busy2=false;O2=o;tool2=null;K2=ToolScene(s2,o.it,o.amt);go2.disabled=false;tb().forEach(b=>{b.setAttribute('aria-pressed',false);b.disabled=false});
+  story2.textContent=`ต้องการ${o.it.n} ${mix(o.amt)} ควรใช้เครื่องตวงใด`;say2.textContent='เลือกเครื่องตวงก่อน';sub2.textContent='ช้อนชา 5 มล. · ช้อนโต๊ะ 15 มล. · ถ้วยตวง 250 มล. · เหยือกตวง 1 ลิตร = 1,000 มล.'}
+tb().forEach(b=>b.addEventListener('click',()=>{if(busy2)return;tool2=b.dataset.tool;tb().forEach(x=>x.setAttribute('aria-pressed',x===b));
+  K2.show(tool2);const[r,why]=rateT(tool2,O2.amt);say2.innerHTML=(r==='best'?'✓ เหมาะที่สุด':r==='ok'?'ใช้ได้':'✗ ไม่เหมาะ')+` · ${why}`;sub2.textContent='กด “ตวงจริง”';say(say2.textContent)}));
+go2.addEventListener('click',async()=>{if(busy2)return;busy2=true;go2.disabled=true;tb().forEach(b=>b.disabled=true);const me=tok2,alive=()=>me===tok2,o=O2;
+  const b=bestT(o.amt),ok=tool2&&rateT(tool2,o.amt)[0]!=='bad'&&o.amt%TL[tool2].ml===0&&o.amt/TL[tool2].ml<=12,t=ok?tool2:b,n=o.amt/TL[t].ml;
+  if(!await K2.measure(t,alive))return;
+  say2.innerHTML=`ตวงด้วย${TL[t].n} ${n} ครั้ง ได้ <span class="c">${n} × ${f(TL[t].ml)} = ${one(o.amt)}</span>`+(o.amt>=1000?` = ${mix(o.amt)}`:'');
+  sub2.textContent=t===b?'ใช้เครื่องตวงที่พอดีกับปริมาณ ตวงไม่กี่ครั้งก็ได้ครบ':`ตวงได้ครบ แต่${TL[b].n}ตวงเพียง ${o.amt/TL[b].ml} ครั้ง`;if(tool2&&t!==tool2)sub2.textContent=rateT(tool2,o.amt)[0]==='bad'?`${TL[tool2].n}ไม่เหมาะ จึงตวงด้วย${TL[t].n}แทน`:`${TL[tool2].n}ต้องตวงหลายครั้ง จึงตวงด้วย${TL[t].n}แทน`;
+  say(say2.innerHTML+' '+sub2.textContent);busy2=false});
+$('new2').addEventListener('click',()=>draw2(genI()));
+draw2({it:ITEMS[1],amt:30});
+
+/* ---------- part 3: estimate in litres ---------- */
+const CT=[{n:'กระติกน้ำ',cap:[2,4],w:90,h:150},{n:'หม้อ',cap:[3,6],w:160,h:100},{n:'กาละมัง',cap:[6,10],w:220,h:90},{n:'ถังน้ำ',cap:[8,12],w:140,h:170},{n:'ตู้ปลาเล็ก',cap:[10,12],w:210,h:130}];
+function EstScene(svg,ct,cap){
+  const sc=V?.8:1,w=ct.w*sc,h=ct.h*sc,G=Math.max(h,56*(V?1.3:1.6))+(V?74:90),H=G+(V?108:110),tx=V?40:110,sx=V?VW-60:VW-150;
+  stageOf(svg,H);el(svg,'rect',{x:0,y:G,width:VW,height:H-G,style:'fill:var(--line);opacity:.6'});
+  const K0=tank(el(svg,'g'),{x:tx,y:G-h,w,h,max:cap*1000});T(svg,tx+w/2,G+20,ct.n,V?14:16,'fill:var(--soft)');
+  const fx=el(svg,'g'),ml=el(svg,'g'),m=vessel(svg,'jugL',sx,G,1,undefined,V?1.3:1.6),cnt=T(svg,V?VW-90:sx,V?30:40,'',V?18:22,'fill:var(--ca)');
+  return{async measure(guess,alive){
+      for(let i=1;i<=cap;i++){const fast=i>2;if(i>1){if(!await moveV(m,sx,G,0,fast?160:320,alive,16))return false;m.fill(1);await sleep(fast?40:150);if(!alive())return false}
+        if(!await pour(m,K0,1000,alive,fx,fast))return false;K0.tick(i*1000,i);cnt.textContent=`เท ${i} ครั้ง = ${i} ลิตร`;popE(cnt)}
+      if(!await moveV(m,sx,G,0,300,alive))return false;
+      const mx=20,x0=V?24:44,x1=VW-(V?24:44),X=v=>x0+(x1-x0)*Math.min(v,mx)/mx,y=G+(V?62:64);
+      el(ml,'line',{x1:x0,x2:x1,y1:y,y2:y,style:'stroke:var(--soft);stroke-width:2'});T(ml,x0,y+16,'0',12,'fill:var(--soft)');T(ml,x1,y+16,'20 ล.',12,'fill:var(--soft);text-anchor:end');
+      const xa=X(cap),xg=X(guess),bb=el(ml,'rect',{x:Math.min(xa,xg),y:y-6,width:Math.max(2,Math.abs(xa-xg)),height:12,style:'fill:var(--accent);opacity:.35'});popE(bb);
+      el(ml,'circle',{cx:xa,cy:y,r:7,style:'fill:var(--ca)'});el(ml,'circle',{cx:xg,cy:y,r:7,style:'fill:var(--accent)'});
+      const cl=v=>Math.max(x0+50,Math.min(x1-50,v));T(ml,cl(xa),y-20,`ตวงได้ ${cap} ล.`,V?14:15,'fill:var(--ca)');T(ml,cl(xg),y+26,`คาดไว้ ${guess} ล.`,V?14:15,'fill:var(--accent)');return true}};
+}
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),story3=$('story3'),gr=$('gr'),gv=$('gv'),go3=$('go3');
+let K3,O3,tok3=0,busy3=false;
+const genE=i=>{const ct=i!=null?CT[i]:pick(CT);return{ct,cap:rnd(...ct.cap)}};
+function draw3(o){tok3++;busy3=false;O3=o;K3=EstScene(s3,o.ct,o.cap);go3.disabled=false;gr.disabled=false;gr.value=10;gv.textContent='10 ลิตร';
+  story3.textContent=`${o.ct.n}ใบนี้จุน้ำกี่ลิตร`;say3.textContent='เลื่อนแถบบอกค่าที่คาดไว้ก่อน';sub3.textContent='เทียบกับขวดน้ำ 1 ลิตร ว่าน่าจะเทกี่ขวดจึงเต็ม'}
+gr.addEventListener('input',()=>{gv.textContent=`${gr.value} ลิตร`});
+go3.addEventListener('click',async()=>{if(busy3)return;busy3=true;go3.disabled=true;gr.disabled=true;const me=tok3,alive=()=>me===tok3,o=O3,g=+gr.value;
+  if(!await K3.measure(g,alive))return;const d=Math.abs(g-o.cap),p=d/o.cap;
+  say3.innerHTML=`${o.ct.n}จุน้ำ <span class="c">${o.cap} ลิตร</span> · คาดไว้ ${g} ลิตร`;
+  sub3.textContent=d===0?'ตรงพอดี!':`ต่างกัน ${d} ลิตร · `+(p<=.1?'ใกล้มาก เก่งมาก':p<=.25?'ใกล้แล้ว':'ยังห่างอยู่ ลองนึกว่าจะเทขวด 1 ลิตรได้กี่ขวด');
+  say(say3.innerHTML+' '+sub3.textContent);busy3=false});
+$('new3').addEventListener('click',()=>draw3(genE()));
+draw3(genE(1));
+
+/* ---------- part 4: change units, compare ---------- */
+const NM={lm:['เหยือกแดง','เหยือกฟ้า']};
+function genC(p='lm'){const k=1000,lo=1100,hi=V?5900:6900,a=rnd(lo,hi),r=Math.random();let b;
+  if(r<.15)b=a;else if(r<.5&&a%k>=100)b=Math.floor(a/k)*k+Math.floor(a%k/10);else b=a+pick([-1,1])*rnd(1,600);
+  b=Math.max(lo,Math.min(hi,b));return Math.random()<.5?{p,v:[a,b]}:{p,v:[b,a]}}
+function ConvScene(svg,p,vals,o={}){ /* row 0 written mixed, row 1 written in the small unit */
+  const P=PR[p],k=P.k,x0=V?16:40,x1=VW-(V?16:40),mx=Math.max(...vals),sc=(x1-x0)/mx,bh=V?30:36,rows=vals.map((_,i)=>(V?44:48)+i*(V?104:110)),H=rows[rows.length-1]+bh+(o.cmp===false?52:60);
+  stageOf(svg,H);const nm=o.names||NM[p],cols=['#ff8787','#74c0fc'],labs=[];
+  vals.forEach((v,i)=>{const y=rows[i];el(svg,'rect',{x:x0,y,width:v*sc,height:bh,rx:6,style:`fill:${cols[i]}`});
+    const lab=el(svg,'text',{class:'vd',x:x0,y:y-14,style:`font-size:${V?16:18}px;text-anchor:start`});lab.textContent=`${nm[i]} ${o.forms?o.forms[i]:i===0?mix(v,p):one(v,p)}`.trim();labs.push(lab)});
+  const L=el(svg,'g'),X=v=>x0+v*sc,cl=`1 ${P.B}`,cw=k*sc,ct=est(cl,V?13:15)+8<cw?cl:'1';
+  const chunk=async(i,alive,fast,mode)=>{const v=vals[i],y=rows[i],nb=Math.floor(v/k),r=v%k;
+    for(let j=1;j<=nb;j++){el(L,'line',{x1:X(j*k),x2:X(j*k),y1:y-4,y2:y+bh+4,style:'stroke:var(--ink);stroke-width:2.5'});
+      const t=T(L,X((j-.5)*k),y+bh/2,ct,V?13:15,'fill:#1b1408');popE(t);
+      const sm=T(L,X(j*k),y+bh+15,mode==='sum'?f(j*k):j,V?12:14,`fill:${mode==='sum'?'var(--accent)':'var(--ca)'}`);popE(sm);await sleep(fast?80:350);if(!alive())return false}
+    if(r){const t=T(L,X(nb*k+r/2)-4,y+bh/2,X(r)-x0>est(f(r),13)+16?f(r):'',V?12:14,'fill:#1b1408');popE(t);if(mode==='sum'){const near=nb&&X(v)-X(nb*k)<(est(f(v),14)+est(f(nb*k),14))/2+6,sm=T(L,X(v),y+bh+(near?32:15),f(v),V?12:14,'fill:var(--accent)');popE(sm)}}
+    labs[i].textContent+=mode==='sum'?` = ${one(v,p)}`:` = ${mix(v,p)}`;popE(labs[i]);return true};
+  const steps=vals.length>1&&o.cmp!==false?['A','B','cmp']:['A'];
+  return{steps,
+    async step(s,alive,fast){
+      if(s==='A')return chunk(0,alive,fast,o.mode0||'sum');
+      if(s==='B')return chunk(1,alive,fast,'group');
+      const[a,b]=vals;[a,b].forEach(v=>el(L,'line',{class:'guide',x1:X(v),x2:X(v),y1:rows[0]-6,y2:rows[1]+bh+6}));
+      if(a!==b){const lo=Math.min(a,b),hi=Math.max(a,b),i=a<b?0:1,bx=el(L,'rect',{x:X(lo),y:rows[i]+3,width:X(hi)-X(lo),height:bh-6,style:'fill:var(--accent);opacity:.25;stroke:var(--accent);stroke-width:2'});popE(bx);
+        const t=T(L,Math.min(x1-60,Math.max(x0+60,(X(lo)+X(hi))/2)),rows[1]+bh+38,`ต่างกัน ${mix(hi-lo,p)}`,V?15:17,'fill:var(--accent)');popE(t)}
+      else{const t=T(L,VW/2,rows[1]+bh+38,'เท่ากัน',V?16:18,'fill:var(--ok)');popE(t)}return true},
+    async all(alive){for(const s of steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');
+let K4,C4,q4=0,tok4=0,busy4=false;
+function draw4(c){tok4++;busy4=false;q4=0;C4=c;K4=ConvScene(s4,c.p,c.v);st4.disabled=false;
+  say4.innerHTML=`${NM[c.p][0]} ${mix(c.v[0],c.p)} กับ ${NM[c.p][1]} ${one(c.v[1],c.p)} เหยือกไหนมีน้ำมากกว่า`;sub4.textContent='เขียนคนละแบบ เทียบกันตรง ๆ ไม่ได้ · กด “ทีละขั้น”'}
+st4.addEventListener('click',async()=>{const K=K4,c=C4;if(!K||busy4||q4>=K.steps.length)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4,s=K.steps[q4];
+  if(!await K.step(s,alive,false))return;const P=PR[c.p],[a,b]=c.v,ab=Math.floor(a/P.k),bb=Math.floor(b/P.k);
+  if(s==='A'){say4.innerHTML=`${mix(a,c.p)} = <span class="c">${one(a,c.p)}</span>`;sub4.textContent=`1 ${P.B} = ${f(P.k)} ${P.S} นับเพิ่มทีละ ${f(P.k)}`+(a%P.k?` แล้วบวกอีก ${f(a%P.k)}`:'')+(ab?` (${ab} × ${f(P.k)} = ${f(ab*P.k)})`:'')}
+  else if(s==='B'){say4.innerHTML=`${one(b,c.p)} = <span class="c">${mix(b,c.p)}</span>`;sub4.textContent=`จัดเป็นกลุ่มละ ${f(P.k)} ${P.S} ได้ ${bb} กลุ่ม`+(b%P.k?` เหลือ ${f(b%P.k)} ${P.S}`:'')}
+  else{say4.innerHTML=a===b?`มีน้ำเท่ากัน ${one(a,c.p)}`:`${a>b?NM[c.p][0]:NM[c.p][1]}มีน้ำมากกว่า · <span class="c">${one(a,c.p)} ${a>b?'>':'<'} ${one(b,c.p)}</span>`;sub4.textContent=a===b?'เขียนต่างกัน แต่มีน้ำเท่ากัน':`มากกว่ากัน ${f(Math.abs(a-b))} ${P.S}`+(Math.abs(a-b)>=P.k?` = ${mix(Math.abs(a-b),c.p)}`:'')}
+  say(say4.innerHTML+' '+sub4.textContent);q4++;busy4=false;if(q4<K.steps.length)st4.disabled=false});
+$('new4').addEventListener('click',()=>draw4(genC()));
+draw4({p:'lm',v:[2050,2500]});
+
+/* ---------- part 5: word problems in columns ---------- */
+const STO={add:[(a,b)=>`แม่ซื้อนมสด ${a} และน้ำส้ม ${b} รวมเป็นเครื่องดื่มเท่าไร`,(a,b)=>`ในตู้ปลามีน้ำ ${a} เติมน้ำอีก ${b} ตู้ปลามีน้ำเท่าไร`],
+  sub:[(a,b)=>`ในถังมีน้ำ ${a} ใช้รดน้ำต้นไม้ไป ${b} เหลือน้ำเท่าไร`,(a,b)=>`น้ำมันพืชขวดใหญ่มี ${a} ใช้ทอดไก่ไป ${b} เหลือน้ำมันเท่าไร`]};
+const CUT={lm:'ใช้ไป'};
+function genQ(op,p='lm'){const k=1000,rg=Math.random()<.65,si=rnd(0,1);
+  for(let t=0;t<500;t++){const ab=op==='add'?(si?[rnd(5,20),rnd(2,9)]:[rnd(1,3),rnd(1,3)]):(si?[rnd(2,4),rnd(1,1)]:[rnd(8,20),rnd(2,6)]),as=rnd(1,99)*10,bs=rnd(1,99)*10;
+    const a=ab[0]*k+as,b=ab[1]*k+bs;
+    if(op==='add'){if((as+bs>=k)!==rg)continue;return{op,p,a,b,r:a+b,si}}
+    if(b>=a||Math.floor((a-b)/k)<1)continue;if((as<bs)!==rg)continue;return{op,p,a,b,r:a-b,si}}
+  return{op,p,a:3*k+200,b:k+500,r:op==='add'?4*k+700:k+700,si:0}}
+const story=Q=>STO[Q.op][Q.si](mix(Q.a,Q.p),mix(Q.b,Q.p));
+function ColScene(svg,Q){
+  const{op,p,a,b,r}=Q,P=PR[p],k=P.k,x0=V?16:40,x1=VW-(V?16:40),mx=op==='add'?a+b:a,sc=(x1-x0)/mx,bh=V?26:30,by=V?40:44,fs=V?24:28,lh=fs*1.55;
+  const cy0=by+bh*2+(V?62:66),H=cy0+lh*4.3+fs*.6;stageOf(svg,H);const X=v=>x0+v*sc,pic=el(svg,'g'),col=el(svg,'g');
+  const dig=String(k-1).length,sw=dig*fs*.62+fs*.2,bw=fs*1.9,cxm=VW/2+(V?10:0),bR=cxm-6,sR=cxm+16+sw;
+  const hy=cy0,y1=cy0+lh*1.3,y2=y1+lh,y3=y2+lh+fs*.25,nt=(x,y,t,st='')=>{const e=el(col,'text',{class:'vd',x,y,style:`font-size:${fs}px;text-anchor:end;${st}`});e.textContent=t;return e};
+  T(col,bR,hy,P.B,fs*.62,'fill:var(--ca);text-anchor:end');T(col,sR,hy,P.S,fs*.62,'fill:var(--cb);text-anchor:end');
+  const aB=Math.floor(a/k),aS=a%k,bB=Math.floor(b/k),bS=b%k,rB=Math.floor(r/k),rS=r%k;
+  nt(bR,y1,f(aB));nt(sR,y1,aS,'fill:var(--cb)');nt(bR,y2,f(bB));nt(sR,y2,bS,'fill:var(--cb)');T(col,bR-bw-fs*.2,y2,op==='add'?'+':'−',fs);
+  el(col,'line',{x1:bR-bw-fs*.6,x2:sR+fs*.2,y1:y2+fs*.75,y2:y2+fs*.75,style:'stroke:var(--ink);stroke-width:2.5'});
+  el(col,'line',{x1:bR+5,x2:bR+5,y1:hy+fs*.5,y2:y3+fs*.6,style:'stroke:var(--line);stroke-width:2'});
+  const resG=el(col,'g');
+  return{steps:['pic','small','big'],Q,
+    async step(s,alive,fast){
+      if(s==='pic'){const r1=el(pic,'rect',{x:x0,y:by,width:0,height:bh,rx:4,style:'fill:#74c0fc'});await anim(fast?200:500,u=>{if(!alive())return false;r1.setAttribute('width',a*sc*u)});if(!alive())return false;
+        T(pic,X(a/2),by+bh/2,mix(a,p),V?13:15,'fill:#1b1408');
+        if(op==='add'){const r2=el(pic,'rect',{x:X(a),y:by,width:0,height:bh,rx:4,style:'fill:#ff922b'});await anim(fast?200:500,u=>{if(!alive())return false;r2.setAttribute('width',b*sc*u)});if(!alive())return false;
+          if(b*sc>est(mix(b,p),13)+6)T(pic,X(a+b/2),by+bh/2,mix(b,p),V?13:15,'fill:#1b1408')}
+        else{const o2=el(pic,'rect',{x:X(a-b),y:by+bh+10,width:b*sc,height:bh,rx:4,style:'fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4'});popE(o2);{const tt=`${CUT[p]} ${mix(b,p)}`,hw=est(tt,15)/2+4;T(pic,Math.max(x0+hw,Math.min(x1-hw,X(a-b/2))),by+bh*2+26,tt,V?13:15,'fill:var(--accent)')}}
+        const g=el(pic,'g'),ry=by+bh+8,re=op==='add'?a+b:a-b;el(g,'path',{class:'br',d:`M${x0} ${ry}v6H${X(re)}v-6`,style:'stroke:var(--ok)'});
+        const tl=el(g,'text',{class:'vd',x:Math.max(x0+40,X(re)/2+x0/2),y:ry+22,style:`font-size:${V?15:17}px;fill:var(--ok)`});tl.textContent='?';popE(g);Q.qMark=tl;return true}
+      if(s==='small'){
+        if(op==='add'){const sum=aS+bS;if(sum>=k){const c=T(col,bR-fs*.3,y1-fs*.95,'1',fs*.6,'fill:var(--accent)');popE(c);Q.note=`${aS} + ${bS} = ${f(sum)} ครบ ${f(k)} ${P.S} ทดเป็น 1 ${P.B} เหลือ ${sum-k} ${P.S}`}else Q.note=`${aS} + ${bS} = ${sum} ${P.S}`}
+        else{if(aS<bS){el(col,'line',{x1:bR-est(f(aB),fs)-2,x2:bR+2,y1:y1+fs*.3,y2:y1-fs*.3,style:'stroke:var(--accent);stroke-width:2.5'});el(col,'line',{x1:sR-est(aS,fs)-2,x2:sR+2,y1:y1+fs*.3,y2:y1-fs*.3,style:'stroke:var(--accent);stroke-width:2.5'});
+            const c1=T(col,bR-est(f(aB-1),fs*.6)/2,y1-fs*.95,f(aB-1),fs*.6,'fill:var(--accent)'),c2=T(col,sR-est(aS+k,fs*.6)/2,y1-fs*.95,aS+k,fs*.6,'fill:var(--accent)');popE(c1);popE(c2);
+            Q.note=`${aS} ลบ ${bS} ไม่พอ กระจาย 1 ${P.B} = ${f(k)} ${P.S} ได้ ${f(aS+k)} − ${bS} = ${aS+k-bS} ${P.S}`}else Q.note=`${aS} − ${bS} = ${aS-bS} ${P.S}`}
+        await sleep(fast?150:500);if(!alive())return false;const e=nt(sR,y3,rS,'fill:var(--cb)');e.remove();resG.append(e);popE(e);return true}
+      const e=nt(bR,y3,f(rB));e.remove();resG.append(e);popE(e);if(Q.qMark){Q.qMark.textContent=mix(r,p);popE(Q.qMark)}
+      Q.note=op==='add'?`${aB} + ${bB}`+(aS+bS>=k?' + 1 (ที่ทดมา)':'')+` = ${rB} ${P.B}`:(aS<bS?`${aB-1} − ${bB}`:`${aB} − ${bB}`)+` = ${rB} ${P.B}`;return true},
+    async all(alive){for(const s of this.steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s5=$('s5'),say5=$('say5'),sub5=$('sub5'),story5=$('story5'),st5=$('st5');
+let K5,Q5,q5=0,tok5=0,busy5=false;
+function draw5(Q){tok5++;busy5=false;q5=0;Q5=Q;K5=ColScene(s5,Q);st5.disabled=false;story5.textContent=story(Q);
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===Q.op));say5.textContent='โจทย์ต้องการหาอะไร';sub5.textContent='กด “ทีละขั้น”'}
+st5.addEventListener('click',async()=>{const K=K5,Q=Q5;if(!K||busy5||q5>=K.steps.length)return;busy5=true;st5.disabled=true;const me=tok5,alive=()=>me===tok5,s=K.steps[q5];
+  if(!await K.step(s,alive,false))return;const P=PR[Q.p];
+  if(s==='pic'){say5.innerHTML=Q.op==='add'?`รวมกัน ใช้การบวก: ${mix(Q.a,Q.p)} + ${mix(Q.b,Q.p)}`:`${CUT[Q.p]} ใช้การลบ: ${mix(Q.a,Q.p)} − ${mix(Q.b,Q.p)}`;sub5.textContent='ตั้งหลัก ช่องลิตรตรงกัน ช่องมิลลิลิตรตรงกัน'}
+  else if(s==='small'){say5.innerHTML=`ช่อง${P.WS}ก่อน`;sub5.textContent=Q.note}
+  else{say5.innerHTML=`ช่อง${P.W}: ${Q.note} · ตอบ <span class="c">${mix(Q.r,Q.p)}</span>`;sub5.textContent=`ตรวจ: ${one(Q.a,Q.p)} ${Q.op==='add'?'+':'−'} ${one(Q.b,Q.p)} = ${one(Q.r,Q.p)} = ${mix(Q.r,Q.p)}`}
+  say(say5.innerHTML+' '+sub5.textContent);q5++;busy5=false;if(q5<K.steps.length)st5.disabled=false});
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>draw5(genQ(b.dataset.o))));
+draw5({op:'add',p:'lm',a:1750,b:1480,r:3230,si:0});
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['read','readc','tool','unit','toS','toM','cmp','story'];
+const UQ=[['ยาหยอดตา 1 ขวด','จุประมาณ 10','มล.'],['ถังน้ำ 1 ใบ','จุประมาณ 15','ล.'],['นมกล่องเล็ก 1 กล่อง','จุประมาณ 200','มล.'],['ขวดน้ำปลา 1 ขวด','จุประมาณ 700','มล.'],
+  ['กระติกน้ำ 1 ใบ','จุประมาณ 2','ล.'],['ช้อนโต๊ะ 1 ช้อน','จุ 15','มล.'],['ตู้เย็นช่องแช่ขวดน้ำ','ใส่น้ำได้ประมาณ 6','ล.'],['แก้วน้ำ 1 ใบ','จุประมาณ 250','มล.'],['อ่างอาบน้ำ','จุประมาณ 150','ล.']];
+const UNITS=[['มล.','มิลลิลิตร (มล.)','ของที่จุน้อย เช่น ช้อน ขวดยา'],['ล.','ลิตร (ล.)','ของที่จุมาก เช่น ถังน้ำ'],['กก.','กิโลกรัม (กก.)','บอกน้ำหนัก ไม่ใช่ความจุ']];
+let q=0,score=0,cur=null,gtok=0;
+const wOpts=(right,c,fmt,dl=[100,-100,1000,-1000,10,-10])=>{const s=[right],seen=new Set([fmt(right)]);const add=v=>{if(s.length<3&&Number.isInteger(v)&&v>0&&!seen.has(fmt(v))){s.push(v);seen.add(fmt(v))}};c.forEach(add);shuffle(dl).forEach(d=>add(right+d));return shuffle(s).map(v=>[String(v),fmt(v)])};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns;
+  if(t==='read'||t==='readc'){const c={...genV(t==='read'?'L':'c',t==='read'?1100:0),instant:true};cur.c=c;ReadScene(g,c);
+    ask.textContent=t==='read'?'น้ำในเหยือกตวงมีเท่าไร':'น้ำในถ้วยตวงมีกี่มิลลิลิตร';cur.right=String(c.v);const v=c.v,a=Math.floor(v/1000),r=v%1000;
+    btns=t==='read'?wOpts(v,[(a+1)*1000+r,a*1000+(1000-r),r%10===0?a*1000+r/10:0],x=>mix(x),[100,-100]):wOpts(v,[v+50,v-50,v+100],x=>one(x),[50,-50,100,-100])}
+  else if(t==='tool'){const o=genI();cur.o=o;cur.K=ToolScene(g,o.it,o.amt);cur.right=bestT(o.amt);
+    ask.textContent=`ต้องการ${o.it.n} ${mix(o.amt)} ควรใช้เครื่องตวงใดจึงเหมาะที่สุด`;btns=Object.keys(TL).map(k=>[k,TL[k].n])}
+  else if(t==='unit'){const u=pick(UQ);cur.u=u;stageOf(g,100);T(g,VW/2,50,`${u[0]} ${u[1]} ___`,V?19:28);
+    ask.textContent='ควรเติมหน่วยใด';cur.right=u[2];btns=UNITS.map(x=>[x[0],x[1]])}
+  else if(t==='toS'||t==='toM'){const B=rnd(1,9),S=pick([rnd(1,9)*10,rnd(1,9)*100,rnd(1,99)*10,rnd(101,999)]),v=B*1000+S;cur.v=v;
+    stageOf(g,100);T(g,VW/2,50,t==='toS'?`${mix(v)} = ? มล.`:`${one(v)} = ? ล. ? มล.`,V?26:34);
+    ask.textContent=t==='toS'?'เปลี่ยนเป็นมิลลิลิตร':'เขียนเป็นลิตรและมิลลิลิตร';cur.right=String(v);
+    const cat=+(`${B}${S}`);btns=t==='toS'?wOpts(v,[cat,B*100+S,B*1000+Math.floor(S/10),(B+1)*1000+S],x=>one(x)):wOpts(v,[S*1000+B,(B+1)*1000+S,B*1000+S*10],x=>mix(x))}
+  else if(t==='cmp'){const c=genC();cur.c=c;stageOf(g,100);T(g,VW/2,50,`${mix(c.v[0])}  กับ  ${one(c.v[1])}`,V?23:32);
+    ask.textContent='ปริมาตรใดมากกว่า';cur.right=c.v[0]>c.v[1]?'0':c.v[0]<c.v[1]?'1':'eq';btns=[['0',mix(c.v[0])],['1',one(c.v[1])],['eq','เท่ากัน']]}
+  else{const Q=genQ(pick(['add','sub']));cur.Q=Q;stageOf(g,60);T(g,VW/2,30,'ล. │ มล.',24,'fill:var(--soft)');ask.textContent=story(Q);cur.right=String(Q.r);
+    btns=wOpts(Q.r,Q.op==='add'?[Q.r-1000,Q.r+1000]:[Q.r+1000,Q.r-1000,Q.a+Q.b],x=>mix(x))}
+  choices.innerHTML=btns.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='read'||t==='readc'){const c=cur.c,M=MODE[c.mode],B=Math.floor(c.v/M.big)*M.big,r=c.v-B;
+    end(ok,t==='read'?`ระดับน้ำเลยขีด ${f(B)} (= ${B/1000} ล.) มาอีก ${r/100} ช่อง ช่องละ 100 มล. ได้ ${mix(c.v)} = ${f(c.v)} มล.`:`ระดับน้ำ${B?`เลยขีด ${B}`:'อยู่ใต้ขีด 100'} มาอีก ${r/50} ช่อง ช่องละ 50 มล. ได้ ${one(c.v)}`);
+    const K=ReadScene(g,c);for(const s of K.steps){if(!await K.step(s,alive,true))return;await sleep(150);if(!alive())return}}
+  else if(t==='tool'){const o=cur.o,b=cur.right;end(ok,`${TL[b].n} · ${rateT(b,o.amt)[1]} (${o.amt/TL[b].ml} × ${f(TL[b].ml)} = ${one(o.amt)})`);cur.K.show(b);await sleep(500);if(!alive())return;await cur.K.measure(b,alive)}
+  else if(t==='unit'){const u=cur.u;end(ok,`${u[0]} ${u[1]} ${u[2]==='มล.'?'มิลลิลิตร':'ลิตร'}`);stageOf(g,V?246:120);
+    UNITS.forEach((x,i)=>{const cx=V?VW/2:VW/2+(i-1)*222,cy=V?44+i*78:60,w=V?300:214,on=x[0]===u[2],gg=el(g,'g');el(gg,'rect',{x:cx-w/2,y:cy-34,width:w,height:68,rx:16,style:`fill:${on?'var(--ok)':'var(--col)'};stroke:var(--line);stroke-width:2`});
+      T(gg,cx,cy-12,x[1],19,on?'fill:#fff':'');T(gg,cx,cy+15,x[2],14,on?'fill:#fff':'fill:var(--soft)');if(on)popE(gg)})}
+  else if(t==='toS'||t==='toM'){const v=cur.v,B=Math.floor(v/1000),S=v%1000;
+    end(ok,t==='toS'?`${mix(v)} = ${one(v)} · 1 ล. = 1,000 มล. ${B} × 1,000 = ${f(B*1000)} บวก ${S} ได้ ${f(v)}`:`${one(v)} = ${mix(v)} · จัดกลุ่มละ 1,000 มล. ได้ ${B} กลุ่ม = ${B} ล. เหลือ ${S} มล.`);
+    await ConvScene(g,'lm',[v],{mode0:t==='toS'?'sum':'group',names:[''],forms:[t==='toS'?mix(v):one(v)]}).all(alive)}
+  else if(t==='cmp'){const c=cur.c,[a,b]=c.v;end(ok,`${mix(a)} = ${one(a)} `+(a===b?'เท่ากับ':a>b?'มากกว่า':'น้อยกว่า')+` ${one(b)}`);await ConvScene(g,'lm',c.v).all(alive)}
+  else{const Q=cur.Q;end(ok,`${mix(Q.a)} ${Q.op==='add'?'+':'−'} ${mix(Q.b)} = ${mix(Q.r)}`);await ColScene(g,Q).all(alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>

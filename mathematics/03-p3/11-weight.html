@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การชั่ง</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.3 หน่วยที่ 11 การชั่ง อ่านเครื่องชั่งสปริงหน้าปัด กิโลกรัมและขีด กิโลกรัมและกรัม 1 กิโลกรัมเท่ากับ 10 ขีด 1 ขีดเท่ากับ 100 กรัม เลือกเครื่องชั่ง คาดคะเนน้ำหนักแล้วชั่งจริง เมตริกตัน 1 เมตริกตันเท่ากับ 1,000 กิโลกรัม เปลี่ยนหน่วย เปรียบเทียบน้ำหนัก โจทย์บวกลบน้ำหนักแบบตั้งหลักมีทดและกระจาย และเกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.face{fill:#fff;stroke:#495057;stroke-width:3}
+.dt{stroke:#343a40;stroke-width:1.3}.dt.M{stroke-width:3}.dt.H{stroke-width:2}
+.dl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#212529}
+.arcA{fill:none;stroke:#4dabf7;stroke-width:9;stroke-linecap:round;opacity:.85}
+.arcB{fill:none;stroke:#ff922b;stroke-width:9;stroke-linecap:round;opacity:.9}
+.tg{font:700 10px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.tgt{font:700 11px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#c2410c}
+.guide{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.br{fill:none;stroke-width:2.5}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .a{color:var(--ca)}.say1 .b{color:var(--cb)}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.7;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.est{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:20px;font-weight:700;margin-top:12px}
+.est output{color:var(--accent);font-size:26px;min-width:5.5em;display:inline-block}
+.est input{width:min(420px,100%);accent-color:var(--accent);height:40px}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.3</a>
+    <h1>การชั่ง</h1>
+    <p class="lead">ประถมศึกษาปีที่ 3 · หน่วยที่ 11 · อ่านเครื่องชั่งเป็นกิโลกรัมและขีด กิโลกรัมและกรัม เลือกเครื่องชั่ง คาดคะเนแล้วชั่งจริง รู้จักเมตริกตัน เปลี่ยนหน่วย เปรียบเทียบ และโจทย์บวกลบ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">อ่านเครื่องชั่งสปริง</h2>
+    <p>ดูว่าเข็มเลยเลขใดมาแล้ว นั่นคือ <b>กิโลกรัม</b> เต็ม แล้วนับขีดยาวต่อจากเลขนั้น ช่องละ 1 <b>ขีด</b> หรือ 100 <b>กรัม</b> ขีดสั้นตรงกลางคือครึ่งขีด 50 กรัม<br><b>1 กก. = 10 ขีด · 1 ขีด = 100 ก. · 1 กก. = 1,000 ก.</b></p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 420" role="img" aria-label="ของวางบนเครื่องชั่งสปริงหน้าปัด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row">
+      <button class="main" id="st1">ทีละขั้น</button><button id="new1">ของใหม่</button>
+      <button data-m="h" aria-pressed="true">กิโลกรัมกับขีด</button><button data-m="g" aria-pressed="false">กิโลกรัมกับกรัม</button><button id="unit1">1 กก. มีกี่ขีด กี่กรัม</button>
+      <button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เลือกเครื่องชั่ง คาดคะเน แล้วชั่งจริง</h2>
+    <p>เครื่องชั่งแต่ละแบบชั่งได้ไม่เท่ากัน <b>เครื่องชั่งในครัว</b> ชั่งได้ถึง 3 กก. อ่านได้ละเอียดทีละ 50 กรัม <b>เครื่องชั่งสปริงที่ตลาด</b> ชั่งได้ถึง 15 กก. <b>เครื่องชั่งน้ำหนักตัว</b> ชั่งได้ถึง 120 กก. ของที่หนักเป็น<b>เมตริกตัน</b> เช่น ช้าง รถ ใช้<b>เครื่องชั่งรถบรรทุก</b> ลองเลือกเครื่องชั่ง แล้วเลื่อนแถบบอกว่าคิดว่าหนักเท่าไร ก่อนกด “ชั่งจริง”</p>
+    <p class="story" id="story2" aria-live="polite"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 500" role="img" aria-label="ของที่ต้องชั่ง และเครื่องชั่งที่เลือก"></svg></div>
+    <div class="row" id="tools2"></div>
+    <label class="est">ฉันคาดว่าหนัก <output id="gv">0</output> <input type="range" id="gr" min="1" max="30" step="1" value="10"></label>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="go2">ชั่งจริง</button><button id="new2">ของใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เมตริกตัน เปลี่ยนหน่วยแล้วเปรียบเทียบ</h2>
+    <p>ของที่หนักมาก เช่น รถบรรทุก ช้าง ใช้หน่วย <b>เมตริกตัน</b> · <b>1 เมตริกตัน = 1,000 กก.</b> · <b>1 กก. = 1,000 ก.</b> น้ำหนักที่เขียนคนละแบบ ให้เปลี่ยนเป็นหน่วยเดียวกันก่อน แล้วจึงเปรียบเทียบ</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="กระสอบขึ้นรถบรรทุก หรือแถบน้ำหนักสองแถบที่แบ่งท่อนละหนึ่งหน่วยใหญ่แล้ววางเทียบกัน"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button data-p="ton">1 เมตริกตัน หนักเท่าไร</button><button data-p="kg">กก. กับ ก.</button><button data-p="tk">เมตริกตัน กับ กก.</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ปัญหาการชั่ง</h2>
+    <p>ตั้งหลักแยกช่องหน่วยใหญ่กับหน่วยเล็ก คิดช่องหน่วยเล็กก่อน ถ้าบวกแล้วครบ 1,000 กรัม (หรือ 1,000 กิโลกรัม) ให้ทดเป็น 1 หน่วยใหญ่ ถ้าลบแล้วไม่พอ ให้กระจาย 1 หน่วยใหญ่ลงมาเป็น 1,000</p>
+    <p class="story" id="story4" aria-live="polite"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 400" role="img" aria-label="แถบน้ำหนักที่รวมกันหรือเอาออก และการตั้งหลักแยกหน่วย"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button data-o="add">โจทย์บวก</button><button data-o="sub">โจทย์ลบ</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านเครื่องชั่ง เลือกเครื่องชั่ง เลือกหน่วย เปลี่ยนหน่วย เปรียบเทียบ และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 220" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.3/7</b> เลือกใช้เครื่องชั่งที่เหมาะสม วัดและบอกน้ำหนักเป็นกิโลกรัมและขีด กิโลกรัมและกรัม</li>
+          <li><b>ค 2.1 ป.3/8</b> คาดคะเนน้ำหนักเป็นกิโลกรัม</li>
+          <li><b>ค 2.1 ป.3/9</b> เปรียบเทียบน้ำหนักระหว่างกิโลกรัมกับกรัม เมตริกตันกับกิโลกรัม จากสถานการณ์ต่าง ๆ</li>
+          <li><b>ค 2.1 ป.3/10</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับน้ำหนักที่มีหน่วยเป็นกิโลกรัมและกรัม เมตริกตันและกิโลกรัม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>3 กก. 50 ก. กับ 3,500 ก. เท่ากันไหม</li>
+          <li>ทำไมชั่งช้างด้วยเครื่องชั่งในครัวไม่ได้ และทำไมไม่ชั่งพริกด้วยเครื่องชั่งรถบรรทุก</li>
+          <li>ฝ้าย 1 กิโลกรัม กับเหล็ก 1 กิโลกรัม อะไรหนักกว่ากัน</li>
+          <li>ถ้าเข็มชี้เลยเลข 2 มา 7 ขีด ต้องอีกกี่ขีดจึงครบ 3 กิโลกรัม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ยกถุงน้ำตาล 1 กก. ไว้ในมือ แล้วหาของในบ้านที่คิดว่าหนักใกล้เคียง ชั่งจริงดูว่าใกล้แค่ไหน</li>
+          <li>อ่านน้ำหนักที่พิมพ์บนห่อขนม ถุงข้าวสาร ถุงแป้ง แล้วเรียงจากเบาไปหนัก</li>
+          <li>ไปตลาดด้วยกัน ดูแม่ค้าชั่งผักผลไม้ แล้วช่วยอ่านเข็มเป็นกิโลกรัมและขีด</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="10-length.html">← หน่วยที่ 10 ความยาว</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.3</a><a href="12-volume.html">หน่วยที่ 12 การตวง →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/(\d),(?=\d{3})/g,'$1').replace(/กก\./g,'กิโลกรัม').replace(/(\d) ก\./g,'$1 กรัม').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/×/g,' คูณ ').replace(/=/g,' เท่ากับ ').replace(/>/g,' หนักกว่า ').replace(/</g,' เบากว่า ').replace(/[✓✗·→]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+const est=(s,fs)=>[...String(s)].reduce((w,ch)=>w+(/[0-9]/.test(ch)?.6:/[,.]/.test(ch)?.3:ch===' '?.3:.62)*fs,0);
+function mkB(parent,html,x,y,s=1){const g=el(parent,'g');g.innerHTML=html;const m={g,x,y,s};putB(m);return m}
+const putB=m=>m.g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.s.toFixed(4)})`);
+function moveB(m,tx,ty,ts,dur,alive,lift=0){const fx=m.x,fy=m.y,fs=m.s;return anim(dur,t=>{if(!alive())return false;const e=ease(t);m.x=fx+(tx-fx)*e;m.y=fy+(ty-fy)*e-Math.sin(Math.PI*e)*lift;m.s=fs+(ts-fs)*e;putB(m)})}
+
+/* ----- weights: whole numbers of the small unit of a pair (grams, or kilograms for tonnes) ----- */
+const PR={kg:{B:'กก.',S:'ก.',k:1000,W:'กิโลกรัม',WS:'กรัม'},tk:{B:'เมตริกตัน',S:'กก.',k:1000,W:'เมตริกตัน',WS:'กิโลกรัม'}};
+const mix=(v,p)=>{const P=PR[p],b=Math.floor(v/P.k),s=v%P.k;return b&&s?`${f(b)} ${P.B} ${f(s)} ${P.S}`:b?`${f(b)} ${P.B}`:`${f(s)} ${P.S}`};
+const one=(v,p)=>`${f(v)} ${PR[p].S}`;
+const khd=g=>{const a=Math.floor(g/1000),h=Math.floor(g%1000/100);return a&&h?`${f(a)} กก. ${h} ขีด`:a?`${f(a)} กก.`:`${h} ขีด`};
+/* grams, written the way people say that kind of weight */
+const wTxt=g=>g>=1e6?mix(Math.round(g/1000),'tk'):g%1000&&g<30000?mix(g,'kg'):`${f(Math.round(g/1000))} กก.`;
+
+/* ----- things to weigh: bottom centre at (0,0) ----- */
+const kidH=(shirt,s=1)=>`<g transform="scale(${s})"><rect x="-12" y="-30" width="10" height="30" rx="4" fill="#495057"/><rect x="2" y="-30" width="10" height="30" rx="4" fill="#495057"/><rect x="-16" y="-66" width="32" height="40" rx="10" fill="${shirt}"/><rect x="-25" y="-63" width="9" height="30" rx="4" fill="#f1c27d"/><rect x="16" y="-63" width="9" height="30" rx="4" fill="#f1c27d"/><circle cx="0" cy="-82" r="15" fill="#f1c27d"/><path d="M-15 -84Q-14 -100 0 -99Q14 -100 15 -84Q8 -92 0 -91Q-8 -92 -15 -84Z" fill="#343a40"/><circle cx="-5" cy="-82" r="1.8" fill="#343a40"/><circle cx="5" cy="-82" r="1.8" fill="#343a40"/></g>`;
+const OB={
+  melon:`<ellipse cx="0" cy="-36" rx="52" ry="36" fill="#2f9e44"/><path d="M-30 -64Q-42 -36 -30 -8M-11 -71Q-17 -36 -11 -1M11 -71Q17 -36 11 -1M30 -64Q42 -36 30 -8" stroke="#1b5e20" stroke-width="5" fill="none"/>`,
+  pumpkin:`<ellipse cx="-22" cy="-30" rx="26" ry="30" fill="#f76707"/><ellipse cx="22" cy="-30" rx="26" ry="30" fill="#f76707"/><ellipse cx="0" cy="-31" rx="24" ry="31" fill="#fd7e14"/><rect x="-4" y="-70" width="8" height="12" rx="3" fill="#5c940d"/>`,
+  sack:`<path d="M-40 0Q-48 -40 -30 -66L-20 -76H20L30 -66Q48 -40 40 0Z" fill="#e9d8a6" stroke="#b08900" stroke-width="2"/><path d="M-22 -70H22" stroke="#b08900" stroke-width="3"/><text x="0" y="-26" text-anchor="middle" font-size="16" font-weight="700" fill="#7c5c00" font-family="Mali,sans-serif">ข้าว</text>`,
+  oranges:`<circle cx="-26" cy="-14" r="14" fill="#fd7e14"/><circle cx="0" cy="-14" r="14" fill="#ff922b"/><circle cx="26" cy="-14" r="14" fill="#fd7e14"/><circle cx="-13" cy="-38" r="14" fill="#ff922b"/><circle cx="13" cy="-38" r="14" fill="#fd7e14"/><circle cx="0" cy="-60" r="13" fill="#ff922b"/><path d="M-42 0L-34 -52Q0 -86 34 -52L42 0" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="4 3"/>`,
+  fish:`<ellipse cx="0" cy="-6" rx="58" ry="8" fill="#dee2e6"/><ellipse cx="-8" cy="-22" rx="40" ry="15" fill="#74c0fc"/><path d="M28 -22L54 -38V-6Z" fill="#4dabf7"/><circle cx="-32" cy="-26" r="3" fill="#1b1b1b"/>`,
+  books:`<rect x="-44" y="-18" width="88" height="18" rx="2" fill="#e64980"/><rect x="-40" y="-36" width="82" height="18" rx="2" fill="#1c7ed6"/><rect x="-46" y="-54" width="86" height="18" rx="2" fill="#fab005"/><path d="M38 -15H44M38 -9H44M36 -33H42M36 -27H42M34 -51H40M34 -45H40" stroke="#fff" stroke-width="2"/>`,
+  papaya:`<ellipse cx="0" cy="-24" rx="52" ry="24" fill="#94d82d"/><ellipse cx="10" cy="-27" rx="30" ry="13" fill="#fcc419" opacity=".75"/><rect x="-58" y="-28" width="10" height="7" rx="3" fill="#5c940d"/>`,
+  eggs:`<rect x="-52" y="-12" width="104" height="12" rx="3" fill="#ced4da"/>${[-40,-20,0,20,40].map(x=>`<ellipse cx="${x}" cy="-22" rx="9" ry="12" fill="#fff4e6" stroke="#e8c9a0" stroke-width="2"/>`).join('')}`,
+  box:`<rect x="-46" y="-70" width="92" height="70" rx="4" fill="#d9a066" stroke="#9c6b3a" stroke-width="2"/><path d="M-46 -50H46M0 -70V-50" stroke="#9c6b3a" stroke-width="2"/><circle cx="-18" cy="-28" r="9" fill="#ff8787"/><circle cx="4" cy="-24" r="9" fill="#ffa94d"/><circle cx="24" cy="-30" r="9" fill="#ff8787"/>`,
+  kid:kidH('#4dabf7'),
+  man:kidH('#40c057',1.42),
+  bigsack:`<g transform="scale(1.5)"><path d="M-40 0Q-48 -40 -30 -66L-20 -76H20L30 -66Q48 -40 40 0Z" fill="#f8f0d8" stroke="#b08900" stroke-width="2"/><path d="M-22 -70H22" stroke="#b08900" stroke-width="3"/><text x="0" y="-30" text-anchor="middle" font-size="14" font-weight="700" fill="#7c5c00" font-family="Mali,sans-serif">ข้าวสาร</text></g>`,
+  elephant:`<rect x="-52" y="-46" width="20" height="46" rx="7" fill="#868e96"/><rect x="-26" y="-46" width="20" height="46" rx="7" fill="#868e96"/><rect x="8" y="-46" width="20" height="46" rx="7" fill="#868e96"/><rect x="32" y="-46" width="20" height="46" rx="7" fill="#868e96"/><ellipse cx="-6" cy="-66" rx="66" ry="40" fill="#adb5bd"/><path d="M-70 -70Q-84 -56 -80 -38" stroke="#868e96" stroke-width="4" fill="none"/><circle cx="58" cy="-84" r="30" fill="#adb5bd"/><ellipse cx="44" cy="-84" rx="17" ry="25" fill="#868e96"/><path d="M80 -80Q92 -50 82 -14" stroke="#adb5bd" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="68" cy="-92" r="3.5" fill="#212529"/>`,
+  pickup:`<path d="M-96 -22V-52H14V-22Z" fill="#e03131"/><path d="M14 -22V-78H62L92 -50V-22Z" fill="#fa5252"/><path d="M24 -70H58L80 -52H24Z" fill="#d0ebff"/><rect x="-100" y="-30" width="196" height="10" rx="4" fill="#495057"/><circle cx="-58" cy="-16" r="16" fill="#343a40"/><circle cx="-58" cy="-16" r="6" fill="#ced4da"/><circle cx="60" cy="-16" r="16" fill="#343a40"/><circle cx="60" cy="-16" r="6" fill="#ced4da"/>`,
+  truck:`<path d="M-118 -24V-58H60V-24Z" fill="#1971c2"/>${[-108,-90,-72,-54,-36,-18,0,18,36,52].map((x,i)=>`<path d="M${x} -58L${x+4+(i%3)*2} -104" stroke="${i%2?'#5c940d':'#8c6d1f'}" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M66 -24V-92H100L122 -64V-24Z" fill="#fab005"/><path d="M74 -84H96L112 -64H74Z" fill="#d0ebff"/><rect x="-122" y="-32" width="246" height="10" rx="4" fill="#495057"/>${[-92,-60,92].map(x=>`<circle cx="${x}" cy="-17" r="17" fill="#343a40"/><circle cx="${x}" cy="-17" r="6" fill="#ced4da"/>`).join('')}`
+};
+
+/* ----- scales ----- */
+const OBH={kid:100,man:142,bigsack:116,elephant:116,truck:106,pickup:80,box:72};
+const SC={
+  kitchen:{n:'เครื่องชั่งในครัว',max:3000,minor:50,mid:100,lab:1000,res:50,col:'#ff8787',st:'#c92a2a'},
+  market:{n:'เครื่องชั่งสปริงที่ตลาด',max:15000,minor:100,mid:500,lab:1000,res:100,col:'#74c0fc',st:'#1971c2'},
+  body:{n:'เครื่องชั่งน้ำหนักตัว',max:120000,minor:1000,mid:5000,lab:10000,res:1000,col:'#8ce99a',st:'#2b8a3e',flat:1},
+  truck:{n:'เครื่องชั่งรถบรรทุก',max:60e6,res:10000,digital:1}};
+/* spring scale with a round dial: 0 at the top, the whole dial turns 320 degrees */
+function Dial(layer,s,{cx,py,R}){
+  const S=SC[s],bt=py+26,cy=bt+R+30,PW=S.flat?2*R+70:2*R+20,bottom=bt+2*R+60;
+  const ang=v=>(-90+320*v/S.max)*Math.PI/180,pt=(v,r)=>[cx+r*Math.cos(ang(v)),cy+r*Math.sin(ang(v))];
+  const nL=Math.round(S.max/S.lab),lfs=nL>5?(R<90?11:13):(R<100?18:21),lr=R-(nL>5?20:30);
+  let h=`<rect x="${cx-7}" y="${py}" width="14" height="${bt-py+4}" fill="#868e96"/><rect x="${cx-R-26}" y="${bt}" width="${2*R+52}" height="${2*R+60}" rx="28" style="fill:${S.col};stroke:${S.st};stroke-width:2.5"/><circle class="face" cx="${cx}" cy="${cy}" r="${R+6}"/>`;
+  for(let v=0;v<=S.max;v+=S.minor){const L=v%S.lab===0?15:v%S.mid===0?9:5,[x1,y1]=pt(v,R),[x2,y2]=pt(v,R-L);
+    h+=`<line class="dt${L===15?' M':L===9?' H':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+    if(v%S.lab===0){const[x,y]=pt(v,lr);h+=`<text class="dl" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${lfs}px">${v/1000}</text>`}}
+  h+=`<text class="dl" x="${cx}" y="${cy+R*.36}" style="font-size:${R<90?10:12}px;fill:#868e96">กิโลกรัม</text><text class="dl" x="${cx}" y="${cy+R+18}" style="font-size:${R<90?11:13}px;fill:#1b1408">${S.n}</text>`;
+  layer.insertAdjacentHTML('beforeend',h);
+  const arcs=el(layer,'g'),tags=el(layer,'g'),needle=el(layer,'g');
+  needle.innerHTML=`<line x1="${cx}" y1="${cy+12}" x2="${cx}" y2="${cy-R+8}" stroke="#e03131" stroke-width="3.5" stroke-linecap="round"/>`;
+  layer.insertAdjacentHTML('beforeend',`<circle cx="${cx}" cy="${cy}" r="7" fill="#343a40"/>`);
+  const panG=el(layer,'g');panG.innerHTML=S.flat?`<rect x="${cx-PW/2}" y="${py-10}" width="${PW}" height="12" rx="5" fill="#adb5bd" stroke="#868e96" stroke-width="1.5"/>`:`<path d="M${cx-PW/2} ${py-8}h${PW}l-12 10h${-(PW-24)}z" fill="#adb5bd" stroke="#868e96" stroke-width="1.5"/>`;
+  const objG=el(panG,'g');
+  let cur=0;
+  const set=v=>{cur=v;const w=Math.max(0,Math.min(S.max*1.03,v));needle.setAttribute('transform',`rotate(${(320*w/S.max).toFixed(2)} ${cx} ${cy})`);panG.setAttribute('transform',`translate(0 ${(6*Math.min(w,S.max)/S.max).toFixed(2)})`)};
+  set(0);
+  const arcD=(v0,v1,r)=>{const[x0,y0]=pt(v0,r),[x1,y1]=pt(v1,r);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${320*(v1-v0)/S.max>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+  const ar=R-(nL>5?34:46),tr=R+16,tsz=Math.min(8,(320/S.max*100*Math.PI/180*tr)/2-.5);
+  const grow=async(cls,v0,v1,dur,alive)=>{const p=el(arcs,'path',{class:cls});await anim(dur,t=>{if(!alive())return false;p.setAttribute('d',arcD(v0,v0+Math.max(1,(v1-v0)*t),ar))});return alive()};
+  return{cx,cy,R,py:py-8,PW,bottom,objG,set,get cur(){return cur},S,
+    async spring(to,alive){const from=cur;await anim(1300,t=>{if(!alive())return false;set(to+(from-to)*Math.exp(-4.5*t)*Math.cos(3*Math.PI*t))});if(alive())set(to);return alive()},
+    clear(){arcs.innerHTML='';tags.innerHTML=''},clearTags(){tags.innerHTML=''},
+    /* blue arc: whole big units from 0 */
+    big(to,alive,fast){return to?grow('arcA',0,to,fast?400:700,alive):Promise.resolve(alive())},
+    /* orange arc from..to, with ขีด badges (h), running grams (g) or nothing */
+    async small(from,to,alive,fast,mode){if(!await grow('arcB',from,to,fast?300:500,alive))return false;
+      if(mode==='h')for(let i=1;from+i*100<=to;i++){const[x,y]=pt(from+i*100-50,tr);tags.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="pop"><circle r="${tsz}" fill="#e8590c"/><text class="tg" style="font-size:${tsz+2}px">${i}</text></g></g>`);await sleep(fast?100:220);if(!alive())return false}
+      else if(mode==='g'){const st=[];for(let s=from+100;s<=to;s+=100)st.push(s);if((to-from)%100){if(st.length)st.pop();st.push(to)}
+        for(const s of st){const[x,y]=pt(s,tr+2);tags.insertAdjacentHTML('beforeend',`<text class="tgt pop" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${f(s-from)}</text>`);await sleep(fast?110:260);if(!alive())return false}}
+      return true}};
+}
+/* truck scale: a long platform and a number screen */
+function Platform(layer,{x0,x1,G}){
+  const g=el(layer,'g'),sw=V?170:210,sh=V?46:54,sy=V?22:26;
+  el(g,'rect',{x:x0,y:G-14,width:x1-x0,height:14,rx:3,style:'fill:#868e96;stroke:#495057;stroke-width:2'});
+  el(g,'line',{x1:x1-10,x2:x1-10,y1:sy+sh,y2:G-14,style:'stroke:#495057;stroke-width:5'});
+  el(g,'rect',{x:x1-sw,y:sy,width:sw,height:sh,rx:8,style:'fill:#212529'});
+  const tx=T(g,x1-sw/2,sy+sh/2,'0 กก.',V?21:25,'fill:#69db7c');
+  T(g,(x0+x1)/2-(V?20:40),G-7,SC.truck.n,V?10:11,'fill:#fff');
+  const o={digital:true,cx:(x0+x1)/2-(V?20:40),top:G-14,sx:x1-sw/2,sy:sy+sh,
+    set(v){tx.textContent=`${f(Math.round(v/1000))} กก.`},
+    async count(to,alive){await anim(1400,u=>{if(!alive())return false;o.set(Math.round(to*ease(u)/10000)*10000)});if(alive())o.set(to);return alive()}};
+  return o;
+}
+
+/* ---------- part 1: read the dial ---------- */
+const OB1=[['แตงโม','melon'],['ฟักทอง','pumpkin'],['ถุงส้ม','oranges'],['หนังสือ 3 เล่ม','books'],['มะละกอ','papaya'],['ปลา','fish'],['ถุงข้าวสาร','sack']];
+const genW=(mode,min=300)=>{for(let t=0;t<200;t++){const v=mode==='h'?rnd(Math.ceil(min/100),29)*100:rnd(Math.ceil(min/50),59)*50;if(v%1000&&(mode==='h'||v%100||Math.random()<.3))return{v,o:pick(OB1),mode}}return{v:1350,o:OB1[0],mode}};
+function ReadScene(svg,c){ /* c:{v,o:[name,key],mode:'h'|'g',unit} */
+  const cx=V?VW/2:210,R=V?92:110,py=V?100:104,bottom=py+86+2*R,H=V?bottom+120:Math.max(bottom+16,420);
+  stageOf(svg,H);const lay=el(svg,'g'),D=Dial(lay,'kitchen',{cx,py,R}),txt=el(svg,'g');
+  const POS=V?[[VW/2-100,bottom+24],[VW/2+100,bottom+24],[VW/2,bottom+62],[VW/2,bottom+94],[VW/2,bottom+24]]:[[540,140],[540,214],[540,282],[540,326],[540,177]];
+  const line=(i,t,col,fs)=>{const e=T(txt,POS[i][0],POS[i][1],t,fs||(V?19:24),`fill:${col}`);popE(e);return e};
+  const v=c.unit?1000:c.v,a=Math.floor(v/1000),rest=v%1000;let m=null;
+  if(!c.unit)m=mkB(D.objG,OB[c.o[1]],cx,D.py-46,1);
+  const steps=c.unit?['u1','u2']:[...(a?['kg']:[]),...(rest?['small']:[]),'end'];
+  return{steps,v,a,rest,D,
+    async put(alive){if(!m)return true;await moveB(m,cx,D.py,1,420,alive);if(!alive())return false;return D.spring(v,alive)},
+    async step(s,alive,fast){
+      if(s==='u1'){if(!await D.small(0,1000,alive,fast,'h'))return false;line(0,'1 กก.','var(--ca)');line(1,'10 ขีด','var(--cb)');line(4,'=','var(--ink)');return true}
+      if(s==='u2'){D.clearTags();if(!await D.small(0,1000,alive,fast,'g'))return false;line(2,'1 ขีด = 100 ก.','var(--cb)',V?18:21);line(3,'1 กก. = 1,000 ก.','var(--accent)',V?18:21);return true}
+      if(s==='kg'){if(!await D.big(a*1000,alive,fast))return false;line(0,`${f(a)} กก.`,'var(--ca)');return true}
+      if(s==='small'){if(!await D.small(a*1000,v,alive,fast,c.mode))return false;line(1,c.mode==='h'?`${rest/100} ขีด`:`${f(rest)} ก.`,'var(--cb)');if(a)line(4,'+','var(--ink)');return true}
+      line(2,`= ${c.mode==='h'?khd(v):mix(v,'kg')}`,'var(--accent)');line(3,c.mode==='h'&&rest?`= ${mix(v,'kg')} = ${f(v)} ก.`:`= ${f(v)} ก.`,'var(--soft)',V?16:18);return true},
+    async all(alive){if(!await this.put(alive))return false;for(const s of this.steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');
+let K1,C1,q1=0,tok1=0,busy1=false,mode1='h';
+async function draw1(c){tok1++;const me=tok1,alive=()=>me===tok1;busy1=true;q1=0;C1=c;K1=ReadScene(s1,c);st1.disabled=true;
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',!c.unit&&b.dataset.m===c.mode));
+  if(c.unit){say1.textContent='1 กิโลกรัม แบ่งเป็นกี่ขีด กี่กรัม';sub1.textContent='กด “ทีละขั้น” ดูช่วง 0 ถึง 1 บนหน้าปัด'}
+  else{say1.textContent=`${c.o[0]}หนักเท่าไร`;sub1.textContent=c.mode==='h'?'ตอบเป็นกิโลกรัมและขีด · กด “ทีละขั้น”':'ตอบเป็นกิโลกรัมและกรัม · กด “ทีละขั้น”'}
+  if(!await K1.put(alive))return;busy1=false;st1.disabled=false}
+st1.addEventListener('click',async()=>{const K=K1,c=C1;if(!K||busy1||q1>=K.steps.length)return;busy1=true;st1.disabled=true;const me=tok1,alive=()=>me===tok1,s=K.steps[q1];
+  if(!await K.step(s,alive,false))return;const a=K.a,r=K.rest;
+  if(s==='u1'){say1.innerHTML='ช่วง 0 ถึง 1 มี 10 ช่องใหญ่ <span class="c">1 กก. = 10 ขีด</span>';sub1.textContent='ช่องใหญ่แต่ละช่อง (ระหว่างขีดยาว) คือ 1 ขีด'}
+  else if(s==='u2'){say1.innerHTML='นับทีละ 100 กรัม สิบครั้ง <span class="c">1 กก. = 1,000 ก.</span>';sub1.textContent='1 ขีด = 100 ก. · 5 ขีด = 500 ก. · 10 ขีด = 1,000 ก. = 1 กก.'}
+  else if(s==='kg'){say1.innerHTML=`เข็มเลยเลข ${a} มาแล้ว แต่ยังไม่ถึง ${a+1} → <span class="a">${f(a)} กก.</span>`;sub1.textContent='ส่วนสีฟ้าคือกิโลกรัมเต็ม'}
+  else if(s==='small'){say1.innerHTML=(a?`นับต่อจากเลข ${a}`:'เข็มยังไม่ถึงเลข 1 นับจาก 0')+(c.mode==='h'?` ได้ <span class="b">${r/100} ขีด</span>`:` ทีละ 100 กรัม ได้ <span class="b">${f(r)} กรัม</span>`);
+    sub1.textContent=c.mode==='h'?'ป้ายสีส้มนับช่องใหญ่ ช่องละ 1 ขีด':r%100?'ขีดยาวทุกขีดเพิ่ม 100 กรัม ขีดสั้นเพิ่มอีก 50 กรัม':'ขีดยาวทุกขีดเพิ่ม 100 กรัม'}
+  else{say1.innerHTML=`${c.o[0]}หนัก <span class="c">${c.mode==='h'?khd(K.v):mix(K.v,'kg')}</span>`;sub1.textContent=(a?`${a} กก. = ${f(a*1000)} ก. `+(r?`รวมกับ ${f(r)} ก. `:''):'')+`= ${f(K.v)} กรัม`}
+  say(say1.innerHTML+' '+sub1.textContent);q1++;busy1=false;if(q1<K.steps.length)st1.disabled=false});
+$('new1').addEventListener('click',()=>draw1(genW(mode1)));
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode1=b.dataset.m;draw1(genW(mode1))}));
+$('unit1').addEventListener('click',()=>draw1({unit:true,mode:'h'}));
+draw1({v:2300,o:OB1[0],mode:'h'});
+
+/* ---------- choosing a scale, estimating ---------- */
+const OBJ2=[{n:'ถุงส้ม',d:'oranges',r:[1000,2000,50],c:'k'},{n:'หนังสือ 3 เล่ม',d:'books',r:[700,1500,50],c:'k'},{n:'ไข่ไก่ 5 ฟอง',d:'eggs',r:[300,400,50],c:'k'},
+  {n:'แตงโม',d:'melon',r:[3500,7000,100],c:'m'},{n:'ฟักทอง',d:'pumpkin',r:[4000,8000,100],c:'m'},{n:'กล่องผลไม้',d:'box',r:[8000,14000,100],c:'m'},
+  {n:'นักเรียน ป.3',d:'kid',r:[24000,35000,1000],c:'b'},{n:'คุณพ่อ',d:'man',r:[60000,85000,1000],c:'b'},{n:'ข้าวสาร 1 กระสอบ',d:'bigsack',r:[45000,50000,1000],c:'b'},
+  {n:'ช้าง',d:'elephant',r:[3e6,5e6,10000],c:'t'},{n:'รถกระบะ',d:'pickup',r:[1.8e6,2.8e6,10000],c:'t'},{n:'รถบรรทุกอ้อย',d:'truck',r:[15e6,30e6,10000],c:'t'}];
+const BEST={k:'kitchen',m:'market',b:'body',t:'truck'};
+const WHY={k:'ของเบา ไม่เกิน 3 กก. เครื่องชั่งในครัวอ่านได้ละเอียดทีละ 50 กรัม',m:'หนักหลายกิโลกรัม เครื่องชั่งที่ตลาดชั่งได้ถึง 15 กก. อ่านได้ทีละ 100 กรัม',b:'หนักหลายสิบกิโลกรัม เครื่องชั่งน้ำหนักตัวชั่งได้ถึง 120 กก.',t:'หนักเป็นเมตริกตัน ต้องขึ้นเครื่องชั่งรถบรรทุก'};
+const EST={k:{u:100,min:1,max:30,fmt:n=>khd(n*100)},m:{u:1000,min:1,max:20,fmt:n=>`${n} กก.`},b:{u:1000,min:5,max:120,fmt:n=>`${n} กก.`},t:{u:1e6,min:1,max:40,fmt:n=>`${n} เมตริกตัน`}};
+const genO=i=>{const ob=i!=null?OBJ2[i]:pick(OBJ2),[lo,hi,st]=ob.r;return{ob,g:rnd(lo/st,hi/st)*st}};
+function rate(s,ob,g){const S=SC[s],b=BEST[ob.c];
+  if(g>S.max)return['bad',`หนักเกินไป ${S.n}ชั่งได้ไม่เกิน ${wTxt(S.max)}`];
+  if(s===b)return['best',WHY[ob.c]];
+  if(g<S.res*10)return['bad',`${S.n}อ่านได้ทีละ ${wTxt(S.res)} ของเบาเกินไป อ่านค่าไม่ได้`];
+  return['ok',`ชั่งได้ แต่อ่านได้ทีละ ${wTxt(S.res)} ไม่ละเอียดเท่า${SC[b].n}`]}
+function WeighScene(svg,ob,g){
+  const big=ob.c==='t',cx=V?124:200,R=V?86:100,py=(V?22:28)+Math.ceil((OBH[ob.d]||80)*(big?.62:V?.8:1)),G=py+86+2*R,H=G+(V?96:100),osc=big?(V?.6:.85):(V?.8:1);
+  stageOf(svg,H);el(svg,'rect',{x:0,y:G,width:VW,height:H-G,style:'fill:var(--line);opacity:.6'});
+  const sl=el(svg,'g'),ml=el(svg,'g');let D=null,m=null,lab=null,cur=null;
+  const place=dig=>{ml.innerHTML='';const ox=dig?(V?72:122):(V?306:500);m=mkB(ml,OB[ob.d],ox,G,osc);lab=T(ml,ox,G+18,ob.n,V?15:17,'fill:var(--soft)')};
+  place(false);
+  const K={H,
+    show(s){sl.innerHTML='';cur=s;const dig=!!SC[s].digital;place(dig);D=dig?Platform(sl,{x0:V?150:262,x1:VW-12,G}):Dial(sl,s,{cx,py,R});popE(sl)},
+    async measure(s,guess,alive){if(cur!==s)K.show(s);lab.remove();const S=SC[s];let rx,ry;
+      if(S.digital){await moveB(m,D.cx,D.top,osc,900,alive);if(!alive())return false;if(!await D.count(g,alive))return false;rx=D.sx;ry=D.sy+22;
+        if(g>=1e6){const t=T(ml,rx,ry,`= ${mix(g/1000,'tk')}`,V?17:20,'fill:var(--ca)');popE(t)}}
+      else{await moveB(m,cx,D.py,big?Math.min(osc,.62):osc,800,alive,50);if(!alive())return false;D.objG.append(m.g);
+        const over=g>S.max;if(!await D.spring(over?S.max*1.03:g,alive))return false;
+        rx=V?306:500;ry=py+40;
+        if(over){const t=T(ml,rx,ry,'หนักเกิน!',V?22:28,'fill:var(--accent)'),t2=T(ml,rx,ry+(V?30:36),`ชั่งได้ไม่เกิน ${wTxt(S.max)}`,V?14:17,'fill:var(--accent)');popE(t);popE(t2);return'over'}
+        const bu=s==='body'?10000:1000,whole=Math.floor(g/bu)*bu;if(!await D.big(whole,alive,false))return false;if(g>whole&&!await D.small(whole,g,alive,false,''))return false;
+        const t=T(ml,rx,ry,wTxt(g),V?20:26,'fill:var(--ca)');popE(t)}
+      if(guess){const E=EST[ob.c],mx=E.max*E.u,x0=V?24:44,x1=VW-(V?24:44),X=v=>x0+(x1-x0)*Math.min(v,mx)/mx,y=G+(V?50:52);
+        el(ml,'line',{x1:x0,x2:x1,y1:y,y2:y,style:'stroke:var(--soft);stroke-width:2'});T(ml,x0,y+16,'0',12,'fill:var(--soft)');T(ml,x1,y+16,E.fmt(E.max),12,'fill:var(--soft);text-anchor:end');
+        const xa=X(g),xg=X(guess),b=el(ml,'rect',{x:Math.min(xa,xg),y:y-6,width:Math.max(2,Math.abs(xa-xg)),height:12,style:'fill:var(--accent);opacity:.35'});popE(b);
+        el(ml,'circle',{cx:xa,cy:y,r:7,style:'fill:var(--ca)'});el(ml,'circle',{cx:xg,cy:y,r:7,style:'fill:var(--accent)'});
+        const cl=v=>Math.max(x0+50,Math.min(x1-50,v));T(ml,cl(xa),y-20,'ชั่งได้',V?14:15,'fill:var(--ca)');T(ml,cl(xg),y+26,`คาดไว้ ${E.fmt(guess/E.u)}`,V?14:15,'fill:var(--accent)')}
+      return'ok'}};
+  return K;
+}
+
+/* ---------- part 2 ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),story2=$('story2'),gr=$('gr'),gv=$('gv'),go2=$('go2');
+let K2,O2,tool2=null,tok2=0,busy2=false;
+$('tools2').innerHTML=Object.keys(SC).map(t=>`<button data-tool="${t}" aria-pressed="false">${SC[t].n}</button>`).join('');
+const tb=()=>document.querySelectorAll('[data-tool]');
+function draw2(o){tok2++;busy2=false;O2=o;tool2=null;K2=WeighScene(s2,o.ob,o.g);go2.disabled=false;
+  tb().forEach(b=>{b.setAttribute('aria-pressed',false);b.disabled=false});
+  const E=EST[o.ob.c];gr.min=E.min;gr.max=E.max;gr.step=1;gr.value=Math.round((E.min+E.max)/2);gv.textContent=E.fmt(+gr.value);gr.disabled=false;
+  story2.textContent=`${o.ob.n}${/\d$/.test(o.ob.n)?' ':''}หนักเท่าไร`;say2.textContent='เลือกเครื่องชั่งก่อน';sub2.textContent='ตัวช่วยคาดคะเน: ถุงน้ำตาล 1 ถุงหนัก 1 กก. · นักเรียน ป.3 หนักราว 25–35 กก. · รถยนต์คันเล็กหนักราว 1 เมตริกตัน'}
+tb().forEach(b=>b.addEventListener('click',()=>{if(busy2)return;tool2=b.dataset.tool;tb().forEach(x=>x.setAttribute('aria-pressed',x===b));
+  K2.show(tool2);const[r,why]=rate(tool2,O2.ob,O2.g);say2.innerHTML=(r==='best'?'✓ เหมาะที่สุด':r==='ok'?'ใช้ได้':'✗ ไม่เหมาะ')+` · ${why}`;sub2.textContent='เลื่อนแถบบอกว่าคิดว่าหนักเท่าไร แล้วกด “ชั่งจริง”';say(say2.textContent)}));
+gr.addEventListener('input',()=>{gv.textContent=EST[O2.ob.c].fmt(+gr.value)});
+go2.addEventListener('click',async()=>{if(busy2)return;busy2=true;go2.disabled=true;gr.disabled=true;const me=tok2,alive=()=>me===tok2,o=O2;
+  tb().forEach(b=>b.disabled=true);
+  const best=BEST[o.ob.c],over=tool2&&o.g>SC[tool2].max,s=over?tool2:tool2&&rate(tool2,o.ob,o.g)[0]!=='bad'?tool2:best,E=EST[o.ob.c],guess=+gr.value*E.u;
+  const res=await K2.measure(s,guess,alive);if(!res)return;
+  if(res==='over'){say2.innerHTML=`✗ เข็มเลยหน้าปัด · ${SC[s].n}ชั่งได้ไม่เกิน ${wTxt(SC[s].max)}`;sub2.textContent='ลองเลือกเครื่องชั่งที่ชั่งได้มากกว่านี้';
+    say(say2.innerHTML+' '+sub2.textContent);tb().forEach(b=>b.disabled=false);go2.disabled=false;gr.disabled=false;busy2=false;return}
+  const d=Math.abs(guess-o.g),p=d/o.g;
+  say2.innerHTML=`ชั่งด้วย${SC[s].n}ได้ <span class="c">${wTxt(o.g)}</span> · คาดไว้ ${E.fmt(+gr.value)}`;
+  sub2.textContent=(d===0?'ตรงพอดี!':`ต่างกัน ${wTxt(d)} · `+(p<=.1?'ใกล้มาก เก่งมาก':p<=.25?'ใกล้แล้ว':'ยังห่างอยู่ ลองนึกถึงของที่รู้น้ำหนักก่อนคาดคะเน'))+(tool2&&s!==tool2?` · ${SC[tool2].n}ไม่เหมาะ จึงชั่งด้วย${SC[s].n}แทน`:'');
+  say(say2.innerHTML+' '+sub2.textContent);busy2=false});
+$('new2').addEventListener('click',()=>draw2(genO()));
+draw2(genO(4));
+
+/* ---------- part 3: tonnes, change units, compare ---------- */
+function TonScene(svg){
+  const H=V?350:300,G=H-(V?110:44),bx0=V?24:110,sw=V?40:44,sh=V?32:34,bx1=bx0+5*sw+10;stageOf(svg,H);
+  el(svg,'rect',{x:0,y:G,width:VW,height:H-G,style:'fill:var(--line);opacity:.6'});
+  const tr=el(svg,'g');
+  el(tr,'rect',{x:bx0-6,y:G-50,width:bx1-bx0+12,height:14,rx:3,style:'fill:#1971c2'});
+  el(tr,'path',{d:`M${bx1+6} ${G-36}V${G-108}H${bx1+56}L${bx1+86} ${G-76}V${G-36}Z`,style:'fill:#fab005'});
+  el(tr,'path',{d:`M${bx1+14} ${G-100}H${bx1+52}L${bx1+74} ${G-76}H${bx1+14}Z`,style:'fill:#d0ebff'});
+  el(tr,'rect',{x:bx0-10,y:G-38,width:bx1-bx0+100,height:10,rx:4,style:'fill:#495057'});
+  [bx0+30,bx0+90,bx1+50].forEach(x=>{el(tr,'circle',{cx:x,cy:G-18,r:18,style:'fill:#343a40'});el(tr,'circle',{cx:x,cy:G-18,r:7,style:'fill:#ced4da'})});
+  const sk=el(svg,'g'),cx=V?VW/2:(bx1+86+VW)/2+10,cy=V?G+30:G-170;
+  const cnt=T(svg,cx,cy,'0 กก.',V?30:38,'fill:var(--ca)'),cnt2=T(svg,cx,cy+(V?32:46),'',V?18:22,'fill:var(--accent)');
+  return{steps:['load'],
+    async step(s,alive,fast){for(let i=0;i<20;i++){const r=Math.floor(i/5),c=i%5,x=bx0+5+c*sw+sw/2,y=G-50-r*sh;
+        const o=el(sk,'g',{transform:`translate(${x} ${y})`}),in1=el(o,'g');in1.innerHTML=`<path d="M${-sw/2+2} 0Q${-sw/2-1} ${-sh*.5} ${-sw/2+7} ${-sh+3}H${sw/2-7}Q${sw/2+1} ${-sh*.5} ${sw/2-2} 0Z" fill="#e9d8a6" stroke="#b08900" stroke-width="1.5"/>`;T(in1,0,-sh*.42,'50',V?11:12,'fill:#7c5c00');popE(in1);
+        cnt.textContent=`${f(50*(i+1))} กก.`;await sleep(fast?30:150);if(!alive())return false}
+      cnt2.textContent='= 1 เมตริกตัน';popE(cnt2);const t=T(svg,V?VW/2:(bx0+bx1+86)/2,V?G+92:G+24,'20 กระสอบ × 50 กก. = 1,000 กก.',V?14:16,'fill:var(--soft)');popE(t);return true},
+    async all(alive){return this.step('load',alive,true)}};
+}
+const NM={kg:['ถุงแดง','ถุงฟ้า'],tk:['รถคันแดง','รถคันฟ้า']};
+function genC(p){const k=1000,lo=1100,hi=V?5900:6900,a=rnd(lo,hi),r=Math.random();let b;
+  if(r<.15)b=a;else if(r<.5&&a%k>=100)b=Math.floor(a/k)*k+Math.floor(a%k/10);else b=a+pick([-1,1])*rnd(1,600);
+  b=Math.max(lo,Math.min(hi,b));return Math.random()<.5?{p,v:[a,b]}:{p,v:[b,a]}}
+function ConvScene(svg,p,vals,o={}){ /* row 0 written mixed, row 1 written in the small unit */
+  const P=PR[p],k=P.k,x0=V?16:40,x1=VW-(V?16:40),mx=Math.max(...vals),sc=(x1-x0)/mx,bh=V?30:36,rows=vals.map((_,i)=>(V?44:48)+i*(V?104:110)),H=rows[rows.length-1]+bh+(o.cmp===false?52:60);
+  stageOf(svg,H);const nm=o.names||NM[p],cols=['#ff8787','#74c0fc'],labs=[];
+  vals.forEach((v,i)=>{const y=rows[i];el(svg,'rect',{x:x0,y,width:v*sc,height:bh,rx:6,style:`fill:${cols[i]}`});
+    const lab=el(svg,'text',{class:'vd',x:x0,y:y-14,style:`font-size:${V?16:18}px;text-anchor:start`});lab.textContent=`${nm[i]} ${o.forms?o.forms[i]:i===0?mix(v,p):one(v,p)}`.trim();labs.push(lab)});
+  const L=el(svg,'g'),X=v=>x0+v*sc,cl=`1 ${P.B}`,cw=k*sc,ct=est(cl,V?13:15)+8<cw?cl:'1';
+  const chunk=async(i,alive,fast,mode)=>{const v=vals[i],y=rows[i],nb=Math.floor(v/k),r=v%k;
+    for(let j=1;j<=nb;j++){el(L,'line',{x1:X(j*k),x2:X(j*k),y1:y-4,y2:y+bh+4,style:'stroke:var(--ink);stroke-width:2.5'});
+      const t=T(L,X((j-.5)*k),y+bh/2,ct,V?13:15,'fill:#1b1408');popE(t);
+      const sm=T(L,X(j*k),y+bh+15,mode==='sum'?f(j*k):j,V?12:14,`fill:${mode==='sum'?'var(--accent)':'var(--ca)'}`);popE(sm);await sleep(fast?80:350);if(!alive())return false}
+    if(r){const t=T(L,X(nb*k+r/2)-4,y+bh/2,X(r)-x0>est(f(r),13)+16?f(r):'',V?12:14,'fill:#1b1408');popE(t);if(mode==='sum'){const near=nb&&X(v)-X(nb*k)<(est(f(v),14)+est(f(nb*k),14))/2+6,sm=T(L,X(v),y+bh+(near?32:15),f(v),V?12:14,'fill:var(--accent)');popE(sm)}}
+    labs[i].textContent+=mode==='sum'?` = ${one(v,p)}`:` = ${mix(v,p)}`;popE(labs[i]);return true};
+  const steps=vals.length>1&&o.cmp!==false?['A','B','cmp']:['A'];
+  return{steps,
+    async step(s,alive,fast){
+      if(s==='A')return chunk(0,alive,fast,o.mode0||'sum');
+      if(s==='B')return chunk(1,alive,fast,'group');
+      const[a,b]=vals;[a,b].forEach(v=>el(L,'line',{class:'guide',x1:X(v),x2:X(v),y1:rows[0]-6,y2:rows[1]+bh+6}));
+      if(a!==b){const lo=Math.min(a,b),hi=Math.max(a,b),i=a<b?0:1,bx=el(L,'rect',{x:X(lo),y:rows[i]+3,width:X(hi)-X(lo),height:bh-6,style:'fill:var(--accent);opacity:.25;stroke:var(--accent);stroke-width:2'});popE(bx);
+        const t=T(L,Math.min(x1-60,Math.max(x0+60,(X(lo)+X(hi))/2)),rows[1]+bh+38,`ต่างกัน ${mix(hi-lo,p)}`,V?15:17,'fill:var(--accent)');popE(t)}
+      else{const t=T(L,VW/2,rows[1]+bh+38,'หนักเท่ากัน',V?16:18,'fill:var(--ok)');popE(t)}return true},
+    async all(alive){for(const s of steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+let K3,C3,q3=0,tok3=0,busy3=false;
+function draw3(c){tok3++;busy3=false;q3=0;C3=c;st3.disabled=false;
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===c.p));
+  if(c.p==='ton'){K3=TonScene(s3);say3.textContent='ข้าวสารกระสอบละ 50 กก. ต้องกี่กระสอบจึงหนัก 1 เมตริกตัน';sub3.textContent='กด “ทีละขั้น” ขนกระสอบขึ้นรถ';return}
+  K3=ConvScene(s3,c.p,c.v);
+  say3.innerHTML=`${NM[c.p][0]} ${mix(c.v[0],c.p)} กับ ${NM[c.p][1]} ${one(c.v[1],c.p)} อะไรหนักกว่า`;sub3.textContent='เขียนคนละแบบ เทียบกันตรง ๆ ไม่ได้ · กด “ทีละขั้น”'}
+st3.addEventListener('click',async()=>{const K=K3,c=C3;if(!K||busy3||q3>=K.steps.length)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3,s=K.steps[q3];
+  if(!await K.step(s,alive,false))return;
+  if(s==='load'){say3.innerHTML='20 กระสอบ หนักรวม 1,000 กก. = <span class="c">1 เมตริกตัน</span>';sub3.textContent='นับเพิ่มทีละ 50: 50, 100, 150, … 1,000 · 1 เมตริกตัน = 1,000 กิโลกรัม'}
+  else{const P=PR[c.p],[a,b]=c.v,ab=Math.floor(a/P.k),bb=Math.floor(b/P.k);
+    if(s==='A'){say3.innerHTML=`${mix(a,c.p)} = <span class="c">${one(a,c.p)}</span>`;sub3.textContent=`1 ${P.B} = ${f(P.k)} ${P.S} นับเพิ่มทีละ ${f(P.k)}`+(a%P.k?` แล้วบวกอีก ${f(a%P.k)}`:'')+(ab?` (${ab} × ${f(P.k)} = ${f(ab*P.k)})`:'')}
+    else if(s==='B'){say3.innerHTML=`${one(b,c.p)} = <span class="c">${mix(b,c.p)}</span>`;sub3.textContent=`จัดเป็นกลุ่มละ ${f(P.k)} ${P.S} ได้ ${bb} กลุ่ม`+(b%P.k?` เหลือ ${f(b%P.k)} ${P.S}`:'')}
+    else{say3.innerHTML=a===b?`หนักเท่ากัน ${one(a,c.p)}`:`${a>b?NM[c.p][0]:NM[c.p][1]}หนักกว่า · <span class="c">${one(a,c.p)} ${a>b?'>':'<'} ${one(b,c.p)}</span>`;sub3.textContent=a===b?'เขียนต่างกัน แต่หนักเท่ากัน':`หนักกว่ากัน ${f(Math.abs(a-b))} ${P.S}`+(Math.abs(a-b)>=P.k?` = ${mix(Math.abs(a-b),c.p)}`:'')}}
+  say(say3.innerHTML+' '+sub3.textContent);q3++;busy3=false;if(q3<K.steps.length)st3.disabled=false});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>draw3(b.dataset.p==='ton'?{p:'ton'}:genC(b.dataset.p))));
+draw3({p:'ton'});
+
+/* ---------- part 4: word problems in columns ---------- */
+const STO={
+  add:{kg:(a,b)=>`แม่ซื้อเนื้อหมู ${a} และเนื้อไก่ ${b} รวมหนักเท่าไร`,tk:(a,b)=>`รถบรรทุกเปล่าหนัก ${a} บรรทุกอ้อยอีก ${b} รวมหนักเท่าไร`},
+  sub:{kg:(a,b)=>`มีแป้ง ${a} ใช้ทำขนมไป ${b} เหลือแป้งเท่าไร`,tk:(a,b)=>`รถบรรทุกข้าวสารหนักรวม ${a} ขนข้าวสารลงไป ${b} รถหนักเท่าไร`}};
+const CUT={kg:'ใช้ไป',tk:'ขนลง'};
+function genQ(op,p){p=p||pick(['kg','kg','tk']);const k=1000,rg=Math.random()<.65;
+  for(let t=0;t<500;t++){const ab=p==='kg'?(op==='add'?[rnd(1,3),rnd(1,3)]:[rnd(3,6),rnd(1,2)]):(op==='add'?[rnd(3,8),rnd(4,12)]:[rnd(10,25),rnd(3,9)]),as=rnd(1,99)*10,bs=rnd(1,99)*10;
+    const a=ab[0]*k+as,b=ab[1]*k+bs;
+    if(op==='add'){if((as+bs>=k)!==rg)continue;return{op,p,a,b,r:a+b}}
+    if(b>=a||Math.floor((a-b)/k)<1)continue;if((as<bs)!==rg)continue;return{op,p,a,b,r:a-b}}
+  return{op,p,a:3*k+200,b:k+500,r:op==='add'?4*k+700:k+700}}
+function ColScene(svg,Q){
+  const{op,p,a,b,r}=Q,P=PR[p],k=P.k,x0=V?16:40,x1=VW-(V?16:40),mx=op==='add'?a+b:a,sc=(x1-x0)/mx,bh=V?26:30,by=V?40:44,fs=V?24:28,lh=fs*1.55;
+  const cy0=by+bh*2+(V?62:66),H=cy0+lh*4.3+fs*.6;stageOf(svg,H);const X=v=>x0+v*sc,pic=el(svg,'g'),col=el(svg,'g');
+  const dig=String(k-1).length,sw=dig*fs*.62+fs*.2,bw=fs*1.9,cxm=VW/2+(V?10:0),bR=cxm-6,sR=cxm+16+sw;
+  const hy=cy0,y1=cy0+lh*1.3,y2=y1+lh,y3=y2+lh+fs*.25,nt=(x,y,t,st='')=>{const e=el(col,'text',{class:'vd',x,y,style:`font-size:${fs}px;text-anchor:end;${st}`});e.textContent=t;return e};
+  T(col,bR,hy,P.B,fs*.62,'fill:var(--ca);text-anchor:end');T(col,sR,hy,P.S,fs*.62,'fill:var(--cb);text-anchor:end');
+  const aB=Math.floor(a/k),aS=a%k,bB=Math.floor(b/k),bS=b%k,rB=Math.floor(r/k),rS=r%k;
+  nt(bR,y1,f(aB));nt(sR,y1,aS,'fill:var(--cb)');nt(bR,y2,f(bB));nt(sR,y2,bS,'fill:var(--cb)');T(col,bR-bw-fs*.2,y2,op==='add'?'+':'−',fs);
+  el(col,'line',{x1:bR-bw-fs*.6,x2:sR+fs*.2,y1:y2+fs*.75,y2:y2+fs*.75,style:'stroke:var(--ink);stroke-width:2.5'});
+  el(col,'line',{x1:bR+5,x2:bR+5,y1:hy+fs*.5,y2:y3+fs*.6,style:'stroke:var(--line);stroke-width:2'});
+  const resG=el(col,'g');
+  return{steps:['pic','small','big'],Q,
+    async step(s,alive,fast){
+      if(s==='pic'){const r1=el(pic,'rect',{x:x0,y:by,width:0,height:bh,rx:4,style:'fill:#74c0fc'});await anim(fast?200:500,u=>{if(!alive())return false;r1.setAttribute('width',a*sc*u)});if(!alive())return false;
+        T(pic,X(a/2),by+bh/2,mix(a,p),V?13:15,'fill:#1b1408');
+        if(op==='add'){const r2=el(pic,'rect',{x:X(a),y:by,width:0,height:bh,rx:4,style:'fill:#ff922b'});await anim(fast?200:500,u=>{if(!alive())return false;r2.setAttribute('width',b*sc*u)});if(!alive())return false;
+          if(b*sc>est(mix(b,p),13)+6)T(pic,X(a+b/2),by+bh/2,mix(b,p),V?13:15,'fill:#1b1408')}
+        else{const o2=el(pic,'rect',{x:X(a-b),y:by+bh+10,width:b*sc,height:bh,rx:4,style:'fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4'});popE(o2);{const tt=`${CUT[p]} ${mix(b,p)}`,hw=est(tt,15)/2+4;T(pic,Math.max(x0+hw,Math.min(x1-hw,X(a-b/2))),by+bh*2+26,tt,V?13:15,'fill:var(--accent)')}}
+        const g=el(pic,'g'),ry=by+bh+8,re=op==='add'?a+b:a-b;el(g,'path',{class:'br',d:`M${x0} ${ry}v6H${X(re)}v-6`,style:'stroke:var(--ok)'});
+        const tl=el(g,'text',{class:'vd',x:Math.max(x0+40,X(re)/2+x0/2),y:ry+22,style:`font-size:${V?15:17}px;fill:var(--ok)`});tl.textContent='?';popE(g);Q.qMark=tl;return true}
+      if(s==='small'){
+        if(op==='add'){const sum=aS+bS;if(sum>=k){const c=T(col,bR-fs*.3,y1-fs*.95,'1',fs*.6,'fill:var(--accent)');popE(c);Q.note=`${aS} + ${bS} = ${f(sum)} ครบ ${f(k)} ${P.S} ทดเป็น 1 ${P.B} เหลือ ${sum-k} ${P.S}`}else Q.note=`${aS} + ${bS} = ${sum} ${P.S}`}
+        else{if(aS<bS){el(col,'line',{x1:bR-est(f(aB),fs)-2,x2:bR+2,y1:y1+fs*.3,y2:y1-fs*.3,style:'stroke:var(--accent);stroke-width:2.5'});el(col,'line',{x1:sR-est(aS,fs)-2,x2:sR+2,y1:y1+fs*.3,y2:y1-fs*.3,style:'stroke:var(--accent);stroke-width:2.5'});
+            const c1=T(col,bR-est(f(aB-1),fs*.6)/2,y1-fs*.95,f(aB-1),fs*.6,'fill:var(--accent)'),c2=T(col,sR-est(aS+k,fs*.6)/2,y1-fs*.95,aS+k,fs*.6,'fill:var(--accent)');popE(c1);popE(c2);
+            Q.note=`${aS} ลบ ${bS} ไม่พอ กระจาย 1 ${P.B} = ${f(k)} ${P.S} ได้ ${f(aS+k)} − ${bS} = ${aS+k-bS} ${P.S}`}else Q.note=`${aS} − ${bS} = ${aS-bS} ${P.S}`}
+        await sleep(fast?150:500);if(!alive())return false;const e=nt(sR,y3,rS,'fill:var(--cb)');e.remove();resG.append(e);popE(e);return true}
+      const e=nt(bR,y3,f(rB));e.remove();resG.append(e);popE(e);if(Q.qMark){Q.qMark.textContent=mix(r,p);popE(Q.qMark)}
+      Q.note=op==='add'?`${aB} + ${bB}`+(aS+bS>=k?' + 1 (ที่ทดมา)':'')+` = ${rB} ${P.B}`:(aS<bS?`${aB-1} − ${bB}`:`${aB} − ${bB}`)+` = ${rB} ${P.B}`;return true},
+    async all(alive){for(const s of this.steps){if(!await this.step(s,alive,true))return false;await sleep(200);if(!alive())return false}return true}};
+}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),story4=$('story4'),st4=$('st4');
+let K4,Q4,q4=0,tok4=0,busy4=false;
+function draw4(Q){tok4++;busy4=false;q4=0;Q4=Q;K4=ColScene(s4,Q);st4.disabled=false;story4.textContent=STO[Q.op][Q.p](mix(Q.a,Q.p),mix(Q.b,Q.p));
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===Q.op));say4.textContent='โจทย์ต้องการหาอะไร';sub4.textContent='กด “ทีละขั้น”'}
+st4.addEventListener('click',async()=>{const K=K4,Q=Q4;if(!K||busy4||q4>=K.steps.length)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4,s=K.steps[q4];
+  if(!await K.step(s,alive,false))return;const P=PR[Q.p];
+  if(s==='pic'){say4.innerHTML=Q.op==='add'?`รวมกัน ใช้การบวก: ${mix(Q.a,Q.p)} + ${mix(Q.b,Q.p)}`:`${CUT[Q.p]} ใช้การลบ: ${mix(Q.a,Q.p)} − ${mix(Q.b,Q.p)}`;sub4.textContent='ตั้งหลัก ช่องหน่วยใหญ่ตรงกัน ช่องหน่วยเล็กตรงกัน'}
+  else if(s==='small'){say4.innerHTML=`ช่อง${P.WS}ก่อน`;sub4.textContent=Q.note}
+  else{say4.innerHTML=`ช่อง${P.W}: ${Q.note} · ตอบ <span class="c">${mix(Q.r,Q.p)}</span>`;sub4.textContent=`ตรวจ: ${one(Q.a,Q.p)} ${Q.op==='add'?'+':'−'} ${one(Q.b,Q.p)} = ${one(Q.r,Q.p)} = ${mix(Q.r,Q.p)}`}
+  say(say4.innerHTML+' '+sub4.textContent);q4++;busy4=false;if(q4<K.steps.length)st4.disabled=false});
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>draw4(genQ(b.dataset.o))));
+draw4({op:'add',p:'kg',a:1750,b:2480,r:4230});
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['read','readg','scale','unit','toS','toM','cmp','story'];
+const UQ=[['ไข่ไก่ 1 ฟอง','หนักประมาณ 60','ก.'],['นักเรียน ป.3','หนักประมาณ 30','กก.'],['ช้าง 1 เชือก','หนักประมาณ 4','เมตริกตัน'],['ข้าวสาร 1 ถุงใหญ่','หนักประมาณ 5','กก.'],['ดินสอ 1 แท่ง','หนักประมาณ 5','ก.'],
+  ['รถกระบะ 1 คัน','หนักประมาณ 2','เมตริกตัน'],['แตงโม 1 ลูก','หนักประมาณ 3','กก.'],['เหรียญ 10 บาท','หนักประมาณ 8','ก.'],['รถบรรทุกอ้อย','หนักประมาณ 25','เมตริกตัน'],['คุณพ่อ','หนักประมาณ 70','กก.']];
+const UNITS=[['ก.','กรัม (ก.)','คลิปหนีบกระดาษ ราว 1 ก.'],['กก.','กิโลกรัม (กก.)','ถุงน้ำตาล 1 ถุง'],['เมตริกตัน','เมตริกตัน','รถยนต์คันเล็ก 1 คัน']];
+let q=0,score=0,cur=null,gtok=0;
+const wOpts=(right,c,fmt,dl=[100,-100,1000,-1000,10,-10])=>{const s=[right],seen=new Set([fmt(right)]);const add=v=>{if(s.length<3&&Number.isInteger(v)&&v>0&&!seen.has(fmt(v))){s.push(v);seen.add(fmt(v))}};c.forEach(add);shuffle(dl).forEach(d=>add(right+d));return shuffle(s).map(v=>[String(v),fmt(v)])};
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q],me=gtok;cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let btns;
+  if(t==='read'||t==='readg'){const c=genW(t==='read'?'h':'g',1100);cur.c=c;const K=ReadScene(g,c);K.put(()=>me===gtok);
+    ask.textContent=`${c.o[0]}หนักเท่าไร`+(t==='read'?' (ตอบเป็นกิโลกรัมและขีด)':' (ตอบเป็นกิโลกรัมและกรัม)');cur.right=String(c.v);
+    const v=c.v,a=Math.floor(v/1000),r=v%1000,h=r/100;
+    btns=t==='read'?wOpts(v,[(a+1)*1000+r,a*1000+(10-h)*100,h<=9&&h!==a?h*1000+a*100:0],khd,[100,-100,1000]):wOpts(v,[r%10===0?a*1000+r/10:0,(a+1)*1000+r,a*1000+(1000-r)],x=>mix(x,'kg'),[100,-100,50,-50])}
+  else if(t==='scale'){const o=genO();cur.o=o;const K=WeighScene(g,o.ob,o.g);cur.K=K;cur.right=BEST[o.ob.c];
+    ask.textContent=`จะชั่ง${o.ob.n} ควรใช้เครื่องชั่งใดจึงเหมาะที่สุด`;btns=Object.keys(SC).map(k=>[k,SC[k].n])}
+  else if(t==='unit'){const u=pick(UQ);cur.u=u;stageOf(g,100);T(g,VW/2,50,`${u[0]} ${u[1]} ___`,V?20:30);
+    ask.textContent='ควรเติมหน่วยใด';cur.right=u[2];btns=UNITS.map(x=>[x[0],x[1]])}
+  else if(t==='toS'||t==='toM'){const p=pick(['kg','tk']),B=rnd(1,9),S=pick([rnd(1,9)*10,rnd(1,9)*100,rnd(1,99)*10,rnd(101,999)]),v=B*1000+S;cur.p=p;cur.v=v;
+    stageOf(g,100);T(g,VW/2,50,t==='toS'?`${mix(v,p)} = ? ${PR[p].S}`:`${one(v,p)} = ? ${PR[p].B} ? ${PR[p].S}`,V?(p==='tk'&&t==='toM'?20:26):34);
+    ask.textContent=t==='toS'?`เปลี่ยนเป็น${PR[p].WS}`:'เขียนเป็นหน่วยใหญ่และหน่วยเล็ก';cur.right=String(v);
+    const cat=+(`${B}${S}`);btns=t==='toS'?wOpts(v,[cat,B*1000+S*10,B*100+S],x=>one(x,p)):wOpts(v,[S*1000+B,(B+1)*1000+S,B*1000+S*10],x=>mix(x,p))}
+  else if(t==='cmp'){const c=genC(pick(['kg','tk']));cur.c=c;stageOf(g,100);T(g,VW/2,50,`${mix(c.v[0],c.p)}  กับ  ${one(c.v[1],c.p)}`,V?(c.p==='tk'?19:23):32);
+    ask.textContent='น้ำหนักใดมากกว่า';cur.right=c.v[0]>c.v[1]?'0':c.v[0]<c.v[1]?'1':'eq';btns=[['0',mix(c.v[0],c.p)],['1',one(c.v[1],c.p)],['eq','หนักเท่ากัน']]}
+  else{const Q=genQ(pick(['add','sub']));cur.Q=Q;stageOf(g,60);T(g,VW/2,30,`${PR[Q.p].B} │ ${PR[Q.p].S}`,24,'fill:var(--soft)');ask.textContent=STO[Q.op][Q.p](mix(Q.a,Q.p),mix(Q.b,Q.p));cur.right=String(Q.r);
+    btns=wOpts(Q.r,Q.op==='add'?[Q.r-1000,Q.r+1000]:[Q.r+1000,Q.r-1000,Q.a+Q.b],x=>mix(x,Q.p))}
+  choices.innerHTML=btns.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='read'||t==='readg'){const c=cur.c,a=Math.floor(c.v/1000),r=c.v%1000;
+    end(ok,`เข็มเลยเลข ${a} จึงได้ ${a} กก. แล้วนับต่อ`+(t==='read'?`อีก ${r/100} ขีด ตอบ ${khd(c.v)}`:`อีก ${f(r)} กรัม ตอบ ${mix(c.v,'kg')}`)+` = ${f(c.v)} ก.`);
+    await ReadScene(g,c).all(alive)}
+  else if(t==='scale'){const o=cur.o,b=cur.right;end(ok,`${SC[b].n} · ${rate(b,o.ob,o.g)[1]}`);cur.K.show(b);await sleep(600);if(!alive())return;await cur.K.measure(b,0,alive)}
+  else if(t==='unit'){const u=cur.u;end(ok,`${u[0]} ${u[1]} ${u[2]==='ก.'?'กรัม':u[2]==='กก.'?'กิโลกรัม':'เมตริกตัน'}`);stageOf(g,V?246:120);
+    UNITS.forEach((x,i)=>{const cx=V?VW/2:VW/2+(i-1)*215,cy=V?44+i*78:60,w=V?300:200,on=x[0]===u[2],gg=el(g,'g');el(gg,'rect',{x:cx-w/2,y:cy-34,width:w,height:68,rx:16,style:`fill:${on?'var(--ok)':'var(--col)'};stroke:var(--line);stroke-width:2`});
+      T(gg,cx,cy-12,'1 '+x[0],21,on?'fill:#fff':'');T(gg,cx,cy+15,x[2],14,on?'fill:#fff':'fill:var(--soft)');if(on)popE(gg)})}
+  else if(t==='toS'||t==='toM'){const{p,v}=cur,P=PR[p],B=Math.floor(v/1000),S=v%1000;
+    end(ok,t==='toS'?`${mix(v,p)} = ${one(v,p)} · 1 ${P.B} = 1,000 ${P.S} ${B} × 1,000 = ${f(B*1000)} บวก ${S} ได้ ${f(v)}`:`${one(v,p)} = ${mix(v,p)} · จัดกลุ่มละ 1,000 ${P.S} ได้ ${B} กลุ่ม = ${B} ${P.B} เหลือ ${S} ${P.S}`);
+    await ConvScene(g,p,[v],{mode0:t==='toS'?'sum':'group',names:[''],forms:[t==='toS'?mix(v,p):one(v,p)]}).all(alive)}
+  else if(t==='cmp'){const c=cur.c,[a,b]=c.v;end(ok,`${mix(a,c.p)} = ${one(a,c.p)} `+(a===b?'หนักเท่ากับ':a>b?'หนักกว่า':'เบากว่า')+` ${one(b,c.p)}`);await ConvScene(g,c.p,c.v).all(alive)}
+  else{const Q=cur.Q;end(ok,`${mix(Q.a,Q.p)} ${Q.op==='add'?'+':'−'} ${mix(Q.b,Q.p)} = ${mix(Q.r,Q.p)}`);await ColScene(g,Q).all(alive)}
+});
+nextBtn.addEventListener('click',askQ);
+askQ();
+}
+</script>
+</body>
+</html>
