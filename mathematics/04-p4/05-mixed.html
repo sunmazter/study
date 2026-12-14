@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บวก ลบ คูณ หาร ระคน</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.4 หน่วยที่ 5 บวก ลบ คูณ หาร ระคน ลำดับการคำนวณ ทำในวงเล็บก่อน คูณหารก่อนบวกลบ ซ้ายไปขวา จำนวนนับกับศูนย์ วงเล็บเปลี่ยนคำตอบ โจทย์ปัญหาสองขั้นตอนจำนวนเกินแสน แผนภาพแท่ง ประโยคสัญลักษณ์ ตรวจคำตอบย้อนกลับ แต่งโจทย์ปัญหาเอง ตรวจว่าโจทย์ใช้ได้ เกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.maker{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0 4px}
+.maker label{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--soft);font-size:15px}
+.maker select{font:600 17px Mali,sans-serif;min-height:46px;padding:4px 10px;border-radius:14px;border:3px solid var(--btn);background:var(--card);color:var(--ink);max-width:100%}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.4</a>
+    <h1>บวก ลบ คูณ หาร ระคน</h1>
+    <p class="lead">ประถมศึกษาปีที่ 4 · หน่วยที่ 5 · ลำดับการคำนวณ วงเล็บ โจทย์ปัญหาสองขั้นตอนกับจำนวนเกินแสน และแต่งโจทย์ปัญหาเอง</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ทำอะไรก่อน</h2>
+    <p>① ทำในวงเล็บก่อน ② คูณ หาร ③ บวก ลบ ถ้าเครื่องหมายลำดับเดียวกันอยู่ติดกัน ทำจากซ้ายไปขวา ทุกบรรทัดขึ้นต้นด้วย = และยุบลงทีละขั้นจนเหลือจำนวนเดียว</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="ประโยคยุบลงทีละขั้นตามลำดับการคำนวณ"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button data-k="pr">ไม่มีวงเล็บ</button><button data-k="br">มีวงเล็บ</button><button data-k="lr">ซ้ายไปขวา</button><button data-k="ze">มี 0</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">วงเล็บเปลี่ยนคำตอบ</h2>
+    <p>จำนวนเหมือนกัน เครื่องหมายเหมือนกัน แต่วงเล็บอยู่ต่างที่ ลำดับการคิดจึงต่างกัน คำตอบก็ต่างกัน</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="img" aria-label="สองประโยคที่ต่างกันแค่วงเล็บ คิดเทียบกันทีละขั้น"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">คู่ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">โจทย์ปัญหาสองขั้นตอน</h2>
+    <p>อ่านโจทย์ หาว่าต้องรู้อะไรก่อน วาดแผนภาพแท่งทีละขั้น แล้วเขียนเป็นประโยคสัญลักษณ์ประโยคเดียว คิดตามลำดับ และตรวจคำตอบด้วยการคิดย้อนกลับ</p>
+    <div class="row" id="tabs3"></div>
+    <p class="story" id="story3" aria-live="polite"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 400" role="img" aria-label="แผนภาพแท่งสองขั้นตอน ประโยคสัญลักษณ์ และวิธีทำ"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">จำนวนใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">แต่งโจทย์เอง</h2>
+    <p>เลือกสถานการณ์ จำนวนเริ่มต้น และสิ่งที่เกิดขึ้นสองขั้น หน้าจอจะเรียงเป็นโจทย์ให้ แล้วกด “ทีละขั้น” เพื่อตรวจว่าโจทย์ใช้ได้ไหม (ขายมากกว่าที่มีไม่ได้ แบ่งแล้วต้องลงตัว) วาดแผนภาพ และหาคำตอบ</p>
+    <div class="maker">
+      <label>สถานการณ์ <select id="m_ctx"></select></label>
+      <label>เริ่มต้น <select id="m_a"></select></label>
+      <label>ขั้นที่ 1 <select id="m_o1"></select></label>
+      <label class="mn" id="l_n1">จำนวนชุด <select id="m_n1"></select></label>
+      <label class="mx" id="l_x1">จำนวน <select id="m_x1"></select></label>
+      <label>ขั้นที่ 2 <select id="m_o2"></select></label>
+      <label class="mn" id="l_n2">จำนวนชุด <select id="m_n2"></select></label>
+      <label class="mx" id="l_x2">จำนวน <select id="m_x2"></select></label>
+    </div>
+    <p class="story" id="story4" aria-live="polite"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 400" role="img" aria-label="ตรวจโจทย์ที่แต่ง แผนภาพแท่งสองขั้นตอน และวิธีทำ"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="rnd4">สุ่มโจทย์</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">ฝึกคิด 8 ข้อ</h2>
+    <p>ส่วนใดทำก่อน หาผลลัพธ์ วงเล็บ 0 เลือกประโยคสัญลักษณ์ โจทย์ปัญหาสองขั้นตอน และจับคู่ประโยคกับโจทย์</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t7">
+  <div class="wrap">
+    <h2 id="t7">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.4/10</b> หาผลลัพธ์การบวก ลบ คูณ หารระคน ของจำนวนนับและศูนย์</li>
+          <li><b>ค 1.1 ป.4/11</b> แสดงวิธีหาคำตอบของโจทย์ปัญหา 2 ขั้นตอนของจำนวนนับที่มากกว่า 100,000 และ 0</li>
+          <li><b>ค 1.1 ป.4/12</b> สร้างโจทย์ปัญหา 2 ขั้นตอนของจำนวนนับ และ 0 พร้อมทั้งหาคำตอบ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>500,000 − 4 × 25,000 ถ้าคิดจากซ้ายไปขวาจะได้เท่าไร ทำไมผิด</li>
+          <li>โจทย์ “แบ่งที่เหลือให้ 4 สาขา” ทำไมต้องใส่วงเล็บในประโยคสัญลักษณ์</li>
+          <li>โจทย์ที่เพื่อนแต่งแล้วใช้ไม่ได้ ผิดตรงไหน แก้จำนวนไหนจึงใช้ได้</li>
+          <li>จำนวนใดคูณกับ 0 ได้เท่าไร 0 หารด้วยจำนวนใดได้เท่าไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ให้เด็กแต่งโจทย์สองขั้นตอนจากใบเสร็จหรือป้ายราคาในร้านค้า แล้วสลับกันแก้กับเพื่อน</li>
+          <li>เขียนประโยคสัญลักษณ์หนึ่งประโยค แล้วให้แต่ละคนแต่งเรื่องให้ตรงกับประโยคนั้น</li>
+          <li>ดูข่าวที่มีจำนวนเกินแสน (ผู้ชมกีฬา งบประมาณโรงเรียน) แล้วตั้งคำถามสองขั้นตอนจากข่าว</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="04-division.html">← หน่วยที่ 4 การหาร</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.4</a><a href="06-bar-chart.html">หน่วยที่ 6 แผนภูมิแท่งและตารางสองทาง →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const f=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/□/g,' ช่องว่าง ').replace(/[()]/g,' วงเล็บ ').replace(/[·→←✓✗①②③]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{const w=t.getComputedTextLength();if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+
+/* ----- sentences as tokens (from ป.3 unit 9, numbers up to 1,000,000) ----- */
+const RC={p:'var(--cd)',md:'var(--cc)',as:'var(--cb)'},RCL={p:'p',md:'m',as:'s'};
+const opRule=o=>o==='×'||o==='÷'?'md':'as';
+const tokS=t=>t.k==='n'?f(t.v):t.k==='op'?t.o:t.k;
+const exprS=Tk=>Tk.map(tokS).join(' ').replace(/\( /g,'(').replace(/ \)/g,')');
+const calc=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b?a/b:NaN;
+function parse(tpl,vals){return tpl.split(' ').flatMap(w=>{const out=[];while(w[0]==='('){out.push({k:'('});w=w.slice(1)}let cl=0;while(w.endsWith(')')){cl++;w=w.slice(0,-1)}
+  if(w)out.push(/^[+−×÷]$/.test(w)?{k:'op',o:w}:{k:'n',v:/^\d+$/.test(w)?+w:vals[w]});for(;cl;cl--)out.push({k:')'});return out})}
+function nextStep(Tk){
+  if(Tk.length<3)return null;
+  let lo=0,hi=Tk.length-1,inP=false;const p=Tk.findIndex(t=>t.k==='(');
+  if(p>=0){lo=p+1;hi=Tk.findIndex((t,i)=>i>p&&t.k===')')-1;inP=true}
+  const scope=[];for(let j=lo;j<=hi;j++)if(Tk[j].k==='op')scope.push(j);
+  let i=scope.find(j=>opRule(Tk[j].o)==='md');const md=i!=null;if(!md)i=scope[0];
+  const a=Tk[i-1].v,b=Tk[i+1].v,o=Tk[i].o,r=calc(a,o,b),hasAS=scope.some(j=>opRule(Tk[j].o)==='as');
+  let s=i-1,e=i+1;if(inP&&hi-lo===2){s=lo-1;e=hi+1}
+  const rule=inP?'p':md?'md':'as',lr=!inP&&scope.length>1&&(md?scope.filter(j=>opRule(Tk[j].o)==='md').length>1&&!hasAS:true);
+  const why=inP?'ทำในวงเล็บก่อน':md?(hasAS?'คูณ หาร ก่อน บวก ลบ':scope.length>1?'คูณ หาร จากซ้ายไปขวา':'เหลือเครื่องหมายเดียว'):(scope.length>1?'บวก ลบ จากซ้ายไปขวา':'เหลือเครื่องหมายเดียว');
+  return{i,s,e,a,b,o,r,rule,lr,why,next:[...Tk.slice(0,s),{k:'n',v:r},...Tk.slice(e+1)]};
+}
+function steps(Tk){const out=[];let c=Tk,s;while((s=nextStep(c))){out.push(s);c=s.next}return out}
+const okSteps=S=>S.every(s=>Number.isInteger(s.r)&&s.r>=0&&s.r<=1000000);
+const valOf=Tk=>{const S=steps(Tk);return S.length?S[S.length-1].r:Tk[0].v};
+const ltr=Tk=>{const t=Tk.filter(x=>x.k==='n'||x.k==='op');let v=t[0].v;for(let j=1;j<t.length;j+=2)v=calc(v,t[j].o,t[j+1].v);return v};
+const RNG={a:[2,9],b:[2,9],c:[2,9],d:[2,9],A:[120,9000],B:[120,9000],C:[120,9000],D:[120,9000],K:[100000,900000],L:[10000,90000],M:[1000,60000]};
+const rv=k=>{const[lo,hi]=RNG[k];const v=rnd(lo,hi);return k==='K'?Math.round(v/1000)*1000:k==='L'||k==='M'?Math.round(v/100)*100:v};
+const rvals=()=>{const v={};for(const k in RNG)v[k]=rv(k);return v};
+const TPL={
+  br:['(A + B) × c','(K − L) ÷ c','K − (L + M)','(K + L) ÷ c − D','d × (L + M)','(A − B) × (c + d)','(K − L) × c','K ÷ (c × d)'],
+  pr:['K + L × c','K − L × c','K + L ÷ c','K − M ÷ c','a × L + c × M','K − b × L + M','L ÷ c + K','K − L ÷ c × d'],
+  lr:['K − L + M','K + L − M','K − L − M','K ÷ c × d','L × c ÷ d','K ÷ c ÷ d'],
+  ze:['K × 0 + L','K + 0 × L','(K − K) × c + L','0 ÷ c + K','K − L × 0','(K + L) × 0 + M','K − 0 ÷ c','0 × K + L','K ÷ 1 − 0']};
+const PAIRS=[['K + L × c','(K + L) × c'],['K − L × c','(K − L) × c'],['K − L + M','K − (L + M)'],['K + L ÷ c','(K + L) ÷ c'],['K − L ÷ c','(K − L) ÷ c'],['a × L + M','a × (L + M)']];
+function genE(kind){for(let t=0;t<8000;t++){const tpl=pick(TPL[kind]),Tk=parse(tpl,rvals()),S=steps(Tk);if(okSteps(S)&&valOf(Tk)>0)return Tk}return parse('(K + L) × c',{K:120000,L:30000,c:3})}
+function genPair(){for(let t=0;t<8000;t++){const P=pick(PAIRS),v=rvals(),X=P.map(p=>parse(p,v));if(X.every(x=>okSteps(steps(x)))&&valOf(X[0])!==valOf(X[1]))return X}return[parse('K + L × c',{K:200000,L:30000,c:3}),parse('(K + L) × c',{K:200000,L:30000,c:3})]}
+
+/* ----- the written work: one line per step, each line starts with = ----- */
+const est=(s,fs)=>[...s].reduce((w,ch)=>w+(/[0-9]/.test(ch)?.6:ch===','?.28:/[()]/.test(ch)?.36:/[×÷+−=□]/.test(ch)?.7:.6)*fs,0);
+function wLine(par,Tk,y,fs,eq){
+  const g=el(par,'g'),items=[];let x=0,eqE=null;
+  if(eq){eqE=el(g,'text',{class:'vt',y,style:`font-size:${fs}px;fill:var(--soft)`});eqE.textContent='='}
+  Tk.forEach((t,i)=>{const s=tokS(t),e=el(g,'text',{class:'vt',y,style:`font-size:${fs}px;fill:${t.k==='op'?RC[opRule(t.o)]:t.k==='n'?'var(--ink)':RC.p}`});e.textContent=s;
+    let w=0;try{w=e.getComputedTextLength()}catch(_){}if(!(w>0))w=est(s,fs);
+    if(i)x+=(Tk[i-1].k==='('||t.k===')')?fs*.06:fs*.3;items.push({e,x,w,t});x+=w});
+  return{g,items,w:x,eqE,shift(x0){items.forEach(it=>{it.x+=x0;it.e.setAttribute('x',it.x)});if(eqE)eqE.setAttribute('x',x0-fs*1.05)}};
+}
+const lineW=(Tk,fs)=>{const s=document.createElementNS(NS,'g');$('s1').append(s);const L=wLine(s,Tk,0,fs,false);s.remove();return L.w};
+const fitFs=(Tk,fs,maxW)=>{const w=lineW(Tk,fs);return w>maxW?fs*maxW/w:fs};
+function Board(layer,T0,o){ /* o:{cx,y,fs,onRule} */
+  const fs=o.fs,lh=fs*2.2,g=el(layer,'g'),S=steps(T0),L0=wLine(g,T0,o.y,fs,false);
+  let x0=o.cx+(fs*1.05-L0.w)/2;x0=Math.max(fs*1.2+6,Math.min(x0,VW-L0.w-8));L0.shift(x0);popE(L0.g);
+  const lines=[L0];let k=0;
+  return{S,lh,fs,get k(){return k},get done(){return k>=S.length},H:o.y+S.length*lh+fs,
+    async step(alive,fast){if(k>=S.length)return true;const s=S[k],L=lines[k],y=o.y+k*lh,col=RC[s.rule];if(o.onRule)o.onRule(s);
+      const it=L.items,xa=it[s.s].x-fs*.16,xb=it[s.e].x+it[s.e].w+fs*.16;
+      const hl=el(L.g,'rect',{x:xa,y:y-fs*.68,width:xb-xa,height:fs*1.36,rx:fs*.3,style:`fill:${col};fill-opacity:.15;stroke:${col};stroke-width:2.5`});L.g.insertBefore(hl,L.g.firstChild);popE(hl);
+      await sleep(fast?150:600);if(!alive())return false;
+      const mx=(xa+xb)/2,fy=y+fs*1.1,rl=T(g,mx,fy,f(s.r),fs*.62,`fill:${col}`);popE(rl);
+      await sleep(fast?200:700);if(!alive())return false;
+      const NL=wLine(g,s.next,y+lh,fs,true);NL.shift(x0);NL.g.setAttribute('opacity',0);const tg=NL.items[s.s],tx=tg.x+tg.w/2,ty=y+lh;
+      await anim(fast?220:520,t=>{if(!alive())return false;const e=ease(t);rl.setAttribute('x',mx+(tx-mx)*e);rl.setAttribute('y',fy+(ty-fy)*e);rl.style.fontSize=(fs*(.62+.38*e)).toFixed(1)+'px'});if(!alive())return false;
+      rl.remove();NL.g.setAttribute('opacity',1);tg.e.style.fill=col;popE(tg.e);lines.push(NL);k++;
+      if(k>=S.length){const a=NL.items[0],bx=el(NL.g,'rect',{x:a.x-fs*.25,y:ty-fs*.7,width:a.w+fs*.5,height:fs*1.4,rx:fs*.3,style:'fill:none;stroke:var(--ok);stroke-width:3'});popE(bx)}
+      return true},
+    async all(alive,fast=true){while(k<S.length){if(!await this.step(alive,fast))return false;await sleep(fast?120:300);if(!alive())return false}return true}};
+}
+function Chips(layer,y){
+  const lab=V?['① วงเล็บ','② × ÷','③ + −']:['① ทำในวงเล็บ','② คูณ หาร','③ บวก ลบ'],w=V?116:190,gap=V?10:16,x0=VW/2-(3*w+2*gap)/2,K=['p','md','as'],G={};
+  K.forEach((k,i)=>{const g=el(layer,'g',{class:'chip'}),x=x0+i*(w+gap);G[k]={r:el(g,'rect',{x,y:y-19,width:w,height:38,rx:19}),t:T(g,x+w/2,y,lab[i],V?16:18)}});
+  return{set(s){K.forEach(k=>{const on=s&&s.rule===k;G[k].r.style.fill=on?RC[k]:'';G[k].r.style.stroke=on?RC[k]:'';G[k].t.style.fill=on?'#fff':'';if(on)popE(G[k].r)})}};
+}
+const stepTxt=(s,k)=>`ขั้นที่ ${k}: <span class="${RCL[s.rule]}">${s.why}</span> ${f(s.a)} ${s.o} ${f(s.b)} = <span class="c">${f(s.r)}</span>`;
+const zeroNote=s=>(s.o==='×'&&(s.a===0||s.b===0)?' · จำนวนใดคูณกับ 0 ได้ 0':'')+(s.o==='÷'&&s.a===0?' · 0 หารด้วยจำนวนใดก็ได้ 0':'')+(s.o==='÷'&&s.b===1?' · จำนวนใดหารด้วย 1 ได้จำนวนนั้น':'')+((s.o==='+'||s.o==='−')&&s.b===0?' · บวกหรือลบด้วย 0 ได้จำนวนเดิม':'');
+
+/* ---------- part 1: what first? ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');
+let B1,CH1,tok1=0,busy1=false,kind1='br';
+function draw1(Tk){tok1++;busy1=false;const S=steps(Tk),fs=fitFs(Tk,V?24:32,VW-60),y1=V?90:104;stageOf(s1,y1+S.length*fs*2.2+fs*1.1);CH1=Chips(s1,V?34:40);B1=Board(s1,Tk,{cx:VW/2,y:y1,fs,onRule:s=>CH1.set(s)});
+  st1.disabled=false;say1.textContent='ประโยคนี้ต้องทำอะไรก่อน';sub1.textContent=`มี ${S.length} เครื่องหมาย จึงคิด ${S.length} ขั้น · กด “ทีละขั้น”`;
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind1))}
+st1.addEventListener('click',async()=>{if(!B1||busy1||B1.done)return;busy1=true;st1.disabled=true;const me=tok1,alive=()=>me===tok1,s=B1.S[B1.k],k=B1.k+1;
+  if(!await B1.step(alive,false))return;say1.innerHTML=stepTxt(s,k);
+  sub1.innerHTML=(B1.done?`เหลือจำนวนเดียว คำตอบคือ ${f(s.r)}`:`เหลือ ${exprS(s.next)}`+(s.lr?' · เครื่องหมายลำดับเดียวกัน ทำตัวซ้ายก่อน':''))+zeroNote(s);
+  if(B1.done)CH1.set(null);say(say1.innerHTML+' '+sub1.innerHTML);busy1=false;if(!B1.done)st1.disabled=false});
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{kind1=b.dataset.k;draw1(genE(kind1))}));
+
+/* ---------- part 2: brackets change the answer ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),st2=$('st2');
+let P2,B2,tok2=0,busy2=false;
+function draw2(X){tok2++;busy2=false;P2=X;const fs=Math.min(...X.map(x=>fitFs(x,V?22:24,V?VW-50:VW/2-50))),lh=fs*2.2,n=Math.max(...X.map(x=>steps(x).length)),bh=n*lh+fs*1.2;
+  const pos=V?[[VW/2,70],[VW/2,70+bh+60]]:[[VW/4,80],[VW*3/4,80]],H=V?70+2*bh+60:80+bh+10;stageOf(s2,H);
+  if(!V)el(s2,'line',{x1:VW/2,x2:VW/2,y1:20,y2:H-20,style:'stroke:var(--line);stroke-width:3'});
+  B2=X.map((x,i)=>{const[cx,y]=pos[i];T(s2,cx,y-(V?40:46),x.some(t=>t.k==='(')?'มีวงเล็บ':'ไม่มีวงเล็บ',V?17:19,'fill:var(--soft)');
+    const B=Board(s2,x,{cx,y,fs});const L=V?[20,VW-20]:i?[VW/2+10,VW-10]:[10,VW/2-10];return B});
+  st2.disabled=false;say2.innerHTML=`${exprS(X[0])} กับ ${exprS(X[1])}`;sub2.textContent='สองประโยคนี้ได้คำตอบเท่ากันไหม กด “ทีละขั้น”'}
+st2.addEventListener('click',async()=>{if(!B2||busy2)return;busy2=true;st2.disabled=true;const me=tok2,alive=()=>me===tok2,S=B2.map(b=>b.done?null:b.S[b.k]);
+  const r=await Promise.all(B2.map(b=>b.step(alive,false)));if(!r.every(Boolean))return;
+  const side=V?['บน','ล่าง']:['ซ้าย','ขวา'];
+  if(B2.every(b=>b.done)){const v=P2.map(valOf);say2.innerHTML=`${exprS(P2[0])} = <span class="c">${f(v[0])}</span> · ${exprS(P2[1])} = <span class="c">${f(v[1])}</span>`;sub2.textContent=`วงเล็บอยู่ต่างกัน ทำคนละลำดับ คำตอบจึงต่างกัน (${f(v[0])} กับ ${f(v[1])})`}
+  else{say2.innerHTML=S.map((s,i)=>s?`${side[i]}: <span class="${RCL[s.rule]}">${s.why}</span>`:'').filter(Boolean).join(' · ');sub2.textContent=S.map((s,i)=>s?`${side[i]} ${f(s.a)} ${s.o} ${f(s.b)} = ${f(s.r)}`:'').filter(Boolean).join(' · ');st2.disabled=false}
+  say(say2.innerHTML+' '+sub2.textContent);busy2=false});
+$('new2').addEventListener('click',()=>draw2(genPair()));
+
+/* ---------- bars (from ป.3 unit 9) ---------- */
+function barKit(layer,c,max){
+  const sc=(c.x1-c.x0)/max,X=v=>c.x0+v*sc;
+  const seg=async(v0,v1,row,col,label,alive,fast,cls='')=>{const y=c.rows[row],r=el(layer,'rect',{x:X(v0),y,width:0,height:c.bh,rx:4,fill:col,class:cls,stroke:'#fff','stroke-width':1.5});
+    await anim(fast?200:450,t=>{if(!alive())return false;r.setAttribute('width',Math.max(0,(X(v1)-X(v0))*t))});if(!alive())return false;r.setAttribute('width',X(v1)-X(v0));
+    const w=X(v1)-X(v0),L=[].concat(label??[]).find(s=>String(s).length*8.5+8<w);
+    if(L!=null){const e=T(layer,(X(v0)+X(v1))/2,y+c.bh/2,L,15);e.setAttribute('class','bv');if(cls==='out')e.style.fill='var(--accent)';popE(e)}return true};
+  const brace=(v0,v1,row,txt,below=true,col='var(--ink)')=>{const y=below?c.rows[row]+c.bh+6:c.rows[row]-6,d=below?8:-8,x0=X(v0),x1=X(v1),g=el(layer,'g'),hw=est(txt,16)/2+4;
+    el(g,'path',{class:'br',style:`stroke:${col}`,d:`M${x0} ${y}v${d/2}H${x1}v${-d/2}`});const t=el(g,'text',{class:'lab',x:Math.max(c.x0+hw,Math.min(c.x1-hw,(x0+x1)/2)),y:below?y+24:y-10,style:`fill:${col}`});t.textContent=txt;fit(t,c.x1-c.x0);popE(g)};
+  return{X,seg,brace};
+}
+const BC=['#4dabf7','#74c0fc'],OC=['#ff922b','#ffa94d'],GC=['#69db7c','#8ce99a'];
+/* a chain: start a, then two actions; each action {o:'+'|'−'|'g+'|'g−'|'÷',x,n} */
+const actVal=(v,A)=>A.o==='+'?v+A.x:A.o==='−'?v-A.x:A.o==='g+'?v+A.n*A.x:A.o==='g−'?v-A.n*A.x:v/A.n;
+const actTxt=(v,A)=>A.o==='+'?`${f(v)} + ${f(A.x)}`:A.o==='−'?`${f(v)} − ${f(A.x)}`:A.o==='g+'?`${f(v)} + ${A.n} × ${f(A.x)}`:A.o==='g−'?`${f(v)} − ${A.n} × ${f(A.x)}`:`${f(v)} ÷ ${A.n}`;
+function chainTpl(a,A1,A2){const v={a,x:A1.x,n:A1.n,y:A2.x,m:A2.n};const p1=A1.o==='+'?'a + x':A1.o==='−'?'a − x':A1.o==='g+'?'a + n × x':'a − n × x';
+  const tpl=A2.o==='÷'?`(${p1}) ÷ m`:`${p1} ${A2.o==='+'||A2.o==='g+'?'+':'−'} ${A2.o[0]==='g'?'m × y':'y'}`;return parse(tpl,v)}
+function chainCheck(a,A1,A2){const v1=actVal(a,A1);if(v1<0)return{ok:false,why:`ขั้นที่ 1 เอาออก ${f(a-v1)} แต่มีเพียง ${f(a)} เอาออกมากกว่าที่มีไม่ได้`};
+  if(A2.o==='÷'){if(v1%A2.n)return{ok:false,why:`${f(v1)} ÷ ${A2.n} ไม่ลงตัว เหลือเศษ ${f(v1%A2.n)} แบ่งเท่า ๆ กันพอดีไม่ได้`};return{ok:true,v1,v2:v1/A2.n}}
+  const v2=actVal(v1,A2);if(v2<0)return{ok:false,why:`ขั้นที่ 2 เอาออก ${f(v1-v2)} แต่เหลือเพียง ${f(v1)} เอาออกมากกว่าที่มีไม่ได้`};return{ok:true,v1,v2}}
+async function chainStep(L,C,a,A1,A2,step,alive,fast){const v1=actVal(a,A1),v2=actVal(v1,A2),mx=Math.max(a,v1,A1.o==='+'?a+A1.x:0,A1.o==='g+'?a+A1.n*A1.x:0,A2.o==='+'?v1+A2.x:0,A2.o==='g+'?v1+A2.n*A2.x:0,1);
+  const B=L.__kit||(L.__kit=barKit(L,C,mx)),ok=v=>v!==false,row=step-1,v=step===1?a:v1,A=step===1?A1:A2,col=step===1?'#4dabf7':'#69db7c',res=actVal(v,A),bc=step===2?'var(--ok)':'var(--ink)';
+  if(A.o==='÷'){for(let i=0;i<A.n;i++)if(!ok(await B.seg(i*res,(i+1)*res,row,i?BC[i%2]:'#69db7c',f(res),alive,fast)))return false;B.brace(0,res,row,`${actTxt(v,A)} = ${f(res)}`,true,bc);return true}
+  const minus=A.o==='−'||A.o==='g−';if(!ok(await B.seg(0,v,row,col,minus?null:f(v),alive,fast)))return false;if(minus)B.brace(0,v,row,f(v),false);
+  if(A.o==='+'){if(!ok(await B.seg(v,v+A.x,row,'#ff922b',f(A.x),alive,fast)))return false}
+  else if(A.o==='g+'){for(let i=0;i<A.n;i++)if(!ok(await B.seg(v+i*A.x,v+(i+1)*A.x,row,OC[i%2],f(A.x),alive,fast)))return false}
+  else if(A.o==='−'){if(!ok(await B.seg(v-A.x,v,row,'',[`ออก ${f(A.x)}`,f(A.x)],alive,fast,'out')))return false}
+  else for(let i=0;i<A.n;i++)if(!ok(await B.seg(v-(i+1)*A.x,v-i*A.x,row,'',f(A.x),alive,fast,'out')))return false;
+  B.brace(0,res,row,`${actTxt(v,A)} = ${f(res)}`,true,bc);return true}
+function ChainScene(svg,a,A1,A2){const C=V?{x0:20,x1:VW-20,rows:[40,154],bh:40}:{x0:40,x1:VW-40,rows:[44,162],bh:44};
+  const T0=chainTpl(a,A1,A2),S=steps(T0),fs=fitFs(T0,V?22:28,VW-60),by=C.rows[1]+C.bh+(V?70:76),H=by+S.length*fs*2.2+fs*1.1;stageOf(svg,H);const L=el(svg,'g');let B=null,k=0;
+  return{T0,S,n:3+S.length,get k(){return k},
+    async step(alive,fast){if(k<2){if(!await chainStep(L,C,a,A1,A2,k+1,alive,fast))return false}else if(k===2)B=Board(svg,T0,{cx:VW/2,y:by,fs});else if(!await B.step(alive,fast))return false;k++;return true},
+    async all(alive){while(k<3+S.length){if(!await this.step(alive,true))return false;await sleep(150);if(!alive())return false}return true}}}
+
+/* ---------- part 3: two-step stories with numbers over 100,000 ---------- */
+const TYPES={
+  as:{tab:'+ แล้ว −',u:'ขวด',gen(){const a=rnd(150,800)*1000,b=rnd(40,400)*1000;return{a,A1:{o:'+',x:b},A2:{o:'−',x:rnd(50,Math.floor((a+b)/1000)-30)*1000}}},
+    story:({a,A1,A2})=>`โรงงานมีน้ำดื่ม ${f(a)} ขวด ผลิตเพิ่มอีก ${f(A1.x)} ขวด ส่งขายไป ${f(A2.x)} ขวด โรงงานเหลือน้ำดื่มกี่ขวด`,why:['ผลิตเพิ่ม ใช้การบวก','ส่งขายไป ใช้การลบ'],wrong:['a + x + y','a − x + y']},
+  ss:{tab:'− แล้ว −',u:'บาท',gen(){const a=rnd(400,990)*1000;return{a,A1:{o:'−',x:rnd(100,Math.floor(a/2000))*1000},A2:{o:'−',x:rnd(20,120)*1000}}},
+    story:({a,A1,A2})=>`สหกรณ์มีเงิน ${f(a)} บาท ซื้อรถไถ ${f(A1.x)} บาท ซื้อปุ๋ย ${f(A2.x)} บาท สหกรณ์เหลือเงินกี่บาท`,why:['จ่ายค่ารถไถ ใช้การลบ','จ่ายค่าปุ๋ยต่อ ใช้การลบ'],wrong:['a − x + y','a + x − y']},
+  ma:{tab:'× แล้ว +',u:'ฟอง',gen(){return{a:rnd(10,400)*1000,A1:{o:'g+',n:rnd(3,9),x:rnd(12,95)*1000},A2:{o:'+',x:rnd(5,90)*1000}}},
+    story:({a,A1,A2})=>`ฟาร์มมีไข่ไก่ ${f(a)} ฟอง เก็บเพิ่มได้วันละ ${f(A1.x)} ฟอง เป็นเวลา ${A1.n} วัน แล้วรับซื้อจากฟาร์มเพื่อนบ้านอีก ${f(A2.x)} ฟอง ฟาร์มมีไข่ไก่ทั้งหมดกี่ฟอง`,why:['','รับซื้อเพิ่ม ใช้การบวก'],wrong:['a + n × (x + y)','a + n + x + y']},
+  ms:{tab:'× แล้ว −',u:'บาท',gen(){const n=rnd(2,6),x=rnd(45,150)*1000;return{a:(Math.ceil(n*x/100000)+rnd(1,4))*100000,A1:{o:'g−',n,x},A2:{o:'−',x:rnd(5,60)*1000}}},
+    story:({a,A1,A2})=>`โรงเรียนมีงบประมาณ ${f(a)} บาท ซื้อคอมพิวเตอร์ ${A1.n} ชุด ชุดละ ${f(A1.x)} บาท และจ่ายค่าติดตั้ง ${f(A2.x)} บาท โรงเรียนเหลืองบประมาณกี่บาท`,why:['','จ่ายค่าติดตั้งต่อ ใช้การลบ'],wrong:['(a − n) × x − y','a − n − x − y']},
+  da:{tab:'− แล้ว ÷',u:'บาท',gen(){const m=rnd(3,8),r=rnd(20,150)*1000,y=rnd(10,90)*1000;return{a:m*r+y,A1:{o:'−',x:y},A2:{o:'÷',n:m}}},
+    story:({a,A1,A2})=>`หมู่บ้านได้เงินรางวัล ${f(a)} บาท หักค่าจัดงาน ${f(A1.x)} บาท ที่เหลือแบ่งให้ ${A2.n} คุ้มเท่า ๆ กัน ได้คุ้มละกี่บาท`,why:['หักออก ใช้การลบ','แบ่งเท่า ๆ กัน ใช้การหาร'],wrong:['a − x ÷ m','a ÷ m − x']},
+  am:{tab:'+ แล้ว ×',u:'บาท',gen(){const a=rnd(30,90)*1000,b=rnd(10,60)*1000;return{a,b,n:rnd(2,6)}},
+    story:({a,b,n})=>`ร้านขายตู้เย็นราคา ${f(a)} บาท และเครื่องซักผ้าราคา ${f(b)} บาท โรงแรมซื้อ ${n} ชุด ชุดละ 1 ตู้ 1 เครื่อง จ่ายเงินทั้งหมดกี่บาท`,why:['ราคาหนึ่งชุด ใช้การบวก','ซื้อหลายชุด ใช้การคูณ'],wrong:['n × a + b','n + a + b']}};
+const TK=Object.keys(TYPES);
+const typeTpl=(k,P)=>k==='am'?parse('n × (a + b)',P):chainTpl(P.a,P.A1,P.A2);
+const wrongTk=(k,P,w)=>k==='am'?parse(w,P):parse(w,{a:P.a,x:P.A1.x,n:P.A1.n,y:P.A2.x,m:P.A2.n});
+const typeWhy=(k,P,i)=>k==='ma'&&i===0?`${P.A1.n} วัน วันละ ${f(P.A1.x)} ฟอง ใช้การคูณ แล้วรวมกับที่มี`:k==='ms'&&i===0?`ค่าคอมพิวเตอร์ ${P.A1.n} ชุด ใช้การคูณ แล้วลบออกจากงบ`:TYPES[k].why[i];
+function AmScene(svg,P){const C=V?{x0:20,x1:VW-20,rows:[40,142],bh:40}:{x0:40,x1:VW-40,rows:[44,148],bh:44},T0=typeTpl('am',P),S=steps(T0),fs=fitFs(T0,V?22:28,VW-60),by=C.rows[1]+C.bh+(V?70:76),H=by+S.length*fs*2.2+fs*1.1;
+  stageOf(svg,H);const L=el(svg,'g'),s=P.a+P.b,B0=barKit(L,C,P.n*s);let B=null,k=0;
+  return{T0,S,n:3+S.length,get k(){return k},
+    async step(alive,fast){if(k===0){if(!await B0.seg(0,P.a,0,'#4dabf7',f(P.a),alive,fast)||!await B0.seg(P.a,s,0,'#ff922b',f(P.b),alive,fast))return false;B0.brace(0,s,0,`${f(P.a)} + ${f(P.b)} = ${f(s)}`)}
+      else if(k===1){for(let i=0;i<P.n;i++)if(!await B0.seg(i*s,(i+1)*s,1,GC[i%2],f(s),alive,fast))return false;B0.brace(0,P.n*s,1,`${P.n} × ${f(s)} = ${f(P.n*s)}`,true,'var(--ok)')}
+      else if(k===2)B=Board(svg,T0,{cx:VW/2,y:by,fs});else if(!await B.step(alive,fast))return false;k++;return true},
+    async all(alive){while(k<3+S.length){if(!await this.step(alive,true))return false;await sleep(150);if(!alive())return false}return true}}}
+const sceneOf=(svg,k,P)=>k==='am'?AmScene(svg,P):ChainScene(svg,P.a,P.A1,P.A2);
+const stepVals=(k,P)=>{if(k==='am'){const s=P.a+P.b;return[[`${f(P.a)} + ${f(P.b)}`,s],[`${P.n} × ${f(s)}`,P.n*s]]}const v1=actVal(P.a,P.A1);return[[actTxt(P.a,P.A1),v1],[actTxt(v1,P.A2),actVal(v1,P.A2)]]};
+const checkTxt=(k,P)=>{if(k==='am'){const r=P.n*(P.a+P.b);return`${f(r)} ÷ ${P.n} = ${f(P.a+P.b)} และ ${f(P.a+P.b)} − ${f(P.b)} = ${f(P.a)}`}
+  const v1=actVal(P.a,P.A1),r=actVal(v1,P.A2),inv=(res,A,back)=>A.o==='+'?`${f(res)} − ${f(A.x)} = ${f(back)}`:A.o==='−'?`${f(res)} + ${f(A.x)} = ${f(back)}`:A.o==='g+'?`${f(res)} − ${A.n} × ${f(A.x)} = ${f(back)}`:A.o==='g−'?`${f(res)} + ${A.n} × ${f(A.x)} = ${f(back)}`:`${f(res)} × ${A.n} = ${f(back)}`;
+  return`${inv(r,P.A2,v1)} และ ${inv(v1,P.A1,P.a)}`};
+const s3=$('s3'),story3=$('story3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');
+let T3='ms',P3,K3,tok3=0,busy3=false;
+$('tabs3').innerHTML=TK.map(k=>`<button data-t="${k}">${TYPES[k].tab}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{T3=b.dataset.t;draw3(TYPES[T3].gen())}));
+function draw3(P){tok3++;busy3=false;P3=P;K3=sceneOf(s3,T3,P);K3.n++;story3.textContent=TYPES[T3].story(P);st3.disabled=false;
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===T3));
+  say3.textContent='โจทย์นี้ต้องรู้อะไรก่อน';sub3.textContent='กด “ทีละขั้น”'}
+st3.addEventListener('click',async()=>{const K=K3,t=TYPES[T3],P=P3;if(!K||busy3||K.k>=K.n)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3,k=K.k;
+  if(k===K.n-1){say3.innerHTML=`ตรวจ: ${checkTxt(T3,P)} ✓`;sub3.textContent='คิดย้อนกลับทีละขั้น ได้จำนวนเริ่มต้นจริง คำตอบถูกต้อง';say(say3.innerHTML+' '+sub3.textContent);busy3=false;return}
+  if(!await K.step(alive,false))return;
+  if(k<2){const[e,v]=stepVals(T3,P)[k];say3.innerHTML=`ขั้นที่ ${k+1}: ${e} = <span class="c">${f(v)}</span>`;sub3.textContent=typeWhy(T3,P,k)}
+  else if(k===2){say3.innerHTML=`ประโยคสัญลักษณ์: <span class="c">${exprS(K.T0)} = □</span>`;sub3.textContent='สองขั้นรวมเป็นประโยคเดียว'+(K.T0.some(x=>x.k==='(')?' ต้องใส่วงเล็บ เพราะต้องทำส่วนนี้ก่อน':' แล้วคิดตามลำดับ')}
+  else{const s=K.S[k-3];say3.innerHTML=`${s.why}: ${f(s.a)} ${s.o} ${f(s.b)} = <span class="c">${f(s.r)}</span>`;const sv=stepVals(T3,P),bi=sv.findIndex(x=>x[1]===s.r);sub3.textContent=k-3===K.S.length-1?`□ = ${f(s.r)} · ตอบ ${f(s.r)} ${t.u} · กดอีกครั้งเพื่อตรวจคำตอบ`:bi>=0?`ตรงกับขั้นที่ ${bi+1} ของแผนภาพแท่ง`:'เป็นส่วนหนึ่งของขั้นที่ 1 ในแผนภาพแท่ง'}
+  say(say3.innerHTML+' '+sub3.textContent);busy3=false;if(K.k<K.n)st3.disabled=false});
+$('new3').addEventListener('click',()=>draw3(TYPES[T3].gen()));
+
+/* ---------- part 4: make your own two-step problem ---------- */
+const CTX={shop:{name:'ร้านค้าส่งน้ำดื่ม',u:'ขวด',start:a=>`ร้านค้าส่งมีน้ำดื่ม ${f(a)} ขวด`,'+':x=>`รับมาเพิ่ม ${f(x)} ขวด`,'−':x=>`ขายไป ${f(x)} ขวด`,'g+':(n,x)=>`รับมาเพิ่ม ${n} รถ รถละ ${f(x)} ขวด`,'g−':(n,x)=>`ส่งให้ลูกค้า ${n} ร้าน ร้านละ ${f(x)} ขวด`,'÷':n=>`ที่มีอยู่แบ่งส่งไป ${n} สาขา สาขาละเท่า ๆ กัน`,q:'ตอนนี้ร้านค้าส่งมีน้ำดื่มกี่ขวด',qd:'ได้สาขาละกี่ขวด'},
+  farm:{name:'ฟาร์มไข่ไก่',u:'ฟอง',start:a=>`ฟาร์มมีไข่ไก่ ${f(a)} ฟอง`,'+':x=>`เก็บเพิ่มได้อีก ${f(x)} ฟอง`,'−':x=>`ส่งขายไป ${f(x)} ฟอง`,'g+':(n,x)=>`เก็บเพิ่มได้ ${n} วัน วันละ ${f(x)} ฟอง`,'g−':(n,x)=>`ส่งขาย ${n} ตลาด ตลาดละ ${f(x)} ฟอง`,'÷':n=>`ที่มีอยู่แบ่งใส่รถ ${n} คันเท่า ๆ กัน`,q:'ตอนนี้ฟาร์มมีไข่ไก่กี่ฟอง',qd:'ได้คันละกี่ฟอง'},
+  coop:{name:'สหกรณ์หมู่บ้าน',u:'บาท',start:a=>`สหกรณ์มีเงิน ${f(a)} บาท`,'+':x=>`ได้เงินฝากเพิ่ม ${f(x)} บาท`,'−':x=>`จ่ายค่าปุ๋ย ${f(x)} บาท`,'g+':(n,x)=>`ขายข้าว ${n} เกวียน เกวียนละ ${f(x)} บาท`,'g−':(n,x)=>`จ่ายค่าแรง ${n} คน คนละ ${f(x)} บาท`,'÷':n=>`ที่มีอยู่แบ่งให้สมาชิก ${n} ครอบครัวเท่า ๆ กัน`,q:'ตอนนี้สหกรณ์มีเงินกี่บาท',qd:'ได้ครอบครัวละกี่บาท'}};
+const ACT={'+':'เพิ่มขึ้น (+)','−':'เอาออก (−)','g+':'เพิ่มขึ้นเป็นชุด (× แล้ว +)','g−':'เอาออกเป็นชุด (× แล้ว −)','÷':'แบ่งเท่า ๆ กัน (÷)'};
+const AV=[120000,250000,360000,480000,600000],XV=[15000,24000,50000,125000,300000],NV=[2,3,4,5,6,8];
+const opt=(id,list,lab)=>{$(id).innerHTML=list.map(v=>`<option value="${v}">${lab?lab(v):f(+v)}</option>`).join('')};
+opt('m_ctx',Object.keys(CTX),k=>CTX[k].name);opt('m_a',AV);opt('m_o1',['+','−','g+','g−'],k=>ACT[k]);opt('m_o2',['+','−','g+','g−','÷'],k=>ACT[k]);opt('m_n1',NV,String);opt('m_n2',NV,String);opt('m_x1',XV);opt('m_x2',XV);
+const s4=$('s4'),story4=$('story4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');let M4,K4,q4=0,tok4=0,busy4=false;
+function readMaker(){const v=id=>$(id).value,A1={o:v('m_o1'),x:+v('m_x1'),n:+v('m_n1')},A2={o:v('m_o2'),x:+v('m_x2'),n:+v('m_n2')};return{c:v('m_ctx'),a:+v('m_a'),A1,A2}}
+const makerStory=M=>{const C=CTX[M.c],tx=A=>A.o==='÷'?C['÷'](A.n):A.o[0]==='g'?C[A.o](A.n,A.x):C[A.o](A.x);return`${C.start(M.a)} ${tx(M.A1)} แล้ว${tx(M.A2)} ${M.A2.o==='÷'?C.qd:C.q}`};
+function draw4(){tok4++;busy4=false;M4=readMaker();q4=0;K4=null;
+  ['1','2'].forEach(i=>{const o=$('m_o'+i).value;$('l_n'+i).hidden=!(o[0]==='g'||o==='÷');$('l_x'+i).hidden=o==='÷'});
+  story4.textContent=makerStory(M4);stageOf(s4,V?120:120);T(s4,VW/2,60,'กด “ทีละขั้น” เพื่อตรวจโจทย์',V?17:20,'fill:var(--soft)');st4.disabled=false;say4.textContent='โจทย์ที่แต่งใช้ได้ไหม';sub4.textContent='ลองเปลี่ยนสิ่งที่เลือกด้านบน โจทย์จะเปลี่ยนตาม'}
+document.querySelectorAll('.maker select').forEach(s=>s.addEventListener('change',draw4));
+st4.addEventListener('click',async()=>{if(busy4)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4,M=M4,C=CTX[M.c];
+  if(q4===0){const chk=chainCheck(M.a,M.A1,M.A2);
+    if(!chk.ok){stageOf(s4,V?130:130);popE(T(s4,VW/2,50,'โจทย์นี้ใช้ไม่ได้ ✗',V?22:28,'fill:var(--accent)'));const t=T(s4,VW/2,92,chk.why,V?14:17);fit(t,VW-16);popE(t);
+      say4.innerHTML='<span class="c">โจทย์นี้ใช้ไม่ได้ ✗</span>';sub4.textContent=chk.why+' · ลองเปลี่ยนจำนวนหรือสิ่งที่เกิดขึ้น';say(say4.innerHTML+' '+sub4.textContent);busy4=false;return}
+    K4=ChainScene(s4,M.a,M.A1,M.A2);say4.innerHTML='<span class="g">โจทย์นี้ใช้ได้ ✓</span>';sub4.textContent='ไม่มีขั้นไหนเอาออกเกินที่มี และหารลงตัว · กดต่อเพื่อวาดแผนภาพแท่ง';q4=1}
+  else{const k=K4.k;if(k>=K4.n){busy4=false;return}if(!await K4.step(alive,false))return;
+    if(k<2){const v1=actVal(M.a,M.A1),A=k?M.A2:M.A1,v=k?v1:M.a;say4.innerHTML=`ขั้นที่ ${k+1}: ${actTxt(v,A)} = <span class="c">${f(actVal(v,A))}</span>`;sub4.textContent=A.o==='÷'?'แบ่งเท่า ๆ กัน ใช้การหาร':A.o[0]==='g'?`${A.n} ชุด ชุดละ ${f(A.x)} ใช้การคูณก่อน แล้ว${A.o==='g+'?'บวก':'ลบ'}`:A.o==='+'?'เพิ่มขึ้น ใช้การบวก':'เอาออก ใช้การลบ'}
+    else if(k===2){say4.innerHTML=`ประโยคสัญลักษณ์: <span class="c">${exprS(K4.T0)} = □</span>`;sub4.textContent=K4.T0.some(x=>x.k==='(')?'ต้องใส่วงเล็บ เพราะต้องหาจำนวนที่มีก่อนแล้วจึงแบ่ง':'คูณ หาร ก่อน บวก ลบ จึงไม่ต้องใส่วงเล็บ'}
+    else{const s=K4.S[k-3];say4.innerHTML=`${s.why}: ${f(s.a)} ${s.o} ${f(s.b)} = <span class="c">${f(s.r)}</span>`;sub4.textContent=K4.k>=K4.n?`ตอบ ${f(s.r)} ${C.u}`:''}}
+  say(say4.innerHTML+' '+sub4.textContent);busy4=false;if(!K4||K4.k<K4.n)st4.disabled=false});
+$('rnd4').addEventListener('click',()=>{for(let t=0;t<200;t++){$('m_ctx').value=pick(Object.keys(CTX));$('m_a').value=pick(AV);$('m_o1').value=pick(['+','−','g+','g−']);$('m_o2').value=pick(['+','−','g+','g−','÷']);
+  ['m_n1','m_n2'].forEach(i=>$(i).value=pick(NV));['m_x1','m_x2'].forEach(i=>$(i).value=pick(XV));const M=readMaker();if((chainCheck(M.a,M.A1,M.A2).ok&&(M.A1.o!==M.A2.o||M.A1.x!==M.A2.x))||t>150)break}draw4()});
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['first','pr','br','ze','pair','sent','story','make'];
+let q=0,score=0,cur=null,gtok=0;
+function numOpts(right,c){const s=[right];for(const v of c)if(s.length<3&&Number.isInteger(v)&&v>=0&&v<=Math.max(right*5,1000)&&!s.includes(v))s.push(v);let k=1;while(s.length<3){const v=right+k*1000*(k%2?1:-1);if(v>=0&&!s.includes(v))s.push(v);k++}return s.map(f)}
+function exprPic(Tk){stageOf(g,110);const fs=fitFs(Tk,V?26:36,VW-24),L=wLine(g,Tk,55,fs,false);L.shift(VW/2-L.w/2)}
+function boardPic(Tk){const S=steps(Tk),fs=fitFs(Tk,V?22:28,VW-60);stageOf(g,30+S.length*fs*2.2+fs*1.2);return Board(g,Tk,{cx:VW/2,y:30,fs})}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let opts,wide=false;
+  if(t==='first'){let Tk;for(;;){Tk=genE(pick(['pr','br']));if(Tk.filter(x=>x.k==='op').length>=2)break}cur.Tk=Tk;exprPic(Tk);ask.textContent='ประโยคนี้ต้องคิดส่วนใดก่อน';
+    const s=steps(Tk)[0],all=[],nb=(i,d)=>{let j=i+d;while(Tk[j].k!=='n')j+=d;return Tk[j].v};Tk.forEach((x,i)=>{if(x.k==='op')all.push(`${f(nb(i,-1))} ${x.o} ${f(nb(i,1))}`)});
+    const r=`${f(s.a)} ${s.o} ${f(s.b)}`;opts=[r,...shuffle([...new Set(all)].filter(x=>x!==r))].slice(0,3);wide=true}
+  else if(t==='pr'||t==='br'||t==='ze'){const Tk=genE(t);cur.Tk=Tk;exprPic(Tk);ask.textContent=`${exprS(Tk)} = ?`;const v=valOf(Tk);
+    opts=numOpts(v,[ltr(Tk),t==='ze'?0:valOf(Tk.filter(x=>x.k!=='('&&x.k!==')')),Tk.find(x=>x.k==='n').v])}
+  else if(t==='pair'){const X=genPair(),i=rnd(0,1),v=valOf(X[i]);cur.Tk=X[i];stageOf(g,90);T(g,VW/2,45,`ผลลัพธ์ = ${f(v)}`,V?26:34,'fill:var(--ca)');ask.textContent=`ประโยคใดได้ผลลัพธ์เท่ากับ ${f(v)}`;
+    opts=[exprS(X[i]),exprS(X[1-i])];wide=true}
+  else if(t==='sent'||t==='story'){const k=pick(TK),P=TYPES[k].gen(),T0=typeTpl(k,P);cur.k=k;cur.P=P;cur.T0=T0;stageOf(g,60);ask.textContent=TYPES[k].story(P);
+    if(t==='sent'){T(g,VW/2,30,'เลือกประโยคสัญลักษณ์ที่ตรงกับโจทย์',V?16:19,'fill:var(--soft)');opts=[exprS(T0)+' = □',...TYPES[k].wrong.map(w=>exprS(wrongTk(k,P,w))+' = □')];wide=true}
+    else{T(g,VW/2,30,`ตอบเป็น${TYPES[k].u}`,V?16:19,'fill:var(--soft)');opts=numOpts(valOf(T0),TYPES[k].wrong.map(w=>valOf(wrongTk(k,P,w))))}}
+  else{let M;for(;;){M={c:pick(Object.keys(CTX)),a:pick(AV),A1:{o:pick(['+','−','g+','g−']),x:pick(XV),n:pick(NV)},A2:{o:pick(['+','−','g+','g−','÷']),x:pick(XV),n:pick(NV)}};if(!chainCheck(M.a,M.A1,M.A2).ok)continue;
+      const sw={'+':'−','−':'+','g+':'g−','g−':'g+','÷':'+'};const W1={...M,A1:{...M.A1,o:sw[M.A1.o]}},W2={...M,A2:{...M.A2,o:sw[M.A2.o]}};if(!chainCheck(W1.a,W1.A1,W1.A2).ok||!chainCheck(W2.a,W2.A1,W2.A2).ok)continue;cur.M=M;cur.W=[W1,W2];break}
+    const T0=chainTpl(M.a,M.A1,M.A2),fs=fitFs(T0,V?24:32,VW-24);stageOf(g,90);const L=wLine(g,T0,45,fs,false);L.shift(VW/2-L.w/2);
+    ask.textContent='โจทย์ข้อใดตรงกับประโยคสัญลักษณ์นี้';opts=[makerStory(M),makerStory(cur.W[0]),makerStory(cur.W[1])];wide=true}
+  cur.right=opts[0];opts=shuffle(opts.slice());
+  choices.innerHTML=opts.map(v=>`<button class="${wide?'w':''}" data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='first'||t==='pr'||t==='br'||t==='ze'||t==='pair'){const Tk=cur.Tk,S=steps(Tk);
+    end(ok,t==='first'?`${S[0].why}: ${cur.right}`:`${exprS(Tk)} = ${f(valOf(Tk))} · `+S.map(s=>`${s.why} ${f(s.a)} ${s.o} ${f(s.b)} = ${f(s.r)}`).join(' → ')+(t==='ze'?S.map(zeroNote).join(''):''));
+    await boardPic(Tk).all(alive)}
+  else if(t==='sent'||t==='story'){const{k,P,T0}=cur,sv=stepVals(k,P);end(ok,`ขั้นที่ 1 ${sv[0][0]} = ${f(sv[0][1])} · ขั้นที่ 2 ${sv[1][0]} = ${f(sv[1][1])} · ประโยค ${exprS(T0)} = ${f(valOf(T0))} ${TYPES[k].u}`);
+    await sceneOf(g,k,P).all(alive)}
+  else{const M=cur.M,v1=actVal(M.a,M.A1);end(ok,`ขั้นที่ 1 ${actTxt(M.a,M.A1)} ขั้นที่ 2 ${actTxt(v1,M.A2)} · ดูคำว่า${M.A1.o.includes('+')?'เพิ่ม':'เอาออก'}กับ${M.A2.o==='÷'?'แบ่งเท่า ๆ กัน':M.A2.o.includes('+')?'เพิ่ม':'เอาออก'}`);await ChainScene(g,M.a,M.A1,M.A2).all(alive)}
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1(parse('(K + L) ÷ c − D',{K:450000,L:30000,c:4,D:2500}));draw2([parse('K − L × c',{K:500000,L:25000,c:4}),parse('(K − L) × c',{K:500000,L:25000,c:4})]);
+  draw3({a:600000,A1:{o:'g−',n:4,x:85000},A2:{o:'−',x:35000}});draw4();askQ()});
+}
+</script>
+</body>
+</html>

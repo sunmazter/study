@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มุม</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.4 หน่วยที่ 7 มุม จุด เส้นตรง รังสี ส่วนของเส้นตรง สัญลักษณ์ จุดยอดมุม แขนของมุม ชื่อมุม สัญลักษณ์มุม มุมแหลม มุมฉาก มุมป้าน มุมตรง มุมกลับ มุมรอบจุด องศา โพรแทรกเตอร์ สเกลวงใน วงนอก วัดมุม สร้างมุม ลากโพรแทรกเตอร์ เกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.dot{fill:var(--ink)}.dotc{fill:var(--accent)}
+.arm{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.arm.armh{stroke:var(--accent);stroke-width:4.5}
+.ln{stroke:var(--ca);stroke-width:4;stroke-linecap:round}.ah{fill:var(--ca)}.ahs{fill:var(--ink)}.sym{stroke:var(--ink);stroke-width:2.5}
+.end{fill:none;stroke:var(--accent);stroke-width:3}
+.ref{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 6;opacity:.6}
+.rmk{fill:none;stroke:var(--ca);stroke-width:3}
+.hd{fill:rgba(255,146,43,.35);stroke:var(--cb);stroke-width:3;cursor:grab;touch-action:none}
+.ring{fill:none;stroke:var(--accent);stroke-width:3}
+.arcm{fill:rgba(229,56,59,.18);stroke:var(--accent);stroke-width:2.5}.arcr{fill:rgba(194,37,92,.15);stroke:var(--ce);stroke-width:2.5}
+.pbody{fill:light-dark(rgba(232,245,255,.5),rgba(30,50,70,.5));stroke:var(--ca);stroke-width:2}
+.ptk{stroke:var(--ink);stroke-width:1;opacity:.75}.pbase{stroke:var(--ink);stroke-width:2}.pc{fill:var(--accent)}
+.pin,.pout{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;transform-box:fill-box;transform-origin:center}
+.pin{fill:var(--ca)}.pout{fill:var(--cb)}.pin.dim,.pout.dim{opacity:.3}.pin.on,.pout.on{fill:var(--accent)}
+.swp{fill:none;stroke:rgba(255,204,46,.75);stroke-width:18;stroke-linecap:round}
+.zr{fill:none;stroke:var(--accent);stroke-width:2.5}.zd{fill:var(--accent)}
+.phd{fill:var(--cd);stroke:#fff;stroke-width:2.5;cursor:grab}
+.pro{cursor:default}svg.dragme{touch-action:none}svg.dragme .pro{cursor:grab}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.4</a>
+    <h1>มุม</h1>
+    <p class="lead">ประถมศึกษาปีที่ 4 · หน่วยที่ 7 · จุด เส้นตรง รังสี ส่วนของเส้นตรง ส่วนประกอบและชื่อของมุม ชนิดของมุม วัดและสร้างมุมด้วยโพรแทรกเตอร์</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">จุด เส้นตรง รังสี ส่วนของเส้นตรง</h2>
+    <p>ทั้งหมดเริ่มจากจุดสองจุด ต่างกันที่ว่ามีจุดปลายกี่จุด และยาวต่อไปไม่มีที่สิ้นสุดทางไหน ดูสัญลักษณ์ที่เขียนกำกับไว้ด้านบนชื่อด้วย</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 260" role="img" aria-label="จุดสองจุด แล้วลากเป็นส่วนของเส้นตรง รังสี หรือเส้นตรง พร้อมสัญลักษณ์"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button data-l="seg">ส่วนของเส้นตรง</button><button data-l="rayAB">รังสี AB</button><button data-l="rayBA">รังสี BA</button><button data-l="line">เส้นตรง</button><button id="new1">จุดใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">มุมและชนิดของมุม</h2>
+    <p>รังสีสองเส้นที่มีจุดเริ่มต้นเดียวกันเกิดเป็นมุม ลากจุด C (วงกลมสีส้ม) ให้แขน BC หมุนรอบจุดยอด แล้วดูว่าชื่อชนิดของมุมเปลี่ยนเมื่อไร เส้นประบอกตำแหน่ง 90° และ 180° ไว้เทียบ</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="มุม ABC แขน BC หมุนได้ ชนิดของมุมเปลี่ยนตามขนาด"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ส่วนประกอบทีละขั้น</button><button data-a="แหลม">มุมแหลม</button><button data-a="ฉาก">มุมฉาก</button><button data-a="ป้าน">มุมป้าน</button><button data-a="ตรง">มุมตรง</button><button data-a="กลับ">มุมกลับ</button><button data-a="รอบจุด">มุมรอบจุด</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ชื่อมุมเมื่อมีหลายแขน</h2>
+    <p>ที่จุดยอดเดียวกันมีหลายมุมได้ จึงต้องเรียกชื่อด้วยตัวอักษรสามตัว จุดยอดอยู่ตรงกลางเสมอ</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="รังสีสามเส้นจากจุดยอดเดียวกัน เกิดเป็นสามมุม"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">รูปใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">วัดมุมด้วยโพรแทรกเตอร์</h2>
+    <p>โพรแทรกเตอร์มีสเกลสองวง วงในสีฟ้าเริ่ม 0 ทางขวา วงนอกสีส้มเริ่ม 0 ทางซ้าย ให้ใช้วงที่เป็น 0 ตรงแขนของมุม กด “ลองวัดเอง” แล้วลากโพรแทรกเตอร์ไปวางเองก็ได้ (ลากตัวโพรแทรกเตอร์เพื่อเลื่อน ลากปุ่มกลมสีม่วงเพื่อหมุน)</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 420" role="img" aria-label="วางโพรแทรกเตอร์ทับมุม แล้วอ่านสเกลที่เริ่มจาก 0"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button data-m="in">มุมแหลมหรือป้าน</button><button data-m="out">แขนชี้ไปทางซ้าย</button><button data-m="rx">มุมกลับ</button><button id="try4">ลองวัดเอง</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">สร้างมุมตามขนาดที่กำหนด</h2>
+    <p>ลากแขนหนึ่งก่อน วางโพรแทรกเตอร์ นับจาก 0 ไปจนถึงขนาดที่ต้องการแล้วทำจุด จากนั้นยกโพรแทรกเตอร์ออกแล้วลากแขนที่สองผ่านจุดนั้น</p>
+    <div class="scene"><svg id="s5" viewBox="0 0 680 420" role="img" aria-label="สร้างมุมด้วยโพรแทรกเตอร์ทีละขั้น"></svg></div>
+    <p class="say1" id="say5" aria-live="polite"></p>
+    <p class="sub" id="sub5"></p>
+    <div class="row"><button class="main" id="st5">ทีละขั้น</button><button data-b="in">มุมใหม่</button><button data-b="rx">มุมกลับ</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">ฝึกคิด 8 ข้อ</h2>
+    <p>เส้นตรง รังสี ส่วนประกอบของมุม ชนิดของมุม ชื่อมุม อ่านโพรแทรกเตอร์ มุมกลับ และสร้างมุม</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t7">
+  <div class="wrap">
+    <h2 id="t7">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ป.4/1</b> จำแนกชนิดของมุม บอกชื่อมุม ส่วนประกอบของมุม และเขียนสัญลักษณ์แสดงมุม</li>
+          <li><b>ค 2.1 ป.4/2</b> วัดและสร้างมุมโดยใช้โพรแทรกเตอร์</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>รังสี AB กับรังสี BA เป็นรังสีเดียวกันไหม เส้นตรง AB กับเส้นตรง BA ล่ะ</li>
+          <li>ทำไมชื่อมุมต้องมีจุดยอดอยู่ตรงกลาง ถ้าเขียน ∠BAC จะหมายถึงมุมไหน</li>
+          <li>วัดมุมแหลมได้ 130° ผิดตรงไหน (อ่านสเกลที่ไม่ได้เริ่มจาก 0 ที่แขน)</li>
+          <li>มุมกลับ 250° สร้างอย่างไรเมื่อโพรแทรกเตอร์วัดได้ถึง 180° เท่านั้น</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>พับกระดาษสองครั้งให้ได้มุมฉาก แล้วใช้เทียบหามุมแหลม มุมป้านในห้องเรียน</li>
+          <li>เปิดประตูหรือหนังสือให้เป็นมุมต่าง ๆ แล้วให้เด็กเรียกชนิดของมุม</li>
+          <li>วัดมุมของเข็มนาฬิกาตอน 1, 2, 3 และ 4 นาฬิกาด้วยโพรแทรกเตอร์จริง แล้วหาว่าเพิ่มทีละกี่องศา</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="06-bar-chart.html">← หน่วยที่ 6 แผนภูมิแท่งและตารางสองทาง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.4</a><a href="08-rectangles.html">หน่วยที่ 8 รูปสี่เหลี่ยมมุมฉาก →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/∠/g,' มุม ').replace(/°/g,' องศา ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+
+/* ---------- geometry: degrees measured counter-clockwise from the right, as in a textbook ---------- */
+const rad=d=>d*Math.PI/180,nrm=d=>((d%360)+360)%360,adiff=(a,b)=>{const d=nrm(a-b);return d>180?d-360:d};
+const P=(c,d,r)=>({x:c.x+r*Math.cos(rad(d)),y:c.y-r*Math.sin(rad(d))});
+const arcD=(c,r,d0,sw)=>{const a=P(c,d0,r);if(sw>=359.9){const b=P(c,d0+180,r);return`M${a.x} ${a.y}A${r} ${r} 0 1 0 ${b.x} ${b.y}A${r} ${r} 0 1 0 ${a.x} ${a.y}`}const b=P(c,d0+sw,r);return`M${a.x} ${a.y}A${r} ${r} 0 ${sw>180?1:0} 0 ${b.x} ${b.y}`};
+const secD=(c,r,d0,sw)=>`M${c.x} ${c.y}L`+arcD(c,r,d0,sw).slice(1)+'Z';
+const arrow=(layer,p,dir,s,cls='ah')=>el(layer,'path',{class:cls,d:`M${p.x} ${p.y}L${P(p,dir+150,s).x} ${P(p,dir+150,s).y}L${P(p,dir-150,s).x} ${P(p,dir-150,s).y}Z`});
+const TYPES=['แหลม','ฉาก','ป้าน','ตรง','กลับ','รอบจุด'];
+const typeOf=a=>a<90?'แหลม':a===90?'ฉาก':a<180?'ป้าน':a===180?'ตรง':a<360?'กลับ':'รอบจุด';
+const typeWhy=a=>a<90?'เล็กกว่ามุมฉาก (น้อยกว่า 90°)':a===90?'ขนาด 90° พอดี':a<180?'ใหญ่กว่ามุมฉากแต่เล็กกว่ามุมตรง (มากกว่า 90° แต่น้อยกว่า 180°)':a===180?'แขนทั้งสองอยู่ในแนวเส้นตรงเดียวกัน (180°)':a<360?'ใหญ่กว่ามุมตรงแต่เล็กกว่ามุมรอบจุด (มากกว่า 180° แต่น้อยกว่า 360°)':'หมุนครบรอบ (360°)';
+const rndIn=k=>k==='แหลม'?5*rnd(3,17):k==='ฉาก'?90:k==='ป้าน'?5*rnd(19,34):k==='ตรง'?180:k==='กลับ'?5*rnd(38,70):360;
+const NAMES=[['A','B','C'],['P','Q','R'],['D','E','F'],['X','Y','Z'],['K','L','M'],['S','T','U']];
+const ang=(n,rev)=>'∠'+(rev?n[2]+n[1]+n[0]:n.join(''));
+/* an angle: vertex c, arms at directions dA (to point n[0]) and dC (to n[2]) */
+function Fig(layer,c,dA,dC,L,n,o={}){const g=el(layer,'g'),fs=o.fs||(V?18:21),pa=P(c,dA,L*.86),pc=P(c,dC,L*.86);
+  const aA=el(g,'line',{class:'arm',x1:c.x,y1:c.y,x2:P(c,dA,L).x,y2:P(c,dA,L).y}),aC=el(g,'line',{class:'arm',x1:c.x,y1:c.y,x2:P(c,dC,L).x,y2:P(c,dC,L).y});
+  [pa,pc,c].forEach(p=>el(g,'circle',{cx:p.x,cy:p.y,r:4.5,class:'dot'}));
+  const lab=(p,d,t)=>T(g,p.x+16*Math.cos(rad(d)),p.y-16*Math.sin(rad(d)),t,fs);
+  const tA=lab(pa,dA+90,n[0]),tC=lab(pc,dC-90,n[2]),bis=o.bis!=null?o.bis:dA+adiffPos(dA,dC)/2+180,tB=lab(c,bis,n[1]);
+  return{g,aA,aC,tA,tB,tC}}
+const adiffPos=(a,b)=>nrm(b-a);
+
+/* ---------- part 1: point, segment, ray, line ---------- */
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');
+let F1,k1=0,tok1=0,busy1=false;const H1=V?230:260;
+const toEdge=(p,d,H)=>{const dx=Math.cos(rad(d)),dy=-Math.sin(rad(d));let t=1e9;if(dx>0)t=Math.min(t,(VW-18-p.x)/dx);if(dx<0)t=Math.min(t,(18-p.x)/dx);if(dy>0)t=Math.min(t,(H-18-p.y)/dy);if(dy<0)t=Math.min(t,(70-p.y)/dy);return{x:p.x+dx*t,y:p.y+dy*t}};
+function symbol(layer,x,y,txt,kind,fs){const g=el(layer,'g'),t=T(g,x,y,txt,fs);let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=fs*1.3;const x0=x-w/2-2,x1=x+w/2+2,yy=y-fs*.72;
+  el(g,'line',{x1:x0,x2:x1,y1:yy,y2:yy,class:'sym'});if(kind!=='seg')arrow(g,{x:x1+3,y:yy},0,9,'ahs');if(kind==='line')arrow(g,{x:x0-3,y:yy},180,9,'ahs');popE(g);return g}
+const LT={seg:'ส่วนของเส้นตรง',rayAB:'รังสี',rayBA:'รังสี',line:'เส้นตรง'};
+const lname=(k,n)=>k==='rayBA'?`รังสี ${n[1]}${n[0]}`:`${LT[k]} ${n[0]}${n[1]}`;
+const ltxt=(k,n)=>{const[a,b]=n;return k==='seg'?`มีจุดปลายสองจุดคือ ${a} และ ${b} จึงวัดความยาวได้ · เรียก ${b}${a} ก็ได้`:k==='rayAB'?`เริ่มที่จุด ${a} ผ่านจุด ${b} แล้วยาวต่อไปไม่มีที่สิ้นสุด มีจุดปลายจุดเดียวคือ ${a}`:k==='rayBA'?`เริ่มที่จุด ${b} ไปทาง ${a} คนละรังสีกับรังสี ${a}${b} ตัวอักษรตัวแรกคือจุดเริ่มต้นเสมอ`:`ไม่มีจุดปลาย ยาวต่อไปไม่มีที่สิ้นสุดทั้งสองทาง เรียกเส้นตรง ${b}${a} ก็ได้`};
+function LineFig(svg,H,n,dir,o={}){stageOf(svg,H);const c={x:VW/2,y:(H+70)/2+4},d=V?75:120,A=P(c,dir+180,d),B=P(c,dir,d),g=el(svg,'g'),top=el(svg,'g');
+  const dots=[A,B].map((p,i)=>{el(g,'circle',{cx:p.x,cy:p.y,r:5.5,class:'dot'});return T(g,p.x,p.y+(V?24:28),n[i],V?20:24)});
+  return{A,B,async draw(k,alive,fast){g.querySelectorAll('.ln,.ah').forEach(e=>e.remove());top.innerHTML='';let p0,p1;
+      if(k==='seg'){p0=A;p1=B}else if(k==='rayAB'){p0=A;p1=toEdge(A,dir,H)}else if(k==='rayBA'){p0=B;p1=toEdge(B,dir+180,H)}else{p0=toEdge(c,dir+180,H);p1=toEdge(c,dir,H)}
+      const ln=el(g,'line',{class:'ln',x1:p0.x,y1:p0.y,x2:p0.x,y2:p0.y});g.insertBefore(ln,g.firstChild);
+      const mid=k==='line';await anim(fast?150:900,t=>{if(!alive())return false;const e=ease(t);if(mid){ln.setAttribute('x1',c.x+(p0.x-c.x)*e);ln.setAttribute('y1',c.y+(p0.y-c.y)*e);ln.setAttribute('x2',c.x+(p1.x-c.x)*e);ln.setAttribute('y2',c.y+(p1.y-c.y)*e)}else{ln.setAttribute('x2',p0.x+(p1.x-p0.x)*e);ln.setAttribute('y2',p0.y+(p1.y-p0.y)*e)}});if(!alive())return false;
+      if(k==='rayAB')popE(arrow(g,p1,dir,13));if(k==='rayBA')popE(arrow(g,p1,dir+180,13));if(k==='line'){popE(arrow(g,p1,dir,13));popE(arrow(g,p0,dir+180,13))}
+      if(k==='seg'||k==='rayAB')popE(el(g,'circle',{cx:A.x,cy:A.y,r:10,class:'end'}));if(k==='seg'||k==='rayBA')popE(el(g,'circle',{cx:B.x,cy:B.y,r:10,class:'end'}));
+      if(!o.noSym){const nm=k==='rayBA'?n[1]+n[0]:n.join('');T(top,VW/2,22,lname(k,n).replace(/ \S+$/,''),V?16:18,'fill:var(--soft)');symbol(top,VW/2,V?52:54,nm,k,V?26:30)}return true},
+    point(){top.innerHTML='';dots.forEach(popE);T(top,VW/2,30,`จุด ${n[0]}   จุด ${n[1]}`,V?22:26)}}}
+const plan1=['pt','seg','rayAB','rayBA','line'];
+let n1=['A','B'],dir1=0;
+function draw1(){tok1++;busy1=false;k1=0;F1=LineFig(s1,H1,n1,dir1);st1.disabled=false;
+  document.querySelectorAll('[data-l]').forEach(b=>b.textContent=b.dataset.l==='rayAB'?`รังสี ${n1[0]}${n1[1]}`:b.dataset.l==='rayBA'?`รังสี ${n1[1]}${n1[0]}`:b.textContent);
+  say1.textContent=`จุด ${n1[0]} กับจุด ${n1[1]}`;sub1.textContent='กด “ทีละขั้น” หรือเลือกแบบที่ต้องการ'}
+async function show1(k){const me=++tok1,alive=()=>me===tok1;busy1=true;
+  if(k==='pt'){F1.point();say1.textContent=`จุด ${n1[0]} และจุด ${n1[1]}`;sub1.textContent='จุดบอกตำแหน่ง ไม่มีความยาว เรียกชื่อด้วยตัวอักษรภาษาอังกฤษพิมพ์ใหญ่'}
+  else{say1.textContent=lname(k,n1);sub1.textContent=ltxt(k,n1);if(!await F1.draw(k,alive,false))return}
+  say(say1.textContent+' '+sub1.textContent);busy1=false;return true}
+st1.addEventListener('click',async()=>{if(busy1||k1>=plan1.length)return;st1.disabled=true;const k=plan1[k1];if(!await show1(k))return;k1++;st1.disabled=k1>=plan1.length});
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{show1(b.dataset.l)}));
+$('new1').addEventListener('click',()=>{n1=pick([['A','B'],['P','Q'],['M','N'],['C','D'],['X','Y']]);if(Math.random()<.5)n1.reverse();dir1=rnd(-18,18);draw1()});
+
+/* ---------- part 2: parts and kinds of angles ---------- */
+const s2=$('s2'),say2=$('say2'),sub2=$('sub2'),st2=$('st2');
+const H2=V?330:370,c2={x:VW/2,y:V?175:195},L2=V?135:160;let th2=50,k2=0,tok2=0,drag2=false,G2,OV2;
+function draw2(){stageOf(s2,H2);const ref=el(s2,'g');[90,180].forEach(d=>{const p=P(c2,d,L2+8);el(ref,'line',{class:'ref',x1:c2.x,y1:c2.y,x2:p.x,y2:p.y});T(ref,P(c2,d,L2+24).x,P(c2,d,L2+24).y,d+'°',V?13:15,'fill:var(--soft)')});
+  G2=el(s2,'g');OV2=el(s2,'g');upd2()}
+function upd2(){G2.innerHTML='';OV2.innerHTML='';const a=th2,col=a<90?'var(--cc)':a===90?'var(--ca)':a<180?'var(--cb)':a===180?'var(--cd)':a<360?'var(--ce)':'var(--cf)';
+  if(a===90){const p1=P(c2,0,22),p2=P(c2,90,22),p3=P(P(c2,0,22),90,22);el(G2,'path',{d:`M${p1.x} ${p1.y}L${p3.x} ${p3.y}L${p2.x} ${p2.y}`,class:'rmk'})}
+  else el(G2,'path',{d:secD(c2,a>180?44:38,0,a),style:`fill:${col};fill-opacity:.25;stroke:${col};stroke-width:2.5`});
+  const F=Fig(G2,c2,0,a,L2,['A','B','C'],{bis:a>=360?270:a/2+180});G2.F=F;
+  const pc=P(c2,a,L2*.86),hd=el(G2,'circle',{cx:pc.x,cy:pc.y,r:15,class:'hd'});hd.addEventListener('pointerdown',e=>{drag2=true;try{s2.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  const lp=P(c2,a>=360?45:a/2,a>180?70:66);T(G2,lp.x,lp.y,a+'°',V?18:21,`fill:${col}`);
+  const tp=pill(G2,V?78:104,26,'มุม'+typeOf(a),V?18:21,col);
+  say2.innerHTML=`∠ABC มีขนาด ${a}° เป็น<span style="color:${col}">มุม${typeOf(a)}</span>`;sub2.textContent='มุม'+typeOf(a)+typeWhy(a).replace(/^/,' คือมุมที่ ').replace('คือมุมที่ ขนาด','คือมุมที่มีขนาด')}
+s2.addEventListener('pointermove',e=>{if(!drag2)return;const p=svgPt(s2,e);let a=Math.round(nrm(Math.atan2(c2.y-p.y,p.x-c2.x)*180/Math.PI));if(a===0)a=th2>270?360:1;for(const s of [90,180,270,360])if(Math.abs(a-s)<=3)a=s;if(a<1)a=1;th2=a;k2=0;st2.disabled=false;upd2()});
+s2.addEventListener('pointerup',()=>{if(drag2){drag2=false;say(say2.innerHTML+' '+sub2.textContent)}});
+async function rot2(to){const me=++tok2,alive=()=>me===tok2,fr=th2;await anim(700,t=>{if(!alive())return false;th2=Math.round(fr+(to-fr)*ease(t));upd2()});if(!alive())return;th2=to;upd2();say(say2.innerHTML+' '+sub2.textContent)}
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{k2=0;st2.disabled=false;let t;do t=rndIn(b.dataset.a);while(t===th2&&b.dataset.a!=='ฉาก'&&b.dataset.a!=='ตรง'&&b.dataset.a!=='รอบจุด');rot2(t)}));
+st2.addEventListener('click',()=>{tok2++;upd2();const F=G2.F,a=th2;
+  if(k2===0){popE(el(OV2,'circle',{cx:c2.x,cy:c2.y,r:14,class:'ring'}));say2.innerHTML='① จุดยอดมุม คือจุด <span class="c">B</span>';sub2.textContent='จุดที่แขนทั้งสองเริ่มต้น'}
+  else if(k2===1){[F.aA,F.aC].forEach(l=>{l.classList.add('armh');popE(l)});say2.innerHTML='② แขนของมุม คือ <span class="c">รังสี BA</span> และ <span class="c">รังสี BC</span>';sub2.textContent='แขนของมุมเป็นรังสี เริ่มที่จุดยอดแล้วยาวต่อไป ความยาวของแขนที่วาดไม่ทำให้มุมใหญ่ขึ้น'}
+  else if(k2===2){[F.tA,F.tB,F.tC].forEach(popE);F.tB.style.fill='var(--accent)';say2.innerHTML='③ เขียนว่า <span class="c">∠ABC</span> หรือ <span class="c">∠CBA</span>';sub2.textContent='อ่านว่า มุมเอบีซี หรือ มุมซีบีเอ ใช้ ∠ แทนคำว่า มุม และจุดยอด B อยู่ตรงกลางเสมอ'}
+  else{say2.innerHTML=`④ ∠ABC มีขนาด ${a}° เป็น<span class="c">มุม${typeOf(a)}</span>`;sub2.textContent=`มุม${typeOf(a)} คือมุมที่${typeWhy(a)} · ลองลากจุด C ดูมุมชนิดอื่น`}
+  say(say2.innerHTML+' '+sub2.textContent);k2++;st2.disabled=k2>=4});
+
+/* ---------- part 3: naming angles when there are several arms ---------- */
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');let Q3,k3=0;
+const L3=V?165:215,H3=L3+(V?70:80);
+function gen3(){const nm=shuffle(['A','C','D','E','F','G','H','K','M','N','P','R','S']).slice(0,3),v=pick(['B','O','Q','T']),d1=5*rnd(0,3),d2=d1+5*rnd(7,14),d3=d2+5*rnd(7,Math.min(14,(175-d2)/5));return{nm,v,d:[d1,d2,d3]}}
+function fig3(svg,Q,H){stageOf(svg,H);const c={x:VW/2,y:H-36},g=el(svg,'g'),ov=el(svg,'g');
+  Q.d.forEach((d,i)=>{const e=P(c,d,L3);el(g,'line',{class:'arm',x1:c.x,y1:c.y,x2:e.x,y2:e.y});const p=P(c,d,L3*.88);el(g,'circle',{cx:p.x,cy:p.y,r:4.5,class:'dot'});const q=P(p,d+90,17);T(g,q.x,q.y,Q.nm[i],V?18:21)});
+  el(g,'circle',{cx:c.x,cy:c.y,r:4.5,class:'dot'});T(g,c.x,c.y+20,Q.v,V?18:21);
+  const COL=['var(--cc)','var(--cb)','var(--cd)'];
+  return{c,ov,arc(i,j,k){const s=Q.d[i],sw=Q.d[j]-Q.d[i],r=k===2?78:k===1?54:54,col=COL[k];const a=el(ov,'path',{d:secD(c,r,s,sw),style:`fill:${col};fill-opacity:.22;stroke:${col};stroke-width:2.5`});popE(a);
+      const lp=P(c,s+sw/2,r+(V?16:18));T(ov,lp.x,lp.y,sw+'°',V?14:16,`fill:${col}`);return a}}}
+const nm3=(Q,i,j,rev)=>rev?`∠${Q.nm[j]}${Q.v}${Q.nm[i]}`:`∠${Q.nm[i]}${Q.v}${Q.nm[j]}`;
+let F3;function draw3(Q){Q3=Q;k3=0;F3=fig3(s3,Q,H3);st3.disabled=false;say3.textContent=`มีรังสีสามเส้นจากจุด ${Q.v} เกิดมุมได้กี่มุม`;sub3.textContent='กด “ทีละขั้น”'}
+st3.addEventListener('click',()=>{const Q=Q3,d=Q.d;F3.ov.innerHTML='';
+  if(k3===0){F3.arc(0,1,0);say3.innerHTML=`มุมที่ 1: <span class="g">${nm3(Q,0,1)}</span> หรือ ${nm3(Q,0,1,1)} = ${d[1]-d[0]}°`;sub3.textContent=`จุดยอด ${Q.v} อยู่ตรงกลาง · เขียน ∠${Q.v}${Q.nm[0]}${Q.nm[1]} ไม่ได้ เพราะจะหมายถึงมุมที่มีจุดยอดที่ ${Q.nm[0]}`}
+  else if(k3===1){F3.arc(1,2,1);say3.innerHTML=`มุมที่ 2: <span class="s">${nm3(Q,1,2)}</span> หรือ ${nm3(Q,1,2,1)} = ${d[2]-d[1]}°`;sub3.textContent=`แขนคือรังสี ${Q.v}${Q.nm[1]} และรังสี ${Q.v}${Q.nm[2]}`}
+  else if(k3===2){F3.arc(0,2,2);say3.innerHTML=`มุมที่ 3: <span class="p">${nm3(Q,0,2)}</span> หรือ ${nm3(Q,0,2,1)} = ${d[2]-d[0]}°`;sub3.textContent=`มุมใหญ่ที่มีแขน ${Q.v}${Q.nm[0]} และ ${Q.v}${Q.nm[2]} ถ้าเขียนแค่ ∠${Q.v} จะไม่รู้ว่าหมายถึงมุมไหน`}
+  else{F3.arc(0,1,0);F3.arc(1,2,1);say3.innerHTML=`${nm3(Q,0,1)} + ${nm3(Q,1,2)} = ${nm3(Q,0,2)}`;sub3.textContent=`${d[1]-d[0]}° + ${d[2]-d[1]}° = ${d[2]-d[0]}° · จุดยอดเดียวกันมีสามมุม`}
+  say(say3.innerHTML+' '+sub3.textContent);k3++;st3.disabled=k3>=4});
+$('new3').addEventListener('click',()=>draw3(gen3()));
+
+/* ---------- protractor (local: centre 0,0, baseline on the x-axis, inner scale = angle from the right) ---------- */
+function Protractor(layer,R){const g=el(layer,'g',{class:'pro'}),fs=V?10.5:12.5,lp=(a,r)=>[r*Math.cos(rad(a)),-r*Math.sin(rad(a))];
+  const rIn=R-37,rOut=R-17;let h=`<path class="pbody" d="M${-R-10} 10V0A${R+10} ${R+10} 0 0 1 ${R+10} 0V10Z"/><g class="hlz"></g>`;
+  for(let a=0;a<=180;a++){const l=a%10===0?15:a%5===0?10:5,[x1,y1]=lp(a,R+10),[x2,y2]=lp(a,R+10-l);h+=`<line class="ptk" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
+  for(let a=0;a<=180;a+=10){const[xo,yo]=lp(a,rOut),[xi,yi]=lp(a,rIn);h+=`<text class="pout" data-a="${a}" x="${xo.toFixed(1)}" y="${yo.toFixed(1)}" style="font-size:${fs}px">${180-a}</text><text class="pin" data-a="${a}" x="${xi.toFixed(1)}" y="${yi.toFixed(1)}" style="font-size:${fs}px">${a}</text>`}
+  h+=`<line class="pbase" x1="${-R-10}" x2="${R+10}" y1="0" y2="0"/><line class="pbase" x1="0" x2="0" y1="0" y2="-12"/><circle class="pc" r="3.5"/><g class="pov"></g><circle class="phd" cx="${-R-26}" cy="0" r="13" style="display:none"/>`;
+  g.innerHTML=h;const hz=g.querySelector('.hlz'),ov=g.querySelector('.pov');let st={x:0,y:0,rot:0};
+  const put=()=>g.setAttribute('transform',`translate(${st.x.toFixed(1)} ${st.y.toFixed(1)}) rotate(${(-st.rot).toFixed(2)})`);
+  return{g,R,hd:g.querySelector('.phd'),get st(){return st},
+    set(x,y,rot){st={x,y,rot};put()},
+    async move(to,alive,fast){const fr={...st},dr=adiff(to.rot,fr.rot);await anim(fast?150:800,t=>{if(!alive())return false;const e=ease(t);st={x:fr.x+(to.x-fr.x)*e,y:fr.y+(to.y-fr.y)*e,rot:fr.rot+dr*e};put()});if(!alive())return false;st={...to};put();return true},
+    clear(){hz.innerHTML='';ov.innerHTML='';g.querySelectorAll('.pin,.pout').forEach(t=>t.classList.remove('dim','on'))},
+    zero(k){const lab=g.querySelector(`.p${k}[data-a="${k==='in'?0:180}"]`),[x,y]=[+lab.getAttribute('x'),+lab.getAttribute('y')];g.querySelectorAll(k==='in'?'.pout':'.pin').forEach(t=>t.classList.add('dim'));
+      popE(el(ov,'circle',{cx:x,cy:y,r:fs*1.1,class:'zr'}))},
+    async sweep(k,th,alive,fast){const r=k==='in'?rIn:rOut,band=el(hz,'path',{class:'swp'});let last=-1;
+      await anim(fast?200:Math.max(600,th*14),t=>{if(!alive())return false;const v=th*t;band.setAttribute('d',k==='in'?arcD({x:0,y:0},r,0,Math.max(.01,v)):arcD({x:0,y:0},r,180-v,Math.max(.01,v)));
+        const m=Math.floor(v/10)*10;if(m>last){last=m;const lab=g.querySelector(`.p${k}[data-a="${k==='in'?m:180-m}"]`);if(lab){lab.classList.add('on');popE(lab)}}});if(!alive())return false;
+      const[x,y]=lp(k==='in'?th:180-th,R+10);popE(el(ov,'circle',{cx:x,cy:y,r:5,class:'zd'}));return true}}}
+
+/* ---------- part 4: measuring ---------- */
+const R45=V?150:190,cy45=R45+(V?62:70),H45=cy45+Math.round((R45+40)*.45)+(V?34:40),c45={x:VW/2,y:cy45};
+const ARM=R45+(V?28:40);
+function genM(mode){const rho=rnd(-5,5)*5,ccw=mode==='in'?true:mode==='out'?false:Math.random()<.5;let phi;do phi=5*rnd(3,33);while(phi===90&&Math.random()<.8);
+  const n=pick(NAMES);return{rho,ccw,phi,reflex:mode==='rx',n,th:mode==='rx'?360-phi:phi}}
+const armsOf=Q=>Q.ccw?{dA:Q.rho,dC:Q.rho+Q.phi,k:'in'}:{dA:Q.rho+180,dC:Q.rho+180-Q.phi,k:'out'};
+function MScene(svg,Q,pro=true){stageOf(svg,H45);const{dA,dC,k}=armsOf(Q),gA=el(svg,'g'),s=Q.ccw?dA:dC,sw=Q.phi;
+  const arc=Q.reflex?el(gA,'path',{d:secD(c45,24,s+sw,360-sw),class:'arcr'}):el(gA,'path',{d:secD(c45,30,s,sw),class:'arcm'});
+  const F=Fig(gA,c45,dA,dC,ARM,Q.n,{bis:Q.reflex?s+sw/2:s+sw/2+180});const PR=pro?Protractor(svg,R45):null;if(PR)PR.set(VW+R45+30,cy45,0);const ov=el(svg,'g');return{F,PR,ov,dA,dC,k,s}}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');let Q4,M4,k4=0,tok4=0,busy4=false,try4=false,mode4='in';
+const plan4=Q=>Q.reflex?6:5;
+function draw4(Q){tok4++;busy4=false;try4=false;s4.classList.remove('dragme');Q4=Q;k4=0;M4=MScene(s4,Q);st4.disabled=false;const n=Q.n;
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode4));
+  say4.textContent=Q.reflex?`มุมกลับ ${ang(n)} มีขนาดกี่องศา`:`${ang(n)} มีขนาดกี่องศา`;sub4.textContent=Q.reflex?'โพรแทรกเตอร์วัดได้ถึง 180° จึงวัดมุมอีกด้านก่อน':'กด “ทีละขั้น” หรือ “ลองวัดเอง”'}
+const zeroArm=(Q,k)=>k==='in'?(Q.ccw?Q.n[0]:Q.n[2]):(Q.ccw?Q.n[2]:Q.n[0]);
+const otherArm=(Q,k)=>zeroArm(Q,k)===Q.n[0]?Q.n[2]:Q.n[0];
+async function do4(st,Q,M,alive,fast){const n=Q.n,B=n[1],arm=x=>`${B}${x}`,k=M.k,ki=k==='in'?'วงใน (สีฟ้า)':'วงนอก (สีส้ม)';
+  if(st===0){if(!await M.PR.move({x:c45.x,y:c45.y,rot:0},alive,fast))return;return[`① วางจุดกึ่งกลางของโพรแทรกเตอร์ทับจุดยอด ${B}`,'จุดกึ่งกลางอยู่ตรงกลางเส้นฐาน']}
+  if(st===1){if(!await M.PR.move({x:c45.x,y:c45.y,rot:Q.rho},alive,fast))return;return[`② หมุนให้เส้นฐานทับแขน ${arm(n[0])}`,`มุมที่จะวัดอยู่ใต้ครึ่งวงกลมของโพรแทรกเตอร์พอดี`]}
+  if(st===2){M.PR.zero(k);return[`③ แขน ${arm(n[0])} ผ่าน 0 ของสเกล${ki}`,`จึงอ่านสเกล${ki} สเกลอีกวงตรงนี้เป็น 180 ไม่ใช่ 0`]}
+  if(st===3){if(!await M.PR.sweep(k,Q.phi,alive,fast))return;return[`④ นับตามสเกล${ki}จาก 0 ไปจนถึงแขน ${arm(n[2])}`,`ผ่าน 10, 20, 30 … ไปหยุดที่ ${Q.phi}`]}
+  if(st===4){const lp=P(c45,M.s+Q.phi/2,Q.reflex?52:56);popE(pill(M.ov,lp.x,lp.y,Q.phi+'°',V?15:17,'var(--accent)'));
+    if(Q.reflex)return[`มุมด้านในวัดได้ ${Q.phi}°`,`ต่อไปหามุมกลับ`];
+    return[`${ang(n)} มีขนาด <span class="c">${Q.phi}°</span> เป็นมุม${typeOf(Q.phi)}`,`สเกลอีกวงตรงแขน ${arm(n[2])} อ่านได้ ${180-Q.phi} แต่สเกลนั้นไม่ได้เริ่มจาก 0 ที่แขน ${arm(n[0])} · มุมนี้${Q.phi<90?'เล็ก':'ใหญ่'}กว่ามุมฉาก จึงต้องเป็น ${Q.phi}°`]}
+  if(!await M.PR.move({x:VW+R45+30,y:c45.y,rot:0},alive,fast))return;M.ov.innerHTML='';const lp=P(c45,M.s+Q.phi+(360-Q.phi)/2,46);popE(pill(M.ov,lp.x,lp.y,Q.th+'°',V?15:17,'var(--ce)'));
+  return[`มุมกลับ ${ang(n)} = 360° − ${Q.phi}° = <span class="c">${Q.th}°</span>`,'มุมรอบจุดคือ 360° เอามุมด้านในลบออกจาก 360° ได้มุมกลับ']}
+st4.addEventListener('click',async()=>{if(busy4||k4>=plan4(Q4))return;if(try4)draw4(Q4);busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4;
+  const r=await do4(k4,Q4,M4,alive,false);if(!alive()||!r)return;k4++;say4.innerHTML=r[0];sub4.textContent=r[1];say(r[0]+' '+r[1]);busy4=false;st4.disabled=k4>=plan4(Q4)});
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode4=b.dataset.m;draw4(genM(mode4))}));
+/* try it yourself: drag to move, drag the purple knob to turn; it snaps when close */
+let drag4=null;
+function tryState(){const PR=M4.PR,Q=Q4,s=PR.st,on=Math.hypot(s.x-c45.x,s.y-c45.y)<1;const lo=Q.ccw?armsOf(Q).dA:armsOf(Q).dC,hi=lo+Q.phi;
+  const k=Math.abs(adiff(s.rot,lo))<.5?'in':Math.abs(adiff(s.rot,hi-180))<.5?'out':null;return{on,k}}
+async function check4(){const PR=M4.PR,{on,k}=tryState(),Q=Q4,me=++tok4,alive=()=>me===tok4;PR.clear();M4.ov.innerHTML='';
+  if(!on){say4.textContent='ยังไม่ตรงจุดยอด';sub4.textContent=`ลากให้จุดกึ่งกลางของโพรแทรกเตอร์ทับจุด ${Q.n[1]}`;return}
+  if(!k){say4.textContent='จุดกึ่งกลางตรงแล้ว ✓';sub4.textContent='หมุนปุ่มกลมสีม่วงให้เส้นฐานทับแขนข้างใดข้างหนึ่ง';return}
+  const z=zeroArm(Q,k);PR.zero(k);if(!await PR.sweep(k,Q.phi,alive,true))return;
+  say4.innerHTML=`วางถูกแล้ว ✓ แขน ${Q.n[1]}${z} ผ่าน 0 ของสเกล${k==='in'?'วงใน':'วงนอก'}`;
+  sub4.textContent=`นับตามสเกลนี้จาก 0 ไปถึงแขน ${Q.n[1]}${otherArm(Q,k)} ได้ ${Q.phi}°`+(Q.reflex?` · มุมกลับ = 360° − ${Q.phi}° = ${Q.th}°`:'');say(say4.innerHTML+' '+sub4.textContent)}
+$('try4').addEventListener('click',()=>{draw4(Q4);try4=true;s4.classList.add('dragme');const PR=M4.PR;PR.hd.style.display='';PR.set(V?VW/2+40:VW-R45-30,H45-14,V?12:0);
+  say4.textContent='ลากโพรแทรกเตอร์ไปวางเอง';sub4.textContent=`ให้จุดกึ่งกลางทับจุด ${Q4.n[1]} แล้วหมุนให้เส้นฐานทับแขน`;
+  PR.g.addEventListener('pointerdown',e=>{if(!try4)return;const p=svgPt(s4,e),s=PR.st;drag4=e.target===PR.hd?{rot:true}:{dx:p.x-s.x,dy:p.y-s.y};try{s4.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()})});
+s4.addEventListener('pointermove',e=>{if(!drag4||!try4)return;const PR=M4.PR,p=svgPt(s4,e),s=PR.st,Q=Q4;
+  if(drag4.rot){let r=nrm(Math.atan2(s.y-p.y,p.x-s.x)*180/Math.PI-180);const lo=Q.ccw?armsOf(Q).dA:armsOf(Q).dC;for(const c of [lo,lo+Q.phi-180])if(Math.abs(adiff(r,c))<7)r=nrm(c);PR.set(s.x,s.y,r)}
+  else{let x=p.x-drag4.dx,y=p.y-drag4.dy;if(Math.hypot(x-c45.x,y-c45.y)<16){x=c45.x;y=c45.y}PR.set(Math.max(0,Math.min(VW,x)),Math.max(0,Math.min(H45,y)),s.rot)}});
+s4.addEventListener('pointerup',()=>{if(drag4){drag4=null;check4()}});
+
+/* ---------- part 5: constructing ---------- */
+const s5=$('s5'),say5=$('say5'),sub5=$('sub5'),st5=$('st5');let Q5,M5,k5=0,tok5=0,busy5=false;
+function genB(mode){const Q=genM(mode==='rx'?'rx':pick(['in','out']));return Q}
+function draw5(Q){tok5++;busy5=false;Q5=Q;k5=0;stageOf(s5,H45);const{dA,dC,k}=armsOf(Q),g=el(s5,'g'),PR=Protractor(s5,R45);PR.set(VW+R45+30,cy45,0);const ov=el(s5,'g');M5={g,PR,ov,dA,dC,k,s:Q.ccw?dA:dC};
+  st5.disabled=false;say5.innerHTML=Q.reflex?`สร้าง${ang(Q.n)} ขนาด ${Q.th}° (มุมกลับ)`:`สร้าง ${ang(Q.n)} ขนาด ${Q.phi}°`;sub5.textContent=Q.reflex?`โพรแทรกเตอร์สร้างได้ถึง 180° จึงสร้างมุม 360° − ${Q.th}° = ${Q.phi}° ก่อน`:'กด “ทีละขั้น”'}
+async function do5(st,Q,M,alive,fast){const n=Q.n,B=n[1],{dA,dC,k}=M,ki=k==='in'?'วงใน (สีฟ้า)':'วงนอก (สีส้ม)';
+  if(st===0){const e=P(c45,dA,ARM),ln=el(M.g,'line',{class:'arm',x1:c45.x,y1:c45.y,x2:c45.x,y2:c45.y});el(M.g,'circle',{cx:c45.x,cy:c45.y,r:4.5,class:'dot'});
+    await anim(fast?150:700,t=>{if(!alive())return false;ln.setAttribute('x2',c45.x+(e.x-c45.x)*t);ln.setAttribute('y2',c45.y+(e.y-c45.y)*t)});if(!alive())return;
+    const pa=P(c45,dA,ARM*.86);el(M.g,'circle',{cx:pa.x,cy:pa.y,r:4.5,class:'dot'});const la=P(pa,dA+90,17);popE(T(M.g,la.x,la.y,n[0],V?18:21));const lb=P(c45,dA+180+(k==='in'?-30:30),20);popE(T(M.g,lb.x,lb.y,B,V?18:21));
+    return[`① ลากรังสี ${B}${n[0]}`,`จุด ${B} จะเป็นจุดยอดมุม`]}
+  if(st===1){if(!await M.PR.move({x:c45.x,y:c45.y,rot:Q.rho},alive,fast))return;M.PR.zero(k);return[`② วางจุดกึ่งกลางที่ ${B} เส้นฐานทับรังสี ${B}${n[0]}`,`แขน ${B}${n[0]} ผ่าน 0 ของสเกล${ki} จึงใช้สเกลนี้`]}
+  if(st===2){if(!await M.PR.sweep(k,Q.phi,alive,fast))return;const pc=P(c45,dC,R45+22);popE(el(M.g,'circle',{cx:pc.x,cy:pc.y,r:5.5,class:'dotc'}));const lc=P(pc,dC+(k==='in'?20:-20),20);popE(T(M.g,lc.x,lc.y,n[2],V?18:21,'fill:var(--accent)'));
+    return[`③ นับจาก 0 ตามสเกล${ki}ถึง ${Q.phi} แล้วทำจุด ${n[2]}`,`จุด ${n[2]} อยู่ที่ขอบโพรแทรกเตอร์ตรงขีด ${Q.phi}`]}
+  if(st===3){if(!await M.PR.move({x:VW+R45+30,y:c45.y,rot:0},alive,fast))return;const e=P(c45,dC,ARM),ln=el(M.g,'line',{class:'arm armh',x1:c45.x,y1:c45.y,x2:c45.x,y2:c45.y});
+    await anim(fast?150:700,t=>{if(!alive())return false;ln.setAttribute('x2',c45.x+(e.x-c45.x)*t);ln.setAttribute('y2',c45.y+(e.y-c45.y)*t)});if(!alive())return;
+    return[`④ ยกโพรแทรกเตอร์ออก ลากรังสี ${B}${n[2]} ผ่านจุด ${n[2]}`,'ใช้ไม้บรรทัดลากจากจุดยอดผ่านจุดที่ทำไว้']}
+  const s=M.s;if(Q.reflex){popE(el(M.ov,'path',{d:secD(c45,30,s+Q.phi,360-Q.phi),class:'arcr'}));const lp=P(c45,s+Q.phi+(360-Q.phi)/2,52);popE(pill(M.ov,lp.x,lp.y,Q.th+'°',V?15:17,'var(--ce)'));
+    return[`ได้มุมกลับ ${ang(n)} ขนาด <span class="c">${Q.th}°</span>`,`มุมด้านใน ${Q.phi}° กับมุมกลับ ${Q.th}° รวมกันได้ 360°`]}
+  popE(el(M.ov,'path',{d:secD(c45,34,s,Q.phi),class:'arcm'}));const lp=P(c45,s+Q.phi/2,58);popE(pill(M.ov,lp.x,lp.y,Q.phi+'°',V?15:17,'var(--accent)'));
+  return[`ได้ ${ang(n)} ขนาด <span class="c">${Q.phi}°</span> เป็นมุม${typeOf(Q.phi)}`,'ตรวจ: วัดด้วยโพรแทรกเตอร์อีกครั้งต้องได้เท่าเดิม']}
+st5.addEventListener('click',async()=>{if(busy5||k5>=5)return;busy5=true;st5.disabled=true;const me=tok5,alive=()=>me===tok5;
+  const r=await do5(k5,Q5,M5,alive,false);if(!alive()||!r)return;k5++;say5.innerHTML=r[0];sub5.textContent=r[1];say(r[0]+' '+r[1]);busy5=false;st5.disabled=k5>=5});
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>draw5(genB(b.dataset.b))));
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['line','parts','type','deg','name','read','reflex','build'];
+let q=0,score=0,cur=null,gtok=0;
+function numOpts(right,c){const s=[right];for(const v of c)if(s.length<3&&Number.isInteger(v)&&v>0&&v<360&&!s.includes(v))s.push(v);let k=1;while(s.length<3){const v=right+k*10*(k%2?1:-1);if(v>0&&!s.includes(v))s.push(v);k++}return s.map(v=>v+'°')}
+function angPic(a,n,H){stageOf(g,H);const rho=rnd(-4,4)*5,c={x:VW/2,y:H/2+(a<=180?30:0)},L=V?120:140,dA=a<=180?rho-a/2+90:rho,dC=dA+a;
+  if(a===90){const p1=P(c,dA,20),p2=P(c,dC,20),p3=P(p1,dC,20);el(g,'path',{d:`M${p1.x} ${p1.y}L${p3.x} ${p3.y}L${p2.x} ${p2.y}`,class:'rmk'})}else el(g,'path',{d:secD(c,a>180?42:32,dA,a),class:a>180?'arcr':'arcm'});
+  return Fig(g,c,dA,dC,L,n,{bis:a>=360?dA+180:dA+a/2+180})}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let opts,wide=false;
+  if(t==='line'){const n=pick([['A','B'],['P','Q'],['M','N'],['C','D'],['X','Y']]),k=pick(['seg','rayAB','rayBA','line']);cur.n=n;cur.k=k;cur.F=LineFig(g,V?200:220,n,rnd(-15,15),{noSym:true});cur.F.draw(k,()=>true,true);
+    ask.textContent='รูปนี้คืออะไร';const others=shuffle(['seg','rayAB','rayBA','line'].filter(x=>x!==k)).slice(0,2);opts=[lname(k,n),...others.map(x=>lname(x,n))];wide=true}
+  else if(t==='parts'){const n=pick(NAMES),a=5*rnd(5,30);cur.n=n;cur.a=a;angPic(a,n,V?240:260);cur.kind=pick(['v','arm']);
+    if(cur.kind==='v'){ask.textContent=`จุดยอดมุมของ ${ang(n)} คือจุดใด`;opts=[`จุด ${n[1]}`,`จุด ${n[0]}`,`จุด ${n[2]}`]}
+    else{ask.textContent=`แขนของ ${ang(n)} คือข้อใด`;opts=[`รังสี ${n[1]}${n[0]} และรังสี ${n[1]}${n[2]}`,`รังสี ${n[0]}${n[1]} และรังสี ${n[0]}${n[2]}`,`รังสี ${n[2]}${n[0]} และรังสี ${n[2]}${n[1]}`];wide=true}}
+  else if(t==='type'){const k=pick(['แหลม','ฉาก','ป้าน','ตรง','กลับ']),a=rndIn(k),n=pick(NAMES);cur.a=a;cur.n=n;angPic(a,n,V?260:280);ask.textContent=`${ang(n)} เป็นมุมชนิดใด`;
+    const near={แหลม:['ฉาก','ป้าน'],ฉาก:['แหลม','ป้าน'],ป้าน:['แหลม','ตรง'],ตรง:['ป้าน','กลับ'],กลับ:['ป้าน','ตรง']}[k];opts=['มุม'+k,...near.map(x=>'มุม'+x)]}
+  else if(t==='deg'){const k=pick(['แหลม','ป้าน','กลับ','ฉาก','ตรง']),a=k==='แหลม'?rnd(10,89):k==='ป้าน'?rnd(91,179):k==='กลับ'?rnd(181,350):rndIn(k);cur.a=a;stageOf(g,90);T(g,VW/2,46,`มุมขนาด ${a}°`,V?30:36,'fill:var(--ca)');
+    ask.textContent=`มุมขนาด ${a}° เป็นมุมชนิดใด`;const k2=typeOf(a),near={แหลม:['ฉาก','ป้าน'],ฉาก:['แหลม','ป้าน'],ป้าน:['แหลม','กลับ'],ตรง:['ป้าน','กลับ'],กลับ:['ป้าน','ตรง']}[k2];opts=['มุม'+k2,...near.map(x=>'มุม'+x)]}
+  else if(t==='name'){const Q=gen3();cur.Q=Q;const F=fig3(g,Q,H3);cur.F=F;const w=rnd(0,2),[i,j]=[[0,1],[1,2],[0,2]][w];cur.w=w;F.arc(i,j,w);
+    ask.textContent='มุมที่ระบายสีคือมุมใด';const others=[[0,1],[1,2],[0,2]].filter((_,x)=>x!==w);opts=[nm3(Q,i,j,Math.random()<.5),`∠${Q.v}${Q.nm[i]}${Q.nm[j]}`,nm3(Q,...pick(others))]}
+  else if(t==='read'||t==='reflex'){const Q=genM(t==='reflex'?'rx':pick(['in','out']));if(t==='read')while(Q.phi===90)Q.phi=5*rnd(3,33);cur.Q=Q;const M=MScene(g,Q);cur.M=M;M.PR.set(c45.x,c45.y,Q.rho);
+    ask.textContent=t==='reflex'?`มุมกลับ ${ang(Q.n)} มีขนาดกี่องศา`:`${ang(Q.n)} มีขนาดกี่องศา`;opts=t==='reflex'?numOpts(Q.th,[Q.phi,180+Q.phi,360-(180-Q.phi)]):numOpts(Q.phi,[180-Q.phi,Q.phi+10,Q.phi-10])}
+  else{const Q=genM(pick(['in','out']));while(Q.phi===90)Q.phi=5*rnd(3,33);cur.Q=Q;stageOf(g,H45);const{dA,dC,k}=armsOf(Q),gg=el(g,'g');
+    const e=P(c45,dA,ARM);el(gg,'line',{class:'arm',x1:c45.x,y1:c45.y,x2:e.x,y2:e.y});const pa=P(c45,dA,ARM*.86);el(gg,'circle',{cx:pa.x,cy:pa.y,r:4.5,class:'dot'});const la=P(pa,dA+90,17);T(gg,la.x,la.y,Q.n[0],V?18:21);
+    const PR=Protractor(g,R45);PR.set(c45.x,c45.y,Q.rho);cur.PR=PR;const wrongD=Q.ccw?Q.rho+180-Q.phi:Q.rho+Q.phi,L=shuffle(['P','Q']);cur.L=L;
+    [[dC,L[0]],[wrongD,L[1]]].forEach(([d,l])=>{const p=P(c45,d,R45+22);el(g,'circle',{cx:p.x,cy:p.y,r:6,class:'dotc'});const q2=P(p,d,18);T(g,q2.x,q2.y,l,V?18:21,'fill:var(--accent)')});
+    ask.textContent=`จะสร้าง ${ang(Q.n)} ขนาด ${Q.phi}° ควรทำจุด ${Q.n[2]} ที่จุดใด`;opts=[`จุด ${L[0]}`,`จุด ${L[1]}`]}
+  cur.right=opts[0];opts=shuffle(opts.slice());
+  choices.innerHTML=opts.map(v=>`<button class="${wide?'w':''}" data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='line'){end(ok,`${lname(cur.k,cur.n)} ${ltxt(cur.k,cur.n)}`);await cur.F.draw(cur.k,alive,false)}
+  else if(t==='parts'){const n=cur.n;end(ok,cur.kind==='v'?`จุดยอดคือตัวอักษรตรงกลางของชื่อมุม คือ ${n[1]}`:`แขนเป็นรังสีที่เริ่มจากจุดยอด ${n[1]} คือ ${n[1]}${n[0]} และ ${n[1]}${n[2]}`);
+    const F=angPic(cur.a,n,V?240:260);if(cur.kind==='v'){popE(el(g,'circle',{cx:+F.tB.getAttribute('x'),cy:+F.tB.getAttribute('y'),r:16,class:'ring'}))}else[F.aA,F.aC].forEach(l=>{l.classList.add('armh');popE(l)})}
+  else if(t==='type'||t==='deg'){const a=cur.a;end(ok,`${a}° เป็นมุม${typeOf(a)} เพราะ${typeWhy(a)}`);if(t==='deg'){const ab=angPic(a,['A','B','C'],V?260:280);popE(ab.g)}}
+  else if(t==='name'){const Q=cur.Q,[i,j]=[[0,1],[1,2],[0,2]][cur.w];end(ok,`แขนคือ ${Q.v}${Q.nm[i]} และ ${Q.v}${Q.nm[j]} จุดยอด ${Q.v} อยู่ตรงกลาง: ${nm3(Q,i,j)} หรือ ${nm3(Q,i,j,1)}`);popE(cur.F.ov)}
+  else if(t==='read'||t==='reflex'){const Q=cur.Q,M=cur.M,k=M.k;end(ok,`แขน ${Q.n[1]}${Q.n[0]} ผ่าน 0 ของสเกล${k==='in'?'วงใน':'วงนอก'} นับจาก 0 ได้ ${Q.phi}°`+(t==='reflex'?` · มุมกลับ = 360° − ${Q.phi}° = ${Q.th}°`:` · อีกวงอ่านได้ ${180-Q.phi} แต่ไม่ได้เริ่มจาก 0`));
+    M.PR.zero(k);await M.PR.sweep(k,Q.phi,alive,false)}
+  else{const Q=cur.Q,k=armsOf(Q).k;end(ok,`แขน ${Q.n[1]}${Q.n[0]} ผ่าน 0 ของสเกล${k==='in'?'วงใน':'วงนอก'} นับจาก 0 ตามสเกลนี้ถึง ${Q.phi} คือจุด ${cur.L[0]} · จุด ${cur.L[1]} อ่าน ${Q.phi} จากสเกลอีกวง ได้มุม ${180-Q.phi}°`);
+    cur.PR.zero(k);await cur.PR.sweep(k,Q.phi,alive,false)}
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3(gen3());draw4(genM('in'));draw5(genB('in'));askQ()});
+}
+</script>
+</body>
+</html>

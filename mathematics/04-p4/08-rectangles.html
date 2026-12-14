@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รูปสี่เหลี่ยมมุมฉาก</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.4 หน่วยที่ 8 รูปสี่เหลี่ยมมุมฉาก รูปสี่เหลี่ยมผืนผ้า รูปสี่เหลี่ยมจัตุรัส ไม้ฉาก ไม้บรรทัด สร้างรูปสี่เหลี่ยมมุมฉาก ความยาวรอบรูป มดเดินรอบรูป พื้นที่ ตารางเซนติเมตร ตารางเมตร กว้างคูณยาว ปูแผ่นตารางหน่วย พื้นที่เท่ากันความยาวรอบรูปต่างกัน โจทย์ปัญหา รูปตัวแอล ค่าปูกระเบื้อง เกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.shp{fill:rgba(77,171,247,.16);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.rmk{fill:none;stroke:var(--ok);stroke-width:2.5}
+.bad{fill:none;stroke:var(--accent);stroke-width:3}
+.sq{fill:rgba(255,204,46,.55);stroke:var(--cf);stroke-width:2}
+.dot{fill:var(--ink)}
+.edge{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.rul{fill:light-dark(rgba(255,236,153,.9),rgba(90,74,20,.9));stroke:var(--cf);stroke-width:1.5}
+.ssq{fill:light-dark(rgba(165,216,255,.6),rgba(40,80,120,.6));stroke:var(--ca);stroke-width:2}
+.tk{stroke:var(--ink);stroke-width:1.2}
+.ant ellipse{fill:var(--ink)}.ant line{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.trail{stroke:var(--accent);stroke-width:5;stroke-linecap:round;opacity:.7}
+.gr{stroke:var(--ca);stroke-width:1;opacity:.35}
+.tile{fill:rgba(105,219,124,.55);stroke:var(--cc);stroke-width:1.2}.tile.one{fill:rgba(177,151,252,.7);stroke:var(--cd)}
+.tc{fill:var(--col);stroke:var(--cl);stroke-width:1.5}.tc.th{fill:light-dark(#fde7b0,#3b3018)}
+.tf{fill:none;stroke:var(--ink);stroke-width:2.5}
+.cut{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+.r1{fill:rgba(255,146,43,.25)}.r2{fill:rgba(177,151,252,.3)}
+.hl{stroke:var(--accent);stroke-width:6;stroke-linecap:round;opacity:.75}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.4</a>
+    <h1>รูปสี่เหลี่ยมมุมฉาก</h1>
+    <p class="lead">ประถมศึกษาปีที่ 4 · หน่วยที่ 8 · รูปสี่เหลี่ยมผืนผ้าและจัตุรัส สร้างด้วยไม้บรรทัดกับไม้ฉาก ความยาวรอบรูป พื้นที่ และโจทย์ปัญหา</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">รูปไหนเป็นรูปสี่เหลี่ยมมุมฉาก</h2>
+    <p>รูปสี่เหลี่ยมมุมฉากมีมุมฉากทั้งสี่มุม ใช้ไม้ฉากตรวจทีละมุม แล้ววัดความยาวของด้าน ถ้าทุกด้านยาวเท่ากันเป็นรูปสี่เหลี่ยมจัตุรัส ถ้าไม่เท่ากันทุกด้านเป็นรูปสี่เหลี่ยมผืนผ้า</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="ใช้ไม้ฉากตรวจมุมทั้งสี่ แล้ววัดความยาวด้าน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button data-k="rect">รูปที่ 1</button><button data-k="square">รูปที่ 2</button><button data-k="para">รูปที่ 3</button><button data-k="trap">รูปที่ 4</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">สร้างรูปสี่เหลี่ยมมุมฉาก</h2>
+    <p>ใช้ไม้บรรทัดลากด้านแรก ใช้ไม้ฉากสร้างมุมฉากที่ปลายทั้งสองข้าง แล้วลากด้านสุดท้าย (ภาพย่อส่วน ตัวเลขบนเครื่องมือคือเซนติเมตร)</p>
+    <p class="story" id="story2" aria-live="polite"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="สร้างรูปสี่เหลี่ยมมุมฉากด้วยไม้บรรทัดและไม้ฉากทีละขั้น"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button data-b="rect">ผืนผ้าใหม่</button><button data-b="square">จัตุรัสใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ความยาวรอบรูป</h2>
+    <p>ความยาวรอบรูปคือระยะทางเมื่อเดินรอบรูปหนึ่งรอบ มดเดินทีละด้าน ตัวนับระยะเพิ่มตามความยาวของแต่ละด้าน</p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 360" role="img" aria-label="มดเดินรอบรูปสี่เหลี่ยม ตัวนับระยะเพิ่มทีละด้าน"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button data-p="rect">ผืนผ้า</button><button data-p="square">จัตุรัส</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">พื้นที่</h2>
+    <p>พื้นที่บอกว่ารูปนั้นปูด้วยสี่เหลี่ยมจัตุรัสหนึ่งหน่วยได้กี่แผ่น ปูทีละแถว นับแผ่นในหนึ่งแถว แล้วดูว่ามีกี่แถว จึงได้ กว้าง × ยาว</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 380" role="img" aria-label="ปูแผ่นสี่เหลี่ยมจัตุรัสหนึ่งหน่วยทีละแถว แล้วสรุปเป็นกว้างคูณยาว"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button data-u="cm">ปกสมุด (ตร.ซม.)</button><button data-u="m">ห้อง (ตร.ม.)</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t5">
+  <div class="wrap">
+    <h2 id="t5">พื้นที่เท่ากัน ความยาวรอบรูปเท่ากันไหม</h2>
+    <p>รูปสี่เหลี่ยมมุมฉากหลายรูปมีพื้นที่เท่ากันได้ แต่ความยาวรอบรูปไม่จำเป็นต้องเท่ากัน ลองดูทุกแบบที่ด้านเป็นจำนวนนับ แล้วเทียบในตาราง</p>
+    <div class="scene"><svg id="s5" viewBox="0 0 680 440" role="img" aria-label="รูปสี่เหลี่ยมมุมฉากที่มีพื้นที่เท่ากัน และตารางเทียบความยาวรอบรูป"></svg></div>
+    <p class="say1" id="say5" aria-live="polite"></p>
+    <p class="sub" id="sub5"></p>
+    <div class="row"><button class="main" id="st5">ทีละขั้น</button><button data-e="area">พื้นที่เท่ากัน</button><button data-e="per">ความยาวรอบรูปเท่ากัน</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t6">
+  <div class="wrap">
+    <h2 id="t6">โจทย์ปัญหา</h2>
+    <p>วาดรูปแล้วเขียนความยาวที่รู้กำกับไว้ ดูว่าโจทย์ถามความยาวรอบรูป พื้นที่ หรือความยาวของด้าน แล้วแสดงวิธีคิดทีละบรรทัด</p>
+    <div class="row" id="tabs6"></div>
+    <p class="story" id="story6" aria-live="polite"></p>
+    <div class="scene"><svg id="s6" viewBox="0 0 680 380" role="img" aria-label="รูปประกอบโจทย์และวิธีคิด"></svg></div>
+    <p class="say1" id="say6" aria-live="polite"></p>
+    <p class="sub" id="sub6"></p>
+    <div class="row"><button class="main" id="st6">ทีละขั้น</button><button id="new6">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>ชนิดของรูป ความยาวด้าน ความยาวรอบรูป นับพื้นที่ หาพื้นที่ เลือกหน่วย เทียบความยาวรอบรูป และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ป.4/2</b> สร้างรูปสี่เหลี่ยมมุมฉาก</li>
+          <li><b>ค 2.1 ป.4/3</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับความยาวรอบรูปและพื้นที่ของรูปสี่เหลี่ยมมุมฉาก</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>รูปที่ทุกด้านยาวเท่ากันเป็นรูปสี่เหลี่ยมจัตุรัสเสมอไหม</li>
+          <li>ทำไมพื้นที่ใช้หน่วย ตารางเซนติเมตร แต่ความยาวรอบรูปใช้หน่วย เซนติเมตร</li>
+          <li>รั้วยาว 20 เมตร ล้อมเป็นรูปสี่เหลี่ยมมุมฉากแบบไหนได้พื้นที่มากที่สุด</li>
+          <li>รูปตัว L หาพื้นที่ได้กี่วิธี ทุกวิธีต้องได้เท่ากันไหม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ให้เด็กสร้างรูปสี่เหลี่ยมผืนผ้ากว้าง 4 ซม. ยาว 6 ซม. ด้วยไม้บรรทัดกับไม้ฉากจริง แล้ววัดด้านที่สี่เพื่อตรวจ</li>
+          <li>ตัดกระดาษเป็นสี่เหลี่ยมจัตุรัสด้านละ 1 ซม. ปูบนปกสมุดเล็ก ๆ แล้วเทียบกับการคูณกว้าง × ยาว</li>
+          <li>วัดห้องนอนหรือห้องเรียนเป็นเมตร หาพื้นที่และความยาวรอบห้อง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="07-angles.html">← หน่วยที่ 7 มุม</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.4</a><a href="09-time.html">หน่วยที่ 9 เวลา →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=h.replace(/<[^>]+>/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/ตร\.ซม\./g,'ตารางเซนติเมตร').replace(/ตร\.ม\./g,'ตารางเมตร').replace(/ซม\./g,'เซนติเมตร').replace(/ม\.(?=\s|$)/g,'เมตร').replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* right-angle mark at V between unit vectors e1, e2 */
+const rmark=(layer,V0,e1,e2,s=12,cls='rmk')=>el(layer,'path',{class:cls,d:`M${add(V0,e1,s).x} ${add(V0,e1,s).y}L${add(add(V0,e1,s),e2,s).x} ${add(add(V0,e1,s),e2,s).y}L${add(V0,e2,s).x} ${add(V0,e2,s).y}`});
+/* label a side outside the polygon */
+function sideLab(layer,p,q,txt,fs,cen,st=''){const m={x:(p.x+q.x)/2,y:(p.y+q.y)/2},d=unit(sub2(q,p));let n={x:-d.y,y:d.x};if((m.x-cen.x)*n.x+(m.y-cen.y)*n.y<0)n={x:d.y,y:-d.x};if(Math.abs(n.x)>.35){const o=add(m,n,9);return T(layer,o.x,o.y,txt,fs,`text-anchor:${n.x>0?'start':'end'};`+st)}const o=add(m,n,fs*.95);return T(layer,o.x,o.y,txt,fs,st)}
+
+/* ---------- part 1: which shapes are rectangles ---------- */
+function shapeOf(k){if(k==='rect'){const l=rnd(5,8),w=rnd(2,4);return{k,P:[[0,0],[l,0],[l,w],[0,w]]}}if(k==='square'){const s=rnd(3,4);return{k,P:[[0,0],[s,0],[s,s],[0,s]]}}
+  if(k==='para'){const l=rnd(5,7);return{k,P:[[3,0],[l+3,0],[l,4],[0,4]]}}const a=rnd(3,5);return{k,P:[[0,0],[a,0],[a+3,4],[0,4]]}}
+const sideL=(S,i)=>{const a=S.P[i],b=S.P[(i+1)%4];return Math.round(Math.hypot(a[0]-b[0],a[1]-b[1]))};
+const angAt=(S,i)=>{const v=S.P[i],a=S.P[(i+3)%4],b=S.P[(i+1)%4],u1=[a[0]-v[0],a[1]-v[1]],u2=[b[0]-v[0],b[1]-v[1]];return Math.round(Math.acos((u1[0]*u2[0]+u1[1]*u2[1])/Math.hypot(...u1)/Math.hypot(...u2))*180/Math.PI)};
+const kindName=S=>{const r=[0,1,2,3].every(i=>angAt(S,i)===90),eq=[0,1,2,3].every(i=>sideL(S,i)===sideL(S,0));return r?(eq?'รูปสี่เหลี่ยมจัตุรัส':'รูปสี่เหลี่ยมผืนผ้า'):'ไม่ใช่รูปสี่เหลี่ยมมุมฉาก'};
+function ShapeFig(svg,S,H,o={}){stageOf(svg,H);const xs=S.P.map(p=>p[0]),ys=S.P.map(p=>p[1]),W=Math.max(...xs),Hh=Math.max(...ys),u=Math.min(V?38:50,(VW-90)/W,(H-(o.top||60)-40)/Hh);
+  const x0=(VW-W*u)/2,y0=(o.top||60)+(H-(o.top||60)-30-Hh*u)/2,pts=S.P.map(p=>({x:x0+p[0]*u,y:y0+p[1]*u})),cen={x:x0+W*u/2,y:y0+Hh*u/2};
+  const g=el(svg,'g'),ov=el(svg,'g');el(g,'polygon',{class:'shp',points:pts.map(p=>p.x+','+p.y).join(' ')});const L=o.names||['A','B','C','D'];
+  pts.forEach((p,i)=>{const d=unit(sub2(p,cen));T(g,p.x+d.x*18,p.y+d.y*18,L[i],V?17:20)});
+  return{pts,cen,u,g,ov,
+    async check(i,alive,fast){const v=pts[i],a=pts[(i+3)%4],b=pts[(i+1)%4],e1=unit(sub2(b,v));let n={x:-e1.y,y:e1.x};const e2=unit(sub2(a,v));if(n.x*e2.x+n.y*e2.y<0)n={x:e1.y,y:-e1.x};
+      const s1=Math.min(2.2*u,len(sub2(b,v))*.8),s2=Math.min(1.5*u,len(sub2(a,v))*.8),sq=el(ov,'path',{class:'sq',d:`M${v.x} ${v.y}L${add(v,e1,s1).x} ${add(v,e1,s1).y}L${add(v,n,s2).x} ${add(v,n,s2).y}Z`});popE(sq);
+      await sleep(fast?100:500);if(!alive())return false;const ok=angAt(S,i)===90;if(ok)popE(rmark(ov,v,e1,e2,12));else{popE(el(ov,'circle',{cx:v.x+(e1.x+e2.x)*14,cy:v.y+(e1.y+e2.y)*14,r:9,class:'bad'}))}
+      await sleep(fast?60:300);sq.remove();return true},
+    marks(){[0,1,2,3].forEach(i=>{if(angAt(S,i)===90){const v=pts[i];rmark(ov,v,unit(sub2(pts[(i+1)%4],v)),unit(sub2(pts[(i+3)%4],v)),11)}})},
+    sides(unitTxt='ซม.',hide=-1){const C=['var(--ca)','var(--cb)'];[0,1,2,3].forEach(i=>{const t=sideLab(ov,pts[i],pts[(i+1)%4],i===hide?'?':`${sideL(S,i)} ${unitTxt}`,V?14:16,cen,`fill:${i===hide?'var(--accent)':C[i%2]}`);popE(t)})}}}
+const s1=$('s1'),say1=$('say1'),sub1=$('sub1'),st1=$('st1');let S1,F1,k1=0,tok1=0,busy1=false;const H1=V?270:300;
+function draw1(S){tok1++;busy1=false;S1=S;k1=0;F1=ShapeFig(s1,S,H1,{top:30});st1.disabled=false;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.k));
+  say1.textContent='รูปนี้เป็นรูปสี่เหลี่ยมมุมฉากไหม';sub1.textContent='กด “ทีละขั้น” เพื่อตรวจด้วยไม้ฉากและไม้บรรทัด'}
+st1.addEventListener('click',async()=>{if(busy1||k1>=3)return;busy1=true;st1.disabled=true;const me=tok1,alive=()=>me===tok1,S=S1,F=F1;let a,b;
+  if(k1===0){for(let i=0;i<4;i++)if(!await F.check(i,alive,false))return;const n=[0,1,2,3].filter(i=>angAt(S,i)===90).length;a=`① มุมฉาก ${n} มุม`+(n===4?' <span class="g">✓</span>':' <span class="c">✗</span>');b=n===4?'ไม้ฉากทาบสนิททุกมุม':n?`ไม้ฉากทาบสนิทแค่ ${n} มุม อีก ${4-n} มุมไม่ใช่มุมฉาก (วงสีแดง)`:'ไม้ฉากไม่ทาบสนิทเลยสักมุม'}
+  else if(k1===1){F.sides();const L=[0,1,2,3].map(i=>sideL(S,i)),eq=L.every(x=>x===L[0]);a=`② ด้านยาว ${L.join(', ')} ซม.`;b=eq?'ทุกด้านยาวเท่ากัน':L[0]===L[2]&&L[1]===L[3]?'ด้านตรงข้ามยาวเท่ากัน':'ด้านตรงข้ามบางคู่ยาวไม่เท่ากัน'}
+  else{const nm=kindName(S),n=[0,1,2,3].filter(i=>angAt(S,i)===90).length,eq=[0,1,2,3].every(i=>sideL(S,i)===sideL(S,0));a=`③ <span class="${n===4?'g':'c'}">${nm}</span>`;
+    b=n===4?(eq?'มุมฉากทั้งสี่มุม และทุกด้านยาวเท่ากัน':'มุมฉากทั้งสี่มุม ด้านตรงข้ามยาวเท่ากัน แต่ไม่ได้ยาวเท่ากันทุกด้าน'):(eq?'ทุกด้านยาวเท่ากันก็จริง แต่ไม่มีมุมฉาก จึงไม่ใช่รูปสี่เหลี่ยมจัตุรัส':`มีมุมฉากไม่ครบสี่มุม`)}
+  if(!alive())return;k1++;say1.innerHTML=a;sub1.textContent=b;say(a+' '+b);busy1=false;st1.disabled=k1>=3});
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>draw1(shapeOf(b.dataset.k))));
+
+/* ---------- tools ---------- */
+function Ruler(layer,p,dir,n,u,side=1){const g=el(layer,'g'),e=unit(dir),nn={x:-e.y*side,y:e.x*side},W=26,s=add(p,e,-.4*u),q=add(p,e,(n+.4)*u);
+  el(g,'path',{class:'rul',d:`M${s.x} ${s.y}L${q.x} ${q.y}L${add(q,nn,W).x} ${add(q,nn,W).y}L${add(s,nn,W).x} ${add(s,nn,W).y}Z`});
+  for(let i=0;i<=n;i++){const a=add(p,e,i*u);line(g,a,add(a,nn,9),'tk');if(u>=20||i%2===0){const t=add(a,nn,18);T(g,t.x,t.y,String(i),10)}}popE(g);return g}
+function SetSq(layer,v,e1,e2,a,b,u){const g=el(layer,'g'),p1=add(v,e1,a),p2=add(v,e2,b);el(g,'path',{class:'ssq',d:`M${v.x} ${v.y}L${p1.x} ${p1.y}L${p2.x} ${p2.y}Z`});
+  for(let i=1;i*u<b-4;i++){const t=add(v,e2,i*u);line(g,t,add(t,e1,8),'tk');T(g,add(t,e1,17).x,add(t,e1,17).y,String(i),10)}popE(g);return g}
+
+/* ---------- part 2: build a rectangle ---------- */
+const s2=$('s2'),story2=$('story2'),say2=$('say2'),sub2b=$('sub2'),st2=$('st2');let B2,k2=0,tok2=0,busy2=false;
+function genB(k){if(k==='square'){const s=rnd(3,6);return{k,w:s,l:s}}const l=rnd(5,10);return{k,w:rnd(2,Math.min(6,l-1)),l}}
+function draw2(B){tok2++;busy2=false;k2=0;B2=B;const u=Math.min(V?30:38,Math.floor((VW-70)/(B.l+1))),H=34+(B.w+1.6)*u+80;stageOf(s2,H);const x0=(VW-B.l*u)/2,y0=34+(B.w+1.6)*u;
+  B.u=u;B.A={x:x0,y:y0};B.B={x:x0+B.l*u,y:y0};B.C={x:x0+B.l*u,y:y0-B.w*u};B.D={x:x0,y:y0-B.w*u};B.gl=el(s2,'g');B.tl=el(s2,'g');
+  story2.textContent=B.k==='square'?`สร้างรูปสี่เหลี่ยมจัตุรัส ABCD ยาวด้านละ ${B.l} ซม.`:`สร้างรูปสี่เหลี่ยมผืนผ้า ABCD กว้าง ${B.w} ซม. ยาว ${B.l} ซม.`;st2.disabled=false;
+  document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===B.k));say2.textContent='เริ่มจากด้านที่ยาวก่อน';sub2b.textContent='กด “ทีละขั้น”'}
+const dot=(layer,p,lab,dx,dy)=>{popE(el(layer,'circle',{cx:p.x,cy:p.y,r:4.5,class:'dot'}));if(lab)popE(T(layer,p.x+dx,p.y+dy,lab,V?17:20))};
+async function do2(st,B,alive,fast){const{A,B:Bp,C,D,u,gl,tl}=B,up={x:0,y:-1},rt={x:1,y:0},lf={x:-1,y:0};
+  if(st===0){tl.innerHTML='';Ruler(tl,A,rt,B.l,u,1);await sleep(fast?50:300);dot(gl,A,'A',-14,-12);if(!await drawL(gl,A,Bp,'edge',alive,fast))return;dot(gl,Bp,'B',14,-12);
+    return[`① ใช้ไม้บรรทัดลากด้าน AB ยาว ${B.l} ซม.`,'เริ่มที่ขีด 0 แล้วลากไปถึงขีด '+B.l]}
+  if(st===1){tl.innerHTML='';SetSq(tl,Bp,lf,up,2.6*u,(B.w+1.2)*u,u);await sleep(fast?50:400);if(!await drawL(gl,Bp,C,'edge',alive,fast))return;dot(gl,C,'C',16,18);
+    return[`② วางไม้ฉากที่จุด B ให้ขอบหนึ่งทับ AB ลากเส้นตั้งฉากยาว ${B.w} ซม. ได้จุด C`,'มุม B เป็นมุมฉากเพราะได้จากมุมของไม้ฉาก']}
+  if(st===2){tl.innerHTML='';SetSq(tl,A,rt,up,2.6*u,(B.w+1.2)*u,u);await sleep(fast?50:400);if(!await drawL(gl,A,D,'edge',alive,fast))return;dot(gl,D,'D',-16,18);
+    return[`③ วางไม้ฉากที่จุด A ทำแบบเดียวกัน ยาว ${B.w} ซม. ได้จุด D`,'ตอนนี้มีมุมฉากที่ A และ B']}
+  if(st===3){tl.innerHTML='';Ruler(tl,D,rt,B.l,u,-1);await sleep(fast?50:300);if(!await drawL(gl,D,C,'edge',alive,fast))return;return['④ ลากด้าน DC เชื่อมจุด D กับจุด C',`ไม้บรรทัดวัดได้ว่า DC ยาว ${B.l} ซม. เท่ากับ AB`]}
+  tl.innerHTML='';[[A,rt,up],[Bp,lf,up],[C,lf,{x:0,y:1}],[D,rt,{x:0,y:1}]].forEach(([p,a,b])=>popE(rmark(gl,p,a,b,12)));const cen={x:(A.x+C.x)/2,y:(A.y+C.y)/2};
+  [[A,Bp,B.l],[Bp,C,B.w],[C,D,B.l],[D,A,B.w]].forEach(([p,q,v])=>popE(sideLab(gl,p,q,v+' ซม.',V?14:16,cen,'fill:var(--ca)')));
+  return[`⑤ ได้${B.k==='square'?'รูปสี่เหลี่ยมจัตุรัส':'รูปสี่เหลี่ยมผืนผ้า'} ABCD <span class="g">✓</span>`,'ตรวจ: มุมทั้งสี่เป็นมุมฉาก ด้านตรงข้ามยาวเท่ากัน'+(B.k==='square'?' และทุกด้านยาวเท่ากัน':'')]}
+st2.addEventListener('click',async()=>{if(busy2||k2>=5)return;busy2=true;st2.disabled=true;const me=tok2,alive=()=>me===tok2;const r=await do2(k2,B2,alive,false);if(!alive()||!r)return;k2++;say2.innerHTML=r[0];sub2b.textContent=r[1];say(r[0]+' '+r[1]);busy2=false;st2.disabled=k2>=5});
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>draw2(genB(b.dataset.b))));
+
+/* ---------- part 3: perimeter, an ant walks round ---------- */
+function ant(layer){const g=el(layer,'g'),b=el(g,'g',{class:'ant'});[[-7,0,5,3.6],[0,0,3.6,3],[6,0,4.2,3.6]].forEach(([x,y,rx,ry])=>el(b,'ellipse',{cx:x,cy:y,rx,ry}));
+  [-3,0,3].forEach(x=>{el(b,'line',{x1:x,y1:0,x2:x-2,y2:-8});el(b,'line',{x1:x,y1:0,x2:x-2,y2:8})});el(b,'line',{x1:9,y1:-1,x2:14,y2:-6});el(b,'line',{x1:9,y1:1,x2:14,y2:6});return g}
+const pctx=(k,un)=>un==='m'?{u:'ม.',what:k==='square'?'สนามเด็กเล่นรูปสี่เหลี่ยมจัตุรัส':'สนามรูปสี่เหลี่ยมผืนผ้า'}:{u:'ซม.',what:k==='square'?'กระดาษรูปสี่เหลี่ยมจัตุรัส':'กระดาษรูปสี่เหลี่ยมผืนผ้า'};
+function genP(k){const un=pick(['cm','m']);if(k==='square'){const s=un==='m'?rnd(5,15):rnd(3,9);return{k,w:s,l:s,un}}const l=un==='m'?rnd(8,25):rnd(5,12);return{k,w:rnd(2,l-2),l,un}}
+function PerFig(svg,R,H,o={}){stageOf(svg,H);const top=o.top==null?70:o.top,avail=H-top-(o.bottom||110),sc=Math.min((VW-120)/R.l,avail/R.w,V?34:46),x0=(VW-R.l*sc)/2,y0=top+(avail-R.w*sc)/2;
+  const P4=[{x:x0,y:y0},{x:x0+R.l*sc,y:y0},{x:x0+R.l*sc,y:y0+R.w*sc},{x:x0,y:y0+R.w*sc}],cen={x:x0+R.l*sc/2,y:y0+R.w*sc/2},g=el(svg,'g'),ov=el(svg,'g');
+  el(g,'polygon',{class:'shp',points:P4.map(p=>p.x+','+p.y).join(' ')});P4.forEach((p,i)=>rmark(g,p,unit(sub2(P4[(i+1)%4],p)),unit(sub2(P4[(i+3)%4],p)),10));
+  const L=[R.l,R.w,R.l,R.w],un=pctx(R.k,R.un).u,labs=[0,1,2,3].map(i=>sideLab(g,P4[i],P4[(i+1)%4],(o.hide===i?'?':L[i]+' '+un),V?15:17,cen,o.hide===i?'fill:var(--accent)':''));
+  return{P4,cen,L,un,g,ov,labs,sc}}
+const s3=$('s3'),say3=$('say3'),sub3=$('sub3'),st3=$('st3');let R3,F3,W3,A3,O3,k3=0,tok3=0,busy3=false,dist3=0;const H3=V?360:390;
+function draw3(R){tok3++;busy3=false;k3=0;R3=R;dist3=0;F3=PerFig(s3,R,H3);const ws=[0,1].map(i=>Work(s3,H3-(V?74:80)+i*(V?36:40),V?18:22));W3=(h,i)=>ws[i](h);
+  O3=el(s3,'g');A3=ant(s3);A3.setAttribute('transform',`translate(${F3.P4[0].x} ${F3.P4[0].y})`);odo3();st3.disabled=false;document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===R.k));
+  const c=pctx(R.k,R.un),full=R.un==='m'?'เมตร':'เซนติเมตร';say3.textContent=`${c.what} ${R.k==='square'?`ยาวด้านละ ${R.l} ${full}`:`กว้าง ${R.w} ${full} ยาว ${R.l} ${full}`} ยาวรอบรูปกี่${full}`;sub3.textContent='กด “ทีละขั้น” ให้มดเดินทีละด้าน'}
+function odo3(){O3.innerHTML='';pill(O3,VW/2,30,`มดเดินได้ ${f(dist3)} ${F3.un}`,V?17:20,'var(--cd)')}
+st3.addEventListener('click',async()=>{if(busy3||k3>=5)return;busy3=true;st3.disabled=true;const me=tok3,alive=()=>me===tok3,R=R3,F=F3,un=F.un;let a,b;
+  if(k3<4){const i=k3,p=F.P4[i],q=F.P4[(i+1)%4],ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI,d0=dist3,tr=el(F.ov,'line',{class:'trail',x1:p.x,y1:p.y,x2:p.x,y2:p.y});
+    await anim(1100,t=>{if(!alive())return false;const x=p.x+(q.x-p.x)*t,y=p.y+(q.y-p.y)*t;A3.setAttribute('transform',`translate(${x} ${y}) rotate(${ang})`);tr.setAttribute('x2',x);tr.setAttribute('y2',y);dist3=Math.round(d0+F.L[i]*t);odo3()});if(!alive())return;
+    dist3=d0+F.L[i];odo3();F.labs[i].style.fill='var(--accent)';popE(F.labs[i]);const parts=F.L.slice(0,i+1);W3(parts.map(f).join(' + ')+(i?` = ${A_(f(dist3))}`:''),0);
+    a=`ด้านที่ ${i+1}: เดินเพิ่ม ${F.L[i]} ${un} รวม ${f(dist3)} ${un}`;b=i===3?'กลับมาที่จุดเริ่มต้นแล้ว ครบหนึ่งรอบ':i%2?'ด้านกว้าง':'ด้านยาว'}
+  else{const P=2*(R.w+R.l);if(R.k==='square'){W3(`4 × ${R.l} = ${A_(f(P))}`,1);a=`ความยาวรอบรูป = 4 × ${R.l} = <span class="c">${f(P)} ${un}</span>`;b='รูปสี่เหลี่ยมจัตุรัสมีสี่ด้านยาวเท่ากัน ความยาวรอบรูป = 4 × ความยาวด้าน'}
+    else{W3(`2 × (${R.w} + ${R.l}) = 2 × ${R.w+R.l} = ${A_(f(P))}`,1);a=`ความยาวรอบรูป = 2 × (${R.w} + ${R.l}) = <span class="c">${f(P)} ${un}</span>`;b='ด้านกว้างกับด้านยาวมีอย่างละสองด้าน ความยาวรอบรูป = 2 × (กว้าง + ยาว)'}}
+  k3++;say3.innerHTML=a;sub3.textContent=b;say(a+' '+b);busy3=false;st3.disabled=k3>=5});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>draw3(genP(b.dataset.p))));
+
+/* ---------- part 4: area, tiling with unit squares ---------- */
+const AU={cm:{u:'ซม.',a:'ตร.ซม.',full:'ตารางเซนติเมตร',what:'ปกสมุด'},m:{u:'ม.',a:'ตร.ม.',full:'ตารางเมตร',what:'พื้นห้อง'}};
+function genA(un){return un==='m'?{un,w:rnd(3,6),l:rnd(5,9)}:{un,w:rnd(2,6),l:rnd(4,9)}}
+function TileFig(svg,R,H,o={}){stageOf(svg,H);const top=o.top||56,avail=H-top-(o.bottom||100),sc=Math.min((VW-90)/R.l,avail/R.w,V?40:50),x0=(VW-R.l*sc)/2-(o.shift||0),y0=top+(avail-R.w*sc)/2;
+  const g=el(svg,'g'),tl=el(svg,'g'),ov=el(svg,'g');el(g,'rect',{class:'shp',x:x0,y:y0,width:R.l*sc,height:R.w*sc});
+  if(!o.noGrid)for(let i=1;i<R.l;i++)line(g,{x:x0+i*sc,y:y0},{x:x0+i*sc,y:y0+R.w*sc},'gr');if(!o.noGrid)for(let j=1;j<R.w;j++)line(g,{x:x0,y:y0+j*sc},{x:x0+R.l*sc,y:y0+j*sc},'gr');
+  const un=AU[R.un||'cm'];if(!o.noLab){T(g,x0+R.l*sc/2,y0-14,`${R.l} ${un.u}`,V?15:17,'fill:var(--ca)');T(g,x0-(V?24:30),y0+R.w*sc/2,`${R.w} ${un.u}`,V?15:17,'fill:var(--ca)')}
+  const tile=(i,j,cls='tile')=>el(tl,'rect',{class:cls,x:x0+i*sc+1.5,y:y0+j*sc+1.5,width:sc-3,height:sc-3,rx:3});
+  return{g,tl,ov,sc,x0,y0,un,tile,fillAll(){for(let j=0;j<R.w;j++)for(let i=0;i<R.l;i++)tile(i,j)}}}
+const s4=$('s4'),say4=$('say4'),sub4=$('sub4'),st4=$('st4');let R4,F4,W4,k4=0,tok4=0,busy4=false;const H4=V?400:420;
+function draw4(R){tok4++;busy4=false;k4=0;R4=R;F4=TileFig(s4,R,H4,{shift:V?14:40});W4=Work(s4,H4-(V?36:40),V?18:22);st4.disabled=false;document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===R.un));
+  const un=AU[R.un];say4.textContent=`${un.what}กว้าง ${R.w} ${un.u} ยาว ${R.l} ${un.u} มีพื้นที่เท่าไร`;sub4.textContent='กด “ทีละขั้น”'}
+st4.addEventListener('click',async()=>{if(busy4||k4>=4)return;busy4=true;st4.disabled=true;const me=tok4,alive=()=>me===tok4,R=R4,F=F4,un=F.un,fs=V?13:15;let a,b;
+  if(k4===0){const t=F.tile(0,0,'tile one');popE(t);popE(pill(F.ov,F.x0+F.sc/2,F.y0+F.sc/2,'1',fs,'var(--cd)'));a=`1 ${un.full} = สี่เหลี่ยมจัตุรัสยาวด้านละ 1 ${un.u}`;b=`เขียนย่อว่า 1 ${un.a} ใช้เป็นแผ่นปู`}
+  else if(k4===1){for(let i=1;i<R.l;i++){popE(F.tile(i,0));popE(T(F.ov,F.x0+(i+.5)*F.sc,F.y0+F.sc/2,String(i+1),fs,'fill:var(--cd)'));await sleep(220);if(!alive())return}
+    a=`แถวแรกปูได้ ${R.l} แผ่น`;b=`เท่ากับความยาว ${R.l} ${un.u}`}
+  else if(k4===2){const xr=F.x0+R.l*F.sc+(V?22:34);popE(T(F.ov,xr,F.y0+F.sc/2,`${R.l}`,fs+1,'fill:var(--cc)'));for(let j=1;j<R.w;j++){for(let i=0;i<R.l;i++)F.tile(i,j);popE(T(F.ov,xr,F.y0+(j+.5)*F.sc,`${(j+1)*R.l}`,fs+1,'fill:var(--cc)'));await sleep(400);if(!alive())return}
+    a=`มี ${R.w} แถว แถวละ ${R.l} แผ่น`;b=`นับทีละแถว ${[...Array(R.w)].map((_,j)=>(j+1)*R.l).join(', ')} รวม ${R.w*R.l} แผ่น`}
+  else{W4(`พื้นที่ = กว้าง × ยาว = ${R.w} × ${R.l} = ${A_(R.w*R.l)} ${un.a}`);a=`พื้นที่ = ${R.w} × ${R.l} = <span class="c">${R.w*R.l} ${un.full}</span>`;b='จำนวนแถวคือความกว้าง จำนวนแผ่นในแถวคือความยาว พื้นที่รูปสี่เหลี่ยมมุมฉากจึงเท่ากับ กว้าง × ยาว'}
+  k4++;say4.innerHTML=a;sub4.textContent=b;say(a+' '+b);busy4=false;st4.disabled=k4>=4});
+document.querySelectorAll('[data-u]').forEach(b=>b.addEventListener('click',()=>draw4(genA(b.dataset.u))));
+
+/* ---------- part 5: same area, different perimeter (and the other way) ---------- */
+const s5=$('s5'),say5=$('say5'),sub5=$('sub5'),st5=$('st5');let E5,k5=0,tok5=0,busy5=false;
+function genE(mode){if(mode==='area'){const A=pick([12,16,18,20,24]),L=[];for(let w=1;w*w<=A;w++)if(A%w===0)L.push([w,A/w]);return{mode,A,L}}const P=pick([12,14,16,18,20]),L=[];for(let w=1;w<=P/4;w++)L.push([w,P/2-w]);return{mode,P,L}}
+function drawE(E){tok5++;busy5=false;k5=0;E5=E;const n=E.L.length,rh=V?30:34,maxL=Math.max(...E.L.map(x=>x[1])),sc=Math.min((VW-40)/maxL,V?22:30,(V?160:200)/E.L[E.L.length-1][0]),gh=Math.max(...E.L.map(x=>x[0]))*sc;
+  const H=40+gh+30+(n+1)*rh+16;stageOf(s5,H);E.sc=sc;E.gy=40;E.gh=gh;E.fig=el(s5,'g');const ty=40+gh+30,w=Math.min(VW-20,520),x0=(VW-w)/2,cw=w/4;E.ty=ty;E.rh=rh;E.cx=c=>x0+(c+.5)*cw;
+  const hd=['กว้าง','ยาว','พื้นที่','ความยาวรอบรูป'];el(s5,'rect',{class:'tc th',x:x0,y:ty,width:w,height:rh});hd.forEach((h,c)=>fit(T(s5,E.cx(c),ty+rh/2,h,V?13:15,'font-weight:700'),cw-4));
+  E.rows=E.L.map((_,i)=>{const g=el(s5,'g');el(g,'rect',{class:'tc',x:x0,y:ty+(i+1)*rh,width:w,height:rh});return g});el(s5,'rect',{class:'tf',x:x0,y:ty,width:w,height:(n+1)*rh});
+  T(s5,VW/2,20,E.mode==='area'?`พื้นที่ ${E.A} ตารางหน่วย ทุกรูป`:`ความยาวรอบรูป ${E.P} หน่วย ทุกรูป`,V?16:18,'fill:var(--soft)');
+  st5.disabled=false;document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===E.mode));say5.textContent=E.mode==='area'?`รูปสี่เหลี่ยมมุมฉากที่มีพื้นที่ ${E.A} ตารางหน่วย มีกี่แบบ`:`รูปสี่เหลี่ยมมุมฉากที่ยาวรอบรูป ${E.P} หน่วย มีกี่แบบ`;sub5.textContent='ด้านเป็นจำนวนนับ ไม่นับแบบที่แค่หมุนรูป'}
+st5.addEventListener('click',()=>{const E=E5,n=E.L.length;if(k5>n)return;let a,b;
+  if(k5<n){const[w,l]=E.L[k5],sc=E.sc;E.fig.innerHTML='';const x0=(VW-l*sc)/2,y0=E.gy+(E.gh-w*sc)/2,g=el(E.fig,'g');el(g,'rect',{class:'shp',x:x0,y:y0,width:l*sc,height:w*sc});
+    for(let i=1;i<l;i++)line(g,{x:x0+i*sc,y:y0},{x:x0+i*sc,y:y0+w*sc},'gr');for(let j=1;j<w;j++)line(g,{x:x0,y:y0+j*sc},{x:x0+l*sc,y:y0+j*sc},'gr');popE(g);
+    const r=E.rows[k5],y=E.ty+(k5+1.5)*E.rh,vals=[w,l,w*l,2*(w+l)];vals.forEach((v,c)=>popE(T(r,E.cx(c),y,String(v),V?14:16,(E.mode==='area'&&c===3)||(E.mode==='per'&&c===2)?'fill:var(--accent)':'')));
+    a=`กว้าง ${w} ยาว ${l}: พื้นที่ ${w} × ${l} = ${w*l} · รอบรูป 2 × (${w} + ${l}) = ${2*(w+l)}`;b=w===l?'แบบนี้เป็นรูปสี่เหลี่ยมจัตุรัส':(E.mode==='area'?`ด้านกว้างกับยาวคูณกันได้ ${E.A}`:`กว้าง + ยาว = ${E.P} ÷ 2 = ${E.P/2}`)}
+  else{const key=E.mode==='area'?x=>2*(x[0]+x[1]):x=>x[0]*x[1],vs=E.L.map(key),mx=vs.indexOf(Math.max(...vs)),mn=vs.indexOf(Math.min(...vs));
+    E.rows[mx].querySelector('rect').style.fill='rgba(255,204,46,.55)';E.rows[mn].querySelector('rect').style.fill='rgba(105,219,124,.4)';
+    if(E.mode==='area'){a=`พื้นที่เท่ากัน แต่ความยาวรอบรูปต่างกัน ตั้งแต่ ${vs[mn]} ถึง ${vs[mx]}`;b='รูปที่ผอมยาวมีความยาวรอบรูปมาก รูปที่ใกล้จัตุรัสมีความยาวรอบรูปน้อย'}
+    else{a=`ความยาวรอบรูปเท่ากัน แต่พื้นที่ต่างกัน ตั้งแต่ ${vs[mn]} ถึง ${vs[mx]}`;b='รั้วยาวเท่ากัน ล้อมเป็นรูปที่ใกล้จัตุรัสจะได้พื้นที่มากที่สุด'}}
+  k5++;say5.innerHTML=a;sub5.textContent=b;say(a+' '+b);st5.disabled=k5>n});
+document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>drawE(genE(b.dataset.e))));
+
+/* ---------- part 6: word problems ---------- */
+const Q6={area:'หาพื้นที่',per:'หาความยาวรอบรูป',sideA:'หาด้านจากพื้นที่',sideP:'หาด้านจากรอบรูป',cost:'ค่าปูกระเบื้อง',L:'รูปตัว L'};
+function gen6(t){if(t==='area'){const w=rnd(5,9),l=rnd(w+1,14);return{t,w,l,un:'m',q:`ห้องเรียนรูปสี่เหลี่ยมผืนผ้ากว้าง ${w} เมตร ยาว ${l} เมตร มีพื้นที่กี่ตารางเมตร`,ans:w*l,au:'ตร.ม.'}}
+  if(t==='per'){const w=rnd(6,20),l=rnd(w+2,40);return{t,w,l,un:'m',q:`สวนผักรูปสี่เหลี่ยมผืนผ้ากว้าง ${w} เมตร ยาว ${l} เมตร ล้อมรั้วรอบสวน ต้องใช้รั้วยาวกี่เมตร`,ans:2*(w+l),au:'ม.'}}
+  if(t==='sideA'){const w=rnd(4,12),l=rnd(w+2,20);return{t,w,l,un:'cm',hide:1,q:`กระดาษรูปสี่เหลี่ยมผืนผ้ามีพื้นที่ ${w*l} ตารางเซนติเมตร ยาว ${l} เซนติเมตร กว้างกี่เซนติเมตร`,ans:w,au:'ซม.'}}
+  if(t==='sideP'){const w=rnd(10,40),l=rnd(w+5,80);return{t,w,l,un:'m',hide:1,q:`สนามรูปสี่เหลี่ยมผืนผ้ายาวรอบรูป ${2*(w+l)} เมตร ยาว ${l} เมตร กว้างกี่เมตร`,ans:w,au:'ม.'}}
+  if(t==='cost'){const w=rnd(3,8),l=rnd(w+1,12),c=pick([150,200,250,320,450]);return{t,w,l,c,un:'m',q:`ปูกระเบื้องพื้นห้องกว้าง ${w} เมตร ยาว ${l} เมตร ค่ากระเบื้องตารางเมตรละ ${c} บาท ต้องจ่ายกี่บาท`,ans:w*l*c,au:'บาท'}}
+  const W=rnd(6,10),L=rnd(W+2,14),a=rnd(2,W-3),b=rnd(2,L-4);return{t,W,L,a,b,un:'m',q:`สนามหญ้ารูปตัว L (ดูรูป ความยาวเป็นเมตร) มีพื้นที่กี่ตารางเมตร`,ans:W*L-a*b,au:'ตร.ม.'}}
+const n6=Q=>Q.t==='cost'||Q.t==='L'?3:2;
+function fig6(svg,Q,H){if(Q.t!=='L')return PerFig(svg,{k:'rect',w:Q.w,l:Q.l,un:Q.un},H,{top:20,hide:Q.hide,bottom:V?150:160});
+  stageOf(svg,H);const top=20,avail=H-top-(V?150:160),sc=Math.min((VW-120)/Q.L,avail/Q.W,V?26:34),x0=(VW-Q.L*sc)/2,y0=top+(avail-Q.W*sc)/2+6;
+  /* L = big W×L with the top-right a×b corner cut off */
+  const p=[[0,0],[Q.L-Q.b,0],[Q.L-Q.b,Q.a],[Q.L,Q.a],[Q.L,Q.W],[0,Q.W]].map(([x,y])=>({x:x0+x*sc,y:y0+y*sc})),g=el(svg,'g'),ov=el(svg,'g');
+  el(g,'polygon',{class:'shp',points:p.map(q=>q.x+','+q.y).join(' ')});const cen={x:x0+Q.L*sc/2,y:y0+Q.W*sc/2},fs=V?14:16;
+  const labs=[[p[0],p[1],Q.L-Q.b],[p[1],p[2],Q.a],[p[2],p[3],Q.b],[p[3],p[4],Q.W-Q.a],[p[4],p[5],Q.L],[p[5],p[0],Q.W]];labs.forEach(([a,b,v],i)=>{const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},d=unit(sub2(b,a));const n={x:d.y,y:-d.x},vt=Math.abs(n.x)>.35,o=add(m,n,vt?9:fs*.95);T(g,o.x,o.y,`${v} ม.`,fs,(vt?`text-anchor:${n.x>0?'start':'end'};`:'')+'fill:var(--ca)')});
+  return{g,ov,p,sc,x0,y0}}
+const s6=$('s6'),story6=$('story6'),say6=$('say6'),sub6=$('sub6'),st6=$('st6');let T6='area',Q6c,F6,W6,k6=0,tok6=0;const H6=V?420:440;
+function draw6(Q){tok6++;k6=0;Q6c=Q;F6=fig6(s6,Q,H6);const ws=[0,1,2].map(i=>Work(s6,H6-(V?100:110)+i*(V?34:38),V?17:21));W6=(h,i)=>ws[i](h);story6.textContent=Q.q;st6.disabled=false;
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===T6));say6.textContent='โจทย์ถามอะไร รู้อะไรแล้วบ้าง';sub6.textContent='กด “ทีละขั้น”'}
+function do6(st,Q,F,W){const{w,l}=Q;
+  if(Q.t==='area'){if(!st){F.labs.forEach(popE);return['รู้ความกว้างและความยาว ถามพื้นที่','พื้นที่ = กว้าง × ยาว']}W(`${w} × ${l} = ${A_(w*l)}`,0);return[`${w} × ${l} = <span class="c">${w*l}</span>`,`ตอบ ${w*l} ตารางเมตร`]}
+  if(Q.t==='per'){if(!st){F.labs.forEach(popE);return['รั้วล้อมรอบสวน คือความยาวรอบรูป','ความยาวรอบรูป = 2 × (กว้าง + ยาว)']}W(`2 × (${w} + ${l}) = 2 × ${w+l} = ${A_(2*(w+l))}`,0);return[`2 × (${w} + ${l}) = <span class="c">${2*(w+l)}</span>`,`ตอบ ${2*(w+l)} เมตร`]}
+  if(Q.t==='sideA'){if(!st){popE(F.labs[1]);return['พื้นที่ = กว้าง × ยาว จึงได้ □ × '+l+' = '+w*l,'หาตัวไม่ทราบค่าด้วยการหาร']}W(`${w*l} ÷ ${l} = ${A_(w)}`,0);return[`กว้าง = ${w*l} ÷ ${l} = <span class="c">${w}</span>`,`ตอบ ${w} เซนติเมตร · ตรวจ: ${w} × ${l} = ${w*l} ✓`]}
+  if(Q.t==='sideP'){if(!st){W(`${2*(w+l)} ÷ 2 = ${A_(w+l)}`,0);popE(F.labs[0]);popE(F.labs[1]);return[`ครึ่งหนึ่งของรอบรูปคือ กว้าง + ยาว = ${2*(w+l)} ÷ 2 = ${w+l}`,'เดินครึ่งรอบผ่านด้านยาวหนึ่งด้านและด้านกว้างหนึ่งด้าน']}
+    W(`${w+l} − ${l} = ${A_(w)}`,1);return[`กว้าง = ${w+l} − ${l} = <span class="c">${w}</span>`,`ตอบ ${w} เมตร · ตรวจ: 2 × (${w} + ${l}) = ${2*(w+l)} ✓`]}
+  if(Q.t==='cost'){if(st===0){F.labs.forEach(popE);return['ต้องรู้พื้นที่ก่อน เพราะราคาบอกเป็นตารางเมตรละ','ขั้นที่ 1 หาพื้นที่ ขั้นที่ 2 คูณราคา']}
+    if(st===1){W(`พื้นที่ ${w} × ${l} = ${A_(w*l)} ตร.ม.`,0);return[`ขั้นที่ 1: พื้นที่ = ${w} × ${l} = ${w*l} ตารางเมตร`,'']}
+    W(`ค่ากระเบื้อง ${w*l} × ${Q.c} = ${A_(f(w*l*Q.c))} บาท`,1);return[`ขั้นที่ 2: ${w*l} × ${Q.c} = <span class="c">${f(w*l*Q.c)}</span>`,`ตอบ ${f(w*l*Q.c)} บาท`]}
+  const{W:WW,L,a,b}=Q,p=F.p;
+  if(st===0){const cut=el(F.ov,'line',{class:'cut',x1:p[1].x,y1:p[2].y,x2:p[1].x,y2:p[4].y});popE(cut);
+    el(F.ov,'rect',{class:'r1',x:p[0].x,y:p[0].y,width:p[1].x-p[0].x,height:p[5].y-p[0].y});el(F.ov,'rect',{class:'r2',x:p[1].x,y:p[2].y,width:p[3].x-p[2].x,height:p[4].y-p[3].y});
+    return['แบ่งรูปตัว L เป็นรูปสี่เหลี่ยมผืนผ้าสองรูป',`รูปซ้ายกว้าง ${L-b} ยาว ${WW} · รูปขวากว้าง ${b} ยาว ${WW-a}`]}
+  if(st===1){W(`${WW} × ${L-b} = ${A_((L-b)*WW)}`,0);W(`${WW-a} × ${b} = ${A_((WW-a)*b)}`,1);return[`พื้นที่สองรูป: ${(L-b)*WW} และ ${(WW-a)*b}`,'ใช้ กว้าง × ยาว ทีละรูป']}
+  W(`${(L-b)*WW} + ${(WW-a)*b} = ${A_(WW*L-a*b)}`,2);return[`พื้นที่รวม = <span class="c">${WW*L-a*b}</span>`,`ตอบ ${WW*L-a*b} ตารางเมตร · อีกวิธี: ${WW} × ${L} − ${a} × ${b} = ${WW*L} − ${a*b} = ${WW*L-a*b} (เติมมุมให้เต็มแล้วลบออก)`]}
+$('tabs6').innerHTML=Object.keys(Q6).map(k=>`<button data-t="${k}">${Q6[k]}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{T6=b.dataset.t;draw6(gen6(T6))}));
+st6.addEventListener('click',()=>{if(k6>=n6(Q6c))return;const r=do6(k6,Q6c,F6,W6);k6++;say6.innerHTML=r[0];sub6.textContent=r[1];say(r[0]+' '+r[1]);st6.disabled=k6>=n6(Q6c)});
+$('new6').addEventListener('click',()=>draw6(gen6(T6)));
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['kind','side','per','count','area','unit','same','story'];
+let q=0,score=0,cur=null,gtok=0;
+function numOpts(right,c){const s=[right];for(const v of c)if(s.length<3&&Number.isInteger(v)&&v>0&&!s.includes(v))s.push(v);let k=1;while(s.length<3){const v=right+k*(k%2?1:-1);if(v>0&&!s.includes(v))s.push(v);k++}return s.map(f)}
+const UNITQ=[['ปกสมุด','cm'],['แสตมป์','cm'],['ใบไม้','cm'],['หน้าจอโทรศัพท์','cm'],['พื้นห้องเรียน','m'],['สนามฟุตบอล','m'],['ลานจอดรถ','m'],['สระว่ายน้ำ','m']];
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let opts,wide=false;
+  if(t==='kind'){const S=shapeOf(pick(['rect','square','para','trap']));cur.S=S;const F=ShapeFig(g,S,V?260:280,{top:36});F.marks();F.sides();cur.F=F;ask.textContent='รูปนี้เป็นรูปอะไร';
+    opts=[kindName(S),...['รูปสี่เหลี่ยมผืนผ้า','รูปสี่เหลี่ยมจัตุรัส','ไม่ใช่รูปสี่เหลี่ยมมุมฉาก'].filter(x=>x!==kindName(S))];wide=true}
+  else if(t==='side'){const S=shapeOf(pick(['rect','rect','square'])),h=rnd(0,3);cur.S=S;cur.h=h;const F=ShapeFig(g,S,V?260:280,{top:36});F.marks();F.sides('ซม.',h);cur.F=F;
+    const nm=['AB','BC','CD','DA'][h];ask.textContent=`รูปสี่เหลี่ยมมุมฉาก ABCD ด้าน ${nm} ยาวกี่เซนติเมตร`;const v=sideL(S,h),o=sideL(S,(h+1)%4);opts=numOpts(v,[o,v+o,2*v])}
+  else if(t==='per'){const R=genP(pick(['rect','square']));cur.R=R;cur.F=PerFig(g,R,V?280:300,{top:20,bottom:40});const P=2*(R.w+R.l),un=pctx(R.k,R.un).u;ask.textContent=`รูปนี้ยาวรอบรูปกี่${un==='ม.'?'เมตร':'เซนติเมตร'}`;opts=numOpts(P,[R.w*R.l,R.w+R.l,R.l*4])}
+  else if(t==='count'){const R=genA('cm');cur.R=R;const F=TileFig(g,R,V?270:290,{top:30,bottom:30,noLab:true});F.fillAll();cur.F=F;ask.textContent='รูปนี้มีพื้นที่กี่ตารางเซนติเมตร (แต่ละช่องยาวด้านละ 1 ซม.)';opts=numOpts(R.w*R.l,[2*(R.w+R.l),R.w+R.l,R.w*R.l+R.l])}
+  else if(t==='area'){const w=rnd(5,15),l=rnd(w+1,25),R={k:'rect',w,l,un:'m'};cur.R=R;cur.F=PerFig(g,R,V?260:280,{top:20,bottom:30});ask.textContent='สนามรูปนี้มีพื้นที่กี่ตารางเมตร';opts=numOpts(w*l,[2*(w+l),w+l,w*l+10])}
+  else if(t==='unit'){const[it,u]=pick(UNITQ);cur.it=it;cur.u=u;stageOf(g,90);pill(g,VW/2,45,it,V?24:28,'var(--ca)');ask.textContent=`พื้นที่ของ${it} ควรบอกเป็นหน่วยใด`;
+    opts=u==='cm'?['ตารางเซนติเมตร','ตารางเมตร','เซนติเมตร']:['ตารางเมตร','ตารางเซนติเมตร','เมตร'];wide=true}
+  else if(t==='same'){const A=pick([12,24,36]),L=[];for(let w=1;w*w<=A;w++)if(A%w===0&&A/w<=12)L.push([w,A/w]);const three=shuffle(L.slice()).slice(0,3),k=Math.random()<.5?'ยาวที่สุด':'สั้นที่สุด';cur.L=three;cur.k=k;
+    const tot=three.reduce((s,x)=>s+x[1],0),sc=Math.min((VW-40-30*3)/tot,V?18:26),H=V?200:220;stageOf(g,H);let x=(VW-tot*sc-60)/2;const names=['ก','ข','ค'];cur.names=names;
+    three.forEach(([w,l],i)=>{const y=(H-w*sc)/2;el(g,'rect',{class:'shp',x,y,width:l*sc,height:w*sc});T(g,x+l*sc/2,y-12,`${l}`,V?13:15,'fill:var(--ca)');T(g,x-10,y+w*sc/2,`${w}`,V?13:15,'fill:var(--ca)');T(g,x+l*sc/2,H-16,'รูป '+names[i],V?15:17);x+=l*sc+30});
+    T(g,VW/2,18,`ทุกรูปมีพื้นที่ ${A} ตารางหน่วย`,V?14:16,'fill:var(--soft)');ask.textContent=`รูปใดมีความยาวรอบรูป${k}`;const ps=three.map(x=>2*(x[0]+x[1])),i=k==='ยาวที่สุด'?ps.indexOf(Math.max(...ps)):ps.indexOf(Math.min(...ps));
+    opts=['รูป '+names[i],...names.filter((_,j)=>j!==i).map(n=>'รูป '+n)]}
+  else{const Q=gen6(pick(['sideA','sideP','cost','L']));cur.Q=Q;fig6(g,Q,V?360:380);ask.textContent=Q.q;cur.W=null;
+    const wr=Q.t==='sideA'?[Q.w*Q.l-Q.l,Q.l]:Q.t==='sideP'?[Q.w+Q.l,2*(Q.w+Q.l)-Q.l]:Q.t==='cost'?[Q.w*Q.l,2*(Q.w+Q.l)*Q.c]:[Q.W*Q.L,Q.W*Q.L+Q.a*Q.b];opts=numOpts(Q.ans,wr)}
+  cur.right=opts[0];opts=shuffle(opts.slice());
+  choices.innerHTML=opts.map(v=>`<button class="${wide?'w':''}" data-v="${v}">${v}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.v===cur.right,me=gtok,alive=()=>me===gtok,t=cur.t;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.v===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  if(t==='kind'){const S=cur.S,n=[0,1,2,3].filter(i=>angAt(S,i)===90).length;end(ok,n===4?`มุมฉากครบสี่มุม ${kindName(S)==='รูปสี่เหลี่ยมจัตุรัส'?'และทุกด้านยาวเท่ากัน':'ด้านตรงข้ามยาวเท่ากัน แต่ไม่เท่ากันทุกด้าน'}`:`มีมุมฉาก ${n} มุม ไม่ครบสี่มุม`);
+    const F=ShapeFig(g,S,V?260:280,{top:36});F.sides();for(let i=0;i<4;i++)if(!await F.check(i,alive,false))return}
+  else if(t==='side'){const S=cur.S,h=cur.h,o=(h+2)%4;end(ok,`ด้านตรงข้ามยาวเท่ากัน ${['AB','BC','CD','DA'][h]} อยู่ตรงข้ามกับ ${['AB','BC','CD','DA'][o]} ซึ่งยาว ${sideL(S,o)} ซม.`);
+    const F=cur.F;[h,o].forEach(i=>popE(el(F.ov,'line',{class:'hl',x1:F.pts[i].x,y1:F.pts[i].y,x2:F.pts[(i+1)%4].x,y2:F.pts[(i+1)%4].y})))}
+  else if(t==='per'){const R=cur.R,F=cur.F,P=2*(R.w+R.l);end(ok,R.k==='square'?`4 × ${R.l} = ${P} ${F.un}`:`2 × (${R.w} + ${R.l}) = ${P} ${F.un}`);const A=ant(g);
+    for(let i=0;i<4;i++){const p=F.P4[i],q2=F.P4[(i+1)%4],ang=Math.atan2(q2.y-p.y,q2.x-p.x)*180/Math.PI;F.labs[i].style.fill='var(--accent)';await anim(500,t2=>{if(!alive())return false;A.setAttribute('transform',`translate(${p.x+(q2.x-p.x)*t2} ${p.y+(q2.y-p.y)*t2}) rotate(${ang})`)});if(!alive())return}}
+  else if(t==='count'){const R=cur.R;end(ok,`มี ${R.w} แถว แถวละ ${R.l} ช่อง: ${R.w} × ${R.l} = ${R.w*R.l} ตารางเซนติเมตร`);const F=TileFig(g,R,V?270:290,{top:30,bottom:30,noLab:true});
+    for(let j=0;j<R.w;j++){for(let i=0;i<R.l;i++)F.tile(i,j);popE(T(F.ov,F.x0+R.l*F.sc+(V?20:28),F.y0+(j+.5)*F.sc,String((j+1)*R.l),V?14:16,'fill:var(--cc)'));await sleep(300);if(!alive())return}}
+  else if(t==='area'){const R=cur.R;end(ok,`พื้นที่ = กว้าง × ยาว = ${R.w} × ${R.l} = ${R.w*R.l} ตารางเมตร · ${2*(R.w+R.l)} คือความยาวรอบรูป`);cur.F.labs.forEach(popE)}
+  else if(t==='unit'){end(ok,cur.u==='cm'?`${cur.it}มีขนาดเล็ก ใช้ตารางเซนติเมตร · เซนติเมตรเป็นหน่วยความยาว ไม่ใช่หน่วยพื้นที่`:`${cur.it}มีขนาดใหญ่ ใช้ตารางเมตร · เมตรเป็นหน่วยความยาว ไม่ใช่หน่วยพื้นที่`)}
+  else if(t==='same'){const ps=cur.L.map(x=>2*(x[0]+x[1]));end(ok,cur.L.map(([w,l],i)=>`รูป ${cur.names[i]} 2 × (${w} + ${l}) = ${ps[i]}`).join(' · ')+' · รูปที่ผอมยาวมีความยาวรอบรูปมากกว่า')}
+  else{const Q=cur.Q,F=fig6(g,Q,V?360:380),ws=[0,1,2].map(i=>Work(g,(V?360:380)-(V?100:110)+i*(V?34:38),V?17:21)),W=(h,i)=>ws[i](h);let r;for(let st=0;st<n6(Q);st++){r=do6(st,Q,F,W);await sleep(500);if(!alive())return}
+    end(ok,r[0].replace(/<[^>]+>/g,'')+' · '+r[1])}
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1(shapeOf('rect'));draw2(genB('rect'));draw3(genP('rect'));draw4(genA('cm'));drawE(genE('area'));draw6(gen6('area'));askQ()});
+}
+</script>
+</body>
+</html>

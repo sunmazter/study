@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การบวก การลบเศษส่วน</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.4 หน่วยที่ 11 การบวก การลบเศษส่วน จำนวนคละ ตัวส่วนตัวหนึ่งเป็นพหุคูณของอีกตัวหนึ่ง แถบเศษส่วน ตัดชิ้นให้เท่ากัน รวมชิ้น หยิบออก เส้นจำนวน กระโดด จำนวนนับลบเศษส่วน เศษส่วนอย่างต่ำ โจทย์ปัญหา เกมแปดข้อ พร้อมตัวชี้วัดสำหรับครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.4</a>
+    <h1>การบวก การลบเศษส่วน</h1>
+    <p class="lead">ประถมศึกษาปีที่ 4 · หน่วยที่ 11 · บวกลบเศษส่วนและจำนวนคละที่ตัวส่วนตัวหนึ่งเป็นพหุคูณของอีกตัวหนึ่ง และโจทย์ปัญหา</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">บวกลบเศษส่วน</h2>
+    <p>ชิ้นต้องเท่ากันก่อนจึงนับรวมหรือหยิบออกได้ ตัดชิ้นของแถบที่ชิ้นใหญ่กว่าให้เล็กลง ตัวส่วนก็เท่ากัน แล้วบวกหรือลบตัวเศษ ตัวส่วนเท่าเดิม</p>
+    <div class="row"><button data-m="add">บวก</button><button data-m="imp">บวกแล้วเกิน 1</button><button data-m="sub">ลบ</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="แถบเศษส่วนสองแถบ ตัดชิ้นให้เท่ากันแล้วรวมหรือหยิบออก"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">โจทย์ใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">บวกลบจำนวนคละ</h2>
+    <p>บนเส้นจำนวน กระโดดทีละ 1 ตามจำนวนนับ แล้วกระโดดทีละชิ้นตามเศษส่วน ถ้าเศษส่วนรวมกันเกิน 1 หรือมีไม่พอให้ลบ จะเห็นการข้ามจำนวนนับ</p>
+    <div class="row"><button data-n="add">บวกจำนวนคละ</button><button data-n="sub">ลบจำนวนคละ</button><button data-n="whole">จำนวนนับลบเศษส่วน</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="img" aria-label="เส้นจำนวน กระโดดทีละหนึ่งและทีละชิ้น"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">โจทย์ปัญหา</h2>
+    <p>อ่านโจทย์ หาคำที่บอกว่าบวกหรือลบ เขียนประโยคสัญลักษณ์ แล้วหาคำตอบพร้อมหน่วย</p>
+    <p class="story" id="story3"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบโจทย์ปัญหา"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>บวกเศษส่วน ผลเกิน 1 ลบเศษส่วน ผลเป็นเศษส่วนอย่างต่ำ บวกจำนวนคละ ลบจำนวนคละ จำนวนนับลบจำนวนคละ และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.1 ป.4/13</b> หาผลบวก ผลลบของเศษส่วนและจำนวนคละที่ตัวส่วนตัวหนึ่งเป็นพหุคูณของอีกตัวหนึ่ง</li>
+          <li><b>ค 1.1 ป.4/14</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาการบวก และโจทย์ปัญหาการลบเศษส่วนและจำนวนคละที่ตัวส่วนตัวหนึ่งเป็นพหุคูณของอีกตัวหนึ่ง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ทำไมบวกตัวส่วนด้วยกันไม่ได้ ลองบวก <span class="nw">ครึ่งหนึ่ง + ครึ่งหนึ่ง</span> แบบบวกตัวส่วนดู</li>
+          <li>ตัดชิ้นของแถบไหนให้เล็กลง ทำไมไม่ตัดอีกแถบ</li>
+          <li>ลบจำนวนคละแล้วเศษส่วนไม่พอ จะเอาส่วนที่ขาดมาจากไหน</li>
+          <li>คำตอบที่ได้ใกล้กับที่ประมาณไว้ไหม (ดูจากจำนวนนับ)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ตวงน้ำด้วยถ้วยตวงครึ่งถ้วยกับเศษหนึ่งส่วนสี่ถ้วย แล้วบอกว่ารวมได้กี่ถ้วย</li>
+          <li>วัดริบบิ้นเป็นเมตรและเศษส่วนของเมตร ตัดออกแล้วเขียนประโยคการลบ</li>
+          <li>แต่งโจทย์ปัญหาจากของในบ้านหนึ่งข้อบวก หนึ่งข้อลบ แล้ววาดแถบตรวจคำตอบ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="10-fractions.html">← หน่วยที่ 10 เศษส่วนและจำนวนคละ</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.4</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=plain(h).replace(/(\d),(?=\d)/g,'$1').replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const frW=(n,d)=>`${rd(n)}ส่วน${rd(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rd(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- values: a fraction or mixed number is {w,n,d} ----- */
+const simp=(v,D)=>{const w=Math.floor(v/D),r=v%D;if(!r)return{w,n:0,d:1};const g=gcd(r,D);return{w,n:r/g,d:D/g}};
+const fH=f=>mxH(f.w||0,f.n,f.d);
+const itemOf=f=>f.w?(f.n?{m:[f.w,f.n,f.d]}:{t:String(f.w)}):{f:[f.n,f.d]};
+const valF=f=>(f.w||0)+f.n/f.d;
+
+/* ----- a fraction bar: orange pieces (sh), blue pieces (sh2), pieces taken away from the end of the orange (gone) ----- */
+function Bar(layer,x,y,w,h,d,sh=0,sh2=0){const g=el(layer,'g'),pg=el(g,'g'),lg=el(g,'g'),fx=el(g,'g'),hx=el(g,'g');
+  const o={g,hx,x,y,w,h,d,sh,sh2,gone:0,
+    cls(i){return i<o.sh?(i>=o.sh-o.gone?'pc gone':'pc on'):i<o.sh+o.sh2?'pc on2':'pc'},
+    draw(){pg.innerHTML='';lg.innerHTML='';const pw=w/o.d;for(let i=0;i<o.d;i++)el(pg,'rect',{class:o.cls(i),x:x+i*pw,y,width:pw,height:h});for(let i=1;i<o.d;i++)line(lg,{x:x+i*pw,y},{x:x+i*pw,y:y+h},'pl');el(lg,'rect',{class:'bfr',x,y,width:w,height:h,rx:2})},
+    async grow(key,n,alive,fast){while(o[key]<n){o[key]++;o.draw();const i=key==='sh'?o.sh-1:key==='sh2'?o.sh+o.sh2-1:o.sh-o.gone;popE(pg.children[i]);await sleep(fast?15:230);if(!alive())return false}return true},
+    async cut(k,alive,fast){const pw=w/o.d;for(let i=0;i<o.d;i++){for(let j=1;j<k;j++)popE(line(fx,{x:x+(i+j/k)*pw,y:y-5},{x:x+(i+j/k)*pw,y:y+h+5},'cutl'));await sleep(fast?8:110);if(!alive())return false}
+      await sleep(fast?20:350);fx.innerHTML='';o.d*=k;o.sh*=k;o.sh2*=k;o.gone*=k;o.draw();return alive()},
+    frame(cls){const e=el(hx,'rect',{class:cls,x:x-4,y:y-4,width:w+8,height:h+8,rx:6});popE(e);return e}};
+  o.draw();return o}
+
+/* ---------- part 1: fractions with bars ---------- */
+function genF(op,o={}){for(let t=0;t<2000;t++){const b=rnd(2,6),k=rnd(2,3),D=b*k;if(D>12)continue;
+  const sm={n:rnd(1,b-1),d:b},bg={n:rnd(1,D-1),d:D};if(gcd(sm.n,b)!==1||gcd(bg.n,D)!==1)continue;
+  let A=sm,B=bg;if(Math.random()<.5)[A,B]=[B,A];let va=A.n*D/A.d,vb=B.n*D/B.d;
+  if(op==='−'){if(va===vb)continue;if(va<vb){[A,B]=[B,A];[va,vb]=[vb,va]}}
+  const s=op==='+'?va+vb:va-vb;
+  if(o.imp===true&&s<=D)continue;if(o.imp===false&&s>=D)continue;
+  if(o.low===true&&(s>=D||gcd(s,D)===1))continue;if(o.low===false&&s<D&&gcd(s,D)>1)continue;
+  return{kind:'F',op,A,B,D,s,va,vb}}}
+function FracScene(svg,Q){const{op,A,B,D,s,va,vb}=Q,add=op==='+',two=add&&s>D,bh=V?30:36,gap=V?24:28,lx=V?32:48,x0=V?62:92,bw=VW-x0-18,fs=V?17:20,top=26;
+  const y0=top,y1=top+bh+gap,sepY=y1+bh+gap*.75,r0=sepY+gap*.75,r1=r0+bh+12,bottom=add?(two?r1:r0)+bh:y1+bh,ly1=bottom+(V?50:54),ly2=ly1+(V?60:64),H=ly2+(V?34:36);
+  stageOf(svg,H);svg.dataset.q=JSON.stringify({op,A,B});const ov=el(svg,'g');
+  const ra={B:Bar(ov,x0,y0,bw,bh,A.d,A.n),L:fracS(ov,lx,y0+bh/2,A.n,A.d,fs)},rb={B:Bar(ov,x0,y1,bw,bh,B.d,0,B.n),L:fracS(ov,lx,y1+bh/2,B.n,B.d,fs)};
+  T(ov,V?9:18,y1+bh/2,op,fs*1.3,'fill:var(--accent)');
+  let R=[];if(add){line(ov,{x:x0,y:sepY},{x:x0+bw,y:sepY},'sep');R=[Bar(ov,x0,r0,bw,bh,D)];if(two)R.push(Bar(ov,x0,r1,bw,bh,D))}
+  const cr=A.d<D?ra:rb,cf=A.d<D?A:B,k=D/cf.d,fin=simp(s,D),more=!(fin.w===0&&fin.d===D);let g2=null;
+  const S=[
+    async(al,fa)=>{if(!await cr.B.cut(k,al,fa))return;cr.L.set(cf.n*k,D);
+      return[`${frH(cf.n,cf.d)} = ${frH(cf.n*k,D,'hl')}`,`ตัวส่วน ${A.d} กับ ${B.d} ไม่เท่ากัน ${cf.d} × ${k} = ${D} จึงตัดทุกชิ้นของแถบ${cr===ra?'บน':'ที่สอง'}เป็น ${k} ชิ้นย่อย ชิ้นทุกแถบเท่ากันแล้ว`]},
+    async(al,fa)=>{if(add){if(!await R[0].grow('sh',va,al,fa))return;if(!await R[0].grow('sh2',Math.min(vb,D-va),al,fa))return;if(two&&!await R[1].grow('sh2',s-D,al,fa))return;
+        return[`นำ ${va} ชิ้นสีส้มกับ ${vb} ชิ้นสีฟ้ามารวมกัน ได้ ${s} ชิ้น`,`ชิ้นละ ${frH(1,D)}${two?' รวมแล้วเกิน 1 แถบ':s===D?' เต็ม 1 แถบพอดี':''}`]}
+      if(!await ra.B.grow('gone',vb,al,fa))return;return[`หยิบออก ${vb} ชิ้นจาก ${va} ชิ้น เหลือ ${s} ชิ้น`,`ชิ้นละ ${frH(1,D)} · ชิ้นที่หยิบออกมีเส้นประสีแดง เท่ากับแถบสีฟ้า`]},
+    async()=>{eqRow(ov,VW/2,ly1,[{f:[A.n,A.d]},{t:op},{f:[B.n,B.d]},{t:'='},{f:[va,D]},{t:op},{f:[vb,D]}],fs);g2=eqRow(ov,VW/2,ly2,[{t:'='},{f:[`${va} ${op} ${vb}`,D]},{t:'='},{f:[s,D]}],fs);
+      if(add)fracS(ov,lx,two?(r0+r1+bh)/2:r0+bh/2,s,D,fs);else ra.L.set(s,D);
+      return[`${frH(A.n,A.d)} ${op} ${frH(B.n,B.d)} = ${more?frH(s,D):`<span class="c">${frH(s,D)}</span>`}`,`ตัวส่วนเท่ากันแล้ว นำตัวเศษมา${add?'บวก':'ลบ'}กัน ตัวส่วนเท่าเดิม`]}];
+  if(more)S.push(async()=>{g2.remove();eqRow(ov,VW/2,ly2,[{t:'='},{f:[s,D]},{t:'='},itemOf(fin)],fs);const g=gcd(s%D||D,D);if(two||s===D)R[0].frame('fok');
+    return[`${frH(s,D)} = <span class="c">${fH(fin)}</span>`,s>=D?(s===D?`${D} ชิ้นครบ 1 แถบพอดี จึงเท่ากับ 1`:`${D} ชิ้นแรกครบ 1 แถบ เหลือ ${s-D} ชิ้น เขียนเป็นจำนวนคละ`+(gcd(s-D,D)>1?` แล้วทอนเศษส่วนให้เป็นอย่างต่ำ (หารด้วย ${gcd(s-D,D)})`:'')):`เขียนเป็นเศษส่วนอย่างต่ำ: ${s} กับ ${D} หารด้วย ${g} ลงตัวทั้งคู่`]});
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P1=stepper($('st1'),$('say1'),$('sub1'));let m1='add';
+const qtF=Q=>`${frH(Q.A.n,Q.A.d)} ${Q.op} ${frH(Q.B.n,Q.B.d)} = ?`;
+function draw1(){const Q=genF(m1==='sub'?'−':'+',m1==='add'?{imp:false}:m1==='imp'?{imp:true}:{});P1.set(FracScene($('s1'),Q),qtF(Q));document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m1))}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m1=b.dataset.m;draw1()}));$('new1').addEventListener('click',draw1);
+
+/* ---------- part 2: mixed numbers on a number line ---------- */
+const valM=(F,D)=>(F.w||0)*D+F.n*D/F.d;
+function genM(op,o={}){for(let t=0;t<3000;t++){const b=rnd(2,4),k=pick([1,2,2]),D0=b*k;
+  const mk=(w,dd)=>{let n;do n=rnd(1,dd-1);while(gcd(n,dd)!==1);return{w,n,d:dd}};
+  const sw=Math.random()<.5,da=sw?D0:b,db=sw?b:D0;let A,B;
+  if(op==='+'){A=mk(rnd(1,3),da);B=mk(rnd(1,3),db)}
+  else if(o.whole){A={w:rnd(2,4),n:0,d:1};B=mk(rnd(0,A.w-1),D0)}
+  else{A=mk(rnd(2,4),da);B=mk(rnd(1,A.w-1),db)}
+  const D=Math.max(A.d,B.d);if(D%A.d||D%B.d)continue;
+  const va=valM(A,D),vb=valM(B,D),s=op==='+'?va+vb:va-vb;if(s<=0)continue;const fa=va%D,fb=vb%D;
+  if(o.carry!=null&&(fa+fb>=D)!==o.carry)continue;if(o.borrow!=null&&(fa<fb)!==o.borrow)continue;
+  return{kind:'M',op,A,B,D,s,va,vb}}}
+function MixLine(svg,Q){const{op,A,B,D,s,va,vb}=Q,add=op==='+',dir=add?1:-1,ny=V?100:108,fs=V?14:16,efs=V?16:19;
+  let lo=Math.floor(Math.min(va,s)/D),hi=Math.ceil(Math.max(va,s)/D);if(hi===lo)hi++;
+  const ly1=ny+(V?122:126),ly2=ly1+(V?58:62),H=ly2+(V?34:36);stageOf(svg,H);svg.dataset.q=JSON.stringify({op,A,B});
+  const ov=el(svg,'g'),x0=V?22:30,x1=VW-x0,X=v=>x0+(x1-x0)*(v-lo*D)/((hi-lo)*D);
+  line(ov,{x:x0,y:ny},{x:x1,y:ny},'axis');
+  for(let t=lo*D;t<=hi*D;t++){const big=t%D===0;line(ov,{x:X(t),y:ny-(big?10:5)},{x:X(t),y:ny+(big?10:5)},big?'tkb':'tks');if(big)T(ov,X(t),ny+24,String(t/D),fs+3)}
+  const arcs=el(ov,'g');
+  const hop=(a,b,h,cls)=>popE(el(arcs,'path',{class:cls,d:`M${X(a).toFixed(1)} ${ny-4}Q${((X(a)+X(b))/2).toFixed(1)} ${ny-4-2*h} ${X(b).toFixed(1)} ${ny-4}`}));
+  const pin=(v,col,F)=>{const x=X(v),p=el(ov,'g');el(p,'circle',{cx:x,cy:ny,r:7,style:`fill:${col}`});if(F.n){line(p,{x,y:ny+9},{x,y:ny+36},'pinl');eqRow(p,Math.min(Math.max(x,36),VW-36),ny+58,[itemOf(F)],V?15:17)}popE(p)};
+  const fa=va%D,fb=vb%D,mid=va+dir*B.w*D,fin=simp(s,D),wh=V?20:24;
+  const conv=[A,B].filter(F=>F.n&&F.d!==D).map(F=>`${frH(F.n,F.d)} = ${frH(F.n*D/F.d,D)}`).join(' · ');
+  const S=[async()=>{pin(va,'var(--ca)',A);return[`เริ่มที่ ${fH(A)}`,(conv?`ทำตัวส่วนให้เท่ากันก่อน: ${conv} · `:'')+`เส้นจำนวนแบ่ง 1 เป็น ${D} ช่อง ช่องละ ${frH(1,D)}`]}];
+  if(B.w)S.push(async(al,f_)=>{for(let i=0;i<B.w;i++){const a=va+dir*i*D,b=a+dir*D;hop(a,b,wh,'hopw');popE(T(arcs,(X(a)+X(b))/2,ny-4-wh-13,(add?'+':'−')+'1',fs+2,'fill:var(--cc)'));await sleep(f_?20:450);if(!al())return}
+    return[`${add?'บวก':'ลบ'}จำนวนนับ ${B.w}: กระโดด${add?'ไปทางขวา':'ถอยไปทางซ้าย'}ทีละ 1 จำนวน ${B.w} ครั้ง ถึง ${fH(simp(mid,D))}`,'จำนวนนับกระโดดทีละ 1 เส้นสีเขียว']});
+  S.push(async(al,f_)=>{for(let i=0;i<fb;i++){const a=mid+dir*i;hop(a,a+dir,V?7:9,'hopp');await sleep(f_?15:260);if(!al())return}
+    eqRow(arcs,(X(mid)+X(mid+dir*fb))/2,ny-(V?48:54),[{t:add?'+':'−'},{f:[fb,D]}],V?12:14);
+    let note='';if(add&&fa+fb>=D){const kk=Math.floor(mid/D)+1;popE(el(arcs,'circle',{class:'xk',cx:X(kk*D),cy:ny,r:12}));note=`เศษส่วน ${frH(fa,D)} + ${frH(fb,D)} = ${frH(fa+fb,D)} ${fa+fb===D?'เท่ากับ 1 พอดี จึงถึง':'เกิน 1 จึงข้าม'} ${kk}`}
+    else if(!add&&fa<fb){const kk=fa?Math.floor(mid/D):mid/D;popE(el(arcs,'circle',{class:'xk',cx:X(kk*D),cy:ny,r:12}));note=fa?`เศษส่วน ${frH(fa,D)} น้อยกว่า ${frH(fb,D)} ลบตรง ๆ ไม่ได้ จึงถอยข้าม ${kk} (แบ่ง 1 เป็น ${D} ส่วน)`:`เริ่มที่จำนวนนับ ${kk} ต้องแบ่ง 1 เป็น ${D} ส่วนแล้วถอยลงทีละส่วน`}
+    return[`${add?'บวก':'ลบ'}เศษส่วน ${frH(fb,D)}: กระโดดทีละ ${frH(1,D)} อีก ${fb} ครั้ง`,note||'เศษส่วนกระโดดทีละชิ้น เส้นสีส้ม']});
+  const W=A.w+B.w,L1=add?[itemOf(A),{t:'+'},itemOf(B),{t:'='},{t:String(W)},{t:'+'},{f:[fa,D]},{t:'+'},{f:[fb,D]}]:[itemOf(A),{t:'−'},itemOf(B),{t:'='},{f:[va,D]},{t:'−'},{f:[vb,D]}];
+  const L2=add?[{t:'='},{t:String(W)},{t:'+'},{f:[fa+fb,D]},{t:'='},itemOf(fin)]:[{t:'='},{f:[s,D]}].concat(fin.w||fin.d!==D?[{t:'='},itemOf(fin)]:[]);
+  S.push(async()=>{pin(s,'var(--accent)',fin);eqRow(ov,VW/2,ly1,L1,efs);return[`หยุดที่ ${fH(fin)}`,add?'เขียนวิธีคิด: แยกจำนวนนับกับเศษส่วน (ตัวส่วนเท่ากันแล้ว)':'เขียนวิธีคิด: เปลี่ยนเป็นเศษเกินที่ตัวส่วนเท่ากัน แล้วลบตัวเศษ']});
+  S.push(async()=>{eqRow(ov,VW/2,ly2,L2,efs);return[`${fH(A)} ${op} ${fH(B)} = <span class="c">${fH(fin)}</span>`,add?(fa+fb>=D?`${frH(fa+fb,D)} = ${fH(simp(fa+fb,D))} จึงรวมเข้ากับจำนวนนับ ${W}`:`จำนวนนับ ${A.w} + ${B.w} = ${W} เศษส่วน ${frH(fa,D)} + ${frH(fb,D)} = ${frH(fa+fb,D)}`):`${A.n?fH(A):A.w} = ${frH(va,D)} และ ${fH(B)} = ${frH(vb,D)} · ${va} − ${vb} = ${s}`+(s%D===0?` และ ${frH(s,D)} = ${s/D}`:s>D?` แล้วเปลี่ยน ${frH(s,D)} กลับเป็นจำนวนคละ`:gcd(s,D)>1?` แล้วทอน ${frH(s,D)} เป็นเศษส่วนอย่างต่ำ`:'')]});
+  return{n:S.length,step:(i,al,fa_)=>S[i](al,fa_)}}
+const P2=stepper($('st2'),$('say2'),$('sub2'));let n2='add';
+const qtM=Q=>`${fH(Q.A)} ${Q.op} ${fH(Q.B)} = ?`;
+function draw2(){const Q=n2==='add'?genM('+'):n2==='sub'?genM('−',{borrow:Math.random()<.6}):genM('−',{whole:true});P2.set(MixLine($('s2'),Q),qtM(Q));document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n2))}
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{n2=b.dataset.n;draw2()}));$('new2').addEventListener('click',draw2);
+
+/* ---------- part 3: word problems ---------- */
+const ST=[
+  {op:'+',u:'กิโลกรัม',t:(a,b)=>`แม่ซื้อเนื้อหมู ${a} กิโลกรัม และเนื้อไก่ ${b} กิโลกรัม แม่ซื้อเนื้อสัตว์รวมกี่กิโลกรัม`,w:'คำว่า “รวม” จึงใช้การบวก'},
+  {op:'+',u:'เมตร',t:(a,b)=>`ต้นมะม่วงสูง ${a} เมตร หนึ่งปีต่อมาสูงขึ้นอีก ${b} เมตร ตอนนี้ต้นมะม่วงสูงกี่เมตร`,w:'คำว่า “สูงขึ้นอีก” จึงใช้การบวก'},
+  {op:'+',u:'กิโลเมตร',t:(a,b)=>`นิดวิ่งตอนเช้า ${a} กิโลเมตร ตอนเย็นวิ่งอีก ${b} กิโลเมตร วันนี้นิดวิ่งรวมกี่กิโลเมตร`,w:'คำว่า “รวม” จึงใช้การบวก'},
+  {op:'−',u:'เมตร',t:(a,b)=>`ริบบิ้นยาว ${a} เมตร ตัดไปผูกของขวัญ ${b} เมตร เหลือริบบิ้นกี่เมตร`,w:'ตัดออกไปแล้วถามว่า “เหลือ” จึงใช้การลบ'},
+  {op:'−',u:'ลิตร',t:(a,b)=>`ถังใบแรกมีน้ำ ${a} ลิตร ถังใบที่สองมีน้ำ ${b} ลิตร ถังใบแรกมีน้ำมากกว่าถังใบที่สองกี่ลิตร`,w:'ถามว่า “มากกว่ากี่” จึงใช้การลบ'},
+  {op:'−',u:'ถ้วย',t:(a,b)=>`มีแป้ง ${a} ถ้วย ใช้ทำขนมไป ${b} ถ้วย เหลือแป้งกี่ถ้วย`,w:'ใช้ไปแล้วถามว่า “เหลือ” จึงใช้การลบ'}];
+function genS(i){const s=ST[i==null?rnd(0,ST.length-1):i],Q=Math.random()<.6?genM(s.op,s.op==='−'&&Math.random()<.3?{whole:true}:{}):genF(s.op);return{s,Q}}
+const sceneOf=(svg,Q)=>Q.kind==='M'?MixLine(svg,Q):FracScene(svg,Q);
+function StoryScene(svg,P){const{s,Q}=P,inner=sceneOf(svg,Q),fin=simp(Q.s,Q.D);
+  return{n:inner.n+1,async step(i,al,fa){if(i===0)return[`ประโยคสัญลักษณ์: ${fH(Q.A)} ${Q.op} ${fH(Q.B)} = □`,s.w];
+    const r=await inner.step(i-1,al,fa);if(!r)return r;if(i===inner.n)return[r[0],`ตอบ ${fH(fin)} ${s.u} · ${r[1]}`];return r}}}
+const P3=stepper($('st3'),$('say3'),$('sub3'));
+function draw3(){const P=genS();$('story3').innerHTML=P.s.t(fH(P.Q.A),fH(P.Q.B));P3.set(StoryScene($('s3'),P),'โจทย์ให้อะไรมา และถามอะไร')}
+$('new3').addEventListener('click',draw3);
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['add','addImp','sub','low','mixAdd','mixSub','wholeSub','story'];
+let q=0,score=0,cur=null,gtok=0;
+const O=f=>({k:plain(fH(f)),h:fH(f),v:valF(f).toFixed(6)});
+function pickOpts(right,cands,sameVal){const s=[right];for(const f of cands){if(s.length>=3)break;if(!f||!(f.d>0)||valF(f)<=0)continue;const o=O(f);if(s.some(x=>x.k===o.k||(!sameVal&&x.v===o.v)))continue;s.push(o)}return s}
+function wrongs(Q,t){const{op,A,B,D,s,va,vb}=Q,S_=v=>v>0?simp(v,D):null,R=(w,n,d)=>({w,n,d}),c=[];
+  if(Q.kind==='F'){
+    if(t==='low'){const g0=gcd(s,D);c.push(R(0,s,D));for(let p=2;p<g0;p++)if(g0%p===0){c.push(R(0,s/p,D/p));break}c.push(R(0,s/g0,D))}
+    if(op==='+'){c.push(R(0,A.n+B.n,A.d+B.d));c.push(S_(A.n+B.n));c.push(S_(va-vb>0?va-vb:vb-va))}
+    else{if(A.n>B.n&&A.d!==B.d)c.push(R(0,A.n-B.n,Math.abs(A.d-B.d)));c.push(S_(Math.abs(A.n-B.n)));c.push(S_(va+vb))}}
+  else{const fa=va%D,fb=vb%D;
+    if(op==='+'){const W=A.w+B.w;if(fa+fb>=D)c.push(S_(W*D+fa+fb-D));c.push(R(W,A.n+B.n,A.d+B.d));c.push(S_(W*D+A.n+B.n))}
+    else if(!A.n){c.push(R(A.w-B.w,B.n,B.d));if(A.w-B.w-1>0)c.push(R(A.w-B.w-1,B.n,B.d));c.push(S_(s+D))}
+    else{c.push(S_((A.w-B.w)*D+Math.abs(fa-fb)));if(fa<fb)c.push(S_(s+D));c.push(S_(va+vb))}}
+  c.push(S_(s+1),S_(s-1),S_(s+D),S_(s-D),S_(s+2));return c}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  let Q;
+  if(t==='add')Q=genF('+',{imp:false,low:false});else if(t==='addImp')Q=genF('+',{imp:true});else if(t==='sub')Q=genF('−',{low:false});
+  else if(t==='low')Q=genF(pick(['+','−']),{low:true});else if(t==='mixAdd')Q=genM('+',{carry:Math.random()<.6});
+  else if(t==='mixSub')Q=genM('−',{borrow:true});else if(t==='wholeSub')Q=genM('−',{whole:true});
+  else{cur.P=genS();Q=cur.P.Q}
+  cur.Q=Q;stageOf(g,110);
+  if(t==='story'){ask.innerHTML=cur.P.s.t(fH(Q.A),fH(Q.B));eqRow(g,VW/2,55,[itemOf(Q.A),{t:'○',st:'fill:var(--soft)'},itemOf(Q.B),{t:'='},{t:`? ${cur.P.s.u}`}],28)}
+  else{ask.textContent=t==='low'?'ผลลัพธ์ในรูปเศษส่วนอย่างต่ำคือข้อใด':'ผลลัพธ์คือข้อใด';eqRow(g,VW/2,55,[itemOf(Q.A),{t:Q.op},itemOf(Q.B),{t:'='},{t:'?'}],30)}
+  const fin=simp(Q.s,Q.D),opts=pickOpts(O(fin),wrongs(Q,t),t==='low');
+  cur.right=opts[0].k;const sh=shuffle(opts.slice());
+  choices.innerHTML=sh.map(o=>`<button data-k="${o.k}">${o.h}</button>`).join('');
+  say(ask.innerHTML);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const S=cur.t==='story'?StoryScene(g,cur.P):sceneOf(g,cur.Q);
+  const r=await runAll(S,alive);if(!r)return;
+  end(ok,r[0]+(r[1]?' · '+r[1]:''));
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();askQ()});
+}
+</script>
+</body>
+</html>
