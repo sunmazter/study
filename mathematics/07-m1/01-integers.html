@@ -222,7 +222,7 @@ footer a{color:inherit;font-weight:700}
 </section>
 </main>
 
-<footer class="band"><div class="wrap row"><a href="../06-p6/">← คณิตศาสตร์ ป.6</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.1</a></div></footer>
+<footer class="band"><div class="wrap row"><a href="../06-p6/">← คณิตศาสตร์ ป.6</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.1</a><a href="02-integer-mul-div.html">หน่วยที่ 2 การคูณ การหารจำนวนเต็ม →</a></div></footer>
 
 <script>
 {
@@ -318,7 +318,7 @@ function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,
   if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
 
 /* integers written with a true minus sign; a negative second term goes in brackets */
-const fN=n=>n<0?'−'+f(-n):f(n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
 const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
 /* ---------- vertical number line ---------- */
 function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การสร้างทางเรขาคณิต · คณิตศาสตร์ ม.1</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.1 หน่วยที่ 3 การสร้างทางเรขาคณิต วงเวียนและสันตรง สร้างส่วนของเส้นตรงให้ยาวเท่ากัน แบ่งครึ่งส่วนของเส้นตรง สร้างมุมให้เท่ากัน แบ่งครึ่งมุม สร้างเส้นตั้งฉาก มุม 60 30 90 45 120 135 องศา สร้างเส้นขนาน สร้างรูปสามเหลี่ยม และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.giv{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.cl{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.res{stroke:var(--ok);stroke-width:3.5;stroke-linecap:round}
+.cac{fill:none;stroke:var(--cd);stroke-width:2.2}
+.why{stroke:var(--cb);stroke-width:2.5;stroke-dasharray:7 5}
+.vt{fill:var(--ink)}.vt.r{fill:var(--ok)}
+.cmp line{stroke:light-dark(#495057,#ced4da);stroke-width:4;stroke-linecap:round}
+.cmp .hg{fill:light-dark(#495057,#ced4da)}.cmp .pen{fill:var(--accent)}
+.amk{fill:none;stroke-width:2.5}
+.tik{stroke:var(--accent);stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.1</a>
+    <h1>การสร้างทางเรขาคณิต</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 1 · หน่วยที่ 3 · สร้างรูปด้วยวงเวียนกับสันตรง (ไม้บรรทัดที่ไม่ใช้วัด) และให้เหตุผลว่าทำไมการสร้างนั้นได้ผล</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">การสร้างพื้นฐาน</h2>
+    <p>วงเวียนใช้ลอกความยาว และเขียนส่วนโค้งที่ทุกจุดห่างจากจุดศูนย์กลางเท่ากัน สันตรงใช้ลากเส้นผ่านสองจุด</p>
+    <div class="row"><button data-m="copyseg" aria-pressed="true">ส่วนของเส้นตรงยาวเท่ากัน</button><button data-m="bisect">แบ่งครึ่งส่วนของเส้นตรง</button><button data-m="copyang">มุมเท่ากัน</button><button data-m="bisang">แบ่งครึ่งมุม</button><button data-m="perpOn">ตั้งฉากที่จุดบนเส้น</button><button data-m="perpOff">ตั้งฉากจากจุดนอกเส้น</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 360" role="img" aria-label="การสร้างด้วยวงเวียนและสันตรงทีละขั้น"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">เริ่มใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">สร้างมุมขนาดต่าง ๆ</h2>
+    <p>มุม 60° ได้จากรูปสามเหลี่ยมด้านเท่า มุม 90° ได้จากการสร้างเส้นตั้งฉาก แล้วแบ่งครึ่งหรือต่อกันเพื่อให้ได้มุมอื่น</p>
+    <div class="row"><button data-m="a60" aria-pressed="true">60°</button><button data-m="a120">120°</button><button data-m="a30">30°</button><button data-m="a90">90°</button><button data-m="a45">45°</button><button data-m="a135">135°</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="การสร้างมุมด้วยวงเวียนทีละขั้น"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">นำการสร้างไปใช้</h2>
+    <div class="row"><button data-m="equi" aria-pressed="true">สามเหลี่ยมด้านเท่า</button><button data-m="sss">สามเหลี่ยมจากสามด้าน</button><button data-m="par">เส้นขนาน</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 360" role="img" aria-label="นำการสร้างพื้นฐานไปสร้างรูป"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>ขั้นต่อไปของการสร้าง มุมที่ได้ และเหตุผลของการสร้าง</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 300" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ม.1/1</b> ใช้ความรู้ทางเรขาคณิตและเครื่องมือ เช่น วงเวียนและสันตรง รวมทั้งโปรแกรมเรขาคณิตพลวัต เพื่อสร้างรูปเรขาคณิต ตลอดจนนำความรู้เกี่ยวกับการสร้างนี้ไปประยุกต์ใช้ในการแก้ปัญหาในชีวิตจริง</li>
+        </ul>
+        <p class="sub">หน้านี้ทำหน้าที่คล้ายโปรแกรมเรขาคณิตพลวัต ให้นักเรียนดูแต่ละขั้นแล้วสร้างตามบนกระดาษด้วยวงเวียนจริง</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ทำไมการแบ่งครึ่งส่วนของเส้นตรงต้องกางวงเวียนเกินครึ่งหนึ่งของ AB</li>
+          <li>สร้างมุม 15° ได้อย่างไร</li>
+          <li>ทำไมการสร้างมุมเท่ากันต้องใช้รัศมีเดิมที่ทั้งสองจุดยอด</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>สร้างตามทุกขั้นบนกระดาษ แล้ววัดตรวจด้วยไม้บรรทัดและโพรแทรกเตอร์</li>
+          <li>หาจุดที่ห่างจากบ้านสองหลังเท่ากันบนแผนที่ด้วยการแบ่งครึ่งส่วนของเส้นตรง</li>
+          <li>สร้างรูปหกเหลี่ยมด้านเท่าด้วยวงเวียนอย่างเดียว</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="02-integer-mul-div.html">← หน่วยที่ 2 การคูณ การหารจำนวนเต็ม</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.1</a><a href="04-exponents.html">หน่วยที่ 4 เลขยกกำลัง →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* ---------- geometry (px, SVG angles: y points down) ---------- */
+const P=(x,y)=>({x,y}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),ang=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),at=(c,r,t)=>P(c.x+r*Math.cos(t),c.y+r*Math.sin(t)),midP=(a,b)=>P((a.x+b.x)/2,(a.y+b.y)/2),D2R=Math.PI/180;
+function ix(c1,r1,c2,r2){const d=dist(c1,c2),a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a)),m=P(c1.x+a*(c2.x-c1.x)/d,c1.y+a*(c2.y-c1.y)/d);return[P(m.x+h*(c2.y-c1.y)/d,m.y-h*(c2.x-c1.x)/d),P(m.x-h*(c2.y-c1.y)/d,m.y+h*(c2.x-c1.x)/d)]}
+const upper=ps=>ps[0].y<ps[1].y?ps[0]:ps[1],lower=ps=>ps[0].y<ps[1].y?ps[1]:ps[0];
+const arcD=(c,r,a0,a1)=>{const p=at(c,r,a0),q=at(c,r,a1);return`M${p.x.toFixed(1)} ${p.y.toFixed(1)}A${r} ${r} 0 ${Math.abs(a1-a0)>Math.PI?1:0} ${a1>a0?1:0} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`};
+const ext=(a,b,k1,k2)=>{const u=ang(a,b);return[at(a,-k1,u),at(b,k2,u)]};
+/* ---------- the construction engine: a list of steps, each a list of operations ---------- */
+function Cons(svg,H){stageOf(svg,H);const work=el(svg,'g'),top=el(svg,'g'),cmpL=el(svg,'g',{class:'cmp'}),fs=V?14:17;
+  const showC=(c,p)=>{cmpL.innerHTML='';const m=midP(c,p),d=dist(c,p),u=ang(c,p),h=at(m,Math.max(30,d*.55),u-Math.PI/2),hh=h.y>m.y?at(m,Math.max(30,d*.55),u+Math.PI/2):h;
+    el(cmpL,'line',{x1:c.x,y1:c.y,x2:hh.x,y2:hh.y});el(cmpL,'line',{x1:hh.x,y1:hh.y,x2:p.x,y2:p.y});el(cmpL,'line',{x1:hh.x,y1:hh.y,x2:hh.x,y2:hh.y-14});el(cmpL,'circle',{class:'hg',cx:hh.x,cy:hh.y,r:5});el(cmpL,'circle',{class:'pen',cx:p.x,cy:p.y,r:4})};
+  const hideC=()=>{cmpL.innerHTML=''};
+  const run=async(o,al,fa)=>{if(o.t==='seg'||o.t==='ray'){const[a,b]=o.t==='ray'?[o.a,at(o.a,o.len,ang(o.a,o.b))]:[o.a,o.b];await drawL(work,a,b,o.cls||'cl',al,fa)}
+    else if(o.t==='line'){const[a,b]=ext(o.a,o.b,o.k1||40,o.k2||40);await drawL(work,a,b,o.cls||'cl',al,fa)}
+    else if(o.t==='arc'){const pth=el(work,'path',{class:'cac',d:''});await anim(fa?0:900,t=>{if(!al())return false;const a=o.a0+(o.a1-o.a0)*t;if(t>0)pth.setAttribute('d',arcD(o.c,o.r,o.a0,a));showC(o.c,at(o.c,o.r,a))});pth.setAttribute('d',arcD(o.c,o.r,o.a0,o.a1));if(fa)hideC()}
+    else if(o.t==='meas'){showC(o.a,o.b);if(!fa){await sleep(700);if(!al())return}}
+    else if(o.t==='hide')hideC();
+    else if(o.t==='pt'){const c=el(top,'circle',{class:'vt'+(o.res?' r':''),cx:o.p.x,cy:o.p.y,r:5});popE(c);if(o.lab){const e=T(top,o.p.x+(o.dx||0),o.p.y+(o.dy==null?-16:o.dy),o.lab,fs+1,o.res?'fill:var(--ok)':'');popE(e)}}
+    else if(o.t==='am'){/* angle mark at V from ray to P to ray to Q, optional label */const a=ang(o.v,o.p),b=ang(o.v,o.q);let d=b-a;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;const r=o.r||(V?22:28),g=el(top,'g');
+      if(o.right){const s=r*.6,u1=at(P(0,0),1,a),u2=at(P(0,0),1,b);el(g,'path',{class:'amk',style:`stroke:${o.col}`,d:`M${o.v.x+u1.x*s} ${o.v.y+u1.y*s}L${o.v.x+(u1.x+u2.x)*s} ${o.v.y+(u1.y+u2.y)*s}L${o.v.x+u2.x*s} ${o.v.y+u2.y*s}`})}
+      else el(g,'path',{class:'amk',style:`stroke:${o.col}`,d:arcD(o.v,r,a,a+d)});if(o.lab){const m=at(o.v,r+fs*1.1,a+d/2);T(g,m.x,m.y,o.lab,fs-1,`fill:${o.col}`)}popE(g)}
+    else if(o.t==='tick'){const m=midP(o.a,o.b),u=ang(o.a,o.b),n=u+Math.PI/2;for(let i=0;i<(o.k||1);i++){const c=at(m,(i-((o.k||1)-1)/2)*6,u);const p1=at(c,7,n),p2=at(c,-7,n);el(top,'line',{class:'tik',x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y})}}
+    else if(o.t==='why'){el(work,'line',{class:'why',x1:o.a.x,y1:o.a.y,x2:o.b.x,y2:o.b.y})}
+    else if(o.t==='txt'){tline(top,o.x||VW/2,o.y,o.s,V?14:17,`fill:${o.col||'var(--ink)'}`)}};
+  return{run,hideC,fs}}
+/* build a scene from a recipe: steps = [[say, sub, ops], ...]; ops may be a function returning ops */
+function Recipe(svg,H,steps){const C=Cons(svg,H);const S=steps.map(([say,sub,ops])=>async(al,fa)=>{C.hideC();for(const o of ops){await C.run(o,al,fa);if(!al())return}if(!fa){await sleep(150)}C.hideC();return[say,sub]});return{n:S.length,step:(i,al,fa)=>S[i](al,fa),S,C}}
+
+/* ---------- part 1: basic constructions ---------- */
+const BAS={
+ copyseg(W,H){const L=W*(.24+Math.random()*.12),A=P(W*.12,H*.24),B=at(A,L,-(Math.random()*.25)),C=P(W*.12,H*.66),Dd=P(C.x+L,C.y);
+  return[['กำหนดส่วนของเส้นตรง AB และรังสีที่เริ่มจากจุด C','สร้าง CD ให้ยาวเท่ากับ AB โดยไม่วัดด้วยไม้บรรทัด',[{t:'seg',a:A,b:B,cls:'giv',fa:1},{t:'pt',p:A,lab:'A'},{t:'pt',p:B,lab:'B'},{t:'ray',a:C,b:P(C.x+1,C.y),len:W*.8,cls:'giv'},{t:'pt',p:C,lab:'C'}]],
+   ['กางวงเวียนให้ปลายเหล็กอยู่ที่ A ปลายดินสออยู่ที่ B','วงเวียนจำความยาว AB ไว้',[{t:'meas',a:A,b:B}]],
+   ['ย้ายปลายเหล็กไปที่ C แล้วเขียนส่วนโค้งตัดรังสีที่ D','รัศมียังเท่ากับ AB',[{t:'arc',c:C,r:L,a0:-.5,a1:.5},{t:'pt',p:Dd,lab:'D',res:1}]],
+   ['ได้ CD ยาวเท่ากับ AB','ขีดเล็ก ๆ บอกว่าสองเส้นยาวเท่ากัน',[{t:'seg',a:C,b:Dd,cls:'res'},{t:'tick',a:A,b:B},{t:'tick',a:C,b:Dd}]]]},
+ bisect(W,H){const dx=Math.min(W*.44,H*.78),A=P(W/2-dx/2,H*(.5+(Math.random()-.5)*.08)),B=P(W/2+dx/2,H*(.5+(Math.random()-.5)*.08)),d=dist(A,B),r=d*.68,u=ang(A,B),I=ix(A,r,B,r),Pp=upper(I),Q=lower(I),M=midP(A,B);
+  return[['กำหนดส่วนของเส้นตรง AB','จะหาจุดกึ่งกลาง M ของ AB',[{t:'seg',a:A,b:B,cls:'giv'},{t:'pt',p:A,lab:'A',dy:18},{t:'pt',p:B,lab:'B',dy:18}]],
+   ['กางวงเวียนเกินครึ่งหนึ่งของ AB ใช้ A เป็นจุดศูนย์กลาง เขียนส่วนโค้งเหนือและใต้ AB','ถ้ากางไม่ถึงครึ่ง ส่วนโค้งสองวงจะไม่ตัดกัน',[{t:'arc',c:A,r,a0:u-1.25,a1:u-.55},{t:'arc',c:A,r,a0:u+.55,a1:u+1.25}]],
+   ['ใช้รัศมีเดิม จุดศูนย์กลางที่ B เขียนส่วนโค้งตัดกันที่ P และ Q','',[{t:'arc',c:B,r,a0:u+Math.PI-1.25,a1:u+Math.PI-.55},{t:'arc',c:B,r,a0:u+Math.PI+.55,a1:u+Math.PI+1.25},{t:'pt',p:Pp,lab:'P'},{t:'pt',p:Q,lab:'Q',dy:20}]],
+   ['ลาก PQ ตัด AB ที่ M ได้ AM = MB และ PQ ตั้งฉากกับ AB','PQ เรียกว่าเส้นแบ่งครึ่งและตั้งฉาก',[{t:'line',a:Pp,b:Q,k1:20,k2:20,cls:'res'},{t:'pt',p:M,lab:'M',res:1,dx:16,dy:18},{t:'tick',a:A,b:M},{t:'tick',a:M,b:B},{t:'am',v:M,p:B,q:Pp,col:'var(--ok)',right:1}]],
+   ['ทำไม: PA = PB = QA = QB เพราะใช้รัศมีเดียวกันทั้งหมด','รูป APBQ จึงเป็นรูปสี่เหลี่ยมขนมเปียกปูน เส้นทแยงมุมแบ่งครึ่งกันและตั้งฉากกัน',[{t:'why',a:Pp,b:A},{t:'why',a:Pp,b:B},{t:'why',a:Q,b:A},{t:'why',a:Q,b:B}]]]},
+ copyang(W,H){const th=(30+Math.random()*60)*D2R,B=P(W*.06,H*.76),A=at(B,Math.min(W*.36,(B.y-34)/Math.sin(th)),-th),Cc=P(B.x+W*.36,B.y),r=W*.15,X=at(B,r,-th),Y=at(B,r,0),E=P(W*.55,H*.72),Z=P(E.x+r,E.y),cr=dist(X,Y),Wp=at(E,r,-th);
+  return[['กำหนดมุม ABC และรังสีที่เริ่มจากจุด E','สร้างมุมที่จุด E ให้เท่ากับมุม ABC',[{t:'seg',a:B,b:A,cls:'giv'},{t:'seg',a:B,b:Cc,cls:'giv'},{t:'pt',p:B,lab:'B',dy:18},{t:'pt',p:A,lab:'A'},{t:'pt',p:Cc,lab:'C',dy:18},{t:'ray',a:E,b:P(E.x+1,E.y),len:W*.4,cls:'giv'},{t:'pt',p:E,lab:'E',dy:18}]],
+   ['จุดศูนย์กลางที่ B เขียนส่วนโค้งตัดแขนของมุมที่ X และ Y','',[{t:'arc',c:B,r,a0:.15,a1:-th-.2},{t:'pt',p:X,lab:'X',dx:-14},{t:'pt',p:Y,lab:'Y',dy:18}]],
+   ['ใช้รัศมีเดิม จุดศูนย์กลางที่ E เขียนส่วนโค้งตัดรังสีที่ Z','',[{t:'arc',c:E,r,a0:.15,a1:-th-.45},{t:'pt',p:Z,lab:'Z',dy:18}]],
+   ['กางวงเวียนเท่ากับ XY','',[{t:'meas',a:Y,b:X}]],
+   ['จุดศูนย์กลางที่ Z เขียนส่วนโค้งตัดส่วนโค้งเดิมที่ W','',[{t:'arc',c:Z,r:cr,a0:-Math.PI/2-th/2-.7,a1:-Math.PI/2-th/2+.5},{t:'pt',p:Wp,lab:'W',dx:-12}]],
+   ['ลากรังสี EW ได้มุม WEZ เท่ากับมุม ABC','ทำไม: EZ = BY, EW = BX และ ZW = YX รูปสามเหลี่ยมสองรูปจึงเท่ากันทุกประการ (ด้าน ด้าน ด้าน)',[{t:'ray',a:E,b:Wp,len:W*.36,cls:'res'},{t:'am',v:B,p:Cc,q:A,col:'var(--cb)'},{t:'am',v:E,p:Z,q:Wp,col:'var(--ok)'}]]]},
+ bisang(W,H){const th=(50+Math.random()*70)*D2R,B=P(W*.26,H*.78),A=at(B,Math.min(W*.62,(B.y-34)/Math.sin(th),Math.cos(th)<0?(B.x-24)/-Math.cos(th):1e9),-th),Cc=P(B.x+W*.66,B.y),r=W*.2,X=at(B,r,-th),Y=at(B,r,0),r2=Math.max(r*.8,dist(X,Y)*.62),Pp=ix(X,r2,Y,r2).sort((p,q)=>dist(q,B)-dist(p,B))[0];
+  return[['กำหนดมุม ABC','จะแบ่งมุมนี้เป็นสองมุมที่เท่ากัน',[{t:'seg',a:B,b:A,cls:'giv'},{t:'seg',a:B,b:Cc,cls:'giv'},{t:'pt',p:B,lab:'B',dy:18},{t:'pt',p:A,lab:'A'},{t:'pt',p:Cc,lab:'C',dy:18}]],
+   ['จุดศูนย์กลางที่ B เขียนส่วนโค้งตัดแขนของมุมที่ X และ Y','BX = BY',[{t:'arc',c:B,r,a0:.15,a1:-th-.15},{t:'pt',p:X,lab:'X',dx:-14},{t:'pt',p:Y,lab:'Y',dy:18}]],
+   ['ใช้ X และ Y เป็นจุดศูนย์กลาง รัศมีเท่ากัน เขียนส่วนโค้งตัดกันที่ P','',[{t:'arc',c:X,r:r2,a0:ang(X,Pp)-.45,a1:ang(X,Pp)+.45},{t:'arc',c:Y,r:r2,a0:ang(Y,Pp)-.45,a1:ang(Y,Pp)+.45},{t:'pt',p:Pp,lab:'P',dx:14}]],
+   ['ลากรังสี BP แบ่งมุม ABC เป็นสองมุมเท่ากัน','',[{t:'ray',a:B,b:Pp,len:W*.62,cls:'res'},{t:'am',v:B,p:Cc,q:Pp,col:'var(--ok)',r:V?30:40},{t:'am',v:B,p:Pp,q:A,col:'var(--cb)',r:V?36:48}]],
+   ['ทำไม: BX = BY และ XP = YP ส่วน BP ใช้ร่วมกัน','รูปสามเหลี่ยม BXP กับ BYP เท่ากันทุกประการ (ด้าน ด้าน ด้าน) มุมที่ B จึงเท่ากัน',[{t:'why',a:X,b:Pp},{t:'why',a:Y,b:Pp}]]]},
+ perpOn(W,H){const y=H*.68,Pp=P(W*(.42+Math.random()*.16),y),r=W*.16,X=P(Pp.x-r,y),Y=P(Pp.x+r,y),r2=r*1.5,Q=upper(ix(X,r2,Y,r2));
+  return[['กำหนดเส้นตรงและจุด P บนเส้น','จะสร้างเส้นที่ผ่าน P และตั้งฉากกับเส้นตรงนี้',[{t:'line',a:P(W*.1,y),b:P(W*.9,y),k1:0,k2:0,cls:'giv'},{t:'pt',p:Pp,lab:'P',dy:20}]],
+   ['จุดศูนย์กลางที่ P เขียนส่วนโค้งตัดเส้นตรงที่ X และ Y','PX = PY',[{t:'arc',c:Pp,r,a0:-Math.PI-.25,a1:-Math.PI+.25},{t:'arc',c:Pp,r,a0:-.25,a1:.25},{t:'pt',p:X,lab:'X',dy:20},{t:'pt',p:Y,lab:'Y',dy:20}]],
+   ['กางวงเวียนให้กว้างขึ้น ใช้ X และ Y เป็นจุดศูนย์กลาง เขียนส่วนโค้งตัดกันที่ Q','',[{t:'arc',c:X,r:r2,a0:ang(X,Q)-.35,a1:ang(X,Q)+.35},{t:'arc',c:Y,r:r2,a0:ang(Y,Q)-.35,a1:ang(Y,Q)+.35},{t:'pt',p:Q,lab:'Q'}]],
+   ['ลาก PQ ได้เส้นตั้งฉากกับเส้นตรงที่จุด P','ทำไม: Q ห่างจาก X และ Y เท่ากัน PQ จึงเป็นเส้นแบ่งครึ่งและตั้งฉากของ XY',[{t:'line',a:Pp,b:Q,k1:0,k2:30,cls:'res'},{t:'am',v:Pp,p:Y,q:Q,col:'var(--ok)',right:1}]]]},
+ perpOff(W,H){const y=H*.42,Pp=P(W*(.42+Math.random()*.16),H*.14),r=(y-Pp.y)*1.5,dx=Math.sqrt(r*r-(y-Pp.y)**2),X=P(Pp.x-dx,y),Y=P(Pp.x+dx,y),Q=lower(ix(X,r,Y,r)),F=P(Pp.x,y);
+  return[['กำหนดเส้นตรงและจุด P ที่อยู่นอกเส้น','จะลากเส้นจาก P ให้ตั้งฉากกับเส้นตรง',[{t:'line',a:P(W*.08,y),b:P(W*.92,y),k1:0,k2:0,cls:'giv'},{t:'pt',p:Pp,lab:'P'}]],
+   ['จุดศูนย์กลางที่ P เขียนส่วนโค้งตัดเส้นตรงที่ X และ Y','',[{t:'arc',c:Pp,r,a0:ang(Pp,Y)-.25,a1:ang(Pp,X)+.25},{t:'pt',p:X,lab:'X',dy:-16},{t:'pt',p:Y,lab:'Y',dy:-16}]],
+   ['ใช้ X และ Y เป็นจุดศูนย์กลาง เขียนส่วนโค้งตัดกันใต้เส้นที่ Q','',[{t:'arc',c:X,r,a0:ang(X,Q)-.3,a1:ang(X,Q)+.3},{t:'arc',c:Y,r,a0:ang(Y,Q)-.3,a1:ang(Y,Q)+.3},{t:'pt',p:Q,lab:'Q',dy:20}]],
+   ['ลาก PQ ตัดเส้นตรงที่ F ได้ PF ตั้งฉากกับเส้นตรง','PF เป็นระยะที่สั้นที่สุดจาก P ถึงเส้นตรง',[{t:'line',a:Pp,b:Q,k1:10,k2:10,cls:'res'},{t:'pt',p:F,lab:'F',res:1,dx:14,dy:18},{t:'am',v:F,p:Y,q:Pp,col:'var(--ok)',right:1}]]]}};
+const H1=()=>V?330:360;
+function wireR(n,def,book){const P1=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const H=H1(),sc=Recipe($('s'+n),H,book[m](VW,H));P1.set(sc,'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* the first step's given objects are drawn at once */
+const draw1=wireR(1,'copyseg',BAS);
+
+/* ---------- part 2: angles ---------- */
+function angBase(W,H,deg){const B=P(W*(deg>100?.5:deg===90?.4:.2),H*.8),R=Math.min(W*.2,H*.32);return{B,R,X:P(B.x+R,B.y),far:W*(deg>100?.42:.7)}}
+const ANG={
+ a60(W,H){const{B,R,X,far}=angBase(W,H,60),Y=at(B,R,-60*D2R);return[['กำหนดรังสี BA','จะสร้างมุม 60° ที่จุด B',[{t:'ray',a:B,b:P(B.x+1,B.y),len:far,cls:'giv'},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['จุดศูนย์กลางที่ B เขียนส่วนโค้งตัดรังสีที่ X','',[{t:'arc',c:B,r:R,a0:.12,a1:-75*D2R},{t:'pt',p:X,lab:'X',dy:20}]],
+   ['รัศมีเดิม จุดศูนย์กลางที่ X เขียนส่วนโค้งตัดส่วนโค้งเดิมที่ Y','',[{t:'arc',c:X,r:R,a0:-110*D2R,a1:-140*D2R},{t:'pt',p:Y,lab:'Y'}]],
+   ['ลากรังสี BY ได้มุม YBX = 60°','ทำไม: BX = BY = XY รูปสามเหลี่ยม BXY เป็นรูปสามเหลี่ยมด้านเท่า ทุกมุมเท่ากับ 60°',[{t:'ray',a:B,b:Y,len:far*.8,cls:'res'},{t:'why',a:X,b:Y},{t:'am',v:B,p:X,q:Y,col:'var(--ok)',lab:'60°'}]]]},
+ a120(W,H){const{B,R,X,far}=angBase(W,H,120),Y=at(B,R,-60*D2R),Z=at(B,R,-120*D2R);return[['กำหนดรังสี BA','จะสร้างมุม 120°',[{t:'ray',a:B,b:P(B.x+1,B.y),len:far,cls:'giv'},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['จุดศูนย์กลางที่ B เขียนส่วนโค้งยาวตัดรังสีที่ X','',[{t:'arc',c:B,r:R,a0:.12,a1:-140*D2R},{t:'pt',p:X,lab:'X',dy:20}]],
+   ['รัศมีเดิม จากจุด X ได้ Y แล้วจากจุด Y ได้ Z','ก้าวไปบนส่วนโค้งสองครั้ง ครั้งละ 60°',[{t:'arc',c:X,r:R,a0:-110*D2R,a1:-130*D2R},{t:'pt',p:Y,lab:'Y'},{t:'arc',c:Y,r:R,a0:-170*D2R,a1:-190*D2R},{t:'pt',p:Z,lab:'Z',dx:-12}]],
+   ['ลากรังสี BZ ได้มุม ZBX = 60° + 60° = 120°','',[{t:'ray',a:B,b:Z,len:far*.85,cls:'res'},{t:'am',v:B,p:X,q:Z,col:'var(--ok)',lab:'120°'}]]]},
+ a30(W,H){const{B,R,X,far}=angBase(W,H,30),Y=at(B,R,-60*D2R),r2=R*.75,Pp=ix(X,r2,Y,r2).sort((p,q)=>dist(q,B)-dist(p,B))[0];return[['กำหนดรังสี BA','สร้างมุม 60° ก่อน แล้วแบ่งครึ่ง',[{t:'ray',a:B,b:P(B.x+1,B.y),len:far,cls:'giv'},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['สร้างมุม 60°: ส่วนโค้งที่ B ได้ X แล้วส่วนโค้งที่ X ได้ Y','',[{t:'arc',c:B,r:R,a0:.12,a1:-75*D2R},{t:'pt',p:X,lab:'X',dy:20},{t:'arc',c:X,r:R,a0:-110*D2R,a1:-140*D2R},{t:'pt',p:Y,lab:'Y'}]],
+   ['แบ่งครึ่งมุม: ใช้ X และ Y เป็นจุดศูนย์กลาง ได้จุด P','',[{t:'arc',c:X,r:r2,a0:ang(X,Pp)-.4,a1:ang(X,Pp)+.4},{t:'arc',c:Y,r:r2,a0:ang(Y,Pp)-.4,a1:ang(Y,Pp)+.4},{t:'pt',p:Pp,lab:'P',dx:14}]],
+   ['ลากรังสี BP ได้มุม PBX = 60° ÷ 2 = 30°','',[{t:'ray',a:B,b:Pp,len:far*.9,cls:'res'},{t:'am',v:B,p:X,q:Pp,col:'var(--ok)',lab:'30°',r:V?40:56}]]]},
+ a90(W,H){const{B,R,X,far}=angBase(W,H,90),X2=P(B.x-R,B.y),r2=R*1.4,Q=upper(ix(X,r2,X2,r2));return[['กำหนดเส้นตรงที่ผ่านจุด B','สร้างเส้นตั้งฉากที่ B',[{t:'line',a:P(B.x-R*1.6,B.y),b:P(B.x+far,B.y),k1:0,k2:0,cls:'giv'},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['จุดศูนย์กลางที่ B ตัดเส้นตรงที่ X และ X′','',[{t:'arc',c:B,r:R,a0:-.2,a1:.2},{t:'arc',c:B,r:R,a0:Math.PI-.2,a1:Math.PI+.2},{t:'pt',p:X,lab:'X',dy:20},{t:'pt',p:X2,lab:'X′',dy:20}]],
+   ['กางกว้างขึ้น ใช้ X และ X′ เป็นจุดศูนย์กลาง ได้จุด Q','',[{t:'arc',c:X,r:r2,a0:ang(X,Q)-.3,a1:ang(X,Q)+.3},{t:'arc',c:X2,r:r2,a0:ang(X2,Q)-.3,a1:ang(X2,Q)+.3},{t:'pt',p:Q,lab:'Q'}]],
+   ['ลาก BQ ได้มุม QBX = 90°','',[{t:'line',a:B,b:Q,k1:0,k2:20,cls:'res'},{t:'am',v:B,p:X,q:Q,col:'var(--ok)',right:1,lab:'90°'}]]]},
+ a45(W,H){const{B,R,X,far}=angBase(W,H,90),X2=P(B.x-R,B.y),r2=R*1.4,Q=upper(ix(X,r2,X2,r2)),Y=P(B.x,B.y-R),r3=R*.8,Pp=ix(X,r3,Y,r3).sort((p,q)=>dist(q,B)-dist(p,B))[0];
+  return[['กำหนดเส้นตรงที่ผ่านจุด B','สร้างมุม 90° แล้วแบ่งครึ่ง',[{t:'line',a:P(B.x-R*1.6,B.y),b:P(B.x+far,B.y),k1:0,k2:0,cls:'giv'},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['สร้างเส้นตั้งฉาก BQ (มุม 90°)','',[{t:'arc',c:B,r:R,a0:-Math.PI-.2,a1:.2},{t:'pt',p:X,lab:'X',dy:20},{t:'pt',p:X2,lab:'X′',dy:20},{t:'arc',c:X,r:r2,a0:ang(X,Q)-.3,a1:ang(X,Q)+.3},{t:'arc',c:X2,r:r2,a0:ang(X2,Q)-.3,a1:ang(X2,Q)+.3},{t:'line',a:B,b:Q,k1:0,k2:20},{t:'pt',p:Y,lab:'Y',dx:-14}]],
+   ['แบ่งครึ่งมุม YBX: ใช้ X และ Y เป็นจุดศูนย์กลาง ได้จุด P','',[{t:'arc',c:X,r:r3,a0:ang(X,Pp)-.4,a1:ang(X,Pp)+.4},{t:'arc',c:Y,r:r3,a0:ang(Y,Pp)-.4,a1:ang(Y,Pp)+.4},{t:'pt',p:Pp,lab:'P',dx:14}]],
+   ['ลากรังสี BP ได้มุม PBX = 90° ÷ 2 = 45°','',[{t:'ray',a:B,b:Pp,len:far*.8,cls:'res'},{t:'am',v:B,p:X,q:Pp,col:'var(--ok)',lab:'45°',r:V?36:50}]]]},
+ a135(W,H){const{B,R,X,far}=angBase(W,H,135),X2=P(B.x-R,B.y),r2=R*1.4,Q=upper(ix(X,r2,X2,r2)),Y=P(B.x,B.y-R),r3=R*.8,Pp=ix(X2,r3,Y,r3).sort((p,q)=>dist(q,B)-dist(p,B))[0];
+  return[['กำหนดเส้นตรงที่ผ่านจุด B','135° = 90° + 45°',[{t:'line',a:P(B.x-far*.9,B.y),b:P(B.x+far*.9,B.y),k1:0,k2:0,cls:'giv'},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['สร้างเส้นตั้งฉาก BQ','',[{t:'arc',c:B,r:R,a0:-Math.PI-.2,a1:.2},{t:'pt',p:X,lab:'X',dy:20},{t:'pt',p:X2,lab:'X′',dy:20},{t:'arc',c:X,r:r2,a0:ang(X,Q)-.3,a1:ang(X,Q)+.3},{t:'arc',c:X2,r:r2,a0:ang(X2,Q)-.3,a1:ang(X2,Q)+.3},{t:'line',a:B,b:Q,k1:0,k2:20},{t:'pt',p:Y,lab:'Y',dx:14}]],
+   ['แบ่งครึ่งมุม YBX′ (ด้านซ้าย) ได้จุด P','',[{t:'arc',c:X2,r:r3,a0:ang(X2,Pp)-.4,a1:ang(X2,Pp)+.4},{t:'arc',c:Y,r:r3,a0:ang(Y,Pp)-.4,a1:ang(Y,Pp)+.4},{t:'pt',p:Pp,lab:'P',dx:-14}]],
+   ['ลากรังสี BP ได้มุม PBX = 90° + 45° = 135°','',[{t:'ray',a:B,b:Pp,len:far*.8,cls:'res'},{t:'am',v:B,p:X,q:Pp,col:'var(--ok)',lab:'135°',r:V?26:34}]]]}};
+const draw2=wireR(2,'a60',ANG);
+
+/* ---------- part 3: applications ---------- */
+const APP={
+ equi(W,H){const L=Math.min(W*.36,H*.5),A=P(W/2-L/2,H*.78),B=P(W/2+L/2,H*.78),C=upper(ix(A,L,B,L));
+  return[['กำหนดส่วนของเส้นตรง AB','สร้างรูปสามเหลี่ยมด้านเท่าที่มี AB เป็นด้านหนึ่ง',[{t:'seg',a:A,b:B,cls:'giv'},{t:'pt',p:A,lab:'A',dy:20},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['กางวงเวียนเท่ากับ AB จุดศูนย์กลางที่ A เขียนส่วนโค้ง','',[{t:'meas',a:A,b:B},{t:'arc',c:A,r:L,a0:-50*D2R,a1:-70*D2R}]],
+   ['รัศมีเดิม จุดศูนย์กลางที่ B เขียนส่วนโค้งตัดกันที่ C','',[{t:'arc',c:B,r:L,a0:-130*D2R,a1:-110*D2R},{t:'pt',p:C,lab:'C'}]],
+   ['ลาก CA และ CB ได้รูปสามเหลี่ยมด้านเท่า ABC','CA = AB และ CB = AB เพราะใช้รัศมีเท่ากับ AB',[{t:'seg',a:C,b:A,cls:'res'},{t:'seg',a:C,b:B,cls:'res'},{t:'tick',a:A,b:B},{t:'tick',a:A,b:C},{t:'tick',a:B,b:C}]]]},
+ sss(W,H){for(;;){const s=W*.06,a=rnd(4,7)*s,b=rnd(4,7)*s,c=rnd(5,8)*s;if(a+b<=c+s||Math.abs(a-b)>=c-s)continue;const y0=H*.12,lx=W*.06,segs=[[a,'a'],[b,'b'],[c,'c']],A=P(W*.5-c/2+W*.12,H*.84),B=P(A.x+c,A.y),C=upper(ix(A,b,B,a));if(C.y<H*.36)continue;
+  const g=segs.map(([l,n],i)=>({a:P(lx,y0+i*(V?26:30)),b:P(lx+l,y0+i*(V?26:30)),n}));
+  return[['กำหนดส่วนของเส้นตรงยาว a, b, c','สร้างรูปสามเหลี่ยม ABC ที่ BC = a, CA = b, AB = c',g.flatMap(s=>[{t:'seg',a:s.a,b:s.b,cls:'giv'},{t:'txt',x:s.b.x+16,y:s.b.y,s:s.n}])],
+   ['ลอกความยาว c ลงบนรังสี ได้ AB','',[{t:'ray',a:A,b:P(A.x+1,A.y),len:c+W*.08,cls:'cl'},{t:'pt',p:A,lab:'A',dy:20},{t:'meas',a:g[2].a,b:g[2].b},{t:'arc',c:A,r:c,a0:-.3,a1:.3},{t:'pt',p:B,lab:'B',dy:20}]],
+   ['กางวงเวียนยาว b จุดศูนย์กลางที่ A เขียนส่วนโค้ง','',[{t:'meas',a:g[1].a,b:g[1].b},{t:'arc',c:A,r:b,a0:ang(A,C)-.3,a1:ang(A,C)+.3}]],
+   ['กางวงเวียนยาว a จุดศูนย์กลางที่ B เขียนส่วนโค้งตัดกันที่ C','',[{t:'meas',a:g[0].a,b:g[0].b},{t:'arc',c:B,r:a,a0:ang(B,C)-.3,a1:ang(B,C)+.3},{t:'pt',p:C,lab:'C'}]],
+   ['ลาก CA และ CB ได้รูปสามเหลี่ยม ABC','ถ้า a + b ไม่มากกว่า c ส่วนโค้งจะไม่ตัดกัน สร้างไม่ได้',[{t:'seg',a:C,b:A,cls:'res'},{t:'seg',a:C,b:B,cls:'res'}]]]}},
+ par(W,H){const y=H*.76,Pp=P(W*.5,H*.24),Q=P(W*.3,y),u=ang(Q,Pp),R=W*.11,X=at(Q,R,u),Y=P(Q.x+R,y),Z=at(Pp,R,u),Zr=dist(X,Y),Wp=at(Pp,R,0);
+  return[['กำหนดเส้นตรง ℓ และจุด P ที่อยู่นอกเส้น','จะสร้างเส้นผ่าน P ที่ขนานกับ ℓ',[{t:'line',a:P(W*.06,y),b:P(W*.94,y),k1:0,k2:0,cls:'giv'},{t:'txt',x:W*.94,y:y+18,s:'ℓ'},{t:'pt',p:Pp,lab:'P'}]],
+   ['ลากเส้นตัดผ่าน P ไปตัด ℓ ที่ Q','',[{t:'line',a:Q,b:Pp,k1:40,k2:50},{t:'pt',p:Q,lab:'Q',dx:-14,dy:18}]],
+   ['สร้างมุมที่ P ให้เท่ากับมุมที่ Q (การสร้างมุมเท่ากัน)','',[{t:'arc',c:Q,r:R,a0:.15,a1:u-.15},{t:'arc',c:Pp,r:R,a0:.15,a1:u-.15},{t:'meas',a:Y,b:X},{t:'arc',c:Z,r:Zr,a0:ang(Z,Wp)-.35,a1:ang(Z,Wp)+.35},{t:'pt',p:Wp,lab:'W',dy:-16}]],
+   ['ลากเส้นผ่าน P กับ W ได้เส้นที่ขนานกับ ℓ','ทำไม: มุมสมนัย (มุมที่ตำแหน่งเดียวกัน) เท่ากัน เส้นตรงสองเส้นจึงขนานกัน',[{t:'line',a:Pp,b:Wp,k1:W*.3,k2:W*.3,cls:'res'},{t:'am',v:Q,p:Y,q:Pp,col:'var(--cb)'},{t:'am',v:Pp,p:Wp,q:at(Pp,10,u),col:'var(--ok)'}]]]}};
+const draw3=wireR(3,'equi',APP);
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const PLAN=['next1','why1','ang1','next2','ang2','why2','next3','ang3'];
+function partial(book,m,k,H){const steps=book[m](VW,H),sc=Recipe(g,H,steps);(async()=>{const me=gtok;for(let i=0;i<k;i++)await sc.S[i](()=>me===gtok,true)})();return{sc,steps}}
+const NEXT={bisect:['กางวงเวียนเกินครึ่ง AB เขียนส่วนโค้งจาก A','รัศมีเดิม เขียนส่วนโค้งจาก B ให้ตัดกัน','ลากเส้นผ่านจุดตัดทั้งสอง'],bisang:['เขียนส่วนโค้งจาก B ตัดแขนทั้งสอง','เขียนส่วนโค้งจาก X และ Y ให้ตัดกัน','ลากรังสีจาก B ผ่านจุดตัด'],perpOn:['เขียนส่วนโค้งจาก P ตัดเส้นที่ X และ Y','กางกว้างขึ้น เขียนส่วนโค้งจาก X และ Y ให้ตัดกัน','ลากเส้นจาก P ผ่านจุดตัด'],
+  copyang:['เขียนส่วนโค้งจาก B ตัดแขนทั้งสอง','รัศมีเดิม เขียนส่วนโค้งจาก E','กางวงเวียนเท่ากับ XY','เขียนส่วนโค้งจาก Z ตัดส่วนโค้งเดิม','ลากรังสีจาก E ผ่านจุดตัด']};
+function makeQ(t){const H=V?300:300,distract=['วัดด้วยไม้บรรทัดแล้วแบ่งครึ่ง','ใช้โพรแทรกเตอร์วัดมุม'];
+  if(t.startsWith('next')){const m=pick(Object.keys(NEXT)),L=NEXT[m],k=rnd(1,L.length);const{sc}=partial(BAS,m,k,H);return{ask:'ภาพนี้สร้างมาถึงขั้นนี้แล้ว ขั้นต่อไปคืออะไร',wide:true,right:L[k-1],opts:mkOpts(L[k-1],[...L.filter((_,i)=>i!==k-1),...distract],x=>x).slice(0,4),S:()=>({n:1,step:async(i,al)=>sc.S[k](al,false)})}}
+  if(t.startsWith('ang')){const m=pick(Object.keys(ANG)),deg=+m.slice(1),k=ANG[m](VW,H).length;const{sc}=partial(ANG,m,k-1,H);const desc={a60:'ส่วนโค้งรัศมีเดียวกันจาก B แล้วจาก X',a120:'ก้าวบนส่วนโค้งสองครั้งด้วยรัศมีเดิม',a30:'สร้าง 60° แล้วแบ่งครึ่ง',a90:'สร้างเส้นตั้งฉาก',a45:'สร้าง 90° แล้วแบ่งครึ่ง',a135:'สร้าง 90° แล้วแบ่งครึ่งมุมด้านซ้าย'}[m];
+    return{ask:`สร้างแบบนี้ (${desc}) เมื่อลากรังสีสุดท้ายจะได้มุมกี่องศา`,num:true,unit:'°',right:deg,opts:numOpts(deg,[60,120,30,90,45,135].filter(x=>x!==deg)),S:()=>({n:1,step:async(i,al)=>sc.S[k-1](al,false)})}}
+  const W=pick([['bisect','ทำไมเส้น PQ จึงแบ่งครึ่ง AB','PA = PB = QA = QB ทุกเส้นใช้รัศมีเดียวกัน',['เพราะ P อยู่ตรงกลางภาพ','เพราะ PQ ยาวเท่ากับ AB','เพราะลากด้วยไม้บรรทัด']],['bisang','ทำไมรังสี BP จึงแบ่งครึ่งมุม','BX = BY และ XP = YP รูปสามเหลี่ยมสองรูปเท่ากันทุกประการ',['เพราะ P อยู่ใกล้ B','เพราะ BP ยาวที่สุด','เพราะมุมทุกมุมเท่ากับ 45°']],['a60','ทำไมมุมที่ได้จึงเป็น 60°','รูปสามเหลี่ยม BXY มีด้านยาวเท่ากันทั้งสามด้าน',['เพราะวงเวียนกาง 60 มิลลิเมตร','เพราะส่วนโค้งยาว 60 หน่วย','เพราะเป็นครึ่งหนึ่งของมุมฉาก']]]);
+  const book=W[0].startsWith('a')?ANG:BAS,k=book[W[0]](VW,H).length;partial(book,W[0],k,H);return{ask:W[1],wide:true,right:W[2],opts:[W[2],...W[3]],S:()=>textScene([[W[2],'var(--ok)']])}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();askQ()});
+}
+</script>
+</body>
+</html>
