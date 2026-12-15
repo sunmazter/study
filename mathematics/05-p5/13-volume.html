@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปริมาตรและความจุ · คณิตศาสตร์ ป.5</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.5 หน่วยที่ 13 ปริมาตรและความจุ ทรงสี่เหลี่ยมมุมฉาก กว้างคูณยาวคูณสูง ลูกบาศก์เซนติเมตร ลูกบาศก์เมตร ลิตร มิลลิลิตร ความจุด้านใน ระดับน้ำ โจทย์ปัญหา และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.story .fr{font-size:.8em}
+.cf{fill:light-dark(#ffc078,#a35a1c);stroke:var(--ink);stroke-width:1}
+.ct{fill:light-dark(#ffe0b8,#c7772e);stroke:var(--ink);stroke-width:1}
+.cr{fill:light-dark(#f59f4c,#86460f);stroke:var(--ink);stroke-width:1}
+.bxg{fill:light-dark(rgba(77,171,247,.12),rgba(77,171,247,.1));stroke:var(--ca);stroke-width:2}
+.bxg.back{fill:light-dark(rgba(77,171,247,.06),rgba(77,171,247,.05));stroke-dasharray:5 4}
+.rim{fill:none;stroke:var(--ca);stroke-width:2}
+.wf{fill:light-dark(rgba(34,139,230,.45),rgba(34,139,230,.4));stroke:none}
+.wr{fill:light-dark(rgba(25,113,194,.5),rgba(25,113,194,.45));stroke:none}
+.wt{fill:light-dark(rgba(116,192,252,.6),rgba(116,192,252,.45));stroke:var(--ca);stroke-width:1}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.5</a>
+    <h1>ปริมาตรและความจุ</h1>
+    <p class="lead">ประถมศึกษาปีที่ 5 · หน่วยที่ 13 · ปริมาตรของทรงสี่เหลี่ยมมุมฉาก = กว้าง × ยาว × สูง หน่วยลูกบาศก์เซนติเมตร ลูกบาศก์เมตร และความจุของภาชนะเป็นลิตร มิลลิลิตร</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เรียงลูกบาศก์ทีละแถว ทีละชั้น</h2>
+    <p>ลูกบาศก์แต่ละก้อนยาว กว้าง สูงด้านละ 1 เซนติเมตร มีปริมาตร 1 ลูกบาศก์เซนติเมตร (1 ลบ.ซม.) เรียงให้เต็มกล่อง นับได้ว่ากล่องมีปริมาตรเท่าไร</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 340" role="img" aria-label="ลูกบาศก์หน่วยเรียงในกล่องทีละแถว ทีละชั้น"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">กล่องใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">1 ลิตร = 1,000 ลูกบาศก์เซนติเมตร</h2>
+    <p>กล่องด้านในกว้าง ยาว สูงด้านละ 10 เซนติเมตร จุน้ำได้ 1 ลิตรพอดี ดูน้ำค่อย ๆ เต็มกล่อง</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 320" role="img" aria-label="กล่องลูกบาศก์ 10 เซนติเมตร เทน้ำ 1 ลิตรจนเต็ม"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ความจุ: วัดด้านใน</h2>
+    <p>ภาชนะมีความหนา ความจุคือปริมาตรของที่ว่างด้านใน ต้องวัดกว้าง ยาว สูงด้านใน ถ้าน้ำไม่เต็ม ใช้ความสูงของน้ำ</p>
+    <div class="row"><button data-m="cap">ความจุของตู้ปลา</button><button data-m="lvl">น้ำสูงเท่าไร</button><button data-m="more">เติมอีกเท่าไรจึงเต็ม</button></div>
+    <p class="story" id="story3"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 320" role="img" aria-label="ภาชนะทรงสี่เหลี่ยมมุมฉาก วัดด้านใน และระดับน้ำ"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ปัญหา</h2>
+    <p>อ่านโจทย์ ดูหน่วย ถ้าถามเป็นลิตร ให้เปลี่ยนลูกบาศก์เซนติเมตรด้วยการหาร 1,000</p>
+    <p class="story" id="story4"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="img" aria-label="รูปประกอบโจทย์ปัญหา"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>นับลูกบาศก์ กว้าง × ยาว × สูง เปลี่ยนเป็นลิตร ความจุด้านใน ระดับน้ำ หาความสูง ลูกบาศก์เมตร และเติมให้เต็ม</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ป.5/3</b> แสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับปริมาตรของทรงสี่เหลี่ยมมุมฉากและความจุของภาชนะทรงสี่เหลี่ยมมุมฉาก</li>
+        </ul>
+        <p class="sub">หน่วยที่ใช้: 1 ลิตร = 1,000 ลบ.ซม. · 1 มิลลิลิตร = 1 ลบ.ซม. · 1 ลบ.ม. = 1,000,000 ลบ.ซม. = 1,000 ลิตร</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>กล่องสองใบปริมาตรเท่ากัน รูปร่างต่างกันได้ไหม ลองหากล่องที่มีปริมาตร 24 ลบ.ซม. หลาย ๆ แบบ</li>
+          <li>ทำไมความจุของตู้ปลาน้อยกว่าปริมาตรที่วัดจากด้านนอก</li>
+          <li>ถ้ากว้างเพิ่มเป็นสองเท่า ปริมาตรเพิ่มกี่เท่า ถ้ากว้าง ยาว สูงเพิ่มเป็นสองเท่าทั้งหมดล่ะ</li>
+          <li>ขวดน้ำ 1.5 ลิตร เป็นกี่ลูกบาศก์เซนติเมตร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>วัดกล่องนมหรือกล่องรองเท้า หาปริมาตร แล้วเทียบกับปริมาณที่เขียนบนกล่อง</li>
+          <li>เรียงลูกเต๋าหรือบล็อกในกล่อง นับทีละแถว ทีละชั้น</li>
+          <li>เทน้ำจากเหยือกตวง 1 ลิตรลงกล่องที่วัดด้านในได้ 10 × 10 × 10 ซม.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="12-prisms.html">← หน่วยที่ 12 ปริซึม</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.5</a><a href="14-line-graphs.html">หน่วยที่ 14 กราฟเส้นและแผนภูมิแท่ง →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const cc=v=>`${f(v)} ลบ.ซม.`,L=v=>`${nfx(v)} ลิตร`;
+const nfx=v=>{const s=String(Math.round(v*1000)/1000),[a,b]=s.split('.');return f(+a)+(b?'.'+b:'')};
+/* oblique projection: x = length to the right, y = height up, z = width going back */
+const OB={kx:.5,ky:.42};
+const pr=(o,u,x,y,z)=>({x:o.x+(x+OB.kx*z)*u,y:o.y-(y+OB.ky*z)*u});
+const pth=pts=>'M'+pts.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z';
+function cube(layer,o,u,x,y,z,cls='cb'){const g=el(layer,'g',{class:cls}),P=(a,b,c)=>pr(o,u,x+a,y+b,z+c);
+  el(g,'path',{class:'cf',d:pth([P(0,0,0),P(1,0,0),P(1,1,0),P(0,1,0)])});el(g,'path',{class:'ct',d:pth([P(0,1,0),P(1,1,0),P(1,1,1),P(0,1,1)])});el(g,'path',{class:'cr',d:pth([P(1,0,0),P(1,0,1),P(1,1,1),P(1,1,0)])});return g}
+function boxW(layer,o,u,l,h,w,cls='bxw'){const g=el(layer,'g'),P=(a,b,c)=>pr(o,u,a,b,c);
+  el(g,'path',{class:cls+' back',d:pth([P(0,0,w),P(l,0,w),P(l,h,w),P(0,h,w)])});el(g,'path',{class:cls+' back',d:pth([P(0,0,0),P(0,0,w),P(0,h,w),P(0,h,0)])});el(g,'path',{class:cls+' back',d:pth([P(0,0,0),P(l,0,0),P(l,0,w),P(0,0,w)])});
+  const front=el(layer,'g');el(front,'path',{class:cls,d:pth([P(0,0,0),P(l,0,0),P(l,h,0),P(0,h,0)])});el(front,'path',{class:cls,d:pth([P(l,0,0),P(l,0,w),P(l,h,w),P(l,h,0)])});
+  el(front,'path',{class:'rim',d:pth([P(0,h,0),P(l,h,0),P(l,h,w),P(0,h,w)])});return{g,front}}
+function dimLab(layer,o,u,l,h,w,labs,fs){const a=pr(o,u,l/2,0,0),b=pr(o,u,l,0,w/2),c=pr(o,u,0,h/2,0);if(labs[0])pillIn(layer,a.x,a.y+(V?15:18),labs[0],fs,'var(--cb)');if(labs[1])pillIn(layer,b.x+(V?26:34),b.y+6,labs[1],fs,'var(--ca)');if(labs[2])pillIn(layer,c.x-(V?28:36),c.y,labs[2],fs,'var(--cd)')}
+const fitU=(l,h,w,W,H)=>Math.min(W/(l+OB.kx*w),H/(h+OB.ky*w));
+/* notes: to the right of the figure on a wide screen, under it on a phone */
+function mkNotes(ov,figRight,figH){let k=0;return(t,col)=>{const fs=V?14:17;let e;if(V)e=T(ov,VW/2,figH+14+k*24,t,fs,`fill:${col}`);else{e=T(ov,VW-18,34+k*30,t,fs,`text-anchor:end;fill:${col}`);fit(e,VW-18-figRight-16)}if(V)fit(e,VW-16);k++;popE(e);return e}}
+
+/* ---------- part 1: unit cubes ---------- */
+function genB(){return{l:rnd(3,V?5:6),w:rnd(2,4),h:rnd(2,4)}}
+function CubeScene(svg,Q,o={}){const{l,w,h}=Q,fH=V?230:330,H=V&&!o.full?fH+4*24+20:fH,fs=V?12:14,u=Math.min(fitU(l,h,w,V?VW-100:VW*.55,fH-100),V?40:48),wd=(l+OB.kx*w)*u,o0={x:Math.max(V?58:74,(V?VW/2:VW*.4)-wd/2),y:fH-(V?46:58)};
+  stageOf(svg,H);svg.dataset.q=JSON.stringify({l,w,h,v:l*w*h});const ov=el(svg,'g'),bx=boxW(ov,o0,u,l,h,w,'bxg'),cubes=el(ov,'g');ov.appendChild(bx.front);bx.front.style.opacity=.35;
+  dimLab(ov,o0,u,l,h,w,[`ยาว ${l} ซม.`,`กว้าง ${w} ซม.`,`สูง ${h} ซม.`],fs);const nt=mkNotes(ov,o0.x+wd,fH),note=(t,i,col)=>nt(t,col);
+  const put=async(list,al,fa,stepMs)=>{for(const[x,y,z]of list){const c=cube(cubes,o0,u,x,y,z);popE(c);if(!fa){await sleep(stepMs);if(!al())return false}}return true};
+  /* back to front, bottom to top */
+  const order=(ys,zs,xs)=>{const r=[];for(const y of ys)for(const z of zs)for(const x of xs)r.push([x,y,z]);return r.sort((a,b)=>a[1]-b[1]||b[2]-a[2]||a[0]-b[0])};
+  const R=n=>Array.from({length:n},(_,i)=>i);if(o.full){put(order(R(h),R(w),R(l)),()=>true,true);return null}
+  const S=[
+    async()=>[`กล่องยาว ${l} ซม. กว้าง ${w} ซม. สูง ${h} ซม.`,'เรียงลูกบาศก์ 1 ลบ.ซม. ให้เต็มกล่อง'],
+    async(al,fa)=>{if(!await put(order([0],[w-1],R(l)),al,fa,120))return;note(`1 แถว = ${l} ก้อน`,0,'var(--cb)');return[`แถวแรกตามความยาว ${l} ก้อน`,'']},
+    async(al,fa)=>{if(!await put(order([0],R(w-1).reverse(),R(l)),al,fa,60))return;note(`1 ชั้น = ${w} × ${l} = ${w*l} ก้อน`,1,'var(--ca)');return[`ชั้นล่างมี ${w} แถว แถวละ ${l} ก้อน = ${w*l} ก้อน`,'ความกว้าง × ความยาว = พื้นที่ฐาน']},
+    async(al,fa)=>{if(!await put(order(R(h).slice(1),R(w),R(l)),al,fa,25))return;note(`${h} ชั้น = ${w*l} × ${h} = ${w*l*h} ก้อน`,2,'var(--cd)');return[`ซ้อน ${h} ชั้น ชั้นละ ${w*l} ก้อน`,'']},
+    async()=>{note(`${w} × ${l} × ${h} = ${w*l*h} ลบ.ซม.`,3,'var(--ok)');return[`ปริมาตร = กว้าง × ยาว × สูง = ${w} × ${l} × ${h} = <span class="c">${w*l*h}</span> ลูกบาศก์เซนติเมตร`,'หรือ พื้นที่ฐาน × ความสูง']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P1=stepper($('st1'),$('say1'),$('sub1'));
+function draw1(){P1.set(CubeScene($('s1'),genB()),'กด “ทีละขั้น”')}
+$('new1').addEventListener('click',draw1);
+
+/* ---------- part 2: one litre ---------- */
+function LitreScene(svg){const fH=V?240:320,H=V?fH+5*24+20:fH,u=Math.min(fitU(10,10,10,V?VW-130:VW*.36,fH-80),V?15:17),fs=V?12:14,wd=15*u,o0={x:V?(VW-wd)/2:VW*.1,y:fH-(V?40:50)};stageOf(svg,H);svg.dataset.q='{"v":1000}';
+  const ov=el(svg,'g'),bx=boxW(ov,o0,u,10,10,10,'bxg'),wat=el(ov,'g');ov.appendChild(bx.front);dimLab(ov,o0,u,10,10,10,['10 ซม.','10 ซม.','10 ซม.'],fs);
+  const nt=mkNotes(ov,o0.x+wd,fH),note=(t,i,col)=>nt(t,col);
+  const fill=async(lv,al,fa)=>{const N=fa?1:30,P=(a,b,c)=>pr(o0,u,a,b,c);for(let i=1;i<=N;i++){const y=lv*i/N;wat.innerHTML='';el(wat,'path',{class:'wf',d:pth([P(0,0,0),P(10,0,0),P(10,y,0),P(0,y,0)])});el(wat,'path',{class:'wr',d:pth([P(10,0,0),P(10,0,10),P(10,y,10),P(10,y,0)])});el(wat,'path',{class:'wt',d:pth([P(0,y,0),P(10,y,0),P(10,y,10),P(0,y,10)])});if(!fa){await sleep(30);if(!al())return false}}return true};
+  const S=[
+    async()=>['กล่องด้านในกว้าง ยาว สูงด้านละ 10 ซม.','ปริมาตรด้านใน 10 × 10 × 10 = 1,000 ลบ.ซม.'],
+    async(al,fa)=>{if(!await fill(1,al,fa))return;note('น้ำสูง 1 ซม. = 10 × 10 × 1 = 100 ลบ.ซม.',0,'var(--ca)');return['น้ำสูง 1 ซม. มี 100 ลบ.ซม.','เท่ากับลูกบาศก์ 1 ลบ.ซม. หนึ่งชั้น 100 ก้อน']},
+    async(al,fa)=>{if(!await fill(10,al,fa))return;note('น้ำเต็มกล่อง = 1,000 ลบ.ซม. = 1 ลิตร',1,'var(--ok)');return['น้ำเต็มกล่อง 1,000 ลบ.ซม. คือ <span class="c">1 ลิตร</span>','1 ลิตร = 1,000 ลูกบาศก์เซนติเมตร']},
+    async()=>{note('1 มิลลิลิตร = 1 ลบ.ซม.',2,'var(--cd)');return['1 ลิตร = 1,000 มิลลิลิตร จึงได้ 1 มิลลิลิตร = 1 ลบ.ซม.','ลูกบาศก์ 1 ลบ.ซม. จุน้ำ 1 มิลลิลิตร']},
+    async()=>{note('1 ลบ.ม. = 100 × 100 × 100 ลบ.ซม.',3,'var(--cb)');note('= 1,000,000 ลบ.ซม. = 1,000 ลิตร',4,'var(--cb)');return['กล่อง 1 เมตร × 1 เมตร × 1 เมตร มีปริมาตร 1 ลูกบาศก์เมตร (1 ลบ.ม.)','1 ลบ.ม. = 1,000,000 ลบ.ซม. = 1,000 ลิตร']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P2=stepper($('st2'),$('say2'),$('sub2'));
+
+/* ---------- part 3: capacity from the inside ---------- */
+function genT(m){for(let t=0;t<300;t++){const th=pick([1,1,2]),il=rnd(3,8)*10,iw=rnd(2,5)*10,ih=rnd(2,5)*10,lv=rnd(1,ih/10-1)*10;if(iw>=il)continue;const cap=il*iw*ih,wv=il*iw*lv;return{m,th,il,iw,ih,lv,ol:il+2*th,ow:iw+2*th,oh:ih+th,cap,wv}}}
+function storyT(Q){const{ol,ow,oh,th,il,iw,ih,lv}=Q;if(Q.m==='cap')return`ตู้ปลาไม่มีฝา วัดด้านนอกยาว ${ol} ซม. กว้าง ${ow} ซม. สูง ${oh} ซม. กระจกหนา ${th} ซม. ตู้ปลาจุน้ำได้กี่ลิตร`;
+  if(Q.m==='lvl')return`ถังทรงสี่เหลี่ยมมุมฉาก วัดด้านในยาว ${il} ซม. กว้าง ${iw} ซม. สูง ${ih} ซม. มีน้ำสูง ${lv} ซม. มีน้ำกี่ลิตร`;return`ถังทรงสี่เหลี่ยมมุมฉาก วัดด้านในยาว ${il} ซม. กว้าง ${iw} ซม. สูง ${ih} ซม. มีน้ำสูง ${lv} ซม. ต้องเติมน้ำอีกกี่ลิตรจึงจะเต็มถัง`}
+function TankScene(svg,Q,o={}){const{il,iw,ih,lv,th}=Q,fH=V?230:320,H=V&&!o.quiet?fH+5*24+20:fH,fs=V?11:13,u=Math.min(fitU(il,ih,iw,V?VW-110:VW*.48,fH-100),V?3.4:4),wd=(il+OB.kx*iw)*u,o0={x:Math.max(V?58:74,(V?VW/2:VW*.34)-wd/2),y:fH-(V?44:62)};
+  stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),bx=boxW(ov,o0,u,il,ih,iw,'bxg'),wat=el(ov,'g');ov.appendChild(bx.front);const P=(a,b,c)=>pr(o0,u,a,b,c);
+  const water=y=>{wat.innerHTML='';el(wat,'path',{class:'wf',d:pth([P(0,0,0),P(il,0,0),P(il,y,0),P(0,y,0)])});el(wat,'path',{class:'wr',d:pth([P(il,0,0),P(il,0,iw),P(il,y,iw),P(il,y,0)])});el(wat,'path',{class:'wt',d:pth([P(0,y,0),P(il,y,0),P(il,y,iw),P(0,y,iw)])})};
+  if(Q.m!=='cap')water(lv);
+  const note=mkNotes(ov,o0.x+wd+(V?0:30),fH);
+  if(o.quiet){dimLab(ov,o0,u,il,ih,iw,Q.m==='cap'?[`นอก ${Q.ol}`,`นอก ${Q.ow}`,`นอก ${Q.oh}`]:[`${il} ซม.`,`${iw} ซม.`,`${ih} ซม.`],fs);return null}
+  let S;
+  if(Q.m==='cap')S=[async()=>{dimLab(ov,o0,u,il,ih,iw,[`นอก ${Q.ol} ซม.`,`นอก ${Q.ow} ซม.`,`นอก ${Q.oh} ซม.`],fs);return['ขนาดที่วัดด้านนอกรวมความหนาของกระจก','ความจุต้องใช้ขนาดด้านใน']},
+    async()=>{note(`ยาวด้านใน ${Q.ol} − ${th} − ${th} = ${il}`,'var(--cb)');note(`กว้างด้านใน ${Q.ow} − ${th} − ${th} = ${iw}`,'var(--ca)');note(`สูงด้านใน ${Q.oh} − ${th} = ${ih} (ไม่มีฝา)`,'var(--cd)');return['หักความหนาของกระจก','ด้านยาวและด้านกว้างมีกระจกสองข้าง ความสูงหักเฉพาะพื้นตู้']},
+    async(al,fa)=>{const N=fa?1:25;for(let i=1;i<=N;i++){water(ih*i/N);if(!fa){await sleep(30);if(!al())return}}note(`${il} × ${iw} × ${ih} = ${f(Q.cap)} ลบ.ซม.`,'var(--ok)');return[`ความจุ ${il} × ${iw} × ${ih} = ${f(Q.cap)} ลบ.ซม.`,'']},
+    async()=>{note(`${f(Q.cap)} ÷ 1,000 = ${L(Q.cap/1000)}`,'var(--ok)');return[`ตู้ปลาจุน้ำได้ <span class="c">${nfx(Q.cap/1000)}</span> ลิตร`,'1,000 ลบ.ซม. = 1 ลิตร']}];
+  else{const more=Q.m==='more',ans=more?Q.cap-Q.wv:Q.wv;S=[async()=>{dimLab(ov,o0,u,il,ih,iw,[`${il} ซม.`,`${iw} ซม.`,`${ih} ซม.`],fs);const a=P(il,lv,0);pillIn(ov,a.x+(V?30:36),a.y,`น้ำ ${lv} ซม.`,fs,'var(--ca)');return['ขนาดด้านในของถัง',`น้ำสูง ${lv} ซม.`]},
+    async()=>{if(more){note(`ความจุ ${il} × ${iw} × ${ih} = ${f(Q.cap)}`,'var(--cb)');note(`น้ำ ${il} × ${iw} × ${lv} = ${f(Q.wv)}`,'var(--ca)');return['ความจุทั้งถัง กับปริมาตรน้ำที่มี','']}
+      note(`น้ำ ${il} × ${iw} × ${lv} = ${f(Q.wv)} ลบ.ซม.`,'var(--ca)');return[`ปริมาตรน้ำ ${il} × ${iw} × ${lv} = ${f(Q.wv)} ลบ.ซม.`,'ใช้ความสูงของน้ำ ไม่ใช่ความสูงของถัง']},
+    async(al,fa)=>{if(more){const N=fa?1:25;for(let i=1;i<=N;i++){water(lv+(ih-lv)*i/N);if(!fa){await sleep(30);if(!al())return}}note(`${f(Q.cap)} − ${f(Q.wv)} = ${f(ans)} ลบ.ซม.`,'var(--ok)');return[`ต้องเติม ${f(Q.cap)} − ${f(Q.wv)} = ${f(ans)} ลบ.ซม.`,`หรือ ${il} × ${iw} × (${ih} − ${lv}) = ${f(ans)}`]}
+      note(`${f(ans)} ÷ 1,000 = ${L(ans/1000)}`,'var(--ok)');return[`มีน้ำ <span class="c">${nfx(ans/1000)}</span> ลิตร`,'1,000 ลบ.ซม. = 1 ลิตร']}];
+    if(more)S.push(async()=>{note(`${f(ans)} ÷ 1,000 = ${L(ans/1000)}`,'var(--ok)');return[`ต้องเติมน้ำอีก <span class="c">${nfx(ans/1000)}</span> ลิตร`,'']})}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P3=stepper($('st3'),$('say3'),$('sub3'));let m3='cap';
+function draw3(){const Q=genT(m3);$('story3').textContent=storyT(Q);P3.set(TankScene($('s3'),Q),'กด “ทีละขั้น”');document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m3))}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m3=b.dataset.m;draw3()}));$('new3').addEventListener('click',draw3);
+
+/* ---------- part 4: word problems ---------- */
+function genS(kind){const kd=kind||pick(['box','height','sand','pour','brick','ml']);
+  if(kd==='box'){const l=rnd(10,30),w=rnd(5,15),h=rnd(4,12);return{kd,l,w,h,un:'ซม.',txt:`กล่องทรงสี่เหลี่ยมมุมฉากยาว ${l} ซม. กว้าง ${w} ซม. สูง ${h} ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร`,ans:l*w*h,unit:'ลูกบาศก์เซนติเมตร',steps:[`ปริมาตร = ${w} × ${l} × ${h}`,`= ${w*l} × ${h} = ${f(l*w*h)}`],wrong:[l*w,2*(l+w)*h,l+w+h,l*w*h+l*w]}}
+  if(kd==='height'){const l=rnd(4,12),w=rnd(2,8),h=rnd(3,10);return{kd,l,w,h,hideH:1,un:'ซม.',txt:`กล่องทรงสี่เหลี่ยมมุมฉากมีปริมาตร ${f(l*w*h)} ลบ.ซม. ฐานยาว ${l} ซม. กว้าง ${w} ซม. กล่องสูงกี่เซนติเมตร`,ans:h,unit:'เซนติเมตร',steps:[`พื้นที่ฐาน = ${w} × ${l} = ${w*l} ตร.ซม.`,`ความสูง = ${f(l*w*h)} ÷ ${w*l} = ${h}`],wrong:[l*w*h/l,l*w*h/w,l*w,h+2,h*2].filter(x=>x%1===0)}}
+  if(kd==='sand'){const l=rnd(2,6),w=rnd(1,4),h=rnd(1,3);return{kd,l,w,h,un:'ม.',txt:`ขุดบ่อทรงสี่เหลี่ยมมุมฉากยาว ${l} ม. กว้าง ${w} ม. ลึก ${h} ม. ได้ดินกี่ลูกบาศก์เมตร`,ans:l*w*h,unit:'ลูกบาศก์เมตร',steps:[`ปริมาตร = ${w} × ${l} × ${h}`,`= ${l*w*h}`],wrong:[l*w,l+w+h,2*(l*w+l*h+w*h),l*w*h*1000]}}
+  if(kd==='pour'){const l=rnd(3,6)*10,w=rnd(2,l/10-1)*10,h=rnd(5,25),v=l*w*h/1000;return{kd,l,w,h,un:'ซม.',hideH:1,txt:`เทน้ำ ${nfx(v)} ลิตร ลงในถังที่ด้านในยาว ${l} ซม. กว้าง ${w} ซม. น้ำจะสูงกี่เซนติเมตร`,ans:h,unit:'เซนติเมตร',steps:[`${nfx(v)} ลิตร = ${f(v*1000)} ลบ.ซม.`,`ความสูง = ${f(v*1000)} ÷ (${l} × ${w}) = ${f(v*1000)} ÷ ${l*w} = ${h}`],wrong:[v*1000/l,h*10,h+5,Math.max(1,h-1)].filter(x=>x%1===0)}}
+  if(kd==='brick'){const a=pick([2,3,4]),l=a*rnd(2,4),w=a*rnd(1,3),h=a*rnd(1,3),n=(l*w*h)/(a*a*a);return{kd,l,w,h,un:'ซม.',txt:`นำลูกบาศก์ยาวด้านละ ${a} ซม. มาเรียงให้เต็มกล่องที่ด้านในยาว ${l} ซม. กว้าง ${w} ซม. สูง ${h} ซม. ต้องใช้ลูกบาศก์กี่ก้อน`,ans:n,unit:'ก้อน',
+    steps:[`เรียงตามยาว ${l} ÷ ${a} = ${l/a} ก้อน ตามกว้าง ${w} ÷ ${a} = ${w/a} ก้อน ตามสูง ${h} ÷ ${a} = ${h/a} ชั้น`,`${l/a} × ${w/a} × ${h/a} = ${n}`],wrong:[l*w*h,l*w*h/a,n*a,(l+w+h)/a]}}
+  const l=rnd(5,12),w=rnd(4,8),h=rnd(5,15),ml=l*w*h;return{kd:'ml',l,w,h,un:'ซม.',txt:`กล่องนมด้านในยาว ${l} ซม. กว้าง ${w} ซม. สูง ${h} ซม. จุนมได้กี่มิลลิลิตร`,ans:ml,unit:'มิลลิลิตร',steps:[`ความจุ = ${w} × ${l} × ${h} = ${f(ml)} ลบ.ซม.`,`1 ลบ.ซม. = 1 มิลลิลิตร จึงจุ ${f(ml)} มิลลิลิตร`],wrong:[ml*1000,ml/10,l*w,ml+l*w].filter(x=>x%1===0)}}
+function StoryScene(svg,Q){const H=V?280:300,fs=V?11:13,{l,w,h}=Q,u=fitU(l,h,w,VW*(V?.55:.42),V?120:140),wd=(l+OB.kx*w)*u,o0={x:VW/2-wd/2,y:(V?150:166)};stageOf(svg,H);svg.dataset.q=JSON.stringify({kd:Q.kd,ans:Q.ans});const ov=el(svg,'g');
+  const bx=boxW(ov,o0,u,l,h,w,'bxg');ov.appendChild(bx.front);dimLab(ov,o0,u,l,h,w,[`${l} ${Q.un}`,`${w} ${Q.un}`,Q.hideH?'?':`${h} ${Q.un}`],fs);
+  const ly=o0.y+(V?44:46),lh=V?28:30,S=[async()=>[Q.kd==='height'||Q.kd==='pour'?'โจทย์ถามความสูง ทำย้อนกลับด้วยการหาร':'ปริมาตร = กว้าง × ยาว × สูง','ดูหน่วยที่โจทย์ถาม']];
+  Q.steps.forEach((t,i)=>S.push(async()=>{tline(ov,VW/2,ly+i*lh,t,V?13:16);return[t,'']}));
+  S.push(async()=>{tline(ov,VW/2,ly+Q.steps.length*lh+4,`ตอบ ${f(Q.ans)} ${Q.unit}`,V?16:19,'fill:var(--ok)');return[`ตอบ <span class="c">${f(Q.ans)}</span> ${Q.unit}`,'']});
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P4=stepper($('st4'),$('say4'),$('sub4'));
+function draw4(){const Q=genS();$('story4').textContent=Q.txt;P4.set(StoryScene($('s4'),Q),'กด “ทีละขั้น”')}
+$('new4').addEventListener('click',draw4);
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['count','box','toL','cap','lvl','height','sand','more'];
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN'||+k<=0)continue;seen.add(k);s.push(c)}return s}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false,msg:null};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;let opts,unit;
+  if(t==='count'){const Q={l:rnd(2,4),w:rnd(2,3),h:rnd(2,3)};CubeScene(g,Q,{full:1});cur.S=()=>CubeScene(g,Q);ask.textContent='เรียงลูกบาศก์ 1 ลบ.ซม. เต็มกล่อง กล่องนี้มีปริมาตรเท่าไร';unit='ลบ.ซม.';const v=Q.l*Q.w*Q.h;
+    opts=mkOpts(f(v),[Q.l*Q.w+Q.h,Q.l*Q.w,2*(Q.l*Q.w+Q.l*Q.h+Q.w*Q.h),v+Q.l*Q.w,v-Q.l].map(f));cur.right=numK(v)}
+  else if(t==='toL'){const v=pick([rnd(2,9)*1000,rnd(11,30)*500,rnd(1,9)*250]);stageOf(g,110);tline(g,VW/2,55,`${f(v)} ลบ.ซม. = ? ลิตร`,V?24:30);ask.textContent='เป็นกี่ลิตร';unit='ลิตร';
+    cur.S=()=>LitreScene(g);opts=mkOpts(nfx(v/1000),[nfx(v/100),nfx(v/10),nfx(v),nfx(v/10000)]);cur.right=numK(v/1000);cur.msg=`1,000 ลบ.ซม. = 1 ลิตร จึงได้ ${f(v)} ÷ 1,000 = ${nfx(v/1000)} ลิตร`}
+  else if(t==='cap'||t==='lvl'||t==='more'){const Q=genT(t);TankScene(g,Q,{quiet:1});ask.textContent=storyT(Q);cur.S=()=>TankScene(g,Q);unit='ลิตร';const ans=t==='cap'?Q.cap:t==='lvl'?Q.wv:Q.cap-Q.wv;
+    const wr=t==='cap'?[Q.ol*Q.ow*Q.oh,Q.il*Q.iw*Q.oh,(Q.ol-Q.th)*(Q.ow-Q.th)*(Q.oh-Q.th)]:t==='lvl'?[Q.cap,Q.wv*10,Q.cap-Q.wv]:[Q.wv,Q.cap,Q.cap+Q.wv];
+    opts=mkOpts(nfx(ans/1000),wr.map(x=>nfx(x/1000)).concat([nfx(ans/100),nfx(ans/1000+1)]));cur.right=numK(ans/1000)}
+  else{const Q=genS(t);StoryScene(g,Q).step(0,()=>true,true);ask.textContent=Q.txt;unit=Q.unit;cur.S=()=>StoryScene(g,Q);opts=mkOpts(f(Q.ans),Q.wrong.concat([Q.ans+1,Q.ans*2]).map(f));cur.right=numK(Q.ans)}
+  choices.innerHTML=shuffle(opts.slice()).map(o=>`<button data-k="${numK(o)}">${o} ${unit}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();P2.set(LitreScene($('s2')),'กด “ทีละขั้น”');draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>

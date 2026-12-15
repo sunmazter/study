@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เส้นตั้งฉากและเส้นขนาน · คณิตศาสตร์ ป.5</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.5 หน่วยที่ 9 เส้นตั้งฉากและเส้นขนาน สัญลักษณ์ตั้งฉาก ขนาน ระยะห่างเท่ากัน เส้นตัด มุมแย้ง มุมภายในบนข้างเดียวกันรวม 180 องศา สร้างเส้นขนานด้วยไม้ฉากและไม้บรรทัด และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.story .fr{font-size:.8em}
+.ln{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.ln2{stroke:var(--cd);stroke-width:3;stroke-linecap:round}
+.ln3{stroke:var(--ok);stroke-width:3.5;stroke-linecap:round}
+.dot{fill:var(--ink)}
+.rmk{fill:none;stroke:var(--ink);stroke-width:2}
+.arcA{fill-opacity:.2;stroke-width:2}
+.perp{stroke:var(--cb);stroke-width:2.5;stroke-dasharray:5 4}
+.ext{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 6;opacity:.55}
+.ssq{fill:light-dark(rgba(77,171,247,.28),rgba(77,171,247,.22));stroke:var(--ca);stroke-width:2.5;stroke-linejoin:round}
+.rul{fill:light-dark(#ffe8a3,#5c4a14);stroke:var(--ink);stroke-width:2;opacity:.9}
+.blink{animation:blk .7s ease-in-out 3}
+@keyframes blk{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+.rng{display:flex;align-items:center;gap:.6em;margin:.4em 0;flex-wrap:wrap}
+.rng input{flex:1;min-width:160px;max-width:360px}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.5</a>
+    <h1>เส้นตั้งฉากและเส้นขนาน</h1>
+    <p class="lead">ประถมศึกษาปีที่ 5 · หน่วยที่ 9 · เส้นตั้งฉากและสัญลักษณ์ ⊥ เส้นขนานและสัญลักษณ์ // มุมแย้ง มุมภายในบนข้างเดียวกันของเส้นตัด และการสร้างเส้นขนาน</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เส้นตั้งฉาก</h2>
+    <p>เส้นตรงสองเส้นตัดกันเกิดมุมสี่มุม ถ้ามุมหนึ่งเป็นมุมฉาก (90°) อีกสามมุมก็เป็นมุมฉากด้วย เราเรียกว่าเส้นตรงสองเส้นนั้น<b>ตั้งฉาก</b>กัน เขียนว่า AB ⊥ CD</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 340" role="img" aria-label="เส้นตรงสองเส้นตัดกัน แสดงขนาดของมุมทั้งสี่"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">เส้นคู่ใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เส้นขนานห่างเท่ากันตลอด</h2>
+    <p>วัดระยะห่างระหว่างเส้นสองเส้นด้วยส่วนของเส้นตรงที่ตั้งฉากกับเส้นทั้งสอง ถ้าวัดกี่จุดก็ยาวเท่ากัน เส้นคู่นั้น<b>ขนาน</b>กัน ต่อออกไปเท่าไรก็ไม่ตัดกัน เขียนว่า AB // CD</p>
+    <p class="story" id="story2"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 280" role="img" aria-label="เส้นสองเส้น วัดระยะห่างสามจุด"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">เส้นคู่ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เส้นตัด มุมแย้ง และมุมภายใน</h2>
+    <p>เส้นตรงเส้นหนึ่งตัดเส้นคู่หนึ่ง มุมที่อยู่ระหว่างเส้นคู่นั้นคือมุมภายใน มุมภายในที่อยู่คนละข้างของเส้นตัดแบบไขว้กันคือ<b>มุมแย้ง</b> ถ้าเส้นคู่นั้นขนานกัน มุมแย้งมีขนาดเท่ากัน และมุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดรวมกันได้ 180°</p>
+    <div class="row"><button data-p="1">เส้นคู่ขนานกัน</button><button data-p="0">เส้นคู่ไม่ขนานกัน</button></div>
+    <label class="rng">หมุนเส้นตัด <input type="range" id="phi" min="45" max="135" step="5" value="60"> <b id="phiV">60°</b></label>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 320" role="img" aria-label="เส้นคู่หนึ่งกับเส้นตัด แสดงมุมแย้งและมุมภายใน"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">สร้างเส้นขนานด้วยไม้ฉากและไม้บรรทัด</h2>
+    <p>ต้องการสร้างเส้นตรงผ่านจุด P ให้ขนานกับ AB วางด้านหนึ่งของไม้ฉากทาบ AB วางไม้บรรทัดชิดอีกด้านของไม้ฉาก กดไม้บรรทัดไว้ แล้วเลื่อนไม้ฉากไปตามไม้บรรทัดจนถึงจุด P ลากเส้นตามด้านของไม้ฉาก</p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 340" role="img" aria-label="เลื่อนไม้ฉากไปตามไม้บรรทัดเพื่อสร้างเส้นขนานผ่านจุด P"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>เส้นคู่ไหนตั้งฉาก มุมข้างกัน วัดระยะห่าง อ่านสัญลักษณ์ มุมแย้ง มุมภายใน ขนานหรือไม่ และการสร้างเส้นขนาน</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ป.5/1</b> สร้างเส้นตรงหรือส่วนของเส้นตรงให้ขนานกับเส้นตรงหรือส่วนของเส้นตรงที่กำหนดให้</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ถ้ารู้ว่ามุมหนึ่งเป็นมุมฉาก ทำไมอีกสามมุมต้องเป็นมุมฉากด้วย (มุมที่อยู่บนเส้นตรงรวมกัน 180°)</li>
+          <li>รางรถไฟ ขอบโต๊ะ เส้นบรรทัดในสมุด เส้นไหนขนาน เส้นไหนตั้งฉาก</li>
+          <li>วัดระยะห่างแค่สองจุดพอไหม ถ้าเส้นไม่ใช่เส้นตรงล่ะ</li>
+          <li>ถ้ามุมภายในบนข้างเดียวกันรวมได้ 175° เส้นคู่นั้นจะตัดกันทางด้านไหน</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้ไม้ฉากกับไม้บรรทัดจริงสร้างเส้นขนานผ่านจุดที่กำหนด แล้ววัดระยะห่างสามจุด</li>
+          <li>พับกระดาษให้ได้เส้นตั้งฉากและเส้นขนาน แล้วใช้มุมของไม้ฉากตรวจ</li>
+          <li>วาดเส้นตัดผ่านเส้นบรรทัดในสมุด วัดมุมแย้งด้วยไม้โปรแทรกเตอร์</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="08-percent.html">← หน่วยที่ 8 ร้อยละ</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.5</a><a href="10-quadrilaterals.html">หน่วยที่ 10 รูปสี่เหลี่ยม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const rad=d=>d*Math.PI/180;
+const at=(P,a,r)=>({x:P.x+r*Math.cos(rad(a)),y:P.y-r*Math.sin(rad(a))});
+const adv=(P,e,k)=>({x:P.x+e.x*k,y:P.y+e.y*k});
+const dirv=a=>({x:Math.cos(rad(a)),y:-Math.sin(rad(a))});
+const dg=v=>`${v}°`;
+/* a line through P with direction a, half-length r, letters at both ends */
+function lineL(layer,P,a,r,n1,n2,cls='ln',fs=15){const p=at(P,a+180,r),q=at(P,a,r);line(layer,p,q,cls);if(n1){const t=at(P,a+180,r+14);T(layer,t.x,t.y,n1,fs,'font-weight:700')}if(n2){const t=at(P,a,r+14);T(layer,t.x,t.y,n2,fs,'font-weight:700')}return[p,q]}
+/* angle from ray a1 counterclockwise to ray a2 */
+function angA(layer,P,a1,a2,r,lab,col,fs){const g=el(layer,'g'),d=((a2-a1)%360+360)%360,p=at(P,a1,r),q=at(P,a2,r);
+  if(Math.abs(d-90)<.01){const e1=dirv(a1),e2=dirv(a2),s=r*.55,A=adv(P,e1,s),B=adv(A,e2,s),C=adv(P,e2,s);el(g,'path',{class:'rmk',style:`stroke:${col}`,d:`M${A.x} ${A.y}L${B.x} ${B.y}L${C.x} ${C.y}`})}
+  else el(g,'path',{class:'arcA',style:`stroke:${col};fill:${col}`,d:`M${P.x} ${P.y}L${p.x} ${p.y}A${r} ${r} 0 ${d>180?1:0} 0 ${q.x} ${q.y}Z`});
+  if(lab!=null){const m=at(P,a1+d/2,r+(V?13:16));g.t=T(g,m.x,m.y,lab,fs,`fill:${col};font-weight:700`)}popE(g);return g}
+
+/* ---------- part 1: perpendicular lines ---------- */
+function PerpScene(svg,Q,o={}){const{th,b}=Q,H=V?280:330,O={x:VW/2,y:H/2-(V?8:10)},r=V?105:125,ar=V?28:36,fs=V?14:17;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);
+  const ov=el(svg,'g');lineL(ov,O,b,r,'A','B');lineL(ov,O,b+th,r,'C','D');el(ov,'circle',{cx:O.x,cy:O.y,r:3.5,class:'dot'});T(ov,O.x+(V?10:12),O.y+(V?16:18),'O',fs-2,'fill:var(--soft)');
+  const cols=['var(--ca)','var(--cb)','var(--ca)','var(--cb)'],rays=[b,b+th,b+180,b+th+180],vals=[th,180-th,th,180-th],names=['∠BOD','∠DOA','∠AOC','∠COB'];
+  const nx=i=>i===3?b+360:rays[i+1];if(o.only!=null){angA(ov,O,rays[o.only],nx(o.only),ar,dg(vals[o.only]),cols[o.only],fs);if(o.ask!=null)angA(ov,O,rays[o.ask],nx(o.ask),ar,'?','var(--accent)',fs)}
+  const S=[
+    async()=>['เส้นตรง AB กับ CD ตัดกันที่จุด O','เกิดมุมสี่มุมรอบจุด O'],
+    async()=>{angA(ov,O,rays[0],rays[1],ar,dg(th),cols[0],fs);return[`${names[0]} = ${dg(th)}`,th===90?'มุมนี้เป็นมุมฉาก':'วัดด้วยไม้โปรแทรกเตอร์']},
+    async(al,fa)=>{for(let i=1;i<4;i++){angA(ov,O,rays[i],nx(i),ar,dg(vals[i]),cols[i],fs);await sleep(fa?0:300);if(!al())return}
+      return[`${names[1]} = 180° − ${dg(th)} = ${dg(180-th)}`,`มุมที่อยู่ข้างกันบนเส้นตรงรวมกันได้ 180° · มุมตรงข้ามมีขนาดเท่ากัน`]},
+    async()=>{if(th===90){tline(ov,VW/2,H-(V?14:16),'AB ⊥ CD',V?20:24,'fill:var(--ok)');return['AB <span class="c">ตั้งฉาก</span>กับ CD (AB ⊥ CD)','มุมทั้งสี่เป็นมุมฉาก']}
+      tline(ov,VW/2,H-(V?14:16),'ไม่ตั้งฉาก',V?20:24,'fill:var(--accent)');return['AB <span class="c">ไม่ตั้งฉาก</span>กับ CD',`มุมเป็น ${dg(th)} กับ ${dg(180-th)} ไม่ใช่มุมฉาก`]}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P1=stepper($('st1'),$('say1'),$('sub1'));
+const genPerp=(p90=.5)=>({th:Math.random()<p90?90:pick([50,60,70,75,80,100,105,110,120,130]),b:rnd(-20,20)});
+function draw1(){P1.set(PerpScene($('s1'),genPerp()),'เส้นตรงสองเส้นตัดกัน')}
+$('new1').addEventListener('click',draw1);
+
+/* ---------- part 2: parallel lines keep the same distance ---------- */
+function genPar(par){const d1=rnd(15,35)*2;if(par)return{par:1,d1,d2:d1};let d2;do d2=rnd(10,40)*2;while(Math.abs(d2-d1)<10);if((d1+d2)%4)d2+=2;return{par:0,d1,d2}}
+function DistScene(svg,Q,o={}){const{d1,d2}=Q,u=V?3.4:4.4,x0=V?34:70,x1=VW-x0,ybase=V?40:46,yA=ybase+Math.max(d1,d2)*u,H=yA+(V?60:66),fs=V?13:16;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);
+  const ov=el(svg,'g'),yC=t=>yA-(d1+(d2-d1)*t)*u,X=t=>x0+(x1-x0)*t;
+  line(ov,{x:x0,y:yA},{x:x1,y:yA},'ln');T(ov,x0-14,yA,'A',fs,'font-weight:700');T(ov,x1+14,yA,'B',fs,'font-weight:700');
+  line(ov,{x:x0,y:yC(0)},{x:x1,y:yC(1)},'ln');T(ov,x0-14,yC(0),'C',fs,'font-weight:700');T(ov,x1+14,yC(1),'D',fs,'font-weight:700');
+  const ts=[.08,.5,.92],ds=ts.map(t=>d1+(d2-d1)*t),mm=ds.map(d=>Math.round(d));
+  const meas=i=>{const t=ts[i],x=X(t),g=el(ov,'g');line(g,{x,y:yA},{x,y:yC(t)},'perp');el(g,'path',{class:'rmk',d:`M${x+7} ${yA}V${yA-7}H${x}`});pillIn(g,x,(yA+yC(t))/2,`${(mm[i]/10).toFixed(1)} ซม.`,V?12:15,'var(--cb)');popE(g)};
+  if(o.pre)for(let i=0;i<3;i++)meas(i);
+  const S=[async()=>['เส้น AB กับเส้น CD','วัดระยะห่างด้วยเส้นที่ตั้งฉากกับ AB']];
+  for(let i=0;i<3;i++)S.push(async()=>{meas(i);return[`จุดที่ ${i+1} ห่างกัน ${(mm[i]/10).toFixed(1)} เซนติเมตร`,'']});
+  S.push(async()=>{if(Q.par){tline(ov,VW/2,H-(V?18:20),'AB // CD',V?20:24,'fill:var(--ok)');return['ห่างเท่ากันทุกจุด AB <span class="c">ขนาน</span>กับ CD',`AB // CD ระยะห่าง ${(d1/10).toFixed(1)} ซม. เท่ากันตลอด`]}
+    const nar=d2<d1?1:0,xe=nar?x1:x0,ye=yC(nar),dx=nar?1:-1,m=(yC(1)-yC(0))/(x1-x0),L=(nar?VW-x1:x0)-6;
+    el(ov,'path',{class:'ext',d:`M${xe} ${yA}l${dx*L} 0M${xe} ${ye}l${dx*L} ${(m*dx*L).toFixed(1)}`});
+    tline(ov,VW/2,H-(V?18:20),'ไม่ขนาน',V?20:24,'fill:var(--accent)');return[`ระยะห่างไม่เท่ากัน AB <span class="c">ไม่ขนาน</span>กับ CD`,`เส้นสองเส้นเข้าใกล้กันทางด้าน${nar?'ขวา':'ซ้าย'} ถ้าต่อออกไปจะตัดกัน`]});
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P2=stepper($('st2'),$('say2'),$('sub2'));
+function draw2(){const Q=genPar(Math.random()<.5);$('story2').textContent='เส้น AB กับ CD ขนานกันหรือไม่';P2.set(DistScene($('s2'),Q),'วัดระยะห่างสามจุด')}
+$('new2').addEventListener('click',draw2);
+
+/* ---------- part 3: a transversal ---------- */
+/* top line at angle 0 through P; bottom line at angle tau through Q; transversal at angle phi
+   interior angles: pL = phi, pR = 180-phi (at P, below the top line), qL = 180-phi+tau, qR = phi-tau (at Q, above the bottom line) */
+const angs=(phi,tau)=>({pL:phi,pR:180-phi,qL:180-phi+tau,qR:phi-tau});
+function TransScene(svg,Q,o={}){const{phi,tau}=Q,H=V?280:320,gap=V?120:140,P={x:VW/2+gap/2/Math.tan(rad(phi)),y:H/2-gap/2-(V?6:8)},Qp={x:VW/2-gap/2/Math.tan(rad(phi)),y:H/2+gap/2-(V?6:8)},r=V?165:260,ar=V?24:30,fs=V?13:16;
+  stageOf(svg,H);const A=angs(phi,tau);svg.dataset.q=JSON.stringify({...Q,...A});const ov=el(svg,'g');
+  lineL(ov,{x:VW/2,y:P.y},0,r,'A','B');lineL(ov,{x:VW/2,y:Qp.y-(VW/2-Qp.x)*Math.tan(rad(tau))},tau,r,'C','D');const M={x:(P.x+Qp.x)/2,y:(P.y+Qp.y)/2};lineL(ov,M,phi,V?130:150,'','','ln2');
+  const T2=(k,lab,col)=>{const m={pL:[P,180,180+phi],pR:[P,180+phi,360],qL:[Qp,phi,180+tau],qR:[Qp,tau,phi]}[k];return angA(ov,m[0],m[1],m[2],ar,lab,col,fs)};
+  if(o.show)for(const k of o.show)T2(k,dg(A[k]),'var(--cb)');if(o.ask)T2(o.ask,'?','var(--accent)');
+  const par=tau===0,S=[
+    async()=>[par?'AB ขนานกับ CD มีเส้นตัดผ่านทั้งสองเส้น':'AB กับ CD มีเส้นตัดผ่านทั้งสองเส้น','มุมที่อยู่ระหว่าง AB กับ CD คือมุมภายใน'],
+    async()=>{const a=T2('pL',dg(A.pL),'var(--ca)'),b=T2('qR',dg(A.qR),'var(--ca)');a.classList.add('blink');b.classList.add('blink');
+      return[`มุมแย้งคู่แรก ${dg(A.pL)} กับ ${dg(A.qR)}`,par?'มุมแย้งเท่ากัน':'มุมแย้งไม่เท่ากัน']},
+    async()=>{ov.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));const a=T2('pR',dg(A.pR),'var(--cd)'),b=T2('qL',dg(A.qL),'var(--cd)');a.classList.add('blink');b.classList.add('blink');
+      return[`มุมแย้งคู่ที่สอง ${dg(A.pR)} กับ ${dg(A.qL)}`,par?'เท่ากันอีกคู่':'ไม่เท่ากันเหมือนกัน']},
+    async()=>{ov.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));const s=A.pR+A.qR;tline(ov,VW/2,H-(V?18:22),`มุมภายในข้างขวา: ${dg(A.pR)} + ${dg(A.qR)} = ${dg(s)}`,V?15:18,`fill:${s===180?'var(--ok)':'var(--accent)'}`);
+      return[`มุมภายในบนข้างเดียวกันของเส้นตัด ${dg(A.pR)} + ${dg(A.qR)} = ${dg(s)}`,s===180?'รวมกันได้ 180° พอดี':`ไม่ถึง 180° หรือเกิน 180°`]},
+    async()=>par?['AB <span class="c">ขนาน</span>กับ CD','มุมแย้งเท่ากัน และมุมภายในบนข้างเดียวกันรวมกัน 180° · ใช้ตรวจได้ว่าเส้นคู่หนึ่งขนานกันหรือไม่']
+      :['AB <span class="c">ไม่ขนาน</span>กับ CD',`มุมแย้งไม่เท่ากัน มุมภายในข้างขวารวม ${dg(A.pR+A.qR)} เส้นคู่นี้จะตัดกันทางด้าน${A.pR+A.qR<180?'ขวา':'ซ้าย'}`]];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P3=stepper($('st3'),$('say3'),$('sub3'));let par3=1,tau3=8;
+function draw3(){const phi=+$('phi').value;$('phiV').textContent=dg(phi);P3.set(TransScene($('s3'),{phi,tau:par3?0:tau3}),'กด “ทีละขั้น” ดูมุมแย้ง');document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===par3))}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{par3=+b.dataset.p;tau3=pick([-10,-8,-6,6,8,10]);draw3()}));$('phi').addEventListener('input',draw3);
+
+/* ---------- part 4: sliding a set square along a ruler ---------- */
+function genB(){return{al:rnd(-12,12),h:rnd(4,8)*(V?9:12),s:rnd(-2,2)*(V?8:12)}}
+function BuildScene(svg,Q){const{al,h,s}=Q,H=V?300:340,u=V?9:12,C0={x:VW/2,y:H-(V?70:80)},e1=dirv(al),n=dirv(al+90),r=V?170:280,fs=V?14:17,a=V?120:180,b=V?70:90;
+  stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),under=el(ov,'g'),tool=el(ov,'g'),top=el(ov,'g');
+  lineL(under,C0,al,r,'A','B');const Pp=adv(adv(C0,e1,s),n,h);el(top,'circle',{cx:Pp.x,cy:Pp.y,r:4.5,class:'dot'});T(top,Pp.x+(V?10:12),Pp.y-(V?12:14),'P',fs,'font-weight:700');
+  const V0=adv(C0,e1,s-a*.45),poly=(pts,cls)=>el(tool,'path',{class:cls,d:'M'+pts.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z'});
+  let sq=null,ru=null;const sqAt=t=>{const v=adv(V0,n,t);return[v,adv(v,e1,a),adv(v,n,b)]};
+  const S=[
+    async()=>['เส้นตรง AB กับจุด P ที่ไม่อยู่บน AB','สร้างเส้นตรงผ่านจุด P ให้ขนานกับ AB'],
+    async()=>{sq=poly(sqAt(0),'ssq');popE(sq);return['วางไม้ฉากให้ด้านหนึ่งทาบเส้น AB','ด้านที่ทาบ AB คือด้านที่จะลากเส้นขนาน']},
+    async()=>{const p0=adv(adv(V0,e1,-4),n,-30),q0=adv(adv(V0,e1,-4),n,h+b+30),w=V?20:26;ru=el(under,'path',{class:'rul',d:`M${p0.x} ${p0.y}L${q0.x} ${q0.y}L${adv(q0,e1,-w).x} ${adv(q0,e1,-w).y}L${adv(p0,e1,-w).x} ${adv(p0,e1,-w).y}Z`});popE(ru);
+      return['วางไม้บรรทัดชิดด้านตั้งฉากของไม้ฉาก','กดไม้บรรทัดไว้ไม่ให้ขยับ']},
+    async(al2,fa)=>{const N=fa?1:24;for(let k=1;k<=N;k++){const p=sqAt(h*k/N);sq.setAttribute('d','M'+p.map(q=>`${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join('L')+'Z');if(!fa){await sleep(30);if(!al2())return}}
+      return['เลื่อนไม้ฉากไปตามไม้บรรทัดจนด้านของไม้ฉากผ่านจุด P','ด้านนั้นยังชี้ทิศเดิม จึงขนานกับ AB ตลอดทางที่เลื่อน']},
+    async()=>{lineL(top,Pp,al,r,'C','D','ln3');return['ลากเส้นตามด้านของไม้ฉากผ่านจุด P ได้เส้น CD','']},
+    async()=>{tool.style.opacity=.25;ru.style.opacity=.25;for(const t of[-.6,.6]){const x=adv(C0,e1,t*r),y=adv(x,n,h),g=el(top,'g');line(g,x,y,'perp');pillIn(g,(x.x+y.x)/2,(x.y+y.y)/2,`${(h/u/2).toFixed(1)} ซม.`,V?12:14,'var(--cb)');popE(g)}
+      tline(top,VW/2,V?20:24,'CD // AB',V?20:24,'fill:var(--ok)');return['ตรวจ: ระยะห่างเท่ากันทุกจุด <span class="c">CD // AB</span>',`วัดสองจุดได้ ${(h/u/2).toFixed(1)} ซม. เท่ากัน`]}];
+  return{n:S.length,step:(i,al2,fa)=>S[i](al2,fa)}}
+const P4=stepper($('st4'),$('say4'),$('sub4'));
+function draw4(){P4.set(BuildScene($('s4'),genB()),'สร้างเส้นผ่าน P ขนานกับ AB')}
+$('new4').addEventListener('click',draw4);
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['perp','adj','dist','symbol','alt','co','test','build'];
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN'||+k<=0)continue;seen.add(k);s.push(c)}return s}
+function minis(Qs){const H=V?150:170;stageOf(g,H);const w=VW/3,fs=V?13:15;Qs.forEach((Q,i)=>{const O={x:w*(i+.5),y:H/2-6},r=V?48:62;const gg=el(g,'g');line(gg,at(O,Q.b+180,r),at(O,Q.b,r),'ln');line(gg,at(O,Q.b+Q.th+180,r),at(O,Q.b+Q.th,r),'ln');
+  angA(gg,O,Q.b,Q.b+Q.th,V?16:20,Q.th===90?null:dg(Q.th),'var(--cb)',V?11:13);T(gg,O.x,H-10,['ก','ข','ค'][i],fs+2,'font-weight:700')})}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false,msg:null,unit:''};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;let opts,key=numK,txt=x=>x;
+  if(t==='perp'){const k=rnd(0,2),Qs=[0,1,2].map(i=>i===k?{th:90,b:rnd(-25,25)}:{th:pick([65,70,75,80,100,105,110,115]),b:rnd(-25,25)});minis(Qs);cur.S=()=>PerpScene(g,Qs[k]);
+    ask.textContent='เส้นคู่ไหนตั้งฉากกัน';opts=['ก','ข','ค'];key=x=>x;txt=x=>'รูป '+x;cur.right=['ก','ข','ค'][k];cur.msg=`รูป ${cur.right} ตัดกันเป็นมุมฉาก (90°) จึงตั้งฉากกัน · รูปอื่นมุมไม่ใช่ 90°`}
+  else if(t==='adj'){const Q={th:pick([40,50,55,60,65,70,110,115,120,125,130,140]),b:rnd(-15,15)};PerpScene(g,Q,{only:0,ask:1});cur.S=()=>PerpScene(g,Q);ask.textContent='มุม ? มีขนาดกี่องศา';
+    const R=180-Q.th;opts=mkOpts(dg(R),[dg(Q.th),dg(90),dg(360-Q.th),dg(Math.abs(90-Q.th))]);cur.right=numK(R);cur.msg=`มุมที่อยู่ข้างกันบนเส้นตรงรวมกัน 180° จึงได้ 180° − ${dg(Q.th)} = ${dg(R)}`}
+  if(t==='dist'){const Q=genPar(Math.random()<.5);DistScene(g,Q,{pre:1});cur.S=()=>DistScene(g,Q);ask.textContent='เส้น AB กับ CD ขนานกันหรือไม่';opts=['ขนานกัน','ไม่ขนานกัน'];key=x=>x;cur.right=Q.par?'ขนานกัน':'ไม่ขนานกัน'}
+  else if(t==='symbol'){const k=pick(['⊥','//']);stageOf(g,110);tline(g,VW/2,55,`AB ${k} CD`,40);cur.S=()=>k==='⊥'?PerpScene(g,{th:90,b:rnd(-20,20)}):DistScene(g,genPar(1));
+    ask.textContent='อ่านว่าอย่างไร';opts=['AB ตั้งฉากกับ CD','AB ขนานกับ CD','AB ยาวเท่ากับ CD','AB ตัดกับ CD ที่จุด O'];key=x=>x;cur.right=k==='⊥'?opts[0]:opts[1];cur.msg=`⊥ หมายถึงตั้งฉาก // หมายถึงขนาน · AB ${k} CD อ่านว่า ${cur.right}`}
+  else if(t==='alt'){const phi=pick([50,55,60,65,70,110,115,120,125,130]),Q={phi,tau:0};TransScene(g,Q,{show:['pL'],ask:'qR'});cur.S=()=>TransScene(g,Q);ask.textContent='AB // CD มุม ? มีขนาดกี่องศา';
+    opts=mkOpts(dg(phi),[dg(180-phi),dg(90),dg(phi+10),dg(360-phi)]);cur.right=numK(phi);cur.msg=`มุม ? เป็นมุมแย้งกับมุม ${dg(phi)} เมื่อ AB // CD มุมแย้งเท่ากัน จึงได้ ${dg(phi)}`}
+  else if(t==='co'){const phi=pick([50,55,60,65,70,75,105,110,115,120,125,130]),Q={phi,tau:0},A=angs(phi,0);TransScene(g,Q,{show:['pR'],ask:'qR'});cur.S=()=>TransScene(g,Q);ask.textContent='AB // CD มุม ? มีขนาดกี่องศา';
+    opts=mkOpts(dg(A.qR),[dg(A.pR),dg(90),dg(360-A.pR),dg(A.qR+10)]);cur.right=numK(A.qR);cur.msg=`มุม ? กับมุม ${dg(A.pR)} เป็นมุมภายในบนข้างเดียวกันของเส้นตัด รวมกัน 180° จึงได้ 180° − ${dg(A.pR)} = ${dg(A.qR)}`}
+  else if(t==='test'){const tau=Math.random()<.5?0:pick([-10,-5,5,10]),phi=pick([55,60,65,70,110,115,120]),Q={phi,tau},A=angs(phi,tau);TransScene(g,Q,{show:['pR','qR']});cur.S=()=>TransScene(g,Q);ask.textContent='AB กับ CD ขนานกันหรือไม่';
+    opts=['ขนานกัน','ไม่ขนานกัน'];key=x=>x;cur.right=tau?'ไม่ขนานกัน':'ขนานกัน';cur.msg=`มุมภายในบนข้างเดียวกัน ${dg(A.pR)} + ${dg(A.qR)} = ${dg(A.pR+A.qR)} ${tau?'ไม่เท่ากับ 180° จึงไม่ขนาน':'พอดี 180° จึงขนาน'}`}
+  else if(t==='build'){const Q=genB();const S=BuildScene(g,Q);S.step(0,()=>true,true);S.step(1,()=>true,true);S.step(2,()=>true,true);cur.S=()=>BuildScene(g,Q);ask.textContent='ขั้นต่อไปต้องทำอย่างไร';
+    opts=['เลื่อนไม้ฉากไปตามไม้บรรทัดจนถึงจุด P','หมุนไม้ฉากให้ด้านชี้ไปที่จุด P','เลื่อนไม้บรรทัดไปตามไม้ฉาก','ลากเส้นจาก A ไปที่จุด P'];key=x=>x;cur.right=opts[0];cur.msg='เลื่อนไม้ฉากไปตามไม้บรรทัดที่กดไว้ ด้านของไม้ฉากจึงชี้ทิศเดิม แล้วลากเส้นผ่าน P ได้เส้นขนานกับ AB'}
+  choices.innerHTML=shuffle(opts.slice()).map(o=>`<button data-k="${key(o)}">${txt(o)}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>

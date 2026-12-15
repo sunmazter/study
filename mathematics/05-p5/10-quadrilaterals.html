@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รูปสี่เหลี่ยม · คณิตศาสตร์ ป.5</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.5 หน่วยที่ 10 รูปสี่เหลี่ยม จัตุรัส ผืนผ้า ด้านขนาน ขนมเปียกปูน คางหมู รูปว่าว ลากจุดยอดบนกระดาษจุด จำแนกจากมุมฉาก ด้านขนาน ด้านเท่า เส้นทแยงมุม สร้างรูปสี่เหลี่ยมจากด้านกับมุมหรือเส้นทแยงมุม และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.story .fr{font-size:.8em}
+.ldot{fill:var(--soft);opacity:.55}
+.qd{fill:light-dark(rgba(77,171,247,.18),rgba(77,171,247,.15));stroke:var(--ca);stroke-width:3;stroke-linejoin:round}
+.qf{fill:light-dark(rgba(105,219,124,.22),rgba(105,219,124,.16));stroke:none}
+.hdl{fill:var(--cb);stroke:var(--col);stroke-width:3;cursor:grab}
+.hdl:focus{outline:none;stroke:var(--ink)}
+.rmk{fill:none;stroke:var(--ink);stroke-width:2}
+.parm{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.eqm{stroke:var(--cb);stroke-width:2.5;stroke-linecap:round}
+.dg{stroke:var(--cc);stroke-width:2;stroke-dasharray:6 4}
+.cs{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.cd2{stroke:var(--cc);stroke-width:2.5;stroke-dasharray:6 4}
+.prot{fill:light-dark(rgba(177,151,252,.18),rgba(177,151,252,.14));stroke:var(--cd);stroke-width:1.5}
+.tk{stroke:var(--cd);stroke-width:1.2}
+.pmark{fill:var(--cd)}
+.ray{stroke:var(--cd);stroke-width:1.5;stroke-dasharray:4 4}
+.odot{fill:var(--cc)}
+.props{list-style:none;padding:0;margin:.6em 0;display:flex;flex-wrap:wrap;gap:.4em .9em;font-size:.95em}
+.props li{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:.15em .6em}
+.props .nm{border-color:var(--ok)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.5</a>
+    <h1>รูปสี่เหลี่ยม</h1>
+    <p class="lead">ประถมศึกษาปีที่ 5 · หน่วยที่ 10 · จำแนกรูปสี่เหลี่ยมจากมุม ด้านขนาน ด้านที่ยาวเท่ากัน และเส้นทแยงมุม แล้วสร้างรูปสี่เหลี่ยมจากความยาวด้านกับขนาดของมุม หรือจากเส้นทแยงมุม</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ลากจุดยอดแล้วดูว่าเป็นรูปอะไร</h2>
+    <p>ลากจุดยอด A B C D บนกระดาษจุด ตารางด้านล่างบอกสมบัติของรูปทันที กด “ทีละขั้น” เพื่อตรวจทีละเรื่อง: มุมฉาก → ด้านขนาน → ด้านที่ยาวเท่ากัน → เส้นทแยงมุม → ชื่อรูป</p>
+    <div class="row"><button data-t="square">จัตุรัส</button><button data-t="rect">ผืนผ้า</button><button data-t="para">ด้านขนาน</button><button data-t="rhombus">ขนมเปียกปูน</button><button data-t="trap">คางหมู</button><button data-t="kite">รูปว่าว</button><button data-t="gen">ทั่วไป</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 380" role="img" aria-label="รูปสี่เหลี่ยมบนกระดาษจุด ลากจุดยอดได้" style="touch-action:none"></svg></div>
+    <ul class="props" id="props" aria-live="polite"></ul>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">สร้างรูปสี่เหลี่ยม</h2>
+    <p>ใช้ไม้บรรทัดวัดความยาว ใช้ไม้โปรแทรกเตอร์ทำมุม เลือกได้ว่ากำหนดความยาวของด้านกับขนาดของมุม หรือกำหนดความยาวของเส้นทแยงมุม</p>
+    <div class="row"><button data-c="rect">ผืนผ้า (ด้าน มุม)</button><button data-c="para">ด้านขนาน (ด้าน มุม)</button><button data-c="trap">คางหมู (ด้าน มุม)</button><button data-c="dRh">ขนมเปียกปูน (เส้นทแยงมุม)</button><button data-c="dKite">รูปว่าว (เส้นทแยงมุม)</button><button data-c="dSq">จัตุรัส (เส้นทแยงมุม)</button></div>
+    <p class="story" id="story2"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 320" role="img" aria-label="สร้างรูปสี่เหลี่ยมทีละขั้นด้วยไม้บรรทัดและไม้โปรแทรกเตอร์"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>บอกชื่อรูป นับคู่ด้านขนาน จับคู่สมบัติกับชื่อ เส้นทแยงมุม มุมที่ต้องทำ ความยาวด้าน และครึ่งเส้นทแยงมุม</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ป.5/2</b> จำแนกรูปสี่เหลี่ยมโดยพิจารณาจากสมบัติของรูป</li>
+          <li><b>ค 2.2 ป.5/3</b> สร้างรูปสี่เหลี่ยมชนิดต่าง ๆ เมื่อกำหนดความยาวของด้านและขนาดของมุม หรือเมื่อกำหนดความยาวของเส้นทแยงมุม</li>
+        </ul>
+        <p class="sub">บทนี้ใช้ชื่อแบบที่สอนใน ป.5 รูปหนึ่งมีชื่อเดียว เช่น รูปสี่เหลี่ยมด้านขนานและขนมเปียกปูนไม่มีมุมฉาก รูปสี่เหลี่ยมผืนผ้ามีด้านที่ติดกันยาวไม่เท่ากัน</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ลากจุดยอดของรูปสี่เหลี่ยมผืนผ้าเพียงจุดเดียว จะเป็นรูปอะไรได้บ้าง</li>
+          <li>รูปสี่เหลี่ยมจัตุรัสกับขนมเปียกปูนต่างกันตรงไหน เส้นทแยงมุมบอกอะไรได้</li>
+          <li>สร้างรูปสี่เหลี่ยมด้านขนานที่มุม A = 60° ทำไมมุม B ต้องเป็น 120° (นึกถึงมุมภายในในหน่วยที่ 9)</li>
+          <li>รูปว่าวกับขนมเปียกปูนมีเส้นทแยงมุมตั้งฉากกันทั้งคู่ ต่างกันที่จุดตัดอยู่ตรงไหน</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้หนังยางกับกระดานตะปูทำรูปสี่เหลี่ยมแต่ละชนิด</li>
+          <li>สร้างรูปสี่เหลี่ยมขนมเปียกปูนจากเส้นทแยงมุม 6 ซม. กับ 4 ซม. แล้ววัดด้านทั้งสี่</li>
+          <li>หารูปสี่เหลี่ยมในบ้าน (หน้าต่าง กระเบื้อง ว่าว) แล้วบอกชื่อพร้อมเหตุผล</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="09-parallel-lines.html">← หน่วยที่ 9 เส้นตั้งฉากและเส้นขนาน</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.5</a><a href="11-quadrilateral-area.html">หน่วยที่ 11 ความยาวรอบรูปและพื้นที่ →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const rad=d=>d*Math.PI/180;
+const at=(P,a,r)=>({x:P.x+r*Math.cos(rad(a)),y:P.y-r*Math.sin(rad(a))});
+const dg=v=>`${v}°`;
+const cm=v=>`${v} ซม.`;
+const NAME={square:'รูปสี่เหลี่ยมจัตุรัส',rect:'รูปสี่เหลี่ยมผืนผ้า',para:'รูปสี่เหลี่ยมด้านขนาน',rhombus:'รูปสี่เหลี่ยมขนมเปียกปูน',trap:'รูปสี่เหลี่ยมคางหมู',kite:'รูปสี่เหลี่ยมรูปว่าว',gen:'รูปสี่เหลี่ยมที่ไม่มีชื่อเฉพาะ'};
+const WHY={square:'มุมทุกมุมเป็นมุมฉาก และด้านทั้งสี่ยาวเท่ากัน',rect:'มุมทุกมุมเป็นมุมฉาก ด้านตรงข้ามยาวเท่ากัน แต่ด้านที่ติดกันยาวไม่เท่ากัน',para:'ด้านตรงข้ามขนานกันและยาวเท่ากันสองคู่ ไม่มีมุมฉาก',
+  rhombus:'ด้านทั้งสี่ยาวเท่ากัน ด้านตรงข้ามขนานกันสองคู่ ไม่มีมุมฉาก',trap:'มีด้านตรงข้ามขนานกันเพียงคู่เดียว',kite:'มีด้านที่ติดกันยาวเท่ากันสองคู่ และไม่มีด้านขนาน',gen:'ไม่มีด้านขนาน และไม่มีด้านที่ติดกันยาวเท่ากันสองคู่'};
+
+/* ---------- lattice geometry, all exact with integers ---------- */
+const vs=(p,q)=>[q[0]-p[0],q[1]-p[1]],cr=(u,v)=>u[0]*v[1]-u[1]*v[0],dt=(u,v)=>u[0]*v[0]+u[1]*v[1],l2=u=>dt(u,u);
+function props(P){const E=[0,1,2,3].map(i=>vs(P[i],P[(i+1)%4])),s=E.map(l2),right=[0,1,2,3].map(i=>dt(E[(i+3)%4],E[i])===0),nR=right.filter(x=>x).length;
+  const p1=cr(E[0],E[2])===0,p2=cr(E[1],E[3])===0,pairs=(p1?1:0)+(p2?1:0),eqAll=s.every(x=>x===s[0]),opp=s[0]===s[2]&&s[1]===s[3],kiteEq=(s[0]===s[1]&&s[2]===s[3])||(s[1]===s[2]&&s[3]===s[0]);
+  const d1=vs(P[0],P[2]),d2=vs(P[1],P[3]),dEq=l2(d1)===l2(d2),dPerp=dt(d1,d2)===0,bis=P[0][0]+P[2][0]===P[1][0]+P[3][0]&&P[0][1]+P[2][1]===P[1][1]+P[3][1];
+  const on=(a,b,m2)=>cr(vs(a,b),[m2[0]-2*a[0],m2[1]-2*a[1]])===0;
+  const oneBis=!bis&&(on(P[0],P[2],[P[1][0]+P[3][0],P[1][1]+P[3][1]])||on(P[1],P[3],[P[0][0]+P[2][0],P[0][1]+P[2][1]]));
+  const name=nR===4?(eqAll?'square':'rect'):pairs===2?(eqAll?'rhombus':'para'):pairs===1?'trap':kiteEq?'kite':'gen';
+  return{E,s,right,nR,p1,p2,pairs,eqAll,opp,kiteEq,dEq,dPerp,bis,oneBis,name}}
+function convex(P){let sg=0;for(let i=0;i<4;i++){const c=cr(vs(P[i],P[(i+1)%4]),vs(P[(i+1)%4],P[(i+2)%4]));if(c===0)return false;if(sg&&Math.sign(c)!==sg)return false;sg=Math.sign(c)}return true}
+function rawShape(t){
+  if(t==='square'){const[p,q]=pick([[4,0],[3,1],[2,2],[3,2],[4,1]]);return[[0,0],[p,q],[p-q,q+p],[-q,p]]}
+  if(t==='rect'){const[p,q,A,B]=pick([[1,0,[3,7],[2,5]],[2,1,[2,3],[1,2]],[1,1,[2,4],[1,3]]]);let k1,k2;do{k1=rnd(...A);k2=rnd(...B)}while(k1===k2);return[[0,0],[p*k1,q*k1],[p*k1-q*k2,q*k1+p*k2],[-q*k2,p*k2]]}
+  if(t==='para'){let a,s,h;do{a=rnd(3,6);s=pick([1,2,3,-1,-2]);h=rnd(2,4)}while(a*a===s*s+h*h);return[[0,0],[a,0],[a+s,h],[s,h]]}
+  if(t==='rhombus'){let a,b;do{a=rnd(2,4);b=rnd(1,4)}while(a===b);return[[-a,0],[0,-b],[a,0],[0,b]]}
+  if(t==='kite'){const a=rnd(1,2),c=rnd(3,5),b=rnd(2,3);return[[-a,0],[0,-b],[c,0],[0,b]]}
+  if(t==='trap'){const a=rnd(5,8),h=rnd(2,4),d1=rnd(0,2),top=rnd(2,a-1);return[[0,0],[a,0],[d1+top,h],[d1,h]]}
+  return[[0,0],[rnd(4,6),rnd(-1,1)],[rnd(5,7),rnd(3,4)],[rnd(0,2),rnd(2,4)]]}
+function genShape(t,cols,rows){for(let k=0;k<400;k++){let P=rawShape(t);const r=rnd(0,3),f=Math.random()<.5;P=P.map(([x,y])=>{if(f)x=-x;for(let i=0;i<r;i++)[x,y]=[-y,x];return[x,y]});
+    if(Math.random()<.5)P=P.slice(1).concat(P.slice(0,1));
+    const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);if(w>cols-2||h>rows-2)continue;
+    const ox=Math.floor((cols-w)/2)-Math.min(...xs),oy=Math.floor((rows-h)/2)-Math.min(...ys);P=P.map(([x,y])=>[x+ox,y+oy]);
+    if(cr(vs(P[0],P[1]),vs(P[1],P[2]))<0)P=[P[0],P[3],P[2],P[1]];
+    if(convex(P)&&props(P).name===t)return P}return null}
+
+/* draw a lattice quadrilateral with optional marks */
+function Board(svg,cols,rows,H,top=10){const c=Math.min((VW-24)/cols,(H-top-10)/rows),x0=(VW-cols*c)/2,y0=top;const X=p=>({x:x0+p[0]*c,y:y0+(rows-p[1])*c});
+  const dots=el(svg,'g',{class:'nopo'});for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++)el(dots,'circle',{cx:x0+i*c,cy:y0+j*c,r:1.8,class:'ldot'});return{c,X,x0,y0}}
+function marks(layer,B,P,Q,what){const pts=P.map(B.X),c=B.c,g=el(layer,'g');
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}),un=(a,b)=>{const d=Math.hypot(b.x-a.x,b.y-a.y);return{x:(b.x-a.x)/d,y:(b.y-a.y)/d}};
+  if(what==='ang')for(let i=0;i<4;i++){if(!Q.right[i])continue;const v=pts[i],e1=un(v,pts[(i+1)%4]),e2=un(v,pts[(i+3)%4]),s=Math.min(14,c*.4),A={x:v.x+e1.x*s,y:v.y+e1.y*s},Cc={x:v.x+e2.x*s,y:v.y+e2.y*s};el(g,'path',{class:'rmk',d:`M${A.x} ${A.y}l${e2.x*s} ${e2.y*s}L${Cc.x} ${Cc.y}`})}
+  if(what==='par'){let k=0;for(const[i,on]of[[0,Q.p1],[1,Q.p2]]){if(!on)continue;k++;for(const j of[i,i+2]){const a=pts[j],b=pts[(j+1)%4],m=mid(a,b),e=j===i?un(a,b):un(b,a),n={x:-e.y,y:e.x};for(let r=0;r<k;r++){const o={x:m.x+e.x*(r*7-((k-1)*3.5)),y:m.y+e.y*(r*7-((k-1)*3.5))};
+      el(g,'path',{class:'parm',d:`M${o.x-e.x*6+n.x*5} ${o.y-e.y*6+n.y*5}L${o.x} ${o.y}L${o.x-e.x*6-n.x*5} ${o.y-e.y*6-n.y*5}`})}}}}
+  if(what==='eq'){const grp={};Q.s.forEach((v,i)=>(grp[v]=grp[v]||[]).push(i));let k=0;for(const v of Object.keys(grp).sort((a,b)=>a-b)){const ids=grp[v];if(ids.length<2)continue;k++;
+      for(const j of ids){const a=pts[j],b=pts[(j+1)%4],m=mid(a,b),e=un(a,b),n={x:-e.y,y:e.x};for(let r=0;r<k;r++){const o={x:m.x+e.x*(r*5-(k-1)*2.5),y:m.y+e.y*(r*5-(k-1)*2.5)};line(g,{x:o.x+n.x*6,y:o.y+n.y*6},{x:o.x-n.x*6,y:o.y-n.y*6},'eqm')}}}}
+  if(what==='diag'){line(g,pts[0],pts[2],'dg');line(g,pts[1],pts[3],'dg')}
+  popE(g);return g}
+function quad(layer,B,P,cls='qd',names=true){const pts=P.map(B.X),g=el(layer,'g');const poly=el(g,'path',{class:cls,d:'M'+pts.map(p=>`${p.x} ${p.y}`).join('L')+'Z'});
+  const cx=pts.reduce((s,p)=>s+p.x,0)/4,cy=pts.reduce((s,p)=>s+p.y,0)/4,lab=[];if(names)pts.forEach((p,i)=>{const d=Math.hypot(p.x-cx,p.y-cy)||1;lab.push(T(g,p.x+(p.x-cx)/d*24,p.y+(p.y-cy)/d*24,'ABCD'[i],V?14:16,'font-weight:700'))});return{g,poly,lab}}
+
+/* ---------- part 1: drag the vertices ---------- */
+const s1=$('s1'),COLS=V?11:16,ROWS=V?9:9,H1=V?320:380;let P1pts=null,B1=null,QD=null,hand=[];
+const yn=b=>b?'✓':'✗';
+function panel(Q){const dTxt=[Q.dEq?'ยาวเท่ากัน':'ยาวไม่เท่ากัน',Q.dPerp?'ตั้งฉากกัน':'ไม่ตั้งฉาก',Q.bis?'แบ่งครึ่งซึ่งกันและกัน':Q.oneBis?'เส้นหนึ่งแบ่งครึ่งอีกเส้น':'ไม่แบ่งครึ่งกัน'].join(' · ');
+  $('props').innerHTML=`<li>มุมฉาก <b>${Q.nR}</b> มุม</li><li>ด้านตรงข้ามขนานกัน <b>${Q.pairs}</b> คู่</li><li>ด้านทั้งสี่ยาวเท่ากัน <b>${yn(Q.eqAll)}</b></li><li>ด้านตรงข้ามยาวเท่ากัน <b>${yn(Q.opp)}</b></li><li>ด้านที่ติดกันยาวเท่ากันสองคู่ <b>${yn(Q.kiteEq)}</b></li><li>เส้นทแยงมุม: ${dTxt}</li><li class="nm">ชื่อ: <b>${NAME[Q.name]}</b></li>`}
+function QuadScene(svg,P,o={}){const Q=props(P);svg.dataset.q=JSON.stringify({P,name:Q.name,pairs:Q.pairs});const B=o.B,lay=o.layer;
+  const S=[
+    async()=>{marks(lay,B,P,Q,'ang');return[Q.nR===4?'มุมทุกมุมเป็นมุมฉาก':Q.nR?`มีมุมฉาก ${Q.nR} มุม ไม่ครบทุกมุม`:'ไม่มีมุมฉากเลย','ใช้มุมของไม้ฉากทาบที่มุมทีละมุม']},
+    async()=>{marks(lay,B,P,Q,'par');return[`ด้านตรงข้ามขนานกัน ${Q.pairs} คู่`,Q.pairs?'ลูกศรบนด้านบอกคู่ที่ขนานกัน (ลูกศรเท่ากันคือคู่เดียวกัน)':'ไม่มีด้านคู่ใดขนานกัน']},
+    async()=>{marks(lay,B,P,Q,'eq');return[Q.eqAll?'ด้านทั้งสี่ยาวเท่ากัน':Q.opp?'ด้านตรงข้ามยาวเท่ากัน ด้านที่ติดกันยาวไม่เท่ากัน':Q.kiteEq?'ด้านที่ติดกันยาวเท่ากันสองคู่':'ด้านไม่ได้ยาวเท่ากันเป็นคู่ตรงข้ามหรือคู่ที่ติดกัน','ขีดเท่ากันคือด้านที่ยาวเท่ากัน']},
+    async()=>{marks(lay,B,P,Q,'diag');return['เส้นทแยงมุม AC กับ BD',[Q.dEq?'ยาวเท่ากัน':'ยาวไม่เท่ากัน',Q.dPerp?'ตั้งฉากกัน':'ไม่ตั้งฉากกัน',Q.bis?'แบ่งครึ่งซึ่งกันและกัน':Q.oneBis?'เส้นหนึ่งแบ่งครึ่งอีกเส้น':'ไม่แบ่งครึ่งกัน'].join(' · ')]},
+    async()=>[`เป็น<span class="c">${NAME[Q.name]}</span>`,WHY[Q.name]]];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const ST1=stepper($('st1'),$('say1'),$('sub1'));let layM=null;
+function render1(){stageOf(s1,H1);B1=Board(s1,COLS,ROWS,H1);const shp=el(s1,'g');layM=el(s1,'g');QD=quad(shp,B1,P1pts);hand=P1pts.map((p,i)=>{const q=B1.X(p),h=el(s1,'circle',{cx:q.x,cy:q.y,r:V?11:12,class:'hdl','data-i':i,tabindex:0,role:'button','aria-label':'จุด '+'ABCD'[i]});return h});
+  const Q=props(P1pts);panel(Q);ST1.set(QuadScene(s1,P1pts,{B:B1,layer:layM}),'ลากจุดยอด หรือกด “ทีละขั้น”')}
+function set1(t){P1pts=genShape(t,COLS,ROWS);render1();document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>set1(b.dataset.t)));
+let drag=null;
+const toLat=e=>{const m=s1.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[Math.round((p.x-B1.x0)/B1.c),Math.round(ROWS-(p.y-B1.y0)/B1.c)]};
+function tryMove(i,L){if(L[0]<0||L[1]<0||L[0]>COLS||L[1]>ROWS)return false;const N=P1pts.map((p,k)=>k===i?L:p);if(!convex(N))return false;P1pts=N;return true}
+function redrawLive(){const pts=P1pts.map(B1.X);QD.poly.setAttribute('d','M'+pts.map(p=>`${p.x} ${p.y}`).join('L')+'Z');hand.forEach((h,i)=>{h.setAttribute('cx',pts[i].x);h.setAttribute('cy',pts[i].y)});
+  const cx=pts.reduce((s,p)=>s+p.x,0)/4,cy=pts.reduce((s,p)=>s+p.y,0)/4;QD.lab.forEach((t,i)=>{const p=pts[i],d=Math.hypot(p.x-cx,p.y-cy)||1;t.setAttribute('x',p.x+(p.x-cx)/d*24);t.setAttribute('y',p.y+(p.y-cy)/d*24)});layM.innerHTML='';panel(props(P1pts))}
+s1.addEventListener('pointerdown',e=>{const h=e.target.closest('.hdl');if(!h)return;drag=+h.dataset.i;h.setPointerCapture(e.pointerId);e.preventDefault()});
+s1.addEventListener('pointermove',e=>{if(drag==null)return;const L=toLat(e),cur0=P1pts[drag];if(L[0]===cur0[0]&&L[1]===cur0[1])return;if(tryMove(drag,L))redrawLive()});
+const drop=()=>{if(drag==null)return;drag=null;render1()};s1.addEventListener('pointerup',drop);s1.addEventListener('pointercancel',drop);
+s1.addEventListener('keydown',e=>{const h=e.target.closest('.hdl');if(!h)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const i=+h.dataset.i,p=P1pts[i];if(tryMove(i,[p[0]+d[0],p[1]+d[1]])){render1();hand[i].focus()}});
+
+/* ---------- part 2: construct ---------- */
+function genC(k){if(k==='rect'){let a,b;do{a=rnd(4,7);b=rnd(2,4)}while(a===b);return{k,a,b,th:90}}
+  if(k==='para'){let a,b;do{a=rnd(4,6);b=rnd(2,4)}while(a===b);return{k,a,b,th:pick([50,60,70,110,120,130])}}
+  if(k==='trap'){const a=rnd(5,7);return{k,a,b:rnd(2,4),th:pick([60,70,80,90,100,110]),c:rnd(2,a-2)}}
+  if(k==='dRh'){let p,q;do{p=rnd(3,4)*2;q=rnd(2,3)*2}while(p===q);return{k,p,q}}
+  if(k==='dKite'){const p=rnd(6,8),q=rnd(2,3)*2,m=rnd(1,2);return{k,p,q,m}}
+  return{k:'dSq',p:rnd(2,3)*2,q:0}}
+const KN={rect:'rect',para:'para',trap:'trap',dRh:'rhombus',dKite:'kite',dSq:'square'};
+function storyC(C){const n=NAME[KN[C.k]];if(C.k==='rect')return`สร้าง${n} ABCD ยาว AB = ${cm(C.a)} กว้าง AD = ${cm(C.b)}`;if(C.k==='para')return`สร้าง${n} ABCD ที่ AB = ${cm(C.a)} AD = ${cm(C.b)} และ ∠A = ${dg(C.th)}`;
+  if(C.k==='trap')return`สร้าง${n} ABCD ที่ AB = ${cm(C.a)} ∠A = ${dg(C.th)} AD = ${cm(C.b)} และ DC = ${cm(C.c)} ขนานกับ AB`;if(C.k==='dRh')return`สร้าง${n} ABCD ที่มีเส้นทแยงมุม AC = ${cm(C.p)} และ BD = ${cm(C.q)}`;
+  if(C.k==='dKite')return`สร้าง${n} ABCD ที่มีเส้นทแยงมุม AC = ${cm(C.p)} BD = ${cm(C.q)} ตัดกันที่จุด O ห่างจาก A ${cm(C.m)}`;return`สร้าง${n} ABCD ที่มีเส้นทแยงมุมยาวเส้นละ ${cm(C.p)}`}
+function ConstructScene(svg,C){const fs=V?13:15;let A,Bp,Cp,D,O=null;const co=Math.cos(rad(C.th||0)),si=Math.sin(rad(C.th||0));
+  if(C.k==='rect'||C.k==='para'||C.k==='trap'){A=[0,0];Bp=[C.a,0];D=[C.b*co,C.b*si];Cp=C.k==='trap'?[D[0]+C.c,D[1]]:[C.a+D[0],D[1]]}
+  else{const p=C.p,q=C.k==='dSq'?C.p:C.q,m=C.k==='dKite'?C.m:p/2;A=[0,0];Cp=[p,0];O=[m,0];Bp=[m,-q/2];D=[m,q/2]}
+  const all=[A,Bp,Cp,D],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),H=V?300:330,u=Math.min((VW-70)/w,(H-90)/h,V?50:56),ox=(VW-w*u)/2-Math.min(...xs)*u,oy=H/2+8+(Math.min(...ys)+Math.max(...ys))/2*u;
+  stageOf(svg,H);svg.dataset.q=JSON.stringify(C);const X=p=>({x:ox+p[0]*u,y:oy-p[1]*u}),ov=el(svg,'g'),tools=el(svg,'g'),pA=X(A),pB=X(Bp),pC=X(Cp),pD=X(D),cen={x:(pA.x+pB.x+pC.x+pD.x)/4,y:(pA.y+pB.y+pC.y+pD.y)/4};
+  const name=(p,t)=>{const d=Math.hypot(p.x-cen.x,p.y-cen.y)||1;const e=T(ov,p.x+(p.x-cen.x)/d*17,p.y+(p.y-cen.y)/d*17,t,fs+2,'font-weight:700');popE(e)};
+  const grow=async(P,Q,cls,al,fa)=>{const l=line(ov,P,P,cls);const N=fa?1:14;for(let k=1;k<=N;k++){l.setAttribute('x2',P.x+(Q.x-P.x)*k/N);l.setAttribute('y2',P.y+(Q.y-P.y)*k/N);if(!fa){await sleep(25);if(!al())return null}}return l};
+  const len=(P,Q,t,side='out')=>{const m={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2},d=Math.hypot(Q.x-P.x,Q.y-P.y);let n={x:-(Q.y-P.y)/d,y:(Q.x-P.x)/d};if(side==='out'){if(n.x*(m.x-cen.x)+n.y*(m.y-cen.y)<0)n={x:-n.x,y:-n.y}}else n={x:n.x*side,y:n.y*side};const o=14+Math.abs(n.x)*18;pillIn(ov,m.x+n.x*o,m.y+n.y*o,t,V?11:13,'var(--cb)')};
+  const prot=(V0,ang,lab,la=ang/2)=>{tools.innerHTML='';const R=V?40:52,g=el(tools,'g');el(g,'path',{class:'prot',d:`M${V0.x-R} ${V0.y}A${R} ${R} 0 0 1 ${V0.x+R} ${V0.y}Z`});for(let a=0;a<=180;a+=10){const p=at(V0,a,R),q=at(V0,a,R-(a%30?5:9));line(g,p,q,'tk')}
+    const m=at(V0,ang,R);el(g,'circle',{cx:m.x,cy:m.y,r:4,class:'pmark'});const r2=at(V0,ang,R*2.1);line(g,V0,r2,'ray');const lt=at(V0,la,R+(V?12:14));T(g,lt.x,lt.y,lab,V?11:13,'fill:var(--cd);font-weight:700');popE(g)};
+  const dist=(a,b)=>Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])*10)/10;let S;
+  if(!O){const isT=C.k==='trap',thB=180-C.th;S=[
+    async()=>[storyC(C),'เริ่มจากด้าน AB'],
+    async(al,fa)=>{if(!await grow(pA,pB,'cs',al,fa))return;name(pA,'A');name(pB,'B');len(pA,pB,cm(C.a));return[`ลาก AB ยาว ${cm(C.a)}`,'ใช้ไม้บรรทัดวัด']},
+    async()=>{prot(pA,C.th,dg(C.th));return[`วางไม้โปรแทรกเตอร์ที่จุด A ทำมุม ${dg(C.th)}`,'จุดศูนย์กลางของไม้โปรแทรกเตอร์ทับจุด A เส้นฐานทับ AB']},
+    async(al,fa)=>{tools.innerHTML='';if(!await grow(pA,pD,'cs',al,fa))return;name(pD,'D');len(pA,pD,cm(C.b));return[`วัด AD ยาว ${cm(C.b)} บนแขนของมุม`,'']},
+    isT?async(al,fa)=>{const far={x:pD.x+(pB.x-pA.x)*1.05,y:pD.y};line(ov,pD,far,'ray');if(!await grow(pD,pC,'cs',al,fa))return;name(pC,'C');len(pD,pC,cm(C.c));return[`ที่จุด D ลากเส้นขนานกับ AB แล้ววัด DC ยาว ${cm(C.c)}`,'สร้างเส้นขนานด้วยไม้ฉากกับไม้บรรทัดแบบหน่วยที่ 9']}
+       :async(al,fa)=>{prot(pB,C.th,dg(thB),(C.th+180)/2);if(!fa){await sleep(400);if(!al())return}tools.innerHTML='';if(!await grow(pB,pC,'cs',al,fa))return;name(pC,'C');len(pB,pC,cm(C.b));
+         return[`ที่จุด B ทำมุม ${dg(thB)} แล้ววัด BC ยาว ${cm(C.b)}`,C.th===90?'มุมฉากเหมือนมุม A':`${dg(C.th)} + ${dg(thB)} = 180° เพราะ AD กับ BC ต้องขนานกัน`]},
+    async(al,fa)=>{const[P,Q]=isT?[pC,pB]:[pD,pC];if(!await grow(P,Q,'cs',al,fa))return;if(!isT)len(pD,pC,cm(C.a));el(ov,'path',{class:'qf',d:`M${pA.x} ${pA.y}L${pB.x} ${pB.y}L${pC.x} ${pC.y}L${pD.x} ${pD.y}Z`});
+      return[`ได้<span class="c">${NAME[KN[C.k]]}</span> ABCD`,isT?`ลาก CB ปิดรูป · DC ขนานกับ AB เพียงคู่เดียว`:`ลาก DC ปิดรูป · ตรวจ: DC ยาว ${cm(C.a)} เท่ากับ AB`]}]}
+  else{const pO=X(O),q=C.k==='dSq'?C.p:C.q,m=C.k==='dKite'?C.m:C.p/2;S=[
+    async()=>[storyC(C),'เริ่มจากเส้นทแยงมุม AC'],
+    async(al,fa)=>{if(!await grow(pA,pC,'cd2',al,fa))return;name(pA,'A');name(pC,'C');len(pA,pC,cm(C.p),-1);return[`ลาก AC ยาว ${cm(C.p)}`,'']},
+    async()=>{el(ov,'circle',{cx:pO.x,cy:pO.y,r:4,class:'odot'});T(ov,pO.x+12,pO.y+14,'O',fs,'fill:var(--soft)');return[C.k==='dKite'?`จุด O บน AC ห่างจาก A ${cm(m)}`:`จุด O เป็นจุดกึ่งกลางของ AC (AO = ${cm(m)})`,C.k==='dKite'?'จุด O ไม่ใช่จุดกึ่งกลาง':'']},
+    async()=>{prot(pO,90,'90°');return['ที่จุด O สร้างเส้นตั้งฉากกับ AC','ทำมุม 90° ด้วยไม้โปรแทรกเตอร์หรือไม้ฉาก']},
+    async(al,fa)=>{tools.innerHTML='';if(!await grow(pO,pD,'cd2',al,fa))return;if(!await grow(pO,pB,'cd2',al,fa))return;name(pB,'B');name(pD,'D');len(pO,pD,cm(q/2),1);len(pO,pB,cm(q/2),-1);
+      return[`วัด OB = OD = ${cm(q/2)}`,`BD ยาว ${cm(q)} โดยมี O เป็นจุดกึ่งกลาง`]},
+    async(al,fa)=>{for(const[P,Q]of[[pA,pB],[pB,pC],[pC,pD],[pD,pA]]){if(!await grow(P,Q,'cs',al,fa))return}el(ov,'path',{class:'qf',d:`M${pA.x} ${pA.y}L${pB.x} ${pB.y}L${pC.x} ${pC.y}L${pD.x} ${pD.y}Z`});
+      return[`ลากด้าน AB BC CD DA ได้<span class="c">${NAME[KN[C.k]]}</span>`,C.k==='dKite'?'ด้านที่ติดกันยาวเท่ากันสองคู่ (AB = AD, CB = CD)':'ด้านทั้งสี่ยาวเท่ากัน']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P2=stepper($('st2'),$('say2'),$('sub2'));let c2='rect';
+function draw2(){const C=genC(c2);$('story2').textContent=storyC(C);P2.set(ConstructScene($('s2'),C),'กด “ทีละขั้น”');document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c2))}
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{c2=b.dataset.c;draw2()}));$('new2').addEventListener('click',draw2);
+
+/* ---------- game ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+const PLAN=['name','pairs','which','diag','angB','side','half','name2'];
+let q=0,score=0,cur=null,gtok=0,lastName=null;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN'||+k<=0)continue;seen.add(k);s.push(c)}return s}
+const TYPES=['square','rect','para','rhombus','trap','kite'];
+const DESC=[['มีด้านตรงข้ามขนานกันเพียงคู่เดียว','trap'],['ด้านทั้งสี่ยาวเท่ากัน และมุมทุกมุมไม่เป็นมุมฉาก','rhombus'],['มุมทุกมุมเป็นมุมฉาก และด้านทั้งสี่ยาวเท่ากัน','square'],['มุมทุกมุมเป็นมุมฉาก ด้านที่ติดกันยาวไม่เท่ากัน','rect'],
+  ['ด้านตรงข้ามขนานกันและยาวเท่ากันสองคู่ ด้านที่ติดกันยาวไม่เท่ากัน และไม่มีมุมฉาก','para'],['มีด้านที่ติดกันยาวเท่ากันสองคู่ และไม่มีด้านขนาน','kite']];
+const DIAG=[['เส้นทแยงมุมยาวเท่ากัน ตั้งฉากกัน และแบ่งครึ่งซึ่งกันและกัน','square'],['เส้นทแยงมุมยาวเท่ากัน แบ่งครึ่งซึ่งกันและกัน แต่ไม่ตั้งฉากกัน','rect'],['เส้นทแยงมุมตั้งฉากกัน แบ่งครึ่งซึ่งกันและกัน แต่ยาวไม่เท่ากัน','rhombus'],['เส้นทแยงมุมตั้งฉากกัน และเส้นหนึ่งแบ่งครึ่งอีกเส้นเพียงเส้นเดียว','kite']];
+const nameOpts=(right,pool)=>mkOpts(NAME[right],shuffle(pool.filter(t=>t!==right)).map(t=>NAME[t]),x=>x);
+function shapeQ(t,sc=1){const cols=V?11:14,rows=7,H=V?210:230;stageOf(g,H);const B=Board(g,cols,rows,H,8);const P=genShape(t,cols,rows),Q=props(P),lay=el(g,'g');quad(lay,B,P);if(sc){marks(lay,B,P,Q,'ang');marks(lay,B,P,Q,'par');marks(lay,B,P,Q,'eq')}
+  g.dataset.q=JSON.stringify({P,name:Q.name,pairs:Q.pairs});return{P,Q,B,H,cols,rows}}
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  const t=PLAN[q];cur={t,done:false,msg:null};fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;let opts,key=x=>x,txt=x=>x;
+  const story=s=>{stageOf(g,110);const e=T(g,VW/2,55,s,V?14:17);fit(e,VW-16)};
+  if(t==='name'||t==='name2'){let ty;do ty=pick(TYPES);while(ty===lastName);lastName=ty;const R=shapeQ(ty);cur.S=()=>{const H=R.H;stageOf(g,H);const B=Board(g,R.cols,R.rows,H,8),lay=el(g,'g');quad(lay,B,R.P);return QuadScene(g,R.P,{B,layer:lay})};
+    ask.textContent='รูปนี้เป็นรูปสี่เหลี่ยมชนิดใด (ดูเครื่องหมายมุมฉาก ลูกศรขนาน และขีดด้านเท่า)';opts=nameOpts(ty,TYPES);cur.right=NAME[ty];cur.msg=`${NAME[ty]}: ${WHY[ty]}`}
+  else if(t==='pairs'){const ty=pick(['para','trap','kite','rhombus','gen']);const R=shapeQ(ty,0);marks(g.lastChild,R.B,R.P,R.Q,'ang');cur.S=()=>{stageOf(g,R.H);const B=Board(g,R.cols,R.rows,R.H,8),lay=el(g,'g');quad(lay,B,R.P);return QuadScene(g,R.P,{B,layer:lay})};
+    ask.textContent='รูปนี้มีด้านตรงข้ามขนานกันกี่คู่ (นับจุดบนกระดาษ)';opts=['0 คู่','1 คู่','2 คู่'];cur.right=`${R.Q.pairs} คู่`;txt=x=>x}
+  else if(t==='which'){const[d,ty]=pick(DESC);story(d);cur.S=()=>{const R=shapeQ(ty);return QuadScene(g,R.P,{B:R.B,layer:el(g,'g')})};ask.textContent='สมบัตินี้เป็นของรูปสี่เหลี่ยมชนิดใด';opts=nameOpts(ty,TYPES);cur.right=NAME[ty];cur.msg=`${NAME[ty]}: ${WHY[ty]}`}
+  else if(t==='diag'){const[d,ty]=pick(DIAG);story(d);cur.S=()=>{const R=shapeQ(ty,0);marks(g.lastChild,R.B,R.P,R.Q,'diag');return QuadScene(g,R.P,{B:R.B,layer:el(g,'g')})};ask.textContent='เส้นทแยงมุมแบบนี้เป็นของรูปสี่เหลี่ยมชนิดใด';
+    opts=nameOpts(ty,['square','rect','rhombus','kite']);cur.right=NAME[ty];cur.msg=`${NAME[ty]}: ${d}`}
+  else if(t==='angB'){const C=genC('para');story(`สร้างรูปสี่เหลี่ยมด้านขนาน ABCD ที่ ∠A = ${dg(C.th)}`);cur.S=()=>ConstructScene(g,C);ask.textContent='ที่จุด B ต้องทำมุมกี่องศา';key=numK;
+    opts=mkOpts(dg(180-C.th),[dg(C.th),dg(90),dg(360-C.th),dg(180-C.th+10)]);cur.right=numK(180-C.th);cur.msg=`AD ต้องขนานกับ BC มุม A กับมุม B เป็นมุมภายในบนข้างเดียวกันรวมกัน 180° จึงได้ 180° − ${dg(C.th)} = ${dg(180-C.th)}`}
+  else if(t==='side'){const C=genC(pick(['para','rect']));story(storyC(C));cur.S=()=>ConstructScene(g,C);ask.textContent='เมื่อสร้างเสร็จ ด้าน DC ยาวกี่เซนติเมตร';key=numK;
+    opts=mkOpts(cm(C.a),[cm(C.b),cm(C.a+C.b),cm(2*C.a),cm(Math.abs(C.a-C.b)),cm(C.a+1),cm(C.a-1),cm(C.a+2)]);cur.right=numK(C.a);cur.msg=`DC เป็นด้านตรงข้ามกับ AB ด้านตรงข้ามของรูปนี้ยาวเท่ากัน จึงยาว ${cm(C.a)}`}
+  else{const C=genC('dRh');story(storyC(C));cur.S=()=>ConstructScene(g,C);ask.textContent='จากจุดกึ่งกลาง O ต้องวัดไปถึงจุด B กี่เซนติเมตร';key=numK;
+    opts=mkOpts(cm(C.q/2),[cm(C.q),cm(C.p/2),cm(C.p),cm(C.q/2+1),cm(C.q/2+2),cm(C.q/2-1)]);cur.right=numK(C.q/2);cur.msg=`เส้นทแยงมุมของขนมเปียกปูนแบ่งครึ่งซึ่งกันและกัน OB = ${cm(C.q)} ÷ 2 = ${cm(C.q/2)}`}
+  choices.innerHTML=shuffle(opts.slice()).map(o=>`<button data-k="${key(o)}">${txt(o)}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{set1('rect');draw2();askQ()});
+}
+</script>
+</body>
+</html>
