@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รูปสามเหลี่ยม · คณิตศาสตร์ ป.6</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.6 หน่วยที่ 6 รูปสามเหลี่ยม จำแนกตามด้าน ด้านเท่า หน้าจั่ว ด้านไม่เท่า จำแนกตามมุม มุมแหลม มุมฉาก มุมป้าน ผลรวมมุมภายใน 180 องศา สร้างรูปสามเหลี่ยมด้วยโพรแทรกเตอร์และวงเวียน ฐานและส่วนสูง และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.tri{fill:light-dark(rgba(77,171,247,.18),rgba(77,171,247,.22));stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.edge{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.ray{stroke:var(--ink);stroke-width:2;stroke-dasharray:7 5}
+.arcm{fill:none;stroke-width:2.5}
+.tick{stroke:var(--accent);stroke-width:2.5}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.hit{fill:transparent;cursor:grab;touch-action:none}
+.vtx{fill:var(--ink)}
+.prot{fill:light-dark(rgba(255,212,59,.28),rgba(255,212,59,.16));stroke:var(--cf);stroke-width:2}
+.ptk{stroke:var(--cf);stroke-width:1.2}.ptk.b{stroke-width:2}
+.comp{fill:none;stroke:var(--cd);stroke-width:2.5}
+.base{stroke:var(--cb);stroke-width:6;stroke-linecap:round}
+.ext{stroke:var(--cb);stroke-width:2.5;stroke-dasharray:6 5}
+.hgt{stroke:var(--ok);stroke-width:3;stroke-dasharray:8 5}
+.seg3{stroke-width:3;stroke-dasharray:7 5}
+.wdg{stroke:var(--ink);stroke-width:1.5}
+.line0{stroke:var(--ink);stroke-width:3}
+#s1{touch-action:none}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.6</a>
+    <h1>รูปสามเหลี่ยม</h1>
+    <p class="lead">ประถมศึกษาปีที่ 6 · หน่วยที่ 6 · จำแนกรูปสามเหลี่ยมตามด้านและตามมุม มุมภายในรวม 180° สร้างรูปสามเหลี่ยม และฐานกับส่วนสูง</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">จำแนกรูปสามเหลี่ยม</h2>
+    <p>ตามด้าน: <b>ด้านเท่า</b> (ยาวเท่ากันทั้งสามด้าน) <b>หน้าจั่ว</b> (ยาวเท่ากันสองด้าน) <b>ด้านไม่เท่า</b> · ตามมุม: <b>มุมแหลม</b> (ทุกมุมเป็นมุมแหลม) <b>มุมฉาก</b> (มีมุมฉากหนึ่งมุม) <b>มุมป้าน</b> (มีมุมป้านหนึ่งมุม) ลากจุดสีแดงเพื่อเปลี่ยนรูปได้</p>
+    <div class="row"><button data-m="eq">ด้านเท่า</button><button data-m="iso" aria-pressed="true">หน้าจั่ว</button><button data-m="sca">ด้านไม่เท่า</button><button data-m="right">มุมฉาก</button><button data-m="obt">มุมป้าน</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 360" role="img" aria-label="รูปสามเหลี่ยมที่ลากจุดยอดได้ พร้อมความยาวด้านและขนาดของมุม"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">รูปใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">มุมภายในรวมกันได้ 180°</h2>
+    <p>ฉีกมุมทั้งสามของรูปสามเหลี่ยมมาวางต่อกันที่จุดเดียว จะได้เส้นตรงพอดี ไม่ว่ารูปสามเหลี่ยมจะเป็นแบบใด</p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="มุมสามมุมของรูปสามเหลี่ยมเลื่อนมาต่อกันบนเส้นตรง"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">รูปใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">สร้างรูปสามเหลี่ยม</h2>
+    <p>ใช้ไม้บรรทัดวัดความยาว ใช้โพรแทรกเตอร์วัดมุม และใช้วงเวียนกำหนดระยะ</p>
+    <div class="row"><button data-m="sas" aria-pressed="true">ด้าน มุม ด้าน</button><button data-m="asa">มุม ด้าน มุม</button><button data-m="sss">สามด้าน</button></div>
+    <p class="story" id="story3"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 360" role="img" aria-label="ขั้นตอนการสร้างรูปสามเหลี่ยม"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ฐานและส่วนสูง</h2>
+    <p>ด้านใดก็เป็นฐานได้ <b>ส่วนสูง</b>คือส่วนของเส้นตรงที่ลากจากจุดยอดตรงข้ามมาตั้งฉากกับฐาน หรือกับเส้นที่ต่อจากฐาน ส่วนสูงจึงอยู่นอกรูปได้</p>
+    <div class="row"><button data-m="BC" aria-pressed="true">ฐาน BC</button><button data-m="CA">ฐาน CA</button><button data-m="AB">ฐาน AB</button></div>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 340" role="img" aria-label="รูปสามเหลี่ยม ฐาน และส่วนสูง"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">รูปใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>ชนิดของรูปสามเหลี่ยม หามุมที่ไม่รู้ ส่วนสูง และขั้นตอนการสร้าง</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ป.6/1</b> จำแนกรูปสามเหลี่ยมโดยพิจารณาจากสมบัติของรูป</li>
+          <li><b>ค 2.2 ป.6/2</b> สร้างรูปสามเหลี่ยมเมื่อกำหนดความยาวของด้านและขนาดของมุม</li>
+        </ul>
+        <p class="sub">ในบทนี้ความยาววัดถึง 0.1 ซม. และมุมวัดถึง 1° เหมือนการวัดด้วยไม้บรรทัดและโพรแทรกเตอร์จริง</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>รูปสามเหลี่ยมมีมุมฉากสองมุมได้ไหม เพราะอะไร</li>
+          <li>รูปสามเหลี่ยมหน้าจั่ว มุมคู่ไหนเท่ากัน</li>
+          <li>ทำไมส่วนสูงของรูปสามเหลี่ยมมุมป้านบางเส้นจึงอยู่นอกรูป</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ตัดกระดาษรูปสามเหลี่ยม ฉีกมุมทั้งสามมาต่อกันจริง</li>
+          <li>สร้างรูปสามเหลี่ยมจากโจทย์ในจอบนกระดาษ แล้ววัดด้านที่เหลือเทียบกัน</li>
+          <li>หารูปสามเหลี่ยมแต่ละชนิดในบ้าน เช่น ไม้แขวนเสื้อ หลังคา</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="05-percent.html">← หน่วยที่ 5 ร้อยละ</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.6</a><a href="07-polygon-area.html">หน่วยที่ 7 รูปหลายเหลี่ยม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* ----- geometry in px (SVG y points down) ----- */
+const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+const dg=r=>r*180/Math.PI,rd_=d=>d*Math.PI/180;
+const angAt=(V,P,Q)=>{const a=Math.atan2(P.y-V.y,P.x-V.x),b=Math.atan2(Q.y-V.y,Q.x-V.x);let d=Math.abs(a-b);if(d>Math.PI)d=2*Math.PI-d;return dg(d)};
+const cenOf=P=>({x:(P[0].x+P[1].x+P[2].x)/3,y:(P[0].y+P[1].y+P[2].y)/3});
+const poly=(layer,P,cls)=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z'});
+const seg=(layer,p,q,cls,st='')=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y,style:st});
+/* angle mark at V between rays to P and Q; a right angle gets a square */
+function angMark(layer,V,P,Q,r,col,lab,fs,right){const a=Math.atan2(P.y-V.y,P.x-V.x),b=Math.atan2(Q.y-V.y,Q.x-V.x);let d=b-a;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;const g=el(layer,'g');
+  if(right){const s=r*.55,u1={x:Math.cos(a),y:Math.sin(a)},u2={x:Math.cos(b),y:Math.sin(b)};el(g,'path',{class:'arcm',style:`stroke:${col}`,d:`M${V.x+u1.x*s} ${V.y+u1.y*s}L${V.x+(u1.x+u2.x)*s} ${V.y+(u1.y+u2.y)*s}L${V.x+u2.x*s} ${V.y+u2.y*s}`})}
+  else el(g,'path',{class:'arcm',style:`stroke:${col}`,d:`M${V.x+r*Math.cos(a)} ${V.y+r*Math.sin(a)}A${r} ${r} 0 0 ${d>0?1:0} ${V.x+r*Math.cos(b)} ${V.y+r*Math.sin(b)}`});
+  if(lab){const m=a+d/2,rr=r+fs*1.15+(Math.abs(d)<.7?fs*.8:0);T(g,V.x+rr*Math.cos(m),V.y+rr*Math.sin(m),lab,fs,`fill:${col}`)}popE(g);return g}
+function sideLab(layer,P,Q,cen,t,fs,col){const m={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2},n0={x:-(Q.y-P.y),y:Q.x-P.x},l=Math.hypot(n0.x,n0.y),n={x:n0.x/l,y:n0.y/l},s=((m.x-cen.x)*n.x+(m.y-cen.y)*n.y)>0?1:-1;return T(layer,m.x+n.x*s*fs*1.45,m.y+n.y*s*fs*1.45,t,fs,`fill:${col||'var(--ink)'}`)}
+function ticks(layer,P,Q,k){const m={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2},l=dist(P,Q),u={x:(Q.x-P.x)/l,y:(Q.y-P.y)/l},n={x:-u.y,y:u.x};for(let i=0;i<k;i++){const o=(i-(k-1)/2)*7;el(layer,'line',{class:'tick',x1:m.x+u.x*o-n.x*8,y1:m.y+u.y*o-n.y*8,x2:m.x+u.x*o+n.x*8,y2:m.y+u.y*o+n.y*8})}}
+const vName=(layer,V,cen,t,fs)=>{const d={x:V.x-cen.x,y:V.y-cen.y},l=Math.hypot(d.x,d.y)||1;return T(layer,V.x+d.x/l*fs*1.1,V.y+d.y/l*fs*1.1,t,fs+2)};
+/* names */
+const r1=x=>Math.round(x*10)/10,cmS=x=>`${r1(x).toFixed(1).replace(/\.0$/,'')} ซม.`;
+function kindOf(L,A){const l=L.map(r1),a=A.map(Math.round);const eq=(i,j)=>l[i]===l[j],ne=(eq(0,1)?1:0)+(eq(1,2)?1:0)+(eq(0,2)?1:0);
+  const side=ne===3?'eq':ne>=1?'iso':'sca',mx=Math.max(...a),ang=mx===90?'right':mx>90?'obt':'acute';return{side,ang,l,a}}
+const SN={eq:'ด้านเท่า',iso:'หน้าจั่ว',sca:'ด้านไม่เท่า'},AN={acute:'มุมแหลม',right:'มุมฉาก',obt:'มุมป้าน'};
+const SW={eq:'ยาวเท่ากันทั้งสามด้าน',iso:'มีด้านยาวเท่ากันสองด้าน',sca:'ด้านทั้งสามยาวไม่เท่ากัน'},AW={acute:'ทุกมุมเป็นมุมแหลม (น้อยกว่า 90°)',right:'มีมุมฉากหนึ่งมุม',obt:'มีมุมป้านหนึ่งมุม (มากกว่า 90°)'};
+const COL=['var(--cb)','var(--ca)','var(--cc)'],NMS=['A','B','C'];
+/* draw a triangle with optional sides, ticks and angles; P in px */
+function drawTri(layer,P,o={}){const g=el(layer,'g'),cen=cenOf(P),fs=o.fs||(V?14:16);poly(g,P,'tri');
+  const L=[dist(P[1],P[2]),dist(P[2],P[0]),dist(P[0],P[1])].map(x=>x/o.U),A=[0,1,2].map(i=>angAt(P[i],P[(i+1)%3],P[(i+2)%3])),K=kindOf(L,A);
+  if(o.sides)[[1,2,0],[2,0,1],[0,1,2]].forEach(([i,j,k])=>sideLab(g,P[i],P[j],cen,cmS(L[k]),fs-1,'var(--soft)'));
+  if(o.ticks){const l=K.l,grp={};[0,1,2].forEach(k=>{(grp[l[k]]=grp[l[k]]||[]).push(k)});let t=1;Object.values(grp).forEach(ks=>{if(ks.length>1){ks.forEach(k=>ticks(g,P[(k+1)%3],P[(k+2)%3],t));t++}})}
+  if(o.angles)[0,1,2].forEach(i=>angMark(g,P[i],P[(i+1)%3],P[(i+2)%3],V?20:24,COL[i],`${Math.round(A[i])}°`,fs-1,Math.round(A[i])===90));
+  if(o.names!==false)[0,1,2].forEach(i=>vName(g,P[i],cen,(o.nm||NMS)[i],fs));
+  return{g,L,A,K}}
+
+/* ---------- part 1: classify, with draggable vertices ---------- */
+const PRE={eq:[[0,0],[5,0],[2.5,4.33]],iso:[[0,0],[6,0],[3,4]],sca:[[0,0],[6.5,0],[2,4]],right:[[0,0],[5.5,0],[0,4]],obt:[[0,0],[5,0],[6.5,3.5]]};
+function placeTri(pts,box,U){const th=Math.random()*Math.PI*2,fl=Math.random()<.5?-1:1,c=Math.cos(th),s=Math.sin(th),sc=.9+Math.random()*.2;
+  let P=pts.map(([x,y])=>({x:(x*c-y*fl*s)*sc*U,y:-(x*s+y*fl*c)*sc*U}));const minX=Math.min(...P.map(p=>p.x)),maxX=Math.max(...P.map(p=>p.x)),minY=Math.min(...P.map(p=>p.y)),maxY=Math.max(...P.map(p=>p.y));
+  const k=Math.min(1,(box.w)/(maxX-minX),(box.h)/(maxY-minY));P=P.map(p=>({x:box.x+box.w/2+(p.x-(minX+maxX)/2)*k,y:box.y+box.h/2+(p.y-(minY+maxY)/2)*k}));return P}
+const S1={m:'iso',P:null,lv:0};const s1=$('s1'),H1=V?330:360,U1=V?34:44,BOX1={x:34,y:30,w:VW-68,h:H1-130};
+function render1(){stageOf(s1,H1);const ov=el(s1,'g'),lv=S1.lv,T1=drawTri(ov,S1.P,{U:U1,sides:lv>=1,ticks:lv>=2,angles:lv>=3});s1.dataset.q=JSON.stringify(T1.K);
+  if(lv>=2)pillIn(ov,VW/2-(V?84:120),H1-(V?34:38),'สามเหลี่ยม'+SN[T1.K.side],V?14:17,'var(--ca)');if(lv>=4)pillIn(ov,VW/2+(V?84:120),H1-(V?34:38),'สามเหลี่ยม'+AN[T1.K.ang],V?14:17,'var(--cb)');
+  S1.P.forEach((p,i)=>{const h=el(s1,'circle',{class:'hit',cx:p.x,cy:p.y,r:24,'data-i':i});el(s1,'circle',{class:'hdl nopo',cx:p.x,cy:p.y,r:V?10:9})});return T1}
+let drag=-1;
+s1.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-i]');if(!t)return;drag=+t.dataset.i;s1.setPointerCapture(e.pointerId);e.preventDefault()});
+s1.addEventListener('pointermove',e=>{if(drag<0)return;const m=s1.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+  const p={x:Math.max(BOX1.x,Math.min(BOX1.x+BOX1.w,pt.x)),y:Math.max(BOX1.y-10,Math.min(BOX1.y+BOX1.h+10,pt.y))},Q=S1.P.slice();Q[drag]=p;
+  const ar=Math.abs((Q[1].x-Q[0].x)*(Q[2].y-Q[0].y)-(Q[2].x-Q[0].x)*(Q[1].y-Q[0].y))/2;if(ar<U1*U1*1.2)return;S1.P=Q;const T1=render1();if(S1.lv>=4){$('say1').innerHTML=`สามเหลี่ยม${SN[T1.K.side]} และสามเหลี่ยม${AN[T1.K.ang]}`}});
+const endDrag=()=>{drag=-1};s1.addEventListener('pointerup',endDrag);s1.addEventListener('pointercancel',endDrag);
+const P1=stepper($('st1'),$('say1'),$('sub1'));
+function scene1(){S1.lv=0;S1.P=placeTri(PRE[S1.m],BOX1,U1);render1();
+  const S=[async()=>{S1.lv=1;const T1=render1(),l=T1.K.l;return[`วัดด้านทั้งสาม: ${l.map(x=>cmS(x)).join(' , ')}`,'ใช้ไม้บรรทัดวัดถึง 0.1 เซนติเมตร']},
+    async()=>{S1.lv=2;const T1=render1();return[`ตามด้าน: สามเหลี่ยม${SN[T1.K.side]}`,SW[T1.K.side]+(T1.K.side!=='sca'?' (ขีดบอกด้านที่ยาวเท่ากัน)':'')]},
+    async()=>{S1.lv=3;const T1=render1();return[`วัดมุมทั้งสาม: ${T1.K.a.map(x=>x+'°').join(' , ')}`,'ใช้โพรแทรกเตอร์วัด']},
+    async()=>{S1.lv=4;const T1=render1();return[`ตามมุม: สามเหลี่ยม${AN[T1.K.ang]}`,AW[T1.K.ang]+' · ลากจุดสีแดงแล้วดูว่าชื่อเปลี่ยนเมื่อไร']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const sec1=s1.closest('section');
+function draw1(){P1.set(scene1(),'กด “ทีละขั้น” หรือลากจุดสีแดง');sec1.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S1.m))}
+sec1.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{S1.m=b.dataset.m;draw1()}));$('new1').addEventListener('click',draw1);
+
+/* ---------- part 2: tear the three angles ---------- */
+function genAng(){for(;;){const a=rnd(6,22)*5,b=rnd(6,22)*5,c=180-a-b;if(c<30)continue;return[a,b,c]}}
+/* a triangle from integer angles: AB horizontal, fitted in a box (px) */
+function triFromAngles(ang,box){const[a,b,c]=ang.map(rd_),L=1,AC=L*Math.sin(b)/Math.sin(c);let P=[{x:0,y:0},{x:L,y:0},{x:AC*Math.cos(a),y:-AC*Math.sin(a)}];
+  const minX=Math.min(...P.map(p=>p.x)),maxX=Math.max(...P.map(p=>p.x)),minY=Math.min(...P.map(p=>p.y)),k=Math.min(box.w/(maxX-minX),box.h/(0-minY));return P.map(p=>({x:box.x+box.w/2+(p.x-(minX+maxX)/2)*k,y:box.y+box.h+(p.y)*k}))}
+function TearScene(svg,ang){const H=V?330:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(ang);const ov=el(svg,'g'),P=triFromAngles(ang,{x:V?60:150,y:V?36:40,w:VW-(V?120:300),h:V?140:160}),r=V?30:38,fs=V?13:15;
+  const T0=drawTri(ov,P,{U:40});const Ly=H-(V?70:78),M={x:VW/2,y:Ly};
+  const wedges=[0,1,2].map(i=>{const Vx=P[i],p=P[(i+1)%3],q=P[(i+2)%3],tp=Math.atan2(p.y-Vx.y,p.x-Vx.x),tq=Math.atan2(q.y-Vx.y,q.x-Vx.x),A=rd_(ang[i]);let ts=((tq-tp)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);ts=Math.abs(ts-A)<.01?tp:tq;
+    const g=el(ov,'g',{transform:`translate(${Vx.x} ${Vx.y})`});el(g,'path',{class:'wdg',style:`fill:${COL[i]};opacity:.75`,d:`M0 0L${r*Math.cos(ts)} ${r*Math.sin(ts)}A${r} ${r} 0 0 1 ${r*Math.cos(ts+A)} ${r*Math.sin(ts+A)}Z`});
+    const lr=r+fs*(i===1?2.1:1.5),tl=T(g,lr*Math.cos(ts+A/2),lr*Math.sin(ts+A/2),`${ang[i]}°`,fs,`fill:${COL[i]}`);g.style.opacity=0;return{g,ts,V:Vx,tl}});
+  const tgt=[Math.PI,Math.PI+rd_(ang[0]),Math.PI+rd_(ang[0]+ang[1])];
+  const S=[async()=>{wedges.forEach(w=>{w.g.style.opacity=1;popE(w.g.firstChild)});return[`มุม A = ${ang[0]}° มุม B = ${ang[1]}° มุม C = ${ang[2]}°`,'ระบายสีมุมทั้งสาม']},
+    async(al,fa)=>{el(ov,'line',{class:'line0',x1:V?24:80,y1:Ly,x2:VW-(V?24:80),y2:Ly});
+      for(let i=0;i<3;i++){const w=wedges[i];let d=dg(tgt[i]-w.ts);while(d>180)d-=360;while(d<=-180)d+=360;
+        await anim(fa?0:900,t=>{if(!al())return false;const e=ease(t);w.g.setAttribute('transform',`translate(${w.V.x+(M.x-w.V.x)*e} ${w.V.y+(M.y-w.V.y)*e}) rotate(${d*e})`)});if(!al())return;w.tl.setAttribute('transform',`rotate(${-d} ${w.tl.getAttribute('x')} ${w.tl.getAttribute('y')})`)}
+      return['ฉีกมุมทั้งสามมาวางต่อกันที่จุดเดียว','ขอบของมุมต่อกันพอดีไม่มีช่องว่าง']},
+    async()=>{tline(ov,VW/2,Ly+(V?44:48),`${ang[0]}° + ${ang[1]}° + ${ang[2]}° = 180°`,V?17:20,'fill:var(--ok)');return[`ต่อกันได้เส้นตรง: ${ang[0]} + ${ang[1]} + ${ang[2]} = <span class="c">180</span> องศา`,'มุมภายในของรูปสามเหลี่ยมรวมกันได้ 180° เสมอ']},
+    async()=>[`ถ้ารู้สองมุม มุมที่สาม = 180° − ${ang[0]}° − ${ang[1]}° = ${ang[2]}°`,'จึงมีมุมฉากหรือมุมป้านได้ไม่เกินหนึ่งมุม']];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P2=stepper($('st2'),$('say2'),$('sub2'));
+function draw2(){P2.set(TearScene($('s2'),genAng()),'กด “ทีละขั้น”')}
+$('new2').addEventListener('click',draw2);
+
+/* ---------- part 3: constructions ---------- */
+function genC(m){for(;;){const c=rnd(5,9);
+  if(m==='sas'){const b=rnd(4,8),al=rnd(6,24)*5;const C={x:b*Math.cos(rd_(al)),y:b*Math.sin(rd_(al))};return{m,c,b,al,C,txt:`สร้างรูปสามเหลี่ยม ABC ให้ AB ยาว ${c} ซม. มุม A = ${al}° และ AC ยาว ${b} ซม.`}}
+  if(m==='asa'){const al=rnd(6,20)*5,be=rnd(6,20)*5;if(al+be>150)continue;const AC=c*Math.sin(rd_(be))/Math.sin(rd_(al+be)),C={x:AC*Math.cos(rd_(al)),y:AC*Math.sin(rd_(al))};if(C.y>6.5)continue;return{m,c,al,be,C,txt:`สร้างรูปสามเหลี่ยม ABC ให้ AB ยาว ${c} ซม. มุม A = ${al}° และมุม B = ${be}°`}}
+  const b=rnd(4,8),a=rnd(4,8);if(a+b<c+2||Math.abs(a-b)>c-2)continue;const x=(b*b-a*a+c*c)/(2*c),y=Math.sqrt(b*b-x*x);return{m:'sss',c,b,a,C:{x,y},txt:`สร้างรูปสามเหลี่ยม ABC ให้ AB ยาว ${c} ซม. AC ยาว ${b} ซม. และ BC ยาว ${a} ซม.`}}}
+function protractor(layer,Vx,dirDeg,R,mark,flip){const g=el(layer,'g'),fs=V?9:10,base=rd_(dirDeg);/* semicircle above the base ray direction */
+  const sg=flip?1:-1,pt=(d,r)=>({x:Vx.x+r*Math.cos(base+sg*rd_(d)),y:Vx.y+r*Math.sin(base+sg*rd_(d))});const a=pt(0,R),b=pt(180,R);el(g,'path',{class:'prot',d:`M${a.x} ${a.y}A${R} ${R} 0 0 ${flip?1:0} ${b.x} ${b.y}Z`});
+  for(let d=0;d<=180;d+=10){const p1=pt(d,R),p2=pt(d,R-(d%30?6:11));el(g,'line',{class:'ptk'+(d%30?'':' b'),x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y});if(d%30===0){const q=pt(d,R-20);T(g,q.x,q.y,String(d),fs,'fill:var(--cf)')}}
+  if(mark!=null){const m1=pt(mark,R+2),m0=pt(mark,R-14);el(g,'line',{x1:m0.x,y1:m0.y,x2:m1.x,y2:m1.y,style:'stroke:var(--accent);stroke-width:3'});const d=el(g,'circle',{cx:pt(mark,R+8).x,cy:pt(mark,R+8).y,r:5,style:'fill:var(--accent)'});popE(d)}popE(g);return g}
+async function grow(layer,p,q,cls,al,fa){return drawL(layer,p,q,cls,al,fa)}
+function ConsScene(svg,Q){const H=V?330:360;stageOf(svg,H);svg.dataset.q=JSON.stringify({m:Q.m,c:Q.c});const ov=el(svg,'g'),fs=V?13:15;
+  const pts=[{x:0,y:0},{x:Q.c,y:0},Q.C],minX=Math.min(0,Q.C.x)-1.2,maxX=Math.max(Q.c,Q.C.x)+1.2,maxY=Math.max(Q.C.y,2.6)+1.2,U=Math.min((VW-30)/(maxX-minX),(H-90)/(maxY+.8)),o={x:(VW-(maxX-minX)*U)/2-minX*U,y:H-(V?70:76)};
+  const X=p=>({x:o.x+p.x*U,y:o.y-p.y*U}),A=X(pts[0]),B=X(pts[1]),C=X(pts[2]),R=Math.min(V?62:84,U*2.4),dirAC=dg(Math.atan2(Q.C.y,Q.C.x)),dirBC=dg(Math.atan2(Q.C.y,Q.C.x-Q.c));
+  const work=Work(ov,H-(V?22:24),V?14:17),dot=(p,t)=>{const c=el(ov,'circle',{class:'vtx',cx:p.x,cy:p.y,r:5});popE(c);if(t)T(ov,p.x+(t==='C'?0:t==='A'?-14:14),p.y+(t==='C'?-18:16),t,fs+2)};
+  const far=(P0,deg,len)=>({x:P0.x+len*U*Math.cos(rd_(deg)),y:P0.y-len*U*Math.sin(rd_(deg))});let prot=null;
+  const s0=async(al,fa)=>{await grow(ov,A,B,'edge',al,fa);dot(A,'A');dot(B,'B');T(ov,(A.x+B.x)/2,A.y+(V?18:20),`${Q.c} ซม.`,fs,'fill:var(--soft)');work(`ลาก AB ยาว ${Q.c} ซม.`);return[`ใช้ไม้บรรทัดลาก AB ยาว ${Q.c} เซนติเมตร`,'']};
+  const angA=async(al,fa,deg,at,isB)=>{prot=protractor(ov,at,isB?180:0,R,deg,isB);if(!fa){await sleep(700);if(!al())return false}prot.remove();
+    const len=Q.m==='sas'?Q.b+1.3:Math.max(dist(A,C),dist(B,C))/U+1;await grow(ov,at,far(at,isB?180-deg:deg,len),'ray',al,fa);angMark(ov,at,isB?A:B,far(at,isB?180-deg:deg,1),V?24:30,isB?'var(--ca)':'var(--cb)',`${deg}°`,fs-1,deg===90);return true};
+  const close=(extra)=>{poly(ov,[A,B,C],'tri');seg(ov,A,C,'edge');seg(ov,B,C,'edge');const LA=dist(B,C)/U,LB=dist(A,C)/U,aB=angAt(B,A,C),aC=angAt(C,A,B);return{LA,LB,aB,aC}};
+  let S;
+  if(Q.m==='sas')S=[s0,
+    async(al,fa)=>{prot=protractor(ov,A,0,R,Q.al);work(`วางจุดศูนย์กลางโพรแทรกเตอร์ที่ A อ่าน ${Q.al}°`);return[`วางโพรแทรกเตอร์ที่จุด A ให้เส้นฐานทับ AB แล้วทำจุดที่ ${Q.al}°`,'อ่านสเกลที่เริ่มจาก 0 ทางด้าน AB']},
+    async(al,fa)=>{prot.remove();await grow(ov,A,far(A,Q.al,Q.b+1.3),'ray',al,fa);angMark(ov,A,B,far(A,Q.al,1),V?24:30,'var(--cb)',`${Q.al}°`,fs-1,Q.al===90);work(`ลากรังสีจาก A ผ่านจุดที่ทำไว้`);return['ลากรังสีจาก A ผ่านจุดที่ทำไว้','']},
+    async(al,fa)=>{el(ov,'path',{class:'comp',d:arcD(A,Q.b*U,dirAC,16)});dot(C,'C');work(`กางวงเวียน ${Q.b} ซม. จุดที่ A ตัดรังสีที่ C`);return[`วัดบนรังสีให้ AC ยาว ${Q.b} เซนติเมตร ได้จุด C`,'ใช้ไม้บรรทัดหรือกางวงเวียนเท่ากับความยาวที่ต้องการ']},
+    async(al,fa)=>{await grow(ov,B,C,'edge',al,fa);const r=close();work(`วัดตรวจ: BC ≈ ${cmS(r.LA)} มุม B ≈ ${Math.round(r.aB)}° มุม C ≈ ${Math.round(r.aC)}°`);return['ลาก BC ได้รูปสามเหลี่ยม ABC',`สร้างครั้งไหนก็ได้รูปเดิม เพราะกำหนดสองด้านและมุมระหว่างสองด้านนั้นแล้ว`]}];
+  else if(Q.m==='asa')S=[s0,
+    async(al,fa)=>{const ok=await angA(al,fa,Q.al,A,false);if(!ok)return;work(`ที่ A วัดมุม ${Q.al}° แล้วลากรังสี`);return[`วางโพรแทรกเตอร์ที่ A วัดมุม ${Q.al}° แล้วลากรังสี`,'']},
+    async(al,fa)=>{const ok=await angA(al,fa,Q.be,B,true);if(!ok)return;work(`ที่ B วัดมุม ${Q.be}° แล้วลากรังสี`);return[`วางโพรแทรกเตอร์ที่ B วัดมุม ${Q.be}° แล้วลากรังสี`,'อ่านสเกลที่เริ่มจาก 0 ทางด้าน BA']},
+    async()=>{dot(C,'C');work('รังสีทั้งสองตัดกันที่ C');return['รังสีทั้งสองตัดกันที่จุด C','']},
+    async()=>{const r=close();work(`มุม C = 180° − ${Q.al}° − ${Q.be}° = ${180-Q.al-Q.be}°`);return[`ได้รูปสามเหลี่ยม ABC มุม C = 180° − ${Q.al}° − ${Q.be}° = ${180-Q.al-Q.be}°`,`วัดตรวจ: AC ≈ ${cmS(r.LB)} BC ≈ ${cmS(r.LA)}`]}];
+  else S=[s0,
+    async()=>{el(ov,'path',{class:'comp',d:arcD(A,Q.b*U,dirAC,22)});seg(ov,A,C,'ray','opacity:.5');work(`วงเวียนกาง ${Q.b} ซม. จุดที่ A เขียนส่วนโค้ง`);return[`กางวงเวียน ${Q.b} เซนติเมตร จุดที่ A แล้วเขียนส่วนโค้ง`,'ทุกจุดบนส่วนโค้งห่างจาก A เท่ากับ '+Q.b+' ซม.']},
+    async()=>{el(ov,'path',{class:'comp',d:arcD(B,Q.a*U,dirBC,22)});seg(ov,B,C,'ray','opacity:.5');work(`วงเวียนกาง ${Q.a} ซม. จุดที่ B เขียนส่วนโค้ง`);return[`กางวงเวียน ${Q.a} เซนติเมตร จุดที่ B แล้วเขียนส่วนโค้งให้ตัดกัน`,'']},
+    async()=>{dot(C,'C');work('ส่วนโค้งตัดกันที่ C');return['ส่วนโค้งทั้งสองตัดกันที่จุด C','จุด C ห่างจาก A และ B ตามที่กำหนด']},
+    async()=>{const r=close();work(`วัดตรวจ: มุม A ≈ ${Math.round(angAt(A,B,C))}° มุม B ≈ ${Math.round(r.aB)}° มุม C ≈ ${Math.round(r.aC)}°`);return['ลาก AC และ BC ได้รูปสามเหลี่ยม ABC','กำหนดความยาวสามด้านแล้ว รูปสามเหลี่ยมมีได้แบบเดียว']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa),S}}
+const arcD=(Cn,r,deg,spread)=>{const a=rd_(deg-spread),b=rd_(deg+spread);return`M${Cn.x+r*Math.cos(a)} ${Cn.y-r*Math.sin(a)}A${r} ${r} 0 0 0 ${Cn.x+r*Math.cos(b)} ${Cn.y-r*Math.sin(b)}`};
+const P3=stepper($('st3'),$('say3'),$('sub3'));let m3='sas';const sec3=$('s3').closest('section');
+function draw3(){const Q=genC(m3);$('story3').textContent=Q.txt;P3.set(ConsScene($('s3'),Q),'กด “ทีละขั้น”');sec3.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m3))}
+sec3.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m3=b.dataset.m;draw3()}));$('new3').addEventListener('click',draw3);
+
+/* ---------- part 4: base and height ---------- */
+function genH(){const w=rnd(4,7),t=pick(['acute','right','obt']),h=rnd(3,5);let ax;if(t==='acute'){do ax=rnd(1,w-1);while(2*ax===w)}else if(t==='right')ax=Math.random()<.5?0:w;else ax=Math.random()<.5?-rnd(1,3):w+rnd(1,3);return{t,A:{x:ax,y:h},B:{x:0,y:0},C:{x:w,y:0}}}
+const foot=(P,Q,R)=>{const dx=R.x-Q.x,dy=R.y-Q.y,t=((P.x-Q.x)*dx+(P.y-Q.y)*dy)/(dx*dx+dy*dy);return{t,p:{x:Q.x+dx*t,y:Q.y+dy*t}}};
+const BASES={BC:[1,2,0],CA:[2,0,1],AB:[0,1,2]};
+function HScene(svg,Q,bk,o={}){const H=o.H||(V?300:340);stageOf(svg,H);svg.dataset.q=JSON.stringify({t:Q.t,b:bk});const ov=el(svg,'g'),fs=V?14:16,c=[Q.A,Q.B,Q.C];
+  const all=[...c];Object.values(BASES).forEach(([i,j,k])=>all.push(foot(c[k],c[i],c[j]).p));const minX=Math.min(...all.map(p=>p.x)),maxX=Math.max(...all.map(p=>p.x)),minY=Math.min(...all.map(p=>p.y)),maxY=Math.max(...all.map(p=>p.y));
+  const U=Math.min((VW-80)/(maxX-minX||1),(H-(o.top||40)-(o.bot||(V?80:90)))/(maxY-minY||1)),ox=(VW-(maxX-minX)*U)/2-minX*U,oy=(o.top||40)+maxY*U;const X=p=>({x:ox+p.x*U,y:oy-p.y*U}),P=c.map(X);
+  const tri=drawTri(ov,P,{U,nm:['A','B','C']});const[i,j,k]=BASES[bk],F=foot(c[k],c[i],c[j]),Fp=X(F.p),out=F.t<-.001||F.t>1.001,work=Work(ov,H-(V?22:26),V?14:17);
+  const S=[async()=>{seg(ov,P[i],P[j],'base');return[`ใช้ ${bk} เป็นฐาน`,'ฐานจะเป็นด้านใดก็ได้']},
+    async()=>{const d=el(ov,'circle',{cx:P[k].x,cy:P[k].y,r:9,style:'fill:none;stroke:var(--ok);stroke-width:3'});popE(d);return[`จุดยอดที่อยู่ตรงข้ามฐาน ${bk} คือ ${NMS[k]}`,'']},
+    async(al,fa)=>{if(out){const near=F.t<0?P[i]:P[j];seg(ov,near,Fp,'ext')}await drawL(ov,P[k],Fp,'hgt',al,fa);if(!al())return;angMark(ov,Fp,P[k],out?(F.t<0?P[i]:P[j]):(dist(Fp,P[i])>1?P[i]:P[j]),V?14:16,'var(--ok)','',fs,true);
+      const hL=dist(P[k],Fp)/U;work(`ส่วนสูง ≈ ${cmS(hL)}`);return[`ลากจาก ${NMS[k]} ให้ตั้งฉากกับ${out?'เส้นที่ต่อจาก':''}ฐาน ${bk} ได้ส่วนสูง`,out?'ต้องต่อฐานออกไป (เส้นประสีส้ม) ส่วนสูงจึงอยู่นอกรูป':'ส่วนสูงอยู่ในรูป']},
+    async()=>[out?'มุมที่ฐานเป็นมุมป้าน ส่วนสูงจึงอยู่นอกรูป':Math.abs(F.t)<.001||Math.abs(F.t-1)<.001?'ฐานกับอีกด้านตั้งฉากกัน ด้านนั้นจึงเป็นส่วนสูงเอง':'มุมทั้งสองที่ปลายฐานเป็นมุมแหลม ส่วนสูงจึงอยู่ในรูป',`ลองเลือกฐานอื่น รูปสามเหลี่ยม${AN[tri.K.ang]}นี้มีส่วนสูงสามเส้น`]];
+  return{n:S.length,step:(i2,al,fa)=>S[i2](al,fa)}}
+const P4=stepper($('st4'),$('say4'),$('sub4'));let m4='BC',Q4=genH();const sec4=$('s4').closest('section');
+function draw4(nw){if(nw)Q4=genH();P4.set(HScene($('s4'),Q4,m4),'กด “ทีละขั้น”');sec4.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m4))}
+sec4.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m4=b.dataset.m;draw4(false)}));$('new4').addEventListener('click',()=>draw4(true));
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const PLAN=['side','angle','third','iso','right','type','height','build'];
+function makeQ(t){const box={x:V?60:180,y:36,w:VW-(V?120:360),h:V?140:158};
+  if(t==='side'){const k=pick(['eq','iso','sca']);stageOf(g,V?220:240);const P=placeTri(PRE[k],box,40);const T0=drawTri(g,P,{U:40/1,sides:true,ticks:false});const kk=T0.K.side;
+    return{ask:'รูปสามเหลี่ยมนี้เป็นรูปสามเหลี่ยมชนิดใดเมื่อพิจารณาตามด้าน',wide:true,right:SN[kk],opts:['ด้านเท่า','หน้าจั่ว','ด้านไม่เท่า'],S:()=>({n:1,step:async()=>{drawTri(g,P,{U:40,ticks:true,names:false});return[`สามเหลี่ยม${SN[kk]}`,SW[kk]]}}),msg:`${SW[kk]} จึงเป็นสามเหลี่ยม${SN[kk]}`}}
+  if(t==='angle'||t==='type'){const kind=pick(['acute','right','obt']);let A;for(;;){A=genAng();const mx=Math.max(...A);if(kind==='right'){const x=rnd(5,13)*5;A=[90,x,90-x]}if((kind==='acute'&&mx<90)||(kind==='obt'&&mx>90)||kind==='right')break}A=shuffle(A);
+    stageOf(g,V?220:240);const P=triFromAngles(A,box);const draw=all=>{stageOf(g,V?220:240);const T0=drawTri(g,P,{U:40,names:true});[0,1,2].forEach(i=>{if(all||i<2||t==='angle')angMark(g,P[i],P[(i+1)%3],P[(i+2)%3],V?20:24,COL[i],(all||i<2||t==='angle')?`${A[i]}°`:'',V?13:15,A[i]===90)});if(!all&&t==='type')angMark(g,P[2],P[0],P[1],V?20:24,COL[2],'?',V?13:15,false)};draw(false);
+    const ask_=t==='angle'?'รูปสามเหลี่ยมนี้เป็นรูปสามเหลี่ยมชนิดใดเมื่อพิจารณาตามมุม':`มุม A = ${A[0]}° มุม B = ${A[1]}° เป็นรูปสามเหลี่ยมชนิดใดเมื่อพิจารณาตามมุม`;
+    return{ask:ask_,wide:true,right:AN[kind],opts:['มุมแหลม','มุมฉาก','มุมป้าน'],S:()=>({n:1,step:async()=>{draw(true);return[`มุม C = 180° − ${A[0]}° − ${A[1]}° = ${A[2]}°`,'']}}),msg:t==='type'?`มุม C = 180° − ${A[0]}° − ${A[1]}° = ${A[2]}° จึงเป็นสามเหลี่ยม${AN[kind]}`:`${AW[kind]} จึงเป็นสามเหลี่ยม${AN[kind]}`}}
+  if(t==='third'){const A=genAng(),P=triFromAngles(A,box);const draw=all=>{stageOf(g,V?220:240);drawTri(g,P,{U:40});[0,1,2].forEach(i=>angMark(g,P[i],P[(i+1)%3],P[(i+2)%3],V?20:24,COL[i],i<2||all?`${A[i]}°`:'?',V?13:15,false))};draw(false);
+    return{ask:`มุม C มีขนาดกี่องศา`,num:true,unit:'°',right:A[2],opts:numOpts(A[2],[180-A[0],180-A[1],A[0]+A[1],360-A[0]-A[1],90-A[0]]),S:()=>({n:1,step:async()=>{draw(true);return[`มุม C = 180° − ${A[0]}° − ${A[1]}° = ${A[2]}°`,'']}})}}
+  if(t==='iso'){const top=rnd(8,28)*5,ba=(180-top)/2;if(ba%1)return makeQ(t);stageOf(g,V?220:240);const P=triFromAngles([ba,ba,top],box);const draw=all=>{stageOf(g,V?220:240);drawTri(g,P,{U:40,ticks:true});angMark(g,P[2],P[0],P[1],V?20:24,COL[2],`${top}°`,V?13:15,false);angMark(g,P[0],P[1],P[2],V?20:24,COL[0],all?`${ba}°`:'?',V?13:15,false);if(all)angMark(g,P[1],P[2],P[0],V?20:24,COL[1],`${ba}°`,V?13:15,false)};draw(false);
+    return{ask:`รูปสามเหลี่ยมหน้าจั่ว AC = BC มุมยอด C = ${top}° มุม A มีขนาดกี่องศา`,num:true,unit:'°',right:ba,opts:numOpts(ba,[180-top,top,90-top/2+10,180-2*top,top/2]),S:()=>({n:1,step:async()=>{draw(true);return[`มุมที่ฐานเท่ากัน: (180° − ${top}°) ÷ 2 = ${ba}°`,'']}})}}
+  if(t==='right'){const x=rnd(5,17)*5;const A=[90,x,90-x],P=triFromAngles(A,box);const draw=all=>{stageOf(g,V?220:240);drawTri(g,P,{U:40});angMark(g,P[0],P[1],P[2],V?20:24,COL[0],'',13,true);angMark(g,P[1],P[2],P[0],V?20:24,COL[1],`${x}°`,V?13:15,false);angMark(g,P[2],P[0],P[1],V?20:24,COL[2],all?`${90-x}°`:'?',V?13:15,false)};draw(false);
+    return{ask:`รูปสามเหลี่ยมมุมฉาก มุม A เป็นมุมฉาก มุม B = ${x}° มุม C มีขนาดกี่องศา`,num:true,unit:'°',right:90-x,opts:numOpts(90-x,[180-x,90+x,x,180-90-x+10]),S:()=>({n:1,step:async()=>{draw(true);return[`มุม C = 180° − 90° − ${x}° = ${90-x}°`,'']}})}}
+  if(t==='height'){let Q;do Q=genH();while(Q.t==='right');return heightQ(Q,V?240:260)}
+  /* build: what is the next step? */
+  const m=pick(['sas','asa','sss']),Q=genC(m),k=rnd(1,3);stageOf(g,60);const sc=ConsScene(g,Q);
+  const STEP={sas:['ลาก AB ยาว '+Q.c+' ซม.',`วัดมุม A ให้ได้ ${Q.al}° แล้วทำจุด`,'ลากรังสีจาก A ผ่านจุดที่ทำไว้',`วัด AC ยาว ${Q.b} ซม. ได้จุด C`],asa:['ลาก AB ยาว '+Q.c+' ซม.',`วัดมุม A ${Q.al}° แล้วลากรังสี`,`วัดมุม B ${Q.be}° แล้วลากรังสี`,'รังสีสองเส้นตัดกันที่ C'],sss:['ลาก AB ยาว '+Q.c+' ซม.',`จุดวงเวียนที่ A กาง ${Q.b} ซม.`,`จุดวงเวียนที่ B กาง ${Q.a} ซม.`,'ส่วนโค้งตัดกันที่ C']}[m];
+  (async()=>{const me=gtok;for(let i=0;i<k;i++){await sc.S[i](()=>me===gtok,true)}})();
+  return{ask:`${Q.txt} ทำมาถึงภาพนี้แล้ว ขั้นต่อไปคืออะไร`,wide:true,right:STEP[k],opts:STEP.slice(),S:()=>({n:1,step:async(i,al)=>sc.S[k](al,false)}),msg:`ขั้นต่อไปคือ ${STEP[k]}`}}
+function heightQ(Q,H){/* three dashed segments from A: perpendicular to BC (right), to the midpoint of BC, and from B perpendicular to CA */
+  stageOf(g,H);const c=[Q.A,Q.B,Q.C],F=foot(c[0],c[1],c[2]).p,Mi={x:(c[1].x+c[2].x)/2,y:0},F2=foot(c[1],c[2],c[0]).p,all=[...c,F,F2];
+  const minX=Math.min(...all.map(p=>p.x)),maxX=Math.max(...all.map(p=>p.x)),maxY=Math.max(...all.map(p=>p.y)),minY=Math.min(...all.map(p=>p.y)),U=Math.min((VW-80)/(maxX-minX),(H-70)/(maxY-minY)),ox=(VW-(maxX-minX)*U)/2-minX*U,oy=34+maxY*U,X=p=>({x:ox+p.x*U,y:oy-p.y*U}),P=c.map(X);
+  drawTri(g,P,{U});const segs=[[P[0],X(F),'var(--ok)'],[P[0],X(Mi),'var(--cd)'],[P[1],X(F2),'var(--cb)']],ord=shuffle([0,1,2]),labs=['①','②','③'];
+  const out=F.x<Math.min(c[1].x,c[2].x)||F.x>Math.max(c[1].x,c[2].x);if(out)seg(g,X(c[1].x<c[2].x?(F.x<c[1].x?c[1]:c[2]):(F.x<c[2].x?c[2]:c[1])),X(F),'ext');
+  ord.forEach((s,i)=>{const[p,q,col]=segs[s];seg(g,p,q,'seg3',`stroke:${col}`);const fr=[.42,.86,.55][s],m={x:p.x*(1-fr)+q.x*fr,y:p.y*(1-fr)+q.y*fr},sd=s===0?-1:1;pillIn(g,m.x+sd*(V?16:20),m.y,labs[i],V?13:15,col)});
+  const right=labs[ord.indexOf(0)];
+  return{ask:'เมื่อใช้ BC เป็นฐาน เส้นใดเป็นส่วนสูง',right,opts:labs.slice(),S:()=>({n:1,step:async()=>{angMark(g,X(F),P[0],dist(X(F),P[1])>dist(X(F),P[2])?P[1]:P[2],14,'var(--ok)','',14,true);return[`${right} ลากจาก A ไปตั้งฉากกับ${out?'เส้นที่ต่อจาก':''}ฐาน BC`,'เส้นที่ลากไปจุดกึ่งกลางไม่ตั้งฉาก ส่วนเส้นจาก B เป็นส่วนสูงของฐาน CA']}})}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4(false);askQ()});
+}
+</script>
+</body>
+</html>

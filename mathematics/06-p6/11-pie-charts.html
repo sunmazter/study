@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนภูมิรูปวงกลม · คณิตศาสตร์ ป.6</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ป.6 หน่วยที่ 11 แผนภูมิรูปวงกลม แถบร้อยละม้วนเป็นวงกลม ภาค ร้อยละ 25 เท่ากับหนึ่งในสี่ของวงกลม อ่านแผนภูมิ คิดจำนวนจากร้อยละ โจทย์ปัญหาสองขั้นตอน และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.sct{stroke:var(--stage);stroke-width:2;stroke-linejoin:round}
+.sct.hi{stroke:var(--ink);stroke-width:4}
+.sct.lo{opacity:.35}
+.qd{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4;opacity:.6}
+.lgb{stroke:var(--ink);stroke-width:1}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ป.6</a>
+    <h1>แผนภูมิรูปวงกลม</h1>
+    <p class="lead">ประถมศึกษาปีที่ 6 · หน่วยที่ 11 · แผนภูมิรูปวงกลมแสดงส่วนต่าง ๆ ของทั้งหมดเป็นร้อยละ อ่านแล้วคิดเป็นจำนวนจริง</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">จากแถบร้อยละเป็นวงกลม</h2>
+    <p>แถบยาว 100% แบ่งเป็นส่วนตามร้อยละ ม้วนแถบเป็นวงกลม แต่ละส่วนกลายเป็น<b>ภาค</b>ของวงกลม ทั้งวงกลมคือ 100%</p>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 370" role="img" aria-label="แถบร้อยละม้วนเป็นแผนภูมิรูปวงกลม"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">ข้อมูลใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">อ่านแผนภูมิแล้วคิดเป็นจำนวน</h2>
+    <p>จำนวนของแต่ละส่วน = ร้อยละ × ทั้งหมด ÷ 100 ร้อยละของทุกส่วนรวมกันได้ 100%</p>
+    <div class="row"><button data-m="one" aria-pressed="true">หาจำนวน</button><button data-m="miss">หาร้อยละที่หายไป</button><button data-m="total">หาจำนวนทั้งหมด</button></div>
+    <p class="story" id="story2"></p>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 330" role="img" aria-label="แผนภูมิรูปวงกลมกับวิธีคิด"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">โจทย์สองขั้นตอน</h2>
+    <div class="row"><button data-m="diff" aria-pressed="true">มากกว่ากี่คน</button><button data-m="rest">ส่วนที่ไม่ใช่</button><button data-m="money">รายจ่ายและเงินเหลือ</button></div>
+    <p class="story" id="story3"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 330" role="img" aria-label="แผนภูมิรูปวงกลมกับวิธีคิดสองขั้นตอน"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>อ่านร้อยละ หาจำนวน หาร้อยละที่หายไป หาทั้งหมด และโจทย์สองขั้นตอน</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 240" role="img" aria-label="แผนภูมิรูปวงกลมประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 3.1 ป.6/1</b> ใช้ข้อมูลจากแผนภูมิรูปวงกลมในการหาคำตอบของโจทย์ปัญหา</li>
+        </ul>
+        <p class="sub">ชั้น ป.6 อ่านแผนภูมิรูปวงกลมที่บอกเป็นร้อยละ การสร้างแผนภูมิด้วยขนาดของมุมเรียนในชั้นมัธยม</p>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ภาคที่เป็น 50% ใหญ่แค่ไหน ภาคที่เป็น 25% ล่ะ</li>
+          <li>ถ้าทั้งหมดเปลี่ยนจาก 200 เป็น 400 คน ร้อยละเปลี่ยนไหม จำนวนเปลี่ยนไหม</li>
+          <li>เมื่อไรควรใช้แผนภูมิรูปวงกลมแทนแผนภูมิแท่ง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>สำรวจผลไม้ที่เพื่อนในห้องชอบ คิดเป็นร้อยละ แล้ววาดแผนภูมิ</li>
+          <li>ดูแผนภูมิรูปวงกลมในข่าวหรือหนังสือพิมพ์ แล้วอ่านค่า</li>
+          <li>แบ่งค่าขนมหนึ่งสัปดาห์เป็นร้อยละของการใช้จ่าย</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="10-volume.html">← หน่วยที่ 10 ปริมาตร</a><a href="index.html">หน้ารวมคณิตศาสตร์ ป.6</a><a href="12-patterns.html">หน่วยที่ 12 แบบรูปและความสัมพันธ์ →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+const PAL=['light-dark(#4dabf7,#1c7ed6)','light-dark(#ff922b,#e8590c)','light-dark(#69db7c,#2f9e44)','light-dark(#b197fc,#7048e8)','light-dark(#f783ac,#c2255c)','light-dark(#ffd43b,#e67700)'];
+const SETS=[{t:'กีฬาที่นักเรียนชอบ',v:'ชอบ',u:'คน',who:'นักเรียน',c:['ฟุตบอล','ว่ายน้ำ','แบดมินตัน','วอลเลย์บอล','บาสเกตบอล']},{t:'ผลไม้ที่นักเรียนชอบ',v:'ชอบ',u:'คน',who:'นักเรียน',c:['มะม่วง','ทุเรียน','ส้ม','กล้วย','แตงโม']},
+  {t:'การเดินทางมาโรงเรียน',v:'มาโรงเรียนโดย',u:'คน',who:'นักเรียน',c:['เดิน','จักรยาน','รถยนต์','รถโรงเรียน','รถจักรยานยนต์']},{t:'สัตว์เลี้ยงที่นักเรียนเลี้ยง',v:'เลี้ยง',u:'คน',who:'นักเรียน',c:['แมว','สุนัข','ปลา','นก','กระต่าย']}];
+/* percents in steps of 5 that add to 100 */
+function genPct(k){for(;;){const p=Array.from({length:k},()=>rnd(1,9)*5),s=p.reduce((a,b)=>a+b,0);if(s>=100)continue;p[rnd(0,k-1)]+=100-s;if(p.some(x=>x>60||x<5))continue;if(new Set(p).size<k-1)continue;return p}}
+function genData(k=rnd(4,5)){const S=pick(SETS),p=genPct(k),N=pick([40,60,80,120,160,200,240,300,400,500]);return{...S,c:S.c.slice(0,k),p,N}}
+const cnt=(D,i)=>D.p[i]*D.N/100;
+/* sector path: from a0 to a1 (fractions of a turn, clockwise from 12 o'clock) */
+const ptA=(cx,cy,R,fr)=>({x:cx+R*Math.sin(2*Math.PI*fr),y:cy-R*Math.cos(2*Math.PI*fr)});
+function sectorD(cx,cy,R,a0,a1){const p=ptA(cx,cy,R,a0),q=ptA(cx,cy,R,a1);if(a1-a0>=.9999)return`M${cx} ${cy-R}A${R} ${R} 0 1 1 ${cx-.01} ${cy-R}Z`;return`M${cx} ${cy}L${p.x} ${p.y}A${R} ${R} 0 ${a1-a0>.5?1:0} 1 ${q.x} ${q.y}Z`}
+function pie(layer,cx,cy,R,D,o={}){const g=el(layer,'g'),fs=o.fs||(V?12:14);let a=0;D.p.forEach((p,i)=>{const a1=a+p/100,path=el(g,'path',{class:'sct'+(o.hi!=null?(o.hi.includes(i)?' hi':' lo'):''),d:sectorD(cx,cy,R,a,a1),style:`fill:${PAL[i]}`});
+    const m=ptA(cx,cy,R*(p<10?1.15:.62),(a+a1)/2),lab=o.nolab?'':o.hide===i?'?':`${p}%`;if(lab)T(g,m.x,m.y,lab,fs+(p<10?-1:1),p<10?'fill:var(--ink)':'fill:#1b1408');a=a1});return g}
+function legend(layer,x,y,D,o={}){const g=el(layer,'g'),fs=o.fs||(V?13:15),lh=fs*1.75,cols=o.cols||1,cw=o.cw||160;D.c.forEach((c,i)=>{const cx=x+(i%cols)*cw,cy=y+Math.floor(i/cols)*lh;el(g,'rect',{class:'lgb',x:cx,y:cy-fs*.55,width:fs*1.1,height:fs*1.1,rx:3,style:`fill:${PAL[i]}`});T(g,cx+fs*1.6,cy,o.nolab?c:o.hide===i?`${c} ?`:`${c} ${D.p[i]}%`,fs,'text-anchor:start'+(o.hi&&o.hi.includes(i)?';fill:var(--accent)':''))});return g}
+/* layout: pie on the left and notes on the right (wide), pie on top (phone) */
+function layout(H){return V?{cx:VW/2-70,cy:96,R:70,lx:VW/2+16,ly:30,wy:200,wx:VW/2,anchor:'middle'}:{cx:150,cy:H/2-6,R:112,lx:290,ly:40,wy:40+5*26+30,wx:290,anchor:'start'}}
+
+/* ---------- part 1: strip to circle ---------- */
+function StripScene(svg,D){const H=V?336:370;stageOf(svg,H);svg.dataset.q=JSON.stringify(D.p);const ov=el(svg,'g'),fs=V?12:14,x0=V?20:40,W=VW-2*x0,y0=V?36:44,bh=V?40:48,R=V?64:90,cx=VW/2,cy=y0+bh+(V?36:46)+R,N=24;
+  const segs=[];let a=0;D.p.forEach((p,i)=>{const a1=a+p/100;const path=el(ov,'path',{class:'sct',style:`fill:${PAL[i]}`});const lab=T(ov,0,0,`${p}%`,fs+1,'fill:#1b1408');segs.push({a,a1,path,lab,p});a=a1});
+  const shape=(s,t)=>{const top=[],bot=[];for(let k=0;k<=N;k++){const fr=s.a+(s.a1-s.a)*k/N,rx=x0+W*fr,ry=y0,sp=ptA(cx,cy,R,fr);top.push({x:rx+(sp.x-rx)*t,y:ry+(sp.y-ry)*t})}
+      for(let k=N;k>=0;k--){const fr=s.a+(s.a1-s.a)*k/N,rx=x0+W*fr,ry=y0+bh;bot.push({x:rx+(cx-rx)*t,y:ry+(cy-ry)*t})}
+      s.path.setAttribute('d','M'+[...top,...bot].map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z');const fm=(s.a+s.a1)/2,lm={x:x0+W*fm,y:y0+bh/2},pm=ptA(cx,cy,R*(s.p<10?1.18:.62),fm);s.lab.setAttribute('x',lm.x+(pm.x-lm.x)*t);s.lab.setAttribute('y',lm.y+(pm.y-lm.y)*t);s.lab.style.fill=t>.5&&s.p<10?'var(--ink)':'#1b1408'};
+  segs.forEach(s=>shape(s,0));const lg=el(ov,'g'),work=Work(ov,H-(V?18:22),V?15:18);
+  const S=[async()=>{T(ov,x0,y0-(V?14:16),'0%',fs,'fill:var(--soft)');T(ov,x0+W,y0-(V?14:16),'100%',fs,'fill:var(--soft)');legend(lg,V?20:VW-200,V?H-62:cy-50,D,{fs:V?11:13,cols:V?3:1,cw:V?122:160});return[`${D.t}: แถบยาว 100% แบ่งตามร้อยละ`,`ร้อยละรวมกัน ${D.p.join(' + ')} = 100`]},
+    async(al,fa)=>{ov.querySelectorAll('text').forEach(e=>{if(e.textContent==='0%'||e.textContent==='100%')e.remove()});await anim(fa?0:2200,t=>{if(!al())return false;segs.forEach(s=>shape(s,ease(t)))});if(!al())return;segs.forEach(s=>shape(s,1));return['ม้วนแถบเป็นวงกลม ขอบบนของแถบกลายเป็นเส้นรอบวง','ขอบล่างของแถบมารวมกันที่จุดศูนย์กลาง']},
+    async()=>{el(ov,'line',{class:'qd',x1:cx,y1:cy-R-8,x2:cx,y2:cy+R+8});el(ov,'line',{class:'qd',x1:cx-R-8,y1:cy,x2:cx+R+8,y2:cy});work('ครึ่งวงกลม = 50% · หนึ่งในสี่ของวงกลม = 25% (มุมฉาก)');return['เส้นประแบ่งวงกลมเป็นสี่ส่วนเท่ากัน ส่วนละ 25%','ภาคที่เป็น 25% มีมุมที่จุดศูนย์กลางเป็นมุมฉาก']},
+    async()=>{const i=D.p.indexOf(Math.max(...D.p));segs.forEach((s,k)=>s.path.classList.add(k===i?'hi':'lo'));work(`ภาคใหญ่ที่สุด: ${D.c[i]} ${D.p[i]}%`);return[`ภาคใหญ่ที่สุดคือ${D.c[i]} ${D.p[i]}%`,'ภาคยิ่งใหญ่ ร้อยละยิ่งมาก']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P1=stepper($('st1'),$('say1'),$('sub1'));
+function draw1(){P1.set(StripScene($('s1'),genData()),'กด “ทีละขั้น”')}
+$('new1').addEventListener('click',draw1);
+
+/* ---------- part 2 and 3: pie with working ---------- */
+function genQ(m){const D=genData(),k=D.c.length,i=rnd(0,k-1);let j;do j=rnd(0,k-1);while(j===i);
+  if(m==='one')return{m,D,i,ans:cnt(D,i),txt:`นักเรียน ${f(D.N)} คน (${D.t}) ${D.v}${D.c[i]}กี่คน`};
+  if(m==='miss')return{m,D,i,hide:i,ans:D.p[i],txt:`แผนภูมิแสดง${D.t} ส่วนของ${D.c[i]}เป็นร้อยละเท่าไร`};
+  if(m==='total')return{m,D,i,ans:D.N,txt:`${D.t}: มีนักเรียนในส่วนของ${D.c[i]} ${f(cnt(D,i))} คน นักเรียนทั้งหมดมีกี่คน`};
+  if(m==='diff')return{m,D,i:D.p[i]>=D.p[j]?i:j,j:D.p[i]>=D.p[j]?j:i,txt:'',ans:0};
+  if(m==='rest')return{m,D,i,ans:D.N-cnt(D,i),txt:`นักเรียน ${f(D.N)} คน (${D.t}) ส่วนที่ไม่ใช่${D.c[i]}มีกี่คน`};
+  const inc=pick([12000,15000,18000,20000,24000,25000,30000]),c=['ค่าอาหาร','ค่าเดินทาง','ค่าเช่าบ้าน','ค่าน้ำค่าไฟ','เงินออม'],p=genPct(5);return{m:'money',D:{t:'รายจ่ายของครอบครัวต่อเดือน',u:'บาท',c,p,N:inc},i:0,j:1,ans:0,txt:''}}
+function fixQ(Q){if(Q.m==='diff'){const{D,i,j}=Q;Q.ans=cnt(D,i)-cnt(D,j);Q.txt=`นักเรียน ${f(D.N)} คน (${D.t}) ส่วนของ${D.c[i]}มากกว่า${D.c[j]}กี่คน`}if(Q.m==='money'){const{D}=Q;Q.ans=D.N-cnt(D,0)-cnt(D,1);Q.txt=`ครอบครัวมีรายได้เดือนละ ${f(D.N)} บาท จ่ายตามแผนภูมิ ถ้าจ่ายค่าอาหารและค่าเดินทางแล้ว เหลือเงินกี่บาท`}return Q}
+function WorkScene(svg,Q,o={}){const H=o.H||(V?330:320);stageOf(svg,H);svg.dataset.q=JSON.stringify({m:Q.m,ans:Q.ans});const ov=el(svg,'g'),L=layout(H),D=Q.D,{i}=Q,fs=V?14:17;
+  if(V){L.cx=VW/2-96;L.lx=VW/2}const pg=el(ov,'g'),lg=el(ov,'g');const redraw=hi=>{pg.innerHTML='';lg.innerHTML='';pie(pg,L.cx,L.cy,L.R,D,{hi,hide:Q.hide});legend(lg,L.lx,L.ly,D,{hide:Q.hide,hi,fs:V?12:15})};redraw(null);
+  const lines=[];const ln=(t,col)=>{const e=el(ov,'text',{class:'vd',x:L.wx,y:L.wy+lines.length*(V?26:30),style:`font-size:${fs}px;text-anchor:${L.anchor};fill:${col||'var(--ink)'}`});e.innerHTML=t;fit(e,V?VW-16:VW-L.wx-14);popE(e);lines.push(e)};
+  const u=D.u,N=D.N;let S;
+  if(Q.m==='one'||Q.m==='rest'){const p=Q.m==='one'?D.p[i]:100-D.p[i];S=[async()=>{redraw([i]);ln(`ทั้งหมด ${f(N)} ${u} = 100%`);return[`ทั้งหมด ${f(N)} ${u} คิดเป็น 100%`,'']},
+    ...(Q.m==='rest'?[async()=>{redraw(D.c.map((_,k)=>k).filter(k=>k!==i));ln(`ไม่ใช่${D.c[i]} = 100% − ${D.p[i]}% = ${p}%`);return[`① ส่วนที่ไม่ใช่${D.c[i]} = 100% − ${D.p[i]}% = ${p}%`,'']}]:[]),
+    async()=>{ln(`${Q.m==='rest'?'②':''} ${p}% ของ ${f(N)} = ${p} × ${f(N)} ÷ 100`);return[`${p}% ของ ${f(N)} = ${p} × ${f(N)} ÷ 100`,'']},async()=>{ln(`= ${f(p*N/100)} ${u}`,'var(--ok)');return[`ได้ <span class="c">${f(p*N/100)}</span> ${u}`,Q.m==='rest'?`หรือ ${f(N)} − ${f(cnt(D,i))} = ${f(N-cnt(D,i))}`:'']}]}
+  else if(Q.m==='miss'){const known=D.p.filter((_,k)=>k!==i);S=[async()=>{redraw([i]);ln('ทุกส่วนรวมกัน = 100%');return['ร้อยละของทุกส่วนรวมกันได้ 100%','']},async()=>{ln(`ส่วนที่รู้: ${known.join(' + ')} = ${known.reduce((a,b)=>a+b,0)}%`);return[`ส่วนที่รู้รวมกัน ${known.reduce((a,b)=>a+b,0)}%`,'']},
+    async()=>{Q.hide=null;redraw([i]);ln(`${D.c[i]} = 100% − ${known.reduce((a,b)=>a+b,0)}% = ${D.p[i]}%`,'var(--ok)');return[`${D.c[i]} = 100 − ${known.reduce((a,b)=>a+b,0)} = <span class="c">${D.p[i]}</span>%`,'']}]}
+  else if(Q.m==='total'){const c=cnt(D,i),one=c/D.p[i];S=[async()=>{redraw([i]);ln(`${D.p[i]}% = ${f(c)} ${u}`);return[`${D.c[i]} ${D.p[i]}% คือ ${f(c)} ${u}`,'']},async()=>{ln(`1% = ${f(c)} ÷ ${D.p[i]} = ${f(one)} ${u}`);return[`1% = ${f(c)} ÷ ${D.p[i]} = ${f(one)} ${u}`,'']},
+    async()=>{ln(`100% = 100 × ${f(one)} = ${f(N)} ${u}`,'var(--ok)');return[`ทั้งหมด = 100 × ${f(one)} = <span class="c">${f(N)}</span> ${u}`,'']}]}
+  else if(Q.m==='diff'){const{j}=Q,ci=cnt(D,i),cj=cnt(D,j);S=[async()=>{redraw([i,j]);ln(`① ${D.c[i]} ${D.p[i]}% = ${f(ci)} · ${D.c[j]} ${D.p[j]}% = ${f(cj)}`);return[`① ${D.c[i]} = ${D.p[i]}% ของ ${f(N)} = ${f(ci)} ${u} · ${D.c[j]} = ${f(cj)} ${u}`,'']},
+    async()=>{ln(`② ${f(ci)} − ${f(cj)} = ${f(ci-cj)} ${u}`,'var(--ok)');return[`② ${f(ci)} − ${f(cj)} = <span class="c">${f(ci-cj)}</span> ${u}`,`หรือคิดผลต่างร้อยละก่อน: ${D.p[i]-D.p[j]}% ของ ${f(N)} = ${f(ci-cj)}`]}]}
+  else{const c0=cnt(D,0),c1=cnt(D,1);S=[async()=>{redraw([0,1]);ln(`① ค่าอาหาร ${D.p[0]}% = ${f(c0)} บาท`);return[`① ค่าอาหาร ${D.p[0]}% ของ ${f(N)} = ${f(c0)} บาท`,'']},async()=>{ln(`② ค่าเดินทาง ${D.p[1]}% = ${f(c1)} บาท`);return[`② ค่าเดินทาง ${D.p[1]}% ของ ${f(N)} = ${f(c1)} บาท`,'']},
+    async()=>{ln(`③ ${f(N)} − ${f(c0)} − ${f(c1)} = ${f(Q.ans)} บาท`,'var(--ok)');return[`③ เหลือ ${f(N)} − ${f(c0)} − ${f(c1)} = <span class="c">${f(Q.ans)}</span> บาท`,`หรือ ${100-D.p[0]-D.p[1]}% ของ ${f(N)} = ${f(Q.ans)} บาท`]}]}
+  return{n:S.length,step:(k,al,fa)=>S[k](al,fa)}}
+function wire(n,def){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=fixQ(genQ(m));$('story'+n).textContent=Q.txt;P.set(WorkScene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+const draw2=wire(2,'one'),draw3=wire(3,'diff');
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const PLAN=['big','quarter','one','miss','total','rest','diff','money'];
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}});
+function makeQ(t){const Hg=V?330:325;
+  if(t==='big'||t==='quarter'){let D;for(;;){D=genData();const mx=Math.max(...D.p);if(t==='quarter'?D.p.filter(x=>x===25).length===1:D.p.filter(x=>x===mx).length===1)break}
+    stageOf(g,Hg);const L=layout(Hg);if(V){L.cx=VW/2-90;L.lx=VW/2-8}pie(g,L.cx,L.cy,L.R,D,{nolab:true});legend(g,L.lx,L.ly,D,{fs:V?12:15,nolab:true});
+    const i=t==='big'?D.p.indexOf(Math.max(...D.p)):D.p.indexOf(25);
+    return{ask:t==='big'?`${D.t}: ส่วนใดมีจำนวนมากที่สุด`:`${D.t}: ส่วนใดเป็นหนึ่งในสี่ของทั้งหมด (มุมที่จุดศูนย์กลางเป็นมุมฉาก)`,wide:true,right:D.c[i],opts:D.c.slice(0,4).includes(D.c[i])?D.c.slice(0,4):[D.c[i],...D.c.slice(0,3)],S:()=>({n:1,step:async()=>{stageOf(g,Hg);pie(g,L.cx,L.cy,L.R,D,{hi:[i]});legend(g,L.lx,L.ly,D,{hi:[i],fs:V?12:15});return[`${D.c[i]} ${D.p[i]}%`,t==='quarter'?'25% = หนึ่งในสี่ของวงกลม':'ภาคใหญ่ที่สุด']}})}}
+  const m={one:'one',miss:'miss',total:'total',rest:'rest',diff:'diff',money:'money'}[t],Q=fixQ(genQ(m)),sc=WorkScene(g,Q,{H:Hg}),A=Q.ans,D=Q.D,i=Q.i;
+  const w={one:[D.p[i],D.N-A,A*2,D.N/D.p[i]],miss:[100-D.p[i],D.p[i]+5,D.p[i]-5,50],total:[cnt(D,i)*D.p[i],cnt(D,i)+100,D.N/2,D.N*2],rest:[A-D.N/10,cnt(D,i),100-D.p[i],D.N],diff:[cnt(D,Q.i),cnt(D,Q.j),Math.abs(D.p[Q.i]-D.p[Q.j]),A*2,A+D.N/20,A+D.N/10],money:[cnt(D,0)+cnt(D,1),D.N-cnt(D,0),A+cnt(D,1),A+1000,A-1000,A+500]}[t];
+  return{ask:Q.txt,num:true,unit:t==='miss'?'%':D.u,right:A,opts:numOpts(A,w),S:()=>runS(sc)}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();askQ()});
+}
+</script>
+</body>
+</html>
