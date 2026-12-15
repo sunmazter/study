@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทฤษฎีบทพีทาโกรัส · คณิตศาสตร์ ม.2</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.2 หน่วยที่ 1 ทฤษฎีบทพีทาโกรัส รูปสามเหลี่ยมมุมฉาก ด้านตรงข้ามมุมฉาก a² + b² = c² พิสูจน์ด้วยการนับช่องและการจัดชิ้นส่วนใหม่ หาด้านที่ไม่รู้ บทกลับของทฤษฎีบทพีทาโกรัส ชุดจำนวนพีทาโกรัส บันได จอโทรทัศน์ ระยะทางบนระบบพิกัด และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+#s2{touch-action:none}
+.wall{fill:light-dark(#dee2e6,#495057)}.gnd{stroke:var(--ink);stroke-width:3}
+.lad{stroke:light-dark(#8d6e63,#bcaaa4);stroke-width:6;stroke-linecap:round}
+.scr{fill:light-dark(#343a40,#212529);stroke:var(--ink);stroke-width:3}
+.fld{fill:light-dark(rgba(105,219,124,.35),rgba(64,192,87,.25));stroke:var(--ok);stroke-width:2.5}
+.pth{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 6}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.2</a>
+    <h1>ทฤษฎีบทพีทาโกรัส</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 2 · หน่วยที่ 1 · ในรูปสามเหลี่ยมมุมฉาก กำลังสองของด้านตรงข้ามมุมฉากเท่ากับผลบวกของกำลังสองของด้านประกอบมุมฉาก</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ทำไม a² + b² = c²</h2>
+    <p>รูปสามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว a และ b ด้านตรงข้ามมุมฉาก (ด้านที่ยาวที่สุด) ยาว c สร้างรูปสี่เหลี่ยมจัตุรัสบนแต่ละด้าน แล้วเทียบพื้นที่</p>
+    <div class="row"><button data-m="grid" aria-pressed="true">นับช่องบนกระดาษตาราง</button><button data-m="move">จัดชิ้นส่วนใหม่</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 400" role="img" aria-label="รูปสี่เหลี่ยมจัตุรัสบนด้านทั้งสามของรูปสามเหลี่ยมมุมฉาก"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">รูปใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">หาความยาวด้านที่ไม่รู้</h2>
+    <p>รู้สองด้านหาด้านที่สามได้ ถ้าหาด้านตรงข้ามมุมฉากใช้ c² = a² + b² ถ้าหาด้านประกอบมุมฉากใช้ a² = c² − b² ลากจุดสีแดงเพื่อเปลี่ยนรูป</p>
+    <div class="row"><button data-m="hyp" aria-pressed="true">หาด้านตรงข้ามมุมฉาก</button><button data-m="leg">หาด้านประกอบมุมฉาก</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="รูปสามเหลี่ยมมุมฉากที่ลากจุดยอดได้ พร้อมวิธีคิด"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">บทกลับของทฤษฎีบทพีทาโกรัส</h2>
+    <p>ถ้ารูปสามเหลี่ยมมีด้านยาว a, b, c โดย c ยาวที่สุด และ a² + b² = c² แล้วรูปสามเหลี่ยมนั้นเป็นรูปสามเหลี่ยมมุมฉาก ถ้า c² น้อยกว่าได้มุมแหลม ถ้ามากกว่าได้มุมป้าน</p>
+    <div class="row"><button data-m="right" aria-pressed="true">เท่ากัน</button><button data-m="acute">c² น้อยกว่า</button><button data-m="obt">c² มากกว่า</button></div>
+    <p class="story" id="story3"></p>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 320" role="img" aria-label="รูปสามเหลี่ยมจากความยาวสามด้าน และมุมที่ใหญ่ที่สุด"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">ความยาวชุดใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ในชีวิตจริง</h2>
+    <div class="row"><button data-m="ladder" aria-pressed="true">บันไดพิงกำแพง</button><button data-m="tv">ขนาดจอโทรทัศน์</button><button data-m="field">เดินลัดสนาม</button><button data-m="coord">ระยะห่างบนระบบพิกัด</button></div>
+    <p class="story" id="story4"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 330" role="img" aria-label="ภาพประกอบโจทย์และรูปสามเหลี่ยมมุมฉากที่ซ่อนอยู่"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>หาด้านที่ไม่รู้ ตรวจว่าเป็นรูปสามเหลี่ยมมุมฉากไหม และโจทย์ในชีวิตจริง</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ม.2/5</b> เข้าใจและใช้ทฤษฎีบทพีทาโกรัสและบทกลับในการแก้ปัญหาคณิตศาสตร์และปัญหาในชีวิตจริง</li>
+        </ul>
+        <p class="sub">โจทย์ในหน้านี้ใช้ชุดจำนวนพีทาโกรัสเป็นหลัก คำตอบจึงเป็นจำนวนเต็ม ข้อที่ได้รากที่สองที่ไม่ลงตัว (เช่น √2) เป็นตัวเชื่อมไปหน่วยที่ 2 จำนวนจริง</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ทำไมด้านตรงข้ามมุมฉากจึงยาวที่สุดเสมอ</li>
+          <li>ถ้าคูณ 3, 4, 5 ด้วยจำนวนเดียวกัน ยังเป็นรูปสามเหลี่ยมมุมฉากไหม</li>
+          <li>ช่างไม้ใช้เชือกผูกปม 12 ช่วงทำมุมฉากได้อย่างไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>วัดความกว้าง ความสูง และเส้นทแยงมุมของจอโทรศัพท์ แล้วตรวจด้วยทฤษฎีบท</li>
+          <li>ตัดกระดาษรูปสามเหลี่ยมมุมฉากสี่ชิ้นที่เท่ากัน แล้วจัดชิ้นส่วนเหมือนในหน้านี้</li>
+          <li>ใช้เชือกยาว 3, 4, 5 เมตร ทำมุมฉากที่พื้นสนาม</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="../07-m1/">← คณิตศาสตร์ ม.1</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.2</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[12,16,20],[20,21,29],[15,20,25],[10,24,26]];
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+/* ---------- part 1 ---------- */
+function gen1(m){const[a,b]=pick([[3,4],[2,3],[1,2],[3,1],[2,4],[4,3],[1,3],[3,2]]);return{m,a,b}}
+function GridScene(svg,Q){const H=V?380:400;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const{a,b}=Q,x0=-b,x1=a+b,y0=-a,y1=a+b,c=Math.min((VW-(V?20:260))/(x1-x0),(H-70)/(y1-y0),V?28:34),ox=(V?(VW-(x1-x0)*c)/2:24)-x0*c,oy=14+y1*c,P=(x,y)=>({x:ox+x*c,y:oy-y*c}),g=el(svg,'g'),ov=el(svg,'g'),fs=V?14:17;
+  for(let x=x0;x<=x1;x++)el(g,'line',{class:'gl',x1:P(x,y0).x,y1:P(x,y0).y,x2:P(x,y1).x,y2:P(x,y1).y});for(let y=y0;y<=y1;y++)el(g,'line',{class:'gl',x1:P(x0,y).x,y1:P(x0,y).y,x2:P(x1,y).x,y2:P(x1,y).y});
+  const R=P(0,0),A=P(a,0),B=P(0,b),qA=[R,A,P(a,-a),P(0,-a)],qB=[R,P(-b,0),P(-b,b),B],qC=[A,P(a+b,a),P(b,a+b),B];
+  const nx=V?VW/2:VW*.7,work=V?Work(ov,H-(V?20:24),V?16:20):null,note=V?(h=>work(h)):Notes(ov,nx,50,V?30:38,V?15:19,VW-nx-10);
+  poly(ov,[R,A,B],'trg');rmark(ov,R,{x:1,y:0},{x:0,y:-1},12);T(ov,(R.x+A.x)/2,R.y-fs*.7,'a',fs,'fill:var(--ca)');T(ov,R.x+fs*.7,(R.y+B.y)/2,'b',fs,'fill:var(--cb)');
+  const lab=(Q2,t,col)=>{const p=cen(Q2),e=T(ov,p.x,p.y,t,fs+2,`fill:${col}`);popE(e)};
+  const S=[async()=>{note(`ด้านประกอบมุมฉาก a = ${a}, b = ${b}`);return[`รูปสามเหลี่ยมมุมฉาก ด้านประกอบมุมฉากยาว ${a} และ ${b} หน่วย`,'']},
+    async()=>{poly(ov,qA,'qa');lab(qA,`${a*a}`,'var(--ca)');note(`จัตุรัสบน a: ${a} × ${a} = ${a*a} ช่อง`,'var(--ca)');return[`จัตุรัสบนด้าน a มีพื้นที่ ${a}² = ${a*a} ตารางหน่วย`,'นับช่องได้']},
+    async()=>{poly(ov,qB,'qb');lab(qB,`${b*b}`,'var(--cb)');note(`จัตุรัสบน b: ${b} × ${b} = ${b*b} ช่อง`,'var(--cb)');return[`จัตุรัสบนด้าน b มีพื้นที่ ${b}² = ${b*b} ตารางหน่วย`,'']},
+    async()=>{poly(ov,qC,'qc');const bx=[P(0,0),P(a+b,0),P(a+b,a+b),P(0,a+b)];poly(ov,bx,'bx');[[R,A,B],[A,P(a+b,0),P(a+b,a)],[P(a+b,a),P(a+b,a+b),P(b,a+b)],[P(b,a+b),P(0,a+b),B]].slice(1).forEach(t=>poly(ov,t,'cut'));
+      note(`จัตุรัสบน c = ${a+b}² − 4 × ½ × ${a} × ${b}`,'var(--ok)');note(`= ${(a+b)**2} − ${2*a*b} = ${a*a+b*b}`,'var(--ok)');lab(qC,`${a*a+b*b}`,'var(--ok)');
+      return[`จัตุรัสบนด้าน c เอียง นับช่องตรง ๆ ไม่ได้ ล้อมด้วยจัตุรัส ${a+b} × ${a+b} แล้วหักรูปสามเหลี่ยม 4 รูป`,`${(a+b)**2} − 4 × ${a*b/2} = ${a*a+b*b} ตารางหน่วย`]},
+    async()=>{note(`${a*a} + ${b*b} = ${a*a+b*b}`,'var(--accent)');return[`${a}² + ${b}² = ${a*a} + ${b*b} = ${a*a+b*b} = c²`,`จึงได้ a² + b² = c² · c = √${a*a+b*b}${Number.isInteger(Math.sqrt(a*a+b*b))?' = '+Math.sqrt(a*a+b*b):''}`]}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+/* rearranging four triangles inside a square of side a + b */
+function MoveScene(svg,Q){const H=V?380:400;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const a=Q.a+1,b=Q.b+2,s=a+b,side=Math.min(V?VW-60:H-90,V?300:300),k=side/s,ox=V?(VW-side)/2:40,oy=20+side,P=(x,y)=>({x:ox+x*k,y:oy-y*k}),ov=el(svg,'g'),fs=V?14:17,nx=V?VW/2:ox+side+40,work=V?Work(ov,H-(V?18:22),V?15:19):null,note=V?(h=>work(h)):Notes(ov,nx,60,V?30:38,V?15:19,VW-nx-10);
+  el(ov,'rect',{x:ox,y:oy-side,width:side,height:side,style:'fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3'});const holes=el(ov,'g');
+  /* each triangle: right-angle vertex R, end of leg a, end of leg b (arrangement A then B) */
+  const TA=[[[0,0],[a,0],[0,b]],[[s,0],[s,a],[a,0]],[[s,s],[b,s],[s,a]],[[0,s],[0,b],[b,s]]],TB=[[[a,a],[a,0],[s,a]],[[s,0],[s,a],[a,0]],[[a,s],[0,s],[a,a]],[[0,a],[a,a],[0,s]]];
+  const cols=['var(--ca)','var(--cb)','var(--cd)','var(--ce)'],tris=TA.map((t,i)=>{const g=el(ov,'g');poly(g,t.map(([x,y])=>P(x,y)),'t4',`fill:${cols[i]};opacity:.85`);return g});
+  const toPx=t=>t.map(([x,y])=>P(x,y));
+  const drawHoles=(arr)=>{holes.innerHTML='';if(arr==='A'){const q=[P(a,0),P(s,a),P(b,s),P(0,b)];poly(holes,q,'qc');T(holes,cen(q).x,cen(q).y,'c²',fs+4,'fill:var(--ok)')}else{const qa=[P(0,0),P(a,0),P(a,a),P(0,a)],qb=[P(a,a),P(s,a),P(s,s),P(a,s)];poly(holes,qa,'qa');poly(holes,qb,'qb');T(holes,cen(qa).x,cen(qa).y,'a²',fs+2,'fill:var(--ca)');T(holes,cen(qb).x,cen(qb).y,'b²',fs+4,'fill:var(--cb)')}};
+  drawHoles('A');
+  const morph=async(from,to,al,fa)=>{holes.innerHTML='';const mv=from.map((t,i)=>{const A0=toPx(t),B0=toPx(to[i]),a0=Math.atan2(A0[1].y-A0[0].y,A0[1].x-A0[0].x),a1=Math.atan2(B0[1].y-B0[0].y,B0[1].x-B0[0].x);let d=a1-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return{A0,B0,d}});
+    await anim(fa?0:1500,e=>{if(!al())return false;const s2=ease(e);mv.forEach((m,i)=>{const R0=m.A0[0],R1=m.B0[0],tx=R0.x+(R1.x-R0.x)*s2,ty=R0.y+(R1.y-R0.y)*s2;tris[i].setAttribute('transform',`translate(${tx-R0.x} ${ty-R0.y}) rotate(${m.d*s2*180/Math.PI} ${R0.x} ${R0.y})`)})});return al()};
+  const S=[async()=>{note(`จัตุรัสใหญ่ยาวด้านละ a + b`);note('มีรูปสามเหลี่ยมมุมฉาก 4 รูปที่เท่ากัน');return['จัตุรัสใหญ่ยาวด้านละ a + b ใส่รูปสามเหลี่ยมมุมฉากที่เท่ากัน 4 รูปไว้ที่มุม','ที่เหลือตรงกลางเป็นจัตุรัสบนด้าน c (สีเขียว)']},
+    async(al,fa)=>{if(!await morph(TA,TB,al,fa))return;drawHoles('B');note('ย้ายรูปสามเหลี่ยมเป็นสองรูปสี่เหลี่ยมผืนผ้า','var(--cd)');return['ย้ายรูปสามเหลี่ยมทั้ง 4 รูปไปจับคู่เป็นรูปสี่เหลี่ยมผืนผ้าสองรูป','ที่เหลือเป็นจัตุรัส a² กับ b²']},
+    async()=>{note('พื้นที่ที่เหลือเท่าเดิม','var(--ok)');note('a² + b² = c²','var(--accent)');return['จัตุรัสใหญ่เท่าเดิม รูปสามเหลี่ยม 4 รูปเท่าเดิม พื้นที่ที่เหลือจึงเท่ากัน: a² + b² = c²','การพิสูจน์นี้ใช้ได้กับรูปสามเหลี่ยมมุมฉากทุกรูป']},
+    async(al,fa)=>{tris.forEach(t=>t.removeAttribute('transform'));if(!await morph(TB,TA,al,fa))return;tris.forEach(t=>t.removeAttribute('transform'));drawHoles('A');return['ย้ายกลับก็ได้ c² เหมือนเดิม','']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'grid',gen1,(svg,Q)=>Q.m==='grid'?GridScene(svg,Q):MoveScene(svg,Q));
+
+/* ---------- part 2: unknown side, draggable ---------- */
+const s2=$('s2');const S2={a:6,b:8,mode:'hyp',lv:3,drag:null,geo:null};
+function gen2(m){const t=pick(TRI.filter(t=>t[2]<=26));return Math.random()<.5?{m,a:t[0],b:t[1],c:t[2]}:{m,a:t[1],b:t[0],c:t[2]}}
+function render2(){const H=V?340:360;stageOf(s2,H);const{a,b}=S2,c=Math.hypot(a,b),mx=Math.max(a,b,8),box=V?{x:30,y:20,w:VW-60,h:H*.55}:{x:40,y:24,w:VW*.5,h:H-60},k=Math.min((box.w-(V?70:90))/mx,box.h/mx),ox=box.x+(V?62:84),oy=box.y+box.h,ov=el(s2,'g'),fs=V?14:17;
+  const R={x:ox,y:oy},A={x:ox+a*k,y:oy},B={x:ox,y:oy-b*k};S2.geo={k,ox,oy};poly(ov,[R,A,B],'trg');rmark(ov,R,{x:1,y:0},{x:0,y:-1},12);
+  const hide=S2.mode==='leg'?'a':'c',lv=S2.lv;T(ov,(R.x+A.x)/2,R.y+fs*1.1,hide==='a'&&lv<3?'a = ?':`a = ${f(a)}`,fs,'fill:var(--ca)');T(ov,R.x-10,(R.y+B.y)/2,`b = ${f(b)}`,fs,'fill:var(--cb);text-anchor:end');const m={x:(A.x+B.x)/2,y:(A.y+B.y)/2},u=uvec(A,B);
+  const nn=(()=>{let n={x:-u.y,y:u.x};if((m.x-R.x)*n.x+(m.y-R.y)*n.y<0)n={x:-n.x,y:-n.y};return n})();T(ov,m.x+nn.x*fs*1.4,m.y+nn.y*fs*1.4,hide==='c'&&lv<3?'c = ?':`c = ${Number.isInteger(c)?c:'√'+(a*a+b*b)+' ≈ '+(Math.round(c*100)/100)}`,fs,'fill:var(--ok);text-anchor:start');
+  const nx=V?VW/2:VW*.62,lines=V?null:Notes(ov,nx,60,V?30:38,V?15:19,VW-nx-10),wk=V?[Work(ov,H*.72,V?15:18),Work(ov,H*.72+30,V?15:18),Work(ov,H*.72+60,V?16:20)]:null;let li=0;const note=(h,col)=>V?wk[Math.min(li++,2)](h):lines(h,col);
+  if(S2.mode==='hyp'){if(lv>=1)note(`c² = a² + b²`);if(lv>=2)note(`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${a*a+b*b}`);if(lv>=3)note(`c = √${a*a+b*b}${Number.isInteger(c)?` = ${c}`:` ≈ ${Math.round(c*100)/100}`}`,'var(--ok)')}
+  else{const C=Math.round(c*1000)/1000;if(lv>=1)note('a² = c² − b²');if(lv>=2)note(`a² = ${f(C)}² − ${b}² = ${f(Math.round(C*C))} − ${b*b} = ${a*a}`);if(lv>=3)note(`a = √${a*a} = ${a}`,'var(--ok)')}
+  /* handles: A along the x-axis, B along the y-axis */[['A',A],['B',B]].forEach(([n,p])=>{el(s2,'circle',{class:'hit',cx:p.x,cy:p.y,r:22,'data-h':n});el(s2,'circle',{class:'hdl nopo',cx:p.x,cy:p.y,r:9})});s2.dataset.q=JSON.stringify({a,b})}
+s2.addEventListener('pointerdown',e=>{const h=e.target.dataset&&e.target.dataset.h;if(!h)return;S2.drag=h;s2.setPointerCapture(e.pointerId);e.preventDefault()});
+s2.addEventListener('pointermove',e=>{if(!S2.drag)return;const m=s2.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),{k,ox,oy}=S2.geo;if(S2.drag==='A')S2.a=Math.max(1,Math.min(24,Math.round((p.x-ox)/k)));else S2.b=Math.max(1,Math.min(24,Math.round((oy-p.y)/k)));S2.lv=3;render2();const c=Math.hypot(S2.a,S2.b);$('say2').innerHTML=`${S2.a}² + ${S2.b}² = ${S2.a**2+S2.b**2} จึงได้ c = ${Number.isInteger(c)?c:'√'+(S2.a**2+S2.b**2)+' ≈ '+Math.round(c*100)/100}`});
+const end2=()=>{S2.drag=null};s2.addEventListener('pointerup',end2);s2.addEventListener('pointercancel',end2);
+const P2=stepper($('st2'),$('say2'),$('sub2'));let m2='hyp';const sec2=s2.closest('section');
+function draw2(){const Q=gen2(m2);Object.assign(S2,{a:Q.a,b:Q.b,mode:m2,lv:0});render2();const S=m2==='hyp'?[['ใช้ทฤษฎีบทพีทาโกรัส: c² = a² + b²','c คือด้านตรงข้ามมุมฉาก'],[`แทนค่า: ${Q.a}² + ${Q.b}² = ${Q.a**2+Q.b**2}`,''],[`c = √${Q.c**2} = <span class="c">${Q.c}</span>`,'ลากจุดสีแดงเพื่อลองรูปอื่น']]:[['หาด้านประกอบมุมฉาก: a² = c² − b²','ด้านตรงข้ามมุมฉากยาวที่สุด จึงลบ ไม่ใช่บวก'],[`แทนค่า: ${Q.c}² − ${Q.b}² = ${Q.c**2} − ${Q.b**2} = ${Q.a**2}`,''],[`a = √${Q.a**2} = <span class="c">${Q.a}</span>`,'ลากจุดสีแดงเพื่อลองรูปอื่น']];
+  P2.set({n:3,step:async i=>{S2.lv=i+1;render2();return S[i]}},m2==='hyp'?`a = ${Q.a}, b = ${Q.b} หา c`:`c = ${Q.c}, b = ${Q.b} หา a`,'กด “ทีละขั้น” หรือลากจุดสีแดง');sec2.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m2))}
+sec2.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m2=b.dataset.m;draw2()}));$('new2').addEventListener('click',draw2);
+
+/* ---------- part 3: the converse ---------- */
+function gen3(m){for(;;){let s;if(m==='right'){const t=pick(TRI.filter(t=>t[2]<=25));s=t}else{const a=rnd(3,10),b=rnd(a,12),c=rnd(b,a+b-1);s=[a,b,c];const d=c*c-(a*a+b*b);if(m==='acute'&&d>=0||m==='obt'&&d<=0)continue;if(c===b&&b===a)continue}return{m,s:shuffle(s.slice())}}}
+function ConvScene(svg,Q,o={}){const H=o.H||(V?300:320);stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ss=Q.s.slice().sort((x,y)=>x-y),[a,b,c]=ss,L=a*a+b*b,C=c*c,ov=el(svg,'g'),fs=V?15:19,nx=V?14:VW*.04,lines=[],ln=(h,col)=>{const e=el(ov,'text',{class:'vd',x:V?VW/2:VW*.27,y:(V?26:40)+lines.length*(V?28:36),style:`font-size:${fs}px;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,V?VW-20:VW*.5);popE(e);lines.push(e)};
+  const kind=L===C?'right':L>C?'acute':'obt';
+  const S=[async()=>{ln(`ด้านยาว ${Q.s.join(', ')}`);ln(`ด้านที่ยาวที่สุด c = ${c}`,'var(--ok)');return[`ความยาวสามด้าน ${Q.s.join(', ')} ด้านที่ยาวที่สุดคือ ${c}`,'ด้านที่ยาวที่สุดเท่านั้นที่อาจเป็นด้านตรงข้ามมุมฉาก']},
+    async()=>{ln(`a² + b² = ${a*a} + ${b*b} = ${L}`,'var(--ca)');ln(`c² = ${c}² = ${C}`,'var(--ok)');return[`${a}² + ${b}² = ${L} และ ${c}² = ${C}`,'']},
+    async()=>{ln(kind==='right'?`${L} = ${C} → มุมฉาก`:kind==='acute'?`${L} > ${C} → มุมแหลม`:`${L} < ${C} → มุมป้าน`,'var(--accent)');return[kind==='right'?'a² + b² = c² จึงเป็นรูปสามเหลี่ยมมุมฉาก':kind==='acute'?'c² น้อยกว่า a² + b² มุมตรงข้ามด้าน c เป็นมุมแหลม':'c² มากกว่า a² + b² มุมตรงข้ามด้าน c เป็นมุมป้าน','']},
+    async()=>{const W=V?VW-60:VW*.38,k=Math.min(W/c,(V?H*.36:H*.5)/(b*.9)),bx=V?30:VW*.56,by=V?H-26:H*.78,x=(b*b-a*a+c*c)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x)),A={x:bx,y:by},B={x:bx+c*k,y:by},Cp={x:bx+x*k,y:by-y*k};
+      if(V){lines.forEach(e=>e.remove());lines.length=0;ln(kind==='right'?`${L} = ${C} มุมฉาก`:kind==='acute'?`${L} > ${C} มุมแหลม`:`${L} < ${C} มุมป้าน`,'var(--accent)')}
+      poly(ov,[A,B,Cp],'trg');T(ov,(A.x+B.x)/2,by+fs*.9,`c = ${c}`,fs-2,'fill:var(--ok)');const ang=Math.acos((a*a+b*b-c*c)/(2*a*b))*180/Math.PI;const u1=uvec(Cp,A),u2=uvec(Cp,B);
+      if(kind==='right')rmark(ov,Cp,u1,u2,14);else{const a1=Math.atan2(u1.y,u1.x),a2=Math.atan2(u2.y,u2.x);el(ov,'path',{class:'rm',d:`M${Cp.x+18*Math.cos(a1)} ${Cp.y+18*Math.sin(a1)}A18 18 0 0 ${((a2-a1+2*Math.PI)%(2*Math.PI))<Math.PI?1:0} ${Cp.x+18*Math.cos(a2)} ${Cp.y+18*Math.sin(a2)}`})}
+      T(ov,Cp.x,Cp.y-16,`${Math.round(ang)}°`,fs-2,'fill:var(--accent)');return[`สร้างรูปจริง มุมตรงข้ามด้าน c ประมาณ ${Math.round(ang)}°`,kind==='right'?'ชุดจำนวนแบบนี้เรียกว่าชุดจำนวนพีทาโกรัส เช่น 3, 4, 5 และ 5, 12, 13':'']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'right',gen3,ConvScene,Q=>`รูปสามเหลี่ยมที่มีด้านยาว ${Q.s.join(', ')} หน่วย เป็นรูปสามเหลี่ยมชนิดใด`);
+
+/* ---------- part 4: problems ---------- */
+function gen4(m){const t=pick(TRI.filter(t=>t[2]<=29)),[p,q,r]=t;if(m==='ladder'){const sc=pick([1,.5]);return{m,leg:q*sc>p*sc?p*sc:q*sc,h:Math.max(p,q)*sc,L:r*sc,txt:`บันไดยาว ${f(r*sc)} เมตร พิงกำแพง เชิงบันไดห่างจากกำแพง ${f(Math.min(p,q)*sc)} เมตร ปลายบันไดอยู่สูงจากพื้นกี่เมตร`}}
+  if(m==='tv'){const[w,h,d]=pick([[32,24,40],[40,30,50],[48,36,60],[16,12,20]]);return{m,w,h,d,txt:`จอโทรทัศน์กว้าง ${w} นิ้ว สูง ${h} นิ้ว ขนาดจอ (ความยาวเส้นทแยงมุม) กี่นิ้ว`}}
+  if(m==='field'){const k=pick([10,20]);return{m,w:q*k,h:p*k,d:r*k,txt:`สนามรูปสี่เหลี่ยมผืนผ้ากว้าง ${p*k} เมตร ยาว ${q*k} เมตร เดินลัดตามแนวทแยงมุมแทนการเดินตามขอบ ระยะทางสั้นลงกี่เมตร`}}
+  const[dx,dy,d]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13]]),x1=rnd(-6,Math.min(-1,7-dx)),y1=rnd(-6,Math.min(-1,7-dy));return{m:'coord',P:[x1,y1],Qp:[x1+dx,y1+dy],dx,dy,d,txt:`ระยะห่างระหว่างจุด (${fN(x1)}, ${fN(y1)}) กับจุด (${fN(x1+dx)}, ${fN(y1+dy)}) เป็นกี่หน่วย`}}
+function ProbScene(svg,Q,o={}){const H=o.H||(V?310:330);stageOf(svg,H);svg.dataset.q=JSON.stringify({m:Q.m});const ov=el(svg,'g'),fs=V?14:17,nx=V?VW/2:VW*.58,work=V?Work(ov,H-(V?18:22),V?15:18):null,note=V?(h=>work(h)):Notes(ov,nx,50,V?28:36,V?15:19,VW-nx-10),fw=V?VW-40:VW*.5,fx=V?20:24;let S;
+  if(Q.m==='ladder'){const k=Math.min(fw/(Q.leg*1.6),(H-70)/Q.h),gx=fx+fw*.25,gy=H-(V?62:30),top={x:gx,y:gy-Q.h*k},foot={x:gx+Q.leg*k,y:gy};el(ov,'rect',{class:'wall',x:gx-20,y:20,width:20,height:gy-20});el(ov,'line',{class:'gnd',x1:fx,y1:gy,x2:fx+fw,y2:gy});
+    S=[async(al,fa)=>{await drawL(ov,foot,top,'lad',al,fa);T(ov,(top.x+foot.x)/2+16,(top.y+foot.y)/2,`${f(Q.L)} ม.`,fs,'fill:var(--cb);text-anchor:start');T(ov,(gx+foot.x)/2,gy+16,`${f(Q.leg)} ม.`,fs,'fill:var(--ca)');return['บันได กำแพง และพื้น เป็นรูปสามเหลี่ยมมุมฉาก','บันไดคือด้านตรงข้ามมุมฉาก']},
+      async()=>{rmark(ov,{x:gx,y:gy},{x:1,y:0},{x:0,y:-1},12);T(ov,gx-28,(top.y+gy)/2,'h',fs+2,'fill:var(--ok)');note(`h² + ${f(Q.leg)}² = ${f(Q.L)}²`);return[`ให้ h เป็นความสูง: h² + ${f(Q.leg)}² = ${f(Q.L)}²`,'']},
+      async()=>{note(`h² = ${f(Q.L*Q.L)} − ${f(Q.leg*Q.leg)} = ${f(Q.h*Q.h)}`);return[`h² = ${f(Q.L*Q.L)} − ${f(Q.leg*Q.leg)} = ${f(Q.h*Q.h)}`,'']},
+      async()=>{note(`h = ${f(Q.h)} เมตร`,'var(--ok)');return[`ปลายบันไดสูง <span class="c">${f(Q.h)}</span> เมตร`,'']}]}
+  else if(Q.m==='tv'||Q.m==='field'){const r=Q.w/Q.h,ww=Math.min(fw,(H-(V?120:70))*r),hh=ww/r,x0=fx+(fw-ww)/2,y0=V?24:(H-hh)/2,A={x:x0,y:y0+hh},C={x:x0+ww,y:y0};el(ov,'rect',{class:Q.m==='tv'?'scr':'fld',x:x0,y:y0,width:ww,height:hh,rx:Q.m==='tv'?8:2});T(ov,x0+ww/2,y0+hh+16,`${Q.w}`,fs,'fill:var(--ca)');T(ov,x0+10,y0+hh/2,`${Q.h}`,fs,'fill:var(--cb);text-anchor:start');
+    S=[async(al,fa)=>{if(Q.m==='field'){el(ov,'path',{class:'pth',d:`M${A.x} ${A.y}L${C.x} ${A.y}L${C.x} ${C.y}`,style:'stroke:var(--accent)'})}await drawL(ov,A,C,'pth',al,fa);ov.lastChild.style.stroke='var(--ok)';return[Q.m==='tv'?'ขนาดจอวัดตามเส้นทแยงมุม':'ทางเดินตามขอบ (สีแดง) กับทางลัด (สีเขียว)','เส้นทแยงมุมแบ่งรูปสี่เหลี่ยมผืนผ้าเป็นรูปสามเหลี่ยมมุมฉากสองรูป']},
+      async()=>{note(`d² = ${f(Q.w)}² + ${f(Q.h)}² = ${f(Q.d*Q.d)}`);return[`d² = ${f(Q.w)}² + ${f(Q.h)}² = ${f(Q.w*Q.w)} + ${f(Q.h*Q.h)} = ${f(Q.d*Q.d)}`,'']},
+      async()=>{note(`d = ${f(Q.d)}`,'var(--ok)');return[Q.m==='tv'?`จอขนาด <span class="c">${Q.d}</span> นิ้ว`:`ทางลัดยาว ${f(Q.d)} เมตร`,'']},
+      ...(Q.m==='field'?[async()=>{note(`สั้นลง ${f(Q.w+Q.h)} − ${f(Q.d)} = ${f(Q.w+Q.h-Q.d)} ม.`,'var(--accent)');return[`เดินตามขอบ ${f(Q.w)} + ${f(Q.h)} = ${f(Q.w+Q.h)} เมตร สั้นลง <span class="c">${f(Q.w+Q.h-Q.d)}</span> เมตร`,'']}]:[])]}
+  else{const pl=Plane(el(ov,'g'),{x0:-7,x1:8,y0:-7,y1:8,box:V?{x:14,y:14,w:VW-28,h:H*.78}:{x:24,y:14,w:VW*.5,h:H-28},eq:true,xl:'X',yl:'Y',lx:2,ly:2}),[x1,y1]=Q.P,[x2,y2]=Q.Qp,Pp=pl.P(x1,y1),Qp=pl.P(x2,y2),Rp=pl.P(x2,y1);
+    S=[async()=>{[[Pp,`(${fN(x1)}, ${fN(y1)})`,1],[Qp,`(${fN(x2)}, ${fN(y2)})`,-1]].forEach(([p,t,s])=>{el(ov,'circle',{class:'ptd',cx:p.x,cy:p.y,r:6,style:'fill:var(--accent)'});pillIn(ov,p.x-s*40,p.y+s*14,t,V?11:13,'var(--accent)')});return['จุดสองจุดบนระบบพิกัด','']},
+      async(al,fa)=>{await drawL(ov,Pp,Rp,'gln',al,fa);ov.lastChild.style.stroke='var(--ca)';await drawL(ov,Rp,Qp,'gln',al,fa);ov.lastChild.style.stroke='var(--cb)';rmark(ov,Rp,{x:-1,y:0},{x:0,y:-1},10);note(`แนวนอน ${x2} − ${pN(x1)} = ${Q.dx}`,'var(--ca)');note(`แนวตั้ง ${y2} − ${pN(y1)} = ${Q.dy}`,'var(--cb)');return[`ลากเส้นแนวนอนยาว ${Q.dx} และแนวตั้งยาว ${Q.dy} ได้รูปสามเหลี่ยมมุมฉาก`,'']},
+      async(al,fa)=>{await drawL(ov,Pp,Qp,'gln',al,fa);ov.lastChild.style.stroke='var(--ok)';note(`d² = ${Q.dx}² + ${Q.dy}² = ${Q.d*Q.d}`);return[`d² = ${Q.dx}² + ${Q.dy}² = ${Q.d*Q.d}`,'']},
+      async()=>{note(`d = ${Q.d} หน่วย`,'var(--ok)');return[`ระยะห่าง <span class="c">${Q.d}</span> หน่วย`,'']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw4=wire(4,'ladder',gen4,ProbScene,Q=>Q.txt);
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const PLAN=['hyp','leg','which','kind','est','ladder','tv','coord'];
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+function triPic(a,b,labA,labB,labC){const Hg=V?240:260;stageOf(g,Hg);const k=Math.min((V?VW-120:VW*.5)/a,(Hg-60)/b),ox=(VW-a*k)/2,oy=Hg-34,R={x:ox,y:oy},A={x:ox+a*k,y:oy},B={x:ox,y:oy-b*k},fs=V?15:18;poly(g,[R,A,B],'trg');rmark(g,R,{x:1,y:0},{x:0,y:-1},12);T(g,(R.x+A.x)/2,oy+18,labA,fs,'fill:var(--ca)');T(g,ox-12,(oy+B.y)/2,labB,fs,'fill:var(--cb);text-anchor:end');T(g,(A.x+B.x)/2+14,(A.y+B.y)/2-10,labC,fs,'fill:var(--ok);text-anchor:start')}
+function makeQ(t){
+  if(t==='hyp'||t==='leg'){const[a,b,c]=pick(TRI);if(t==='hyp'){triPic(a,b,String(a),String(b),'?');return{ask:`รูปสามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว ${a} และ ${b} หน่วย ด้านตรงข้ามมุมฉากยาวเท่าไร`,num:true,right:c,opts:numOpts(c,[a+b,c+1,Math.round(Math.sqrt(Math.abs(b*b-a*a))),c*c]),S:()=>textScene([[`c² = ${a}² + ${b}² = ${a*a+b*b}`],[`c = ${c}`,'var(--ok)']]),msg:`c = √(${a*a} + ${b*b}) = ${c} (ไม่ใช่ ${a} + ${b})`}}
+    triPic(a,b,'?',String(b),String(c));return{ask:`ด้านตรงข้ามมุมฉากยาว ${c} ด้านประกอบมุมฉากด้านหนึ่งยาว ${b} อีกด้านยาวเท่าไร`,num:true,right:a,opts:numOpts(a,[c-b,Math.round(Math.sqrt(c*c+b*b)),a+1,a*2]),S:()=>textScene([[`a² = ${c}² − ${b}² = ${c*c-b*b}`],[`a = ${a}`,'var(--ok)']]),msg:`ต้องใช้ ${c}² − ${b}² เพราะ ${c} เป็นด้านตรงข้ามมุมฉาก`}}
+  if(t==='which'){const r=pick(TRI.filter(t=>t[2]<=25)),w=[];while(w.length<3){const a=rnd(3,12),b=rnd(a,14),c=rnd(b+1,a+b-1);if(a*a+b*b!==c*c&&!w.some(x=>x.join()===[a,b,c].join()))w.push([a,b,c])}stageOf(g,60);const opts=[r,...w].map(s=>s.join(', '));
+    return{ask:'ความยาวด้านชุดใดเป็นด้านของรูปสามเหลี่ยมมุมฉาก',right:opts[0],key:sk,opts,S:()=>textScene([[`${r[0]}² + ${r[1]}² = ${r[0]**2+r[1]**2} = ${r[2]}²`,'var(--ok)']]),msg:`${r[0]}² + ${r[1]}² = ${r[2]}² ตามบทกลับจึงเป็นรูปสามเหลี่ยมมุมฉาก`}}
+  if(t==='kind'){const m=pick(['acute','obt','right']),Q=gen3(m),sc=ConvScene(g,Q,{H:V?290:300}),N={right:'มุมฉาก',acute:'มุมแหลม',obt:'มุมป้าน'};return{ask:`รูปสามเหลี่ยมที่มีด้านยาว ${Q.s.join(', ')} เป็นรูปสามเหลี่ยมชนิดใด`,wide:true,right:N[m],key:sk,opts:['มุมแหลม','มุมฉาก','มุมป้าน'],S:()=>runS(sc)}}
+  if(t==='est'){let a,b;do{a=rnd(1,9);b=rnd(1,9)}while(Number.isInteger(Math.hypot(a,b)));const s=a*a+b*b,lo=Math.floor(Math.sqrt(s));triPic(Math.max(a,b),Math.min(a,b),String(Math.max(a,b)),String(Math.min(a,b)),'?');
+    return{ask:`ด้านประกอบมุมฉากยาว ${a} และ ${b} ด้านตรงข้ามมุมฉากยาวอยู่ระหว่างจำนวนใด`,wide:true,right:`${lo} กับ ${lo+1}`,key:sk,opts:mkOpts(`${lo} กับ ${lo+1}`,[`${lo-1} กับ ${lo}`,`${lo+1} กับ ${lo+2}`,`${a+b-1} กับ ${a+b}`],sk),S:()=>textScene([[`c² = ${a*a} + ${b*b} = ${s}`],[`${lo}² = ${lo*lo} < ${s} < ${(lo+1)**2} = ${lo+1}² จึงได้ c ≈ ${Math.round(Math.sqrt(s)*100)/100}`,'var(--ok)']])}}
+  const Q=gen4(t),sc=ProbScene(g,Q,{H:V?310:320}),A=t==='ladder'?Q.h:t==='tv'?Q.d:Q.d;return{ask:Q.txt,num:true,unit:t==='ladder'?'เมตร':t==='tv'?'นิ้ว':'หน่วย',right:A,opts:numOpts(A,t==='ladder'?[Q.L-Q.leg,Q.L+Q.leg,A+1]:t==='tv'?[Q.w+Q.h,Q.w,A+2]:[Q.dx+Q.dy,A+1,A-1]),S:()=>runS(sc)}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>
