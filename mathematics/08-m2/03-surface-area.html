@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พื้นที่ผิวของปริซึมและทรงกระบอก · คณิตศาสตร์ ม.2</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.2 หน่วยที่ 3 พื้นที่ผิวของปริซึมและทรงกระบอก รูปคลี่ พื้นที่ผิวข้าง ความยาวรอบฐานคูณความสูง พื้นที่ผิวทั้งหมด ทรงกระบอก 2πrh ทาสีห้อง ฉลากกระป๋อง ห่อกล่องของขวัญ เต็นท์ และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.nf{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.nb{fill:light-dark(rgba(255,146,43,.7),rgba(255,146,43,.55))}
+.ns{fill:light-dark(rgba(116,192,252,.75),rgba(77,171,247,.55))}
+.nt{fill:light-dark(rgba(140,233,154,.8),rgba(64,192,87,.5))}
+.nu{fill:light-dark(rgba(177,151,252,.7),rgba(151,117,250,.5))}
+.edg{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.hid{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;opacity:.55}
+.cyb{fill:light-dark(rgba(116,192,252,.75),rgba(77,171,247,.55));stroke:var(--ink);stroke-width:2.5}
+.cyt{fill:light-dark(rgba(255,146,43,.75),rgba(255,146,43,.55));stroke:var(--ink);stroke-width:2.5}
+.lbl{fill:light-dark(rgba(64,192,87,.8),rgba(64,192,87,.6));stroke:var(--ink);stroke-width:2}
+.ofa{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.o0{fill:light-dark(#d0ebff,#1c3d5a)}.o1{fill:light-dark(#a5d8ff,#1864ab)}.o2{fill:light-dark(#74c0fc,#1971c2)}
+.oh{fill:light-dark(rgba(255,146,43,.75),rgba(255,146,43,.6))}.oh2{fill:light-dark(rgba(255,169,77,.9),rgba(232,89,12,.7))}
+.door{fill:light-dark(#fff,#2a2218);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.rib{stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.strip{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.trk{stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.cir{fill:light-dark(rgba(255,146,43,.75),rgba(255,146,43,.55));stroke:var(--ink);stroke-width:2.5}
+.rad{stroke:var(--ink);stroke-width:2.5}
+.sd{stroke-width:6;stroke-linecap:round}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.2</a>
+    <h1>พื้นที่ผิวของปริซึมและทรงกระบอก</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 2 · หน่วยที่ 3 · กางรูปคลี่ออก พื้นที่ผิวคือผลรวมพื้นที่ของทุกหน้า พื้นที่ผิวข้างเท่ากับความยาวรอบฐานคูณความสูง</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">รูปคลี่กับพื้นที่ผิว</h2>
+    <p>กางปริซึมออกเป็นรูปคลี่ หน้าทุกหน้าวางราบอยู่บนกระดาษ พื้นที่ผิวคือผลรวมของพื้นที่ทุกหน้า หน้าที่เป็นฐานมีสองหน้าที่เท่ากัน (สีส้ม) หน้าที่เหลือเป็นหน้าข้าง</p>
+    <div class="row"><button data-m="box" aria-pressed="true">ทรงสี่เหลี่ยมมุมฉาก</button><button data-m="tri" aria-pressed="false">ปริซึมสามเหลี่ยม</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 360" role="img" aria-label="ปริซึมที่กางออกเป็นรูปคลี่ พร้อมพื้นที่ของแต่ละหน้า"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">ขนาดใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">พื้นที่ผิวข้าง = ความยาวรอบฐาน × ความสูง</h2>
+    <p>หน้าข้างของปริซึมทุกหน้าสูงเท่ากัน ถ้าเรียงหน้าข้างต่อกันเป็นแถบ จะได้รูปสี่เหลี่ยมมุมฉากที่ยาวเท่ากับความยาวรอบฐาน และสูงเท่ากับความสูงของปริซึม</p>
+    <div class="row"><button data-m="tri" aria-pressed="true">ฐานสามเหลี่ยม</button><button data-m="rect" aria-pressed="false">ฐานสี่เหลี่ยมผืนผ้า</button><button data-m="trap" aria-pressed="false">ฐานสี่เหลี่ยมคางหมู</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="ฐานของปริซึมกับแถบหน้าข้างที่เรียงต่อกัน"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">พื้นที่ผิวของทรงกระบอก</h2>
+    <p>กลิ้งวงกลมที่เป็นฐานไปหนึ่งรอบ ได้ระยะเท่ากับความยาวรอบวง 2πr ผิวข้างของทรงกระบอกกางออกเป็นรูปสี่เหลี่ยมมุมฉากยาว 2πr สูง h พื้นที่ผิวข้างจึงเท่ากับ 2πrh</p>
+    <div class="row"><button data-m="can" aria-pressed="true">กระป๋องมีฝาสองข้าง</button><button data-m="cup" aria-pressed="false">แก้วไม่มีฝา</button><button data-m="pipe" aria-pressed="false">ท่อกลวง</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 380" role="img" aria-label="ทรงกระบอก วงกลมกลิ้งหนึ่งรอบ และรูปคลี่ของทรงกระบอก"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ในชีวิตจริง</h2>
+    <p>ก่อนคำนวณ ให้ดูว่าต้องใช้หน้าไหนบ้าง ไม่ใช่ทุกโจทย์ที่ใช้พื้นที่ผิวทั้งหมด</p>
+    <div class="row"><button data-m="paint" aria-pressed="true">ทาสีห้อง</button><button data-m="label" aria-pressed="false">ฉลากกระป๋อง</button><button data-m="gift" aria-pressed="false">ห่อกล่องของขวัญ</button><button data-m="tent" aria-pressed="false">เต็นท์</button></div>
+    <p class="story" id="story4"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 330" role="img" aria-label="ภาพประกอบโจทย์ หน้าที่ต้องใช้มีสีเข้ม"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>พื้นที่ผิวของทรงสี่เหลี่ยมมุมฉาก ปริซึมสามเหลี่ยม ทรงกระบอก และโจทย์ในชีวิตจริง</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ม.2/1</b> ประยุกต์ใช้ความรู้เรื่องพื้นที่ผิวของปริซึมและทรงกระบอกในการแก้ปัญหาคณิตศาสตร์และปัญหาในชีวิตจริง</li>
+        </ul>
+        <p class="sub">เครื่องพับรูปคลี่มาจาก ป.6 หน่วยที่ 9 และการกลิ้งวงกลมมาจาก ป.6 หน่วยที่ 8 ค่า π ใช้ 22/7 เมื่อรัศมีหารด้วย 7 ลงตัว นอกนั้นใช้ 3.14 และบอกในโจทย์ทุกครั้ง</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ทำไมพื้นที่ผิวข้างของปริซึมทุกชนิดหาได้ด้วยความยาวรอบฐาน × ความสูง</li>
+          <li>กระดาษห่อของขวัญต้องใช้มากกว่าพื้นที่ผิวพอดีหรือไม่ เพราะอะไร</li>
+          <li>ถ้ารัศมีของกระป๋องเพิ่มเป็นสองเท่า พื้นที่ฉลากเพิ่มเป็นกี่เท่า</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ตัดกล่องนมหรือกล่องยาสีฟันกางออก วัดแต่ละหน้าแล้วหาพื้นที่ผิว</li>
+          <li>ลอกฉลากกระป๋อง วัดความยาวและความกว้าง เทียบกับ 2πr และ h</li>
+          <li>วัดผนังห้องนอน ประมาณจำนวนถังสีที่ต้องใช้</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="02-real-numbers.html">← หน่วยที่ 2 จำนวนจริง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.2</a><a href="04-volume.html">หน่วยที่ 4 ปริมาตรของปริซึมและทรงกระบอก →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+const rad=d=>d*Math.PI/180;
+const fx=n=>f(Math.round(n*100)/100);
+/* π as the problem states it: 22/7 when the radius is a multiple of 7, otherwise 3.14 */
+const PI=r=>(2*r)%7===0?{v:22/7,s:'22/7',h:frH(22,7)}:{v:3.14,s:'3.14',h:'3.14'};
+/* ---------- folding nets (from ป.6 หน่วยที่ 9) ---------- */
+const v3={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]};
+const rotA=(p,a,u,th)=>{const q=v3.sub(p,a),c=Math.cos(th),s=Math.sin(th);return v3.add(a,v3.add(v3.add(v3.mul(q,c),v3.mul(v3.cross(u,q),s)),v3.mul(u,v3.dot(u,q)*(1-c))))};
+function mkNet(faces){faces.forEach(F=>{F.P3=F.pts.map(([x,z])=>[x,0,z]);if(F.parent<0)return;const a=[F.hinge[0][0],0,F.hinge[0][1]],b=[F.hinge[1][0],0,F.hinge[1][1]],u=v3.mul(v3.sub(b,a),1/Math.hypot(...v3.sub(b,a)));
+    const c=F.P3.reduce((s,p)=>v3.add(s,p),[0,0,0]).map(x=>x/F.P3.length),t=rotA(c,a,u,.1);F.a=a;F.u=u;F.sg=t[1]>0?1:-1});return faces}
+function foldPt(net,fi,p,t){let q=p,F=net[fi];while(F.parent>=0){q=rotA(q,F.a,F.u,F.sg*rad(F.ang)*t);F=net[F.parent]}return q}
+function foldAll(net,t){return net.map((F,i)=>F.P3.map(p=>foldPt(net,i,p,t)))}
+function center3(net){const pts=foldAll(net,1).flat();return pts.reduce((s,p)=>v3.add(s,p),[0,0,0]).map(x=>x/pts.length)}
+function NetView(layer,net,o){const{yaw=35,pitch=32,cx,cy,s}=o,cY=Math.cos(rad(yaw)),sY=Math.sin(rad(yaw)),cP=Math.cos(rad(pitch)),sP=Math.sin(rad(pitch)),off=o.off||[0,0,0];
+  const T3=p=>{const[x,y,z]=v3.sub(p,off),x1=x*cY+z*sY,z1=-x*sY+z*cY;return[cx+x1*s,cy-(y*cP-z1*sP)*s,y*sP+z1*cP]};const g=el(layer,'g');
+  return{draw(t){g.innerHTML='';const F3=foldAll(net,t),Pz=F3.map(f=>f.map(T3)),ord=Pz.map((f,i)=>[f.reduce((s,p)=>s+p[2],0)/f.length,i]).sort((a,b)=>a[0]-b[0]);
+    ord.forEach(([,i])=>{const f=Pz[i];el(g,'path',{class:'nf '+net[i].cls,d:'M'+f.map(p=>`${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')+'Z',style:'fill-opacity:.9'});if(net[i].lab&&t<.02){const c=f.reduce((s,p)=>[s[0]+p[0],s[1]+p[1]],[0,0]).map(x=>x/f.length);const e=T(g,c[0],c[1],net[i].lab,o.fs||(V?12:15));fit(e,net[i].lw||80)}});return F3},g}}
+async function foldAnim(view,a,b,al,fa){await anim(fa?0:2200,t=>{if(!al())return false;view.draw(a+(b-a)*ease(t))});if(al())view.draw(b);return al()}
+/* fit a net into a box, half-way between its folded and flat centres */
+function viewIn(svg,net,box){const c=center3(net),flat=net.map(F=>F.P3).flat(),xs=flat.map(p=>p[0]),zs=flat.map(p=>p[2]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs)),
+  fc=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...zs)+Math.max(...zs))/2],s=Math.min(box.w/(span*1.1),box.h/(span*.9));return{view:NetView(svg,net,{cx:box.x+box.w/2,cy:box.y+box.h/2,s,off:[(c[0]+fc[0])/2,0,(c[2]+fc[1])/2]}),s}}
+function boxNet(l,w,h){return mkNet([{pts:[[0,0],[l,0],[l,w],[0,w]],parent:-1,cls:'nb',A:l*w,nm:'ฐาน'},{pts:[[0,w],[l,w],[l,w+h],[0,w+h]],parent:0,hinge:[[0,w],[l,w]],ang:90,cls:'ns',A:l*h},{pts:[[0,w+h],[l,w+h],[l,2*w+h],[0,2*w+h]],parent:1,hinge:[[0,w+h],[l,w+h]],ang:90,cls:'nb',A:l*w,nm:'ฐาน'},
+  {pts:[[0,-h],[l,-h],[l,0],[0,0]],parent:0,hinge:[[0,0],[l,0]],ang:90,cls:'ns',A:l*h},{pts:[[-h,0],[0,0],[0,w],[-h,w]],parent:0,hinge:[[0,0],[0,w]],ang:90,cls:'nt',A:w*h},{pts:[[l,0],[l+h,0],[l+h,w],[l,w]],parent:0,hinge:[[l,0],[l,w]],ang:90,cls:'nt',A:w*h}])}
+/* a right-angled triangular prism lying on the side of length a: legs a, b, hypotenuse c, length L */
+function triNet(a,b,c,L){const angBC=Math.atan2(a,b)*180/Math.PI;return mkNet([{pts:[[0,0],[L,0],[L,a],[0,a]],parent:-1,cls:'ns',A:L*a},{pts:[[0,a],[L,a],[L,a+b],[0,a+b]],parent:0,hinge:[[0,a],[L,a]],ang:90,cls:'nt',A:L*b},{pts:[[0,a+b],[L,a+b],[L,a+b+c],[0,a+b+c]],parent:1,hinge:[[0,a+b],[L,a+b]],ang:180-angBC,cls:'nu',A:L*c},
+  {pts:[[0,0],[0,a],[-b,a]],parent:0,hinge:[[0,0],[0,a]],ang:90,cls:'nb',A:a*b/2,nm:'ฐาน'},{pts:[[L,0],[L,a],[L+b,a]],parent:0,hinge:[[L,0],[L,a]],ang:90,cls:'nb',A:a*b/2,nm:'ฐาน'}])}
+
+/* ---------- part 1: nets ---------- */
+function gen1(m){if(m==='box'){const l=rnd(4,9),w=rnd(2,6),h=rnd(2,6);return{m,l,w,h}}const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[4,3,5]]),L=rnd(Math.max(a,b)+1,14);return{m,a,b,c,L}}
+function NetScene(svg,Q){const H=V?380:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const box=V?{x:14,y:10,w:VW-28,h:H-70}:{x:12,y:12,w:VW*.56,h:H-24},net=Q.m==='box'?boxNet(Q.l,Q.w,Q.h):triNet(Q.a,Q.b,Q.c,Q.L),{view}=viewIn(svg,net,box),ov=el(svg,'g'),nx=VW*.6,
+  note=V?Work(ov,H-22,V?15:17):Notes(ov,nx,40,34,V?15:17,VW-nx-10),bases=net.filter(F=>F.nm),sides=net.filter(F=>!F.nm),BA=bases[0].A,SA=sides.reduce((s,F)=>s+F.A,0);view.draw(1);
+  const dims=Q.m==='box'?`กว้าง ${Q.w} ยาว ${Q.l} สูง ${Q.h} ซม.`:`ฐานเป็นรูปสามเหลี่ยมมุมฉาก ด้าน ${Q.a}, ${Q.b}, ${Q.c} ยาว ${Q.L} ซม.`;
+  net.forEach(F=>F.lw=V?44:64);
+  const S=[async()=>{note(dims);return[Q.m==='box'?'ทรงสี่เหลี่ยมมุมฉากเป็นปริซึมที่ฐานเป็นรูปสี่เหลี่ยมมุมฉาก':'ปริซึมสามเหลี่ยมวางนอนตะแคง ฐานสองหน้าอยู่ที่ปลาย',dims]},
+    async(al,fa)=>{if(!await foldAnim(view,1,0,al,fa))return;note(`กางออกได้ ${net.length} หน้า`);return[`กางออกเป็นรูปคลี่ ${net.length} หน้า`,'พื้นที่ผิวคือผลรวมของพื้นที่ทุกหน้า']},
+    async()=>{bases.forEach(F=>F.lab=String(fx(F.A)));view.draw(0);note(`ฐาน 2 หน้า: 2 × ${fx(BA)} = ${fx(2*BA)}`,'var(--cb)');return[`ฐานสองหน้าเท่ากัน หน้าละ ${fx(BA)} ตร.ซม.`,Q.m==='box'?`${Q.l} × ${Q.w} = ${Q.l*Q.w}`:`½ × ${Q.a} × ${Q.b} = ${fx(BA)}`]},
+    async()=>{sides.forEach(F=>F.lab=String(fx(F.A)));view.draw(0);note(`หน้าข้าง: ${sides.map(F=>fx(F.A)).join(' + ')} = ${fx(SA)}`,'var(--ca)');return[`หน้าข้าง ${sides.length} หน้า รวม ${fx(SA)} ตร.ซม.`,Q.m==='box'?'หน้าตรงข้ามกันเท่ากันเป็นคู่':`${Q.L} × ${Q.a}, ${Q.L} × ${Q.b}, ${Q.L} × ${Q.c}`]},
+    async()=>{note(`พื้นที่ผิว = ${fx(2*BA)} + ${fx(SA)} = ${fx(2*BA+SA)}`,'var(--ok)');return[`พื้นที่ผิวทั้งหมด = ${fx(2*BA)} + ${fx(SA)} = <span class="c">${fx(2*BA+SA)}</span> ตารางเซนติเมตร`,'พื้นที่ผิว = พื้นที่ฐาน × 2 + พื้นที่ผิวข้าง']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'box',gen1,NetScene);
+
+/* ---------- part 2: the side faces as one strip ---------- */
+const SCOL=['var(--ca)','var(--cb)','var(--cd)','var(--ce)'];
+function gen2(m){const h=rnd(4,10);if(m==='tri'){const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15]]);return{m,h,sides:[b,c,a],pts:[[0,0],[b,0],[0,a]],area:a*b/2,af:`½ × ${b} × ${a}`}}
+  if(m==='rect'){const l=rnd(4,12),w=rnd(2,8);return{m,h,sides:[l,w,l,w],pts:[[0,0],[l,0],[l,w],[0,w]],area:l*w,af:`${l} × ${w}`}}
+  const[p,q]=pick([[12,6],[10,4],[16,10],[14,8]]);return{m,h,sides:[p,5,q,5],pts:[[0,0],[p,0],[p-3,4],[3,4]],area:(p+q)*2,af:`½ × (${p} + ${q}) × 4`}}
+function StripScene(svg,Q){const H=V?380:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const{h,sides}=Q,P=sides.reduce((s,x)=>s+x,0),ov=el(svg,'g'),fs=V?13:16,
+  xs=Q.pts.map(p=>p[0]),ys=Q.pts.map(p=>p[1]),bw=Math.max(...xs),bh=Math.max(...ys),kp=Math.min((V?VW*.5:VW*.36)/bw,(V?120:130)/bh),px=V?20:30,py=(V?24:28)+bh*kp,PP=Q.pts.map(([x,y])=>({x:px+x*kp,y:py-y*kp})),
+  k=Math.min((VW-(V?50:70))/P,(V?120:110)/h),sx=(VW-P*k)/2,sy=V?H-60:H-48,st=sy-h*k,nx=V?VW*.58:VW*.5,note=Notes(ov,nx,V?30:40,V?26:32,V?13:17,VW-nx-10);
+  poly(ov,PP,'nf nb');Q.sides.forEach((s,i)=>{const a=PP[i],b=PP[(i+1)%PP.length],m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},c=cen(PP),u=unit(sub2(m,c));T(ov,m.x+u.x*fs*1.1,m.y+u.y*fs*1.1,String(s),fs,`fill:${SCOL[i]}`)});
+  const S=[async()=>{note(`ฐาน: พื้นที่ ${Q.af} = ${Q.area}`,'var(--cb)');note(`ความสูงของปริซึม ${h} ซม.`);return[`ปริซึมสูง ${h} ซม. ฐานมีด้านยาว ${sides.join(', ')} ซม.`,'หน้าข้างแต่ละหน้าเป็นรูปสี่เหลี่ยมมุมฉาก กว้างเท่ากับด้านของฐาน สูง '+h]},
+    async(al,fa)=>{let x=sx;for(let i=0;i<sides.length;i++){const a=PP[i],b=PP[(i+1)%PP.length],e=line(ov,a,b,'sd');e.style.stroke=SCOL[i];popE(e);const r=el(ov,'rect',{class:'strip',x,y:sy,width:sides[i]*k,height:0,style:`fill:${SCOL[i]};fill-opacity:.55`}),y0=sy;
+        await anim(fa?0:450,t=>{if(!al())return false;r.setAttribute('y',sy-h*k*t);r.setAttribute('height',h*k*t)});if(!al())return;T(ov,x+sides[i]*k/2,st+h*k/2,String(sides[i]*h),fs,'fill:var(--ink)');x+=sides[i]*k}
+      return['หน้าข้างทุกหน้าสูงเท่ากัน เรียงต่อกันเป็นแถบยาว',sides.map(s=>`${s} × ${h}`).join(' + ')]},
+    async()=>{brace(ov,sx,sx+P*k,sy+8,1,`ความยาวรอบฐาน ${sides.join(' + ')} = ${P}`,'var(--accent)',fs);el(ov,'path',{class:'brc',style:'stroke:var(--ok)',d:`M${sx-8} ${st}H${sx-14}V${sy}H${sx-8}`});T(ov,sx-20,(st+sy)/2,String(h),fs,'fill:var(--ok);text-anchor:end');
+      note(`แถบยาว ${P} สูง ${h}`,'var(--accent)');return[`แถบนี้เป็นรูปสี่เหลี่ยมมุมฉากยาว ${P} (ความยาวรอบฐาน) สูง ${h}`,'']},
+    async()=>{note(`ผิวข้าง = ${P} × ${h} = ${P*h}`,'var(--ca)');return[`พื้นที่ผิวข้าง = ความยาวรอบฐาน × ความสูง = ${P} × ${h} = ${P*h} ตร.ซม.`,`ตรวจ: ${sides.map(s=>s*h).join(' + ')} = ${P*h}`]},
+    async()=>{note(`ทั้งหมด = ${P*h} + 2 × ${Q.area} = ${P*h+2*Q.area}`,'var(--ok)');return[`พื้นที่ผิวทั้งหมด = ${P*h} + 2 × ${Q.area} = <span class="c">${P*h+2*Q.area}</span> ตร.ซม.`,'บวกฐานสองหน้าที่เหมือนกัน']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw2=wire(2,'tri',gen2,StripScene);
+
+/* ---------- part 3: cylinder ---------- */
+function cylinder(layer,cx,yb,R,Hh,o={}){const g=el(layer,'g'),ry=R*.3;el(g,'path',{class:o.body||'cyb',d:`M${cx-R} ${yb-Hh}L${cx-R} ${yb}A${R} ${ry} 0 0 0 ${cx+R} ${yb}L${cx+R} ${yb-Hh}`});el(g,'path',{class:'hid',d:`M${cx-R} ${yb}A${R} ${ry} 0 0 1 ${cx+R} ${yb}`});
+  if(o.band){const[y0,y1]=o.band;el(g,'path',{class:'lbl',d:`M${cx-R} ${yb-y1}L${cx-R} ${yb-y0}A${R} ${ry} 0 0 0 ${cx+R} ${yb-y0}L${cx+R} ${yb-y1}A${R} ${ry} 0 0 1 ${cx-R} ${yb-y1}`})}
+  el(g,'ellipse',{class:o.top||'cyt',cx,cy:yb-Hh,rx:R,ry});return g}
+function gen3(m){const r=pick([7,14,2,3,4,5,10]),h=pick(r%7===0?[10,20,15,30]:[6,8,10,12,15,20]);return{m,r,h}}
+function CylScene(svg,Q){const H=V?360:380;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const{r,h}=Q,pi=PI(r),C=2*pi.v*r,Lat=C*h,B=pi.v*r*r,nb=Q.m==='can'?2:Q.m==='cup'?1:0,ov=el(svg,'g'),fs=V?13:16,
+  k=Math.min((VW-40)/(r*(2*Math.PI+2.4)),(H-(V?100:86))/(h+4*r)),R=r*k,L=2*Math.PI*R,x0=20+R*1.2,yt=16+2*R+6,yb=yt+h*k,work=Work(ov,H-(V?18:22),V?14:18);
+  const cyl=cylinder(ov,VW/2,yb,R,h*k);const lr=line(ov,{x:VW/2,y:yb-h*k},{x:VW/2+R,y:yb-h*k},'rad');const t1=T(ov,VW/2+R/2,yb-h*k-R*.3-fs*.7,`r = ${r}`,fs,'fill:var(--cb)'),t2=T(ov,VW/2+R+10,yb-h*k/2,`h = ${h}`,fs,'fill:var(--ca);text-anchor:start');
+  const Bc=el(ov,'g');let tr;
+  const S=[async()=>{work(`π ≈ ${pi.s}`);return[`ทรงกระบอกรัศมี ${r} ซม. สูง ${h} ซม. (ใช้ π ≈ ${pi.s})`,Q.m==='can'?'มีฝาด้านบนและด้านล่าง':Q.m==='cup'?'มีก้นแต่ไม่มีฝา':'ท่อกลวง ไม่มีทั้งสองด้าน']},
+    async(al,fa)=>{cyl.remove();lr.remove();t1.remove();t2.remove();tr=line(ov,{x:x0,y:yb},{x:x0,y:yb},'trk');const wh=el(Bc,'g');el(wh,'circle',{class:'cir',r:R,cx:0,cy:0});el(wh,'line',{class:'rad',x1:0,y1:0,x2:0,y2:-R});el(wh,'circle',{cx:0,cy:-R,r:5,style:'fill:var(--accent)'});
+      const place=t=>{wh.setAttribute('transform',`translate(${x0+L*t} ${yb+R}) rotate(${-360*t})`);tr.setAttribute('x2',x0+L*t)};place(0);if(!fa){await sleep(400);if(!al())return}
+      await anim(fa?0:2400,t=>{if(!al())return false;place(t)});if(!al())return;place(1);tline(ov,x0+L/2,yb-fs*.9,`2πr = 2 × ${pi.s} × ${r} = ${fx(C)}`,fs,'fill:var(--accent)');work(`ความยาวรอบวง = 2πr = ${fx(C)} ซม.`);return['กลิ้งวงกลมฐานไปหนึ่งรอบ จุดสีแดงกลับมาแตะขอบอีกครั้ง',`ระยะที่กลิ้งได้คือความยาวรอบวง 2πr = ${fx(C)} ซม.`]},
+    async(al,fa)=>{const rc=el(ov,'rect',{class:'cyb',x:x0,y:yb,width:L,height:0});ov.insertBefore(rc,ov.firstChild);await anim(fa?0:900,t=>{if(!al())return false;rc.setAttribute('y',yb-h*k*t);rc.setAttribute('height',h*k*t)});if(!al())return;
+      T(ov,x0+L/2,yb-h*k/2,`${fx(C)} × ${h} = ${fx(Lat)}`,fs+1);T(ov,x0-8,yb-h*k/2,String(h),fs,'fill:var(--ca);text-anchor:end');work(`ผิวข้าง = 2πrh = ${fx(C)} × ${h} = ${fx(Lat)}`);return[`ผิวข้างกางออกเป็นรูปสี่เหลี่ยมมุมฉากยาว 2πr สูง h`,`พื้นที่ผิวข้าง = 2πrh = ${fx(C)} × ${h} = ${fx(Lat)} ตร.ซม.`]},
+    async(al,fa)=>{const end={x:x0+L,y:yb+R},mid={x:x0+L/2,y:yb+R},wh=Bc.firstChild;if(nb===0){await anim(fa?0:500,t=>{if(!al())return false;wh.style.opacity=1-t});wh.remove();work(`ท่อไม่มีฐาน`);return['ท่อกลวงไม่มีฐานทั้งสองด้าน ใช้แค่ผิวข้าง','']}
+      await anim(fa?0:700,t=>{if(!al())return false;const e=ease(t);wh.setAttribute('transform',`translate(${end.x+(mid.x-end.x)*e} ${end.y})`)});if(!al())return;
+      if(nb===2){const g2=el(ov,'g',{transform:`translate(${mid.x} ${yb-h*k-R})`});el(g2,'circle',{class:'cir',r:R,cx:0,cy:0});popE(g2)}T(ov,mid.x+R+8,yb+R,`πr² = ${fx(B)}`,fs,'fill:var(--cb);text-anchor:start');
+      work(`ฐาน ${nb} วง: ${nb} × ${pi.s} × ${r}² = ${fx(nb*B)}`);return[`ฐาน${nb===2?'สองวง':'หนึ่งวง'} วงละ πr² = ${pi.s} × ${r}² = ${fx(B)} ตร.ซม.`,'']},
+    async()=>{const tot=Lat+nb*B;work(nb?`${fx(Lat)} + ${nb===2?'2 × ':''}${fx(B)} = ${fx(tot)}`:`= ${fx(Lat)}`);return[`พื้นที่ผิว${nb===2?'ทั้งหมด':'ที่ใช้'} = <span class="c">${fx(tot)}</span> ตารางเซนติเมตร`,nb===2?'พื้นที่ผิวทรงกระบอก = 2πrh + 2πr² = 2πr(h + r)':nb===1?'แก้วไม่มีฝา: 2πrh + πr²':'ท่อ: ใช้เฉพาะผิวข้าง 2πrh']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'can',gen3,CylScene);
+
+/* ---------- part 4: problems ---------- */
+/* an oblique box: front l × h, depth w drawn up and to the right */
+function obox(layer,o,l,w,h,k,cls=['o1','o0','o2']){const g=el(layer,'g'),dx=w*k*.55,dy=w*k*.38,A={x:o.x,y:o.y},F=(x,y,z)=>({x:o.x+x*k+z*dx/w,y:o.y-y*k-z*dy/w}),q=P=>poly(g,P,'ofa '+(P.c||''));
+  const front=[F(0,0,0),F(l,0,0),F(l,h,0),F(0,h,0)],top=[F(0,h,0),F(l,h,0),F(l,h,w),F(0,h,w)],right=[F(l,0,0),F(l,0,w),F(l,h,w),F(l,h,0)];
+  [front,top,right].forEach((P,i)=>poly(g,P,'ofa '+cls[i]));return{g,F}}
+function gen4(m){if(m==='paint'){const l=rnd(4,6),w=rnd(3,4),h=3,cov=pick([10,12,15]);const A=2*(l+w)*h-2;return{m,l,w,h,cov,A,cans:Math.ceil(A/cov),txt:`ห้องกว้าง ${w} เมตร ยาว ${l} เมตร สูง ${h} เมตร มีประตูกว้าง 1 เมตร สูง 2 เมตร ต้องการทาสีผนังทั้งสี่ด้าน (ไม่ทาประตู) สีหนึ่งถังทาได้ ${cov} ตารางเมตร ต้องใช้สีอย่างน้อยกี่ถัง`}}
+  if(m==='label'){const r=pick([7,3.5,4,5,3]),h=pick([10,12,14]),lh=h-2,pi=PI(r);return{m,r,h,lh,pi,A:2*pi.v*r*lh,txt:`กระป๋องรัศมี ${f(r)} ซม. สูง ${h} ซม. ติดฉลากรอบกระป๋องสูง ${lh} ซม. ฉลากมีพื้นที่กี่ตารางเซนติเมตร (ใช้ π ≈ ${pi.s})`}}
+  if(m==='gift'){const l=rnd(20,40),w=rnd(10,Math.min(25,l-6)),h=rnd(5,15);return{m,l,w,h,A:2*(l*w+l*h+w*h),txt:`กล่องของขวัญกว้าง ${w} ซม. ยาว ${l} ซม. สูง ${h} ซม. ต้องใช้กระดาษห่ออย่างน้อยกี่ตารางเซนติเมตร (ไม่คิดส่วนที่ทับกัน)`}}
+  const[B,s,t]=pick([[6,5,4],[8,5,3],[16,10,6],[12,10,8]]),L=rnd(3,5)*(B>10?1:2);return{m,B,s,t,L,A:2*s*L+B*t,txt:`เต็นท์ทรงปริซึมสามเหลี่ยม ด้านหน้าเป็นรูปสามเหลี่ยมหน้าจั่วฐาน ${B} ฟุต สูง ${t} ฟุต ด้านเอียงยาว ${s} ฟุต เต็นท์ยาว ${L} ฟุต ต้องใช้ผ้ากี่ตารางฟุต (ไม่มีผ้าปูพื้น)`}}
+function ProbScene(svg,Q,o={}){const H=o.H||(V?320:330);stageOf(svg,H);svg.dataset.q=JSON.stringify({m:Q.m});const ov=el(svg,'g'),fs=V?13:16,nx=V?VW/2:VW*.56,work=V?Work(ov,H-(V?18:22),V?14:17):null,note=V?(h=>work(h)):Notes(ov,nx,46,34,V?15:17,VW-nx-10),pw=V?VW-70:VW*.46,px=V?40:44;let S;
+  if(Q.m==='paint'||Q.m==='gift'){const{l,w,h}=Q,k=Math.min(pw/(l+w*.55),(H-(V?90:60))/(h+w*.38)),o0={x:px+(pw-(l+w*.55)*k)/2,y:H-(V?56:30)},paint=Q.m==='paint';
+    const B=obox(ov,o0,l,w,h,k,paint?['o1','o0','o2']:['o1','o0','o2']),F=B.F;let door;
+    T(ov,(F(0,0,0).x+F(l,0,0).x)/2,F(0,0,0).y+fs*.9,String(l),fs,'fill:var(--ca)');T(ov,F(l,0,0).x+w*k*.28+10,F(l,0,w/2).y+6,String(w),fs,'fill:var(--cb);text-anchor:start');T(ov,F(0,0,0).x-8,F(0,h/2,0).y,String(h),fs,'fill:var(--ok);text-anchor:end');
+    if(paint){S=[async()=>{B.g.remove();const B2=obox(ov,o0,l,w,h,k,['oh','o0','oh2']);ov.insertBefore(B2.g,ov.firstChild);door=poly(ov,[F(l*.2,0,0),F(l*.2+1,0,0),F(l*.2+1,2,0),F(l*.2,2,0)],'door');note(`ผนัง: 2 × (${l} + ${w}) × ${h} = ${2*(l+w)*h}`);return['ผนังสี่ด้านเป็นผิวข้างของทรงสี่เหลี่ยมมุมฉาก (ไม่รวมพื้นและเพดาน)',`ความยาวรอบห้อง × ความสูง = 2 × (${l} + ${w}) × ${h} = ${2*(l+w)*h} ตร.ม.`]},
+        async()=>{popE(door);note(`หักประตู 1 × 2 = 2 → ${Q.A}`,'var(--accent)');return[`หักประตู 1 × 2 = 2 ตร.ม. เหลือพื้นที่ที่ต้องทา ${Q.A} ตร.ม.`,'']},
+        async()=>{note(`${Q.A} ÷ ${Q.cov} = ${fx(Q.A/Q.cov)}`);return[`${Q.A} ÷ ${Q.cov} = ${fx(Q.A/Q.cov)} ถัง`,Number.isInteger(Q.A/Q.cov)?'ลงตัวพอดี':'ไม่ลงตัว ต้องซื้อเพิ่มอีกหนึ่งถัง เพราะซื้อสีครึ่งถังไม่ได้']},
+        async()=>{note(`ใช้ ${Q.cans} ถัง`,'var(--ok)');return[`ต้องใช้สีอย่างน้อย <span class="c">${Q.cans}</span> ถัง`,'']}]}
+    else{S=[async()=>{const c=F(l/2,0,0),c2=F(l/2,h,0),c3=F(l/2,h,w),c4=F(0,h,w/2),c5=F(l,h,w/2),c6=F(l,0,w/2);line(ov,c,c2,'rib');line(ov,c2,c3,'rib');line(ov,c4,c5,'rib');line(ov,c5,c6,'rib');note(`ห่อทุกหน้า: ใช้พื้นที่ผิวทั้งหมด`);return['ห่อกล่องต้องคลุมทั้ง 6 หน้า ใช้พื้นที่ผิวทั้งหมด','']},
+        async()=>{note(`2 × ${l} × ${w} = ${2*l*w}`,'var(--cb)');note(`2 × ${l} × ${h} = ${2*l*h}`,'var(--ca)');note(`2 × ${w} × ${h} = ${2*w*h}`,'var(--cd)');return['หน้าตรงข้ามเท่ากันเป็นคู่ คิดสามคู่',`${2*l*w} + ${2*l*h} + ${2*w*h}`]},
+        async()=>{note(`รวม ${f(Q.A)} ตร.ซม.`,'var(--ok)');return[`ต้องใช้กระดาษอย่างน้อย <span class="c">${f(Q.A)}</span> ตารางเซนติเมตร`,'ห่อจริงต้องเผื่อส่วนที่ทับกันอีกเล็กน้อย']}]}}
+  else if(Q.m==='label'){const{r,h,lh,pi}=Q,k=Math.min(pw*.6/(2*r),(H-(V?100:70))/(h+r*.6)),R=r*k,cx=px+pw/2,yb=H-(V?60:30);cylinder(ov,cx,yb,R,h*k,{body:'cyb',top:'cyt'});
+    T(ov,cx-R-8,yb-h*k/2,`${h}`,fs,'fill:var(--ca);text-anchor:end');let bd;
+    S=[async()=>{bd=cylinder(ov,cx,yb,R,h*k,{band:[k,(lh+1)*k],body:'cyb',top:'cyt'});T(ov,cx+R+8,yb-h*k/2,`ฉลาก ${lh}`,fs,'fill:var(--ok);text-anchor:start');note('ฉลากพันรอบ = ผิวข้าง');return['ฉลากพันรอบกระป๋อง เป็นส่วนหนึ่งของผิวข้างของทรงกระบอก',`กางออกเป็นรูปสี่เหลี่ยมมุมฉากยาว 2πr สูง ${lh} ซม.`]},
+      async()=>{note(`2πr = 2 × ${pi.s} × ${f(r)} = ${fx(2*pi.v*r)}`);return[`ความยาวรอบกระป๋อง 2πr = 2 × ${pi.s} × ${f(r)} = ${fx(2*pi.v*r)} ซม.`,'']},
+      async()=>{note(`${fx(2*pi.v*r)} × ${lh} = ${fx(Q.A)}`,'var(--ok)');return[`พื้นที่ฉลาก = ${fx(2*pi.v*r)} × ${lh} = <span class="c">${fx(Q.A)}</span> ตร.ซม.`,'ไม่ต้องบวกฝากระป๋อง เพราะฉลากไม่ได้คลุมฝา']}]}
+  else{const{B,s,t,L}=Q,k=Math.min(pw/(B+L*.6),(H-(V?90:60))/(t+L*.4)),x0=px+(pw-(B+L*.6)*k)/2,y0=H-(V?56:30),d={x:L*k*.6,y:-L*k*.4},Fr=[{x:x0,y:y0},{x:x0+B*k,y:y0},{x:x0+B*k/2,y:y0-t*k}],Bk=Fr.map(p=>add(p,d));
+    const lside=poly(ov,[Fr[0],Fr[2],Bk[2],Bk[0]],'ofa o0'),rside=poly(ov,[Fr[1],Bk[1],Bk[2],Fr[2]],'ofa o2'),fr=poly(ov,Fr,'ofa o1');line(ov,Bk[0],Bk[1],'hid');
+    T(ov,(Fr[0].x+Fr[1].x)/2,y0+fs*.9,String(B),fs,'fill:var(--ca)');T(ov,(Fr[1].x+Bk[1].x)/2+10,(Fr[1].y+Bk[1].y)/2+8,String(L),fs,'fill:var(--cb);text-anchor:start');T(ov,(Fr[0].x+Fr[2].x)/2-10,(Fr[0].y+Fr[2].y)/2,String(s),fs,'fill:var(--cd);text-anchor:end');
+    S=[async()=>{rside.setAttribute('class','ofa oh2');lside.setAttribute('class','ofa oh');note(`ด้านเอียง 2 × ${s} × ${L} = ${2*s*L}`,'var(--cb)');return['ผ้าคลุมหลังคาสองด้าน เป็นรูปสี่เหลี่ยมมุมฉาก',`2 × ${s} × ${L} = ${2*s*L} ตร.ฟุต`]},
+      async()=>{fr.setAttribute('class','ofa oh');note(`หน้าหลัง 2 × ½ × ${B} × ${t} = ${B*t}`,'var(--cb)');return['ด้านหน้าและด้านหลังเป็นรูปสามเหลี่ยม (ฐานของปริซึม)',`2 × ½ × ${B} × ${t} = ${B*t} ตร.ฟุต`]},
+      async()=>{note(`รวม ${Q.A} ตร.ฟุต`,'var(--ok)');return[`ต้องใช้ผ้า ${2*s*L} + ${B*t} = <span class="c">${Q.A}</span> ตารางฟุต`,`ไม่รวมพื้น ${B} × ${L} = ${B*L} เพราะไม่มีผ้าปูพื้น`]}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw4=wire(4,'paint',gen4,ProbScene,Q=>Q.txt);
+
+/* ---------- game ---------- */
+const PLAN=['boxSA','lat','triSA','faces','cylLat','cylSA','label','paint'];
+function boxPic(l,w,h){const Hg=V?200:220;stageOf(g,Hg);const pw=V?VW-60:VW*.5,k=Math.min(pw/(l+w*.55),(Hg-60)/(h+w*.38)),o={x:(VW-(l+w*.55)*k)/2,y:Hg-30},B=obox(g,o,l,w,h,k),F=B.F,fs=V?13:16;
+  T(g,(F(0,0,0).x+F(l,0,0).x)/2,F(0,0,0).y+fs*.9,String(l),fs,'fill:var(--ca)');T(g,F(l,0,0).x+w*k*.28+10,F(l,0,w/2).y+6,String(w),fs,'fill:var(--cb);text-anchor:start');T(g,F(0,0,0).x-8,F(0,h/2,0).y,String(h),fs,'fill:var(--ok);text-anchor:end')}
+function cylPic(r,h){const Hg=V?200:220;stageOf(g,Hg);const k=Math.min((V?VW*.4:VW*.25)/(2*r),(Hg-70)/(h+r*.6)),R=r*k,yb=Hg-30,fs=V?13:16;cylinder(g,VW/2,yb,R,h*k);line(g,{x:VW/2,y:yb-h*k},{x:VW/2+R,y:yb-h*k},'rad');T(g,VW/2+R/2,yb-h*k-R*.3-fs*.7,`r = ${f(r)}`,fs,'fill:var(--cb)');T(g,VW/2+R+10,yb-h*k/2,`h = ${h}`,fs,'fill:var(--ca);text-anchor:start')}
+function makeQ(t){
+  if(t==='boxSA'){const l=rnd(4,10),w=rnd(2,7),h=rnd(2,8),A=2*(l*w+l*h+w*h);boxPic(l,w,h);return{ask:`ทรงสี่เหลี่ยมมุมฉากกว้าง ${w} ยาว ${l} สูง ${h} ซม. มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร`,num:true,unit:'ตร.ซม.',right:A,opts:numOpts(A,[l*w*h,l*w+l*h+w*h,2*(l+w)*h,A+2*l*w]),S:()=>textScene([[`2 × (${l*w} + ${l*h} + ${w*h})`],[`= ${A}`,'var(--ok)']]),msg:`มีหน้าตรงข้ามกันสามคู่: 2 × (${l*w} + ${l*h} + ${w*h}) = ${A} (${l*w*h} คือปริมาตร)`}}
+  if(t==='lat'){const s=pick([[3,4,5],[5,5,6],[6,8,10],[4,7,9],[5,12,13]]),h=rnd(5,12),P=s[0]+s[1]+s[2],A=P*h;banner(`ฐานด้าน ${s.join(', ')} · สูง ${h}`,'พื้นที่ผิวข้าง = ?');return{ask:`ปริซึมฐานสามเหลี่ยมด้านยาว ${s.join(', ')} ซม. สูง ${h} ซม. พื้นที่ผิวข้างเท่าไร`,num:true,unit:'ตร.ซม.',right:A,opts:numOpts(A,[P+h,2*A,s[0]*s[1]*h,A-h*s[2]]),S:()=>textScene([[`ความยาวรอบฐาน = ${s.join(' + ')} = ${P}`],[`ผิวข้าง = ${P} × ${h} = ${A}`,'var(--ok)']]),msg:`ความยาวรอบฐาน × ความสูง = ${P} × ${h} = ${A}`}}
+  if(t==='triSA'){const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]),L=rnd(6,15),A=(a+b+c)*L+a*b;banner(`ฐานสามเหลี่ยมมุมฉาก ${a}, ${b}, ${c} · ยาว ${L}`,'พื้นที่ผิวทั้งหมด = ?');return{ask:`ปริซึมฐานสามเหลี่ยมมุมฉากด้าน ${a}, ${b}, ${c} ซม. ยาว ${L} ซม. พื้นที่ผิวทั้งหมดเท่าไร`,num:true,unit:'ตร.ซม.',right:A,opts:numOpts(A,[(a+b+c)*L+a*b/2,(a+b+c)*L,a*b*L/2,(a+b+c)*L+2*a*b]),S:()=>textScene([[`ผิวข้าง = ${a+b+c} × ${L} = ${(a+b+c)*L}`],[`ฐาน 2 หน้า = 2 × ½ × ${a} × ${b} = ${a*b}`],[`รวม ${A}`,'var(--ok)']]),msg:`ฐานมีสองหน้า หน้าละ ½ × ${a} × ${b} = ${a*b/2}`}}
+  if(t==='faces'){const n=pick([5,6,8]),N={5:'ห้าเหลี่ยม',6:'หกเหลี่ยม',8:'แปดเหลี่ยม'};banner(`ปริซึมฐาน${N[n]}`,'มีกี่หน้า');return{ask:`ปริซึมฐาน${N[n]}มีหน้าทั้งหมดกี่หน้า`,num:true,unit:'หน้า',right:n+2,opts:numOpts(n+2,[n,2*n,n+1]),S:()=>textScene([[`หน้าข้าง ${n} หน้า (หนึ่งหน้าต่อหนึ่งด้านของฐาน)`],[`ฐาน 2 หน้า รวม ${n+2} หน้า`,'var(--ok)']])}}
+  if(t==='cylLat'){const r=pick([7,14]),h=pick([5,10,12,20]),A=2*22*r*h/7;cylPic(r,h);return{ask:`ทรงกระบอกรัศมี ${r} ซม. สูง ${h} ซม. พื้นที่ผิวข้างเท่าไร (π ≈ 22/7)`,num:true,unit:'ตร.ซม.',right:A,opts:numOpts(A,[22*r*r*h/7,22*r*h/7,2*22*r*r/7]),S:()=>textScene([[`2πr = 2 × 22/7 × ${r} = ${44*r/7}`],[`2πrh = ${44*r/7} × ${h} = ${A}`,'var(--ok)']]),msg:`ผิวข้าง = 2πrh = ${f(A)} (πr²h คือปริมาตร)`}}
+  if(t==='cylSA'){const r=pick([2,3,4,5,10]),h=pick([5,6,8,10]),A=Math.round(2*314*r*(r+h))/100;cylPic(r,h);return{ask:`ทรงกระบอกปิดหัวท้าย รัศมี ${r} ซม. สูง ${h} ซม. พื้นที่ผิวทั้งหมดเท่าไร (π ≈ 3.14)`,num:true,unit:'ตร.ซม.',right:A,opts:numOpts(A,[Math.round(314*r*(2*h+r))/100,Math.round(628*r*h)/100,Math.round(314*r*r*h)/100]),S:()=>textScene([[`2πrh = ${fx(6.28*r*h)} · 2πr² = ${fx(6.28*r*r)}`],[`รวม ${fx(A)}`,'var(--ok)']]),msg:`2πr(h + r) = 2 × 3.14 × ${r} × ${h+r} = ${fx(A)} (มีฐานสองวง)`}}
+  if(t==='label'){const Q=gen4('label'),sc=ProbScene(g,Q,{H:V?300:300});return{ask:Q.txt,num:true,unit:'ตร.ซม.',right:Math.round(Q.A*100)/100,opts:numOpts(Math.round(Q.A*100)/100,[Math.round(Q.pi.v*Q.r*Q.lh*100)/100,Math.round((2*Q.pi.v*Q.r*Q.lh+2*Q.pi.v*Q.r*Q.r)*100)/100,Math.round(Q.pi.v*Q.r*Q.r*Q.lh*100)/100]),S:()=>runS(sc)}}
+  const Q=gen4('paint'),sc=ProbScene(g,Q,{H:V?300:300});return{ask:Q.txt,num:true,unit:'ถัง',right:Q.cans,opts:numOpts(Q.cans,[Math.floor(Q.A/Q.cov)||Q.cans+2,Q.cans+1,Math.ceil((Q.A+2+2*Q.l*Q.w)/Q.cov)]),S:()=>runS(sc)}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>
