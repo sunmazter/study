@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์ ม.3</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนคณิตศาสตร์มัธยมศึกษาปีที่ 3 จำนวน 13 หน่วย ตามหลักสูตรแกนกลาง อสมการเชิงเส้นตัวแปรเดียว การแยกตัวประกอบพหุนามดีกรีสูงกว่าสอง สมการกำลังสอง ความคล้าย กราฟของฟังก์ชันกำลังสอง พาราโบลา แผนภาพกล่อง ระบบสมการเชิงเส้นสองตัวแปร วงกลม คอร์ด เส้นสัมผัส พื้นที่ผิวและปริมาตรของพีระมิด กรวย ทรงกลม ความน่าจะเป็น อัตราส่วนตรีโกณมิติ ทุกหน่วยมีภาพเคลื่อนไหวและเกม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์</a>
+      <h1>คณิตศาสตร์ ม.3</h1>
+      <p class="lead">13 หน่วยสำหรับมัธยมศึกษาปีที่ 3 อสมการ สมการกำลังสอง พาราโบลา ระบบสมการ ความคล้าย วงกลม พีระมิด กรวย ทรงกลม แผนภาพกล่อง ความน่าจะเป็น และตรีโกณมิติ ทุกหน่วยมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <span class="go">กำลังเตรียมหน่วยที่ 1…</span>
+      <div class="facts">
+        <div><b>13</b>หน่วย</div>
+        <div><b>12</b>ตัวชี้วัด</div>
+        <div><b>y = x²</b>พาราโบลา</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="กราฟพาราโบลา y = x² บนระบบพิกัด จุดยอดอยู่ที่ (0, 0) และแกนสมมาตรคือแกน Y"><line class="gr" x1="62" y1="40" x2="62" y2="370"/><line class="gr" x1="124" y1="40" x2="124" y2="370"/><line class="gr" x1="186" y1="40" x2="186" y2="370"/><line class="gr" x1="248" y1="40" x2="248" y2="370"/><line class="gr" x1="372" y1="40" x2="372" y2="370"/><line class="gr" x1="434" y1="40" x2="434" y2="370"/><line class="gr" x1="496" y1="40" x2="496" y2="370"/><line class="gr" x1="558" y1="40" x2="558" y2="370"/><line class="gr" x1="50" y1="280" x2="570" y2="280"/><line class="gr" x1="50" y1="220" x2="570" y2="220"/><line class="gr" x1="50" y1="160" x2="570" y2="160"/><line class="gr" x1="50" y1="100" x2="570" y2="100"/><line class="ax" x1="40" y1="340" x2="580" y2="340"/><line class="ax" x1="310" y1="30" x2="310" y2="380"/><path class="ln" style="stroke-dasharray:900;animation-name:dr9" d="M117.8 51.7L124.0 70.0L130.2 87.7L136.4 104.8L142.6 121.3L148.8 137.2L155.0 152.5L161.2 167.2L167.4 181.3L173.6 194.8L179.8 207.7L186.0 220.0L192.2 231.7L198.4 242.8L204.6 253.3L210.8 263.2L217.0 272.5L223.2 281.2L229.4 289.3L235.6 296.8L241.8 303.7L248.0 310.0L254.2 315.7L260.4 320.8L266.6 325.3L272.8 329.2L279.0 332.5L285.2 335.2L291.4 337.3L297.6 338.8L303.8 339.7L310.0 340.0L316.2 339.7L322.4 338.8L328.6 337.3L334.8 335.2L341.0 332.5L347.2 329.2L353.4 325.3L359.6 320.8L365.8 315.7L372.0 310.0L378.2 303.7L384.4 296.8L390.6 289.3L396.8 281.2L403.0 272.5L409.2 263.2L415.4 253.3L421.6 242.8L427.8 231.7L434.0 220.0L440.2 207.7L446.4 194.8L452.6 181.3L458.8 167.2L465.0 152.5L471.2 137.2L477.4 121.3L483.6 104.8L489.8 87.7L496.0 70.0L502.2 51.7"/><circle class="dt pop" style="animation-delay:1.00s" cx="124" cy="70" r="9"/><circle class="dt pop" style="animation-delay:1.15s" cx="186" cy="220" r="9"/><circle class="dt pop" style="animation-delay:1.30s" cx="248" cy="310" r="9"/><circle class="dt pop" style="animation-delay:1.45s" cx="310" cy="340" r="9"/><circle class="dt pop" style="animation-delay:1.60s" cx="372" cy="310" r="9"/><circle class="dt pop" style="animation-delay:1.75s" cx="434" cy="220" r="9"/><circle class="dt pop" style="animation-delay:1.90s" cx="496" cy="70" r="9"/><text class="lbl" x="326" y="60" style="text-anchor:start">y = x²</text><text class="lbs" x="322" y="370" style="text-anchor:start">จุดยอด (0, 0)</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 13 หน่วย</h2>
+    <p>เรียงตามตัวชี้วัดของหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560) ชั้นสุดท้ายของมัธยมต้น ต่อยอดจากพหุนาม การแยกตัวประกอบ และเรขาคณิตของ ม.2 ไปสู่สมการกำลังสอง ฟังก์ชัน ความคล้าย และตรีโกณมิติ ชุดนี้กำลังทำ หน่วยที่เสร็จแล้วจะมีปุ่ม “เข้าเรียน”</p>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="lv">ค 1.3 ม.3/1</span></div>
+        <h3><small>หน่วยที่ 1</small>อสมการเชิงเส้นตัวแปรเดียว</h3>
+        <p>สมบัติของการไม่เท่ากัน แก้อสมการ และโจทย์ "อย่างน้อย" "ไม่เกิน"</p>
+        <p class="an">ภาพเคลื่อนไหว: คูณด้วยจำนวนลบแล้วจุดบนเส้นจำนวนสะท้อน ลำดับกลับด้าน</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="lv">ค 1.2 ม.3/1</span></div>
+        <h3><small>หน่วยที่ 2</small>การแยกตัวประกอบของพหุนามที่มีดีกรีสูงกว่าสอง</h3>
+        <p>ผลต่างกำลังสองซ้อนชั้น ผลบวกและผลต่างกำลังสาม และการแทนตัวแปร</p>
+        <p class="an">ภาพเคลื่อนไหว: ตัดลูกบาศก์เล็กออกจากมุมลูกบาศก์ใหญ่ ส่วนที่เหลือแยกเป็นสามแผ่น</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="lv">ค 1.3 ม.3/2</span></div>
+        <h3><small>หน่วยที่ 3</small>สมการกำลังสองตัวแปรเดียว</h3>
+        <p>แยกตัวประกอบ ทำเป็นกำลังสองสมบูรณ์ สูตร และโจทย์</p>
+        <p class="an">ภาพเคลื่อนไหว: แผ่นพีชคณิตแบ่งแถบไปสองข้างแล้วเติมมุมที่ขาดให้เป็นจัตุรัส</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="lv">ค 2.2 ม.3/1</span></div>
+        <h3><small>หน่วยที่ 4</small>ความคล้าย</h3>
+        <p>การขยายรูป รูปสามเหลี่ยมคล้าย อัตราส่วนด้าน และโจทย์เงา</p>
+        <p class="an">ภาพเคลื่อนไหว: ขยายรูปจากจุดศูนย์กลาง มุมเท่าเดิม ด้านยาวเป็นสัดส่วน</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="lv">ค 1.2 ม.3/2</span></div>
+        <h3><small>หน่วยที่ 5</small>กราฟของฟังก์ชันกำลังสอง</h3>
+        <p>พาราโบลา จุดยอด แกนสมมาตร ค่าสูงสุดและต่ำสุด</p>
+        <p class="an">ภาพเคลื่อนไหว: เลื่อนแถบ a h k แล้วพาราโบลาหงาย คว่ำ ขยับตาม</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k dat">สถิติ</span><span class="lv">ค 3.1 ม.3/1</span></div>
+        <h3><small>หน่วยที่ 6</small>แผนภาพกล่อง</h3>
+        <p>ควอร์ไทล์ สร้างและอ่านแผนภาพกล่อง เทียบข้อมูลสองกลุ่ม</p>
+        <p class="an">ภาพเคลื่อนไหว: ข้อมูลบนแผนภาพจุดแบ่งสี่ส่วน แล้วกล่องกับหนวดงอกออกมา</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units" start="7">
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="lv">ค 1.3 ม.3/3</span></div>
+        <h3><small>หน่วยที่ 7</small>ระบบสมการเชิงเส้นสองตัวแปร</h3>
+        <p>กราฟสองเส้น วิธีแทนค่า วิธีกำจัดตัวแปร และโจทย์</p>
+        <p class="an">ภาพเคลื่อนไหว: ลากเปลี่ยนสมการแล้วจุดตัดของเส้นตรงสองเส้นขยับตาม</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="lv">ค 2.2 ม.3/3</span></div>
+        <h3><small>หน่วยที่ 8</small>มุมในวงกลม</h3>
+        <p>มุมในส่วนโค้ง มุมที่จุดศูนย์กลาง มุมในครึ่งวงกลม</p>
+        <p class="an">ภาพเคลื่อนไหว: ลากจุดบนส่วนโค้ง มุมยังเท่าเดิมและเป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลาง</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="lv">ค 2.2 ม.3/3</span></div>
+        <h3><small>หน่วยที่ 9</small>คอร์ดและเส้นสัมผัสวงกลม</h3>
+        <p>คอร์ด เส้นสัมผัส และเส้นสัมผัสสองเส้นจากจุดภายนอก</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นตัดวงกลมเลื่อนออกจนเหลือจุดเดียว รัศมีตั้งฉากกับเส้นสัมผัส</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">การวัด</span><span class="lv">ค 2.1 ม.3/1</span></div>
+        <h3><small>หน่วยที่ 10</small>พื้นที่ผิวของพีระมิด กรวย และทรงกลม</h3>
+        <p>รูปคลี่ สูงเอียง เซกเตอร์ของกรวย และ 4πr²</p>
+        <p class="an">ภาพเคลื่อนไหว: ผิวข้างกรวยกางเป็นเซกเตอร์แล้วตัดเรียงเป็นรูปเกือบสี่เหลี่ยมมุมฉาก</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">การวัด</span><span class="lv">ค 2.1 ม.3/2</span></div>
+        <h3><small>หน่วยที่ 11</small>ปริมาตรของพีระมิด กรวย และทรงกลม</h3>
+        <p>หนึ่งในสามของปริซึมและทรงกระบอก และปริมาตรทรงกลม</p>
+        <p class="an">ภาพเคลื่อนไหว: เทน้ำจากกรวยลงทรงกระบอกสามครั้งเต็มพอดี</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k prb">ความน่าจะเป็น</span><span class="lv">ค 3.2 ม.3/1</span></div>
+        <h3><small>หน่วยที่ 12</small>ความน่าจะเป็น</h3>
+        <p>การทดลองสุ่ม ปริภูมิตัวอย่าง เหตุการณ์ และเกมที่ยุติธรรม</p>
+        <p class="an">ภาพเคลื่อนไหว: โยนเหรียญครั้งละ 100 ครั้ง ความถี่สัมพัทธ์เข้าใกล้ความน่าจะเป็น</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="lv">ค 2.2 ม.3/2</span></div>
+        <h3><small>หน่วยที่ 13</small>อัตราส่วนตรีโกณมิติ</h3>
+        <p>sin cos tan ค่าของมุม 30° 45° 60° และมุมก้มมุมเงย</p>
+        <p class="an">ภาพเคลื่อนไหว: ขยายรูปสามเหลี่ยมมุมฉากที่มีมุมเดิม อัตราส่วนด้านคงที่</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านวิธีทำทีละบรรทัด จบด้วยเกมท้ายหน่วย ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ทดลองก่อน สรุปทีหลัง</h3><p>เทน้ำจากกรวยลงทรงกระบอก โยนเหรียญร้อยครั้ง ลากจุดบนวงกลม แล้วจึงสรุปเป็นสูตรหรือทฤษฎีบท พร้อมเหตุผลว่าทำไมจึงเป็นจริง</p></div>
+      <div><h3>ใช้คู่กับหนังสือเรียน</h3><p>ลำดับหน่วยใกล้เคียงกับหนังสือเรียนรายวิชาพื้นฐาน สสวท. เล่ม 1 และเล่ม 2 ใช้ทบทวนหลังเรียนในห้อง หรือเปิดให้ดูบนจอหน้าชั้น</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามตัวชี้วัดคณิตศาสตร์ ม.3 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../08-m2/" style="color:inherit;font-weight:700">ดูชุด ม.2</a></div></footer>
+</body>
+</html>
