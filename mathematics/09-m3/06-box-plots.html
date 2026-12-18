@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนภาพกล่อง · คณิตศาสตร์ ม.3</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.3 หน่วยที่ 6 แผนภาพกล่อง ควอร์ไทล์ Q1 Q2 Q3 มัธยฐาน ค่าต่ำสุด ค่าสูงสุด พิสัย พิสัยระหว่างควอร์ไทล์ การกระจายของข้อมูล เปรียบเทียบข้อมูลสองกลุ่ม แผนภาพจุด และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.cell{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.cq1{fill:light-dark(#d0ebff,#1c4f7c);stroke:var(--ca);stroke-width:2.5}
+.cq2{fill:light-dark(#ffe3e3,#7a1f1f);stroke:var(--accent);stroke-width:2.5}
+.cq3{fill:light-dark(#ffe8cc,#7a3d00);stroke:var(--cb);stroke-width:2.5}
+.axl{stroke:var(--ink);stroke-width:2}
+.dt{stroke:var(--card);stroke-width:1.5}
+.vl{stroke:var(--soft);stroke-width:1.6;stroke-dasharray:4 4}
+.bxx{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.wh{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.md{stroke:var(--accent);stroke-width:3.5}
+.shade{fill:light-dark(rgba(255,212,59,.45),rgba(255,212,59,.3))}
+.brc{fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.3</a>
+    <h1>แผนภาพกล่อง</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 3 · หน่วยที่ 6 · เรียงข้อมูลจากน้อยไปมาก แล้วแบ่งเป็นสี่ส่วนเท่า ๆ กันด้วยควอร์ไทล์ ได้ค่าห้าค่าที่สร้างเป็นกล่องกับหนวด แผนภาพกล่องบอกตำแหน่งกลางและการกระจายของข้อมูลได้ในภาพเดียว และใช้เทียบข้อมูลสองกลุ่มได้ง่าย</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เรียงข้อมูลแล้วแบ่งเป็นสี่ส่วน</h2>
+    <p>ควอร์ไทล์คือค่าที่แบ่งข้อมูลที่เรียงแล้วออกเป็นสี่ส่วน ส่วนละเท่า ๆ กัน Q₂ คือมัธยฐาน อยู่ตำแหน่ง (n + 1)/2 ส่วน Q₁ อยู่ตำแหน่ง (n + 1)/4 และ Q₃ อยู่ตำแหน่ง 3(n + 1)/4 เมื่อ n คือจำนวนข้อมูล</p>
+    <div class="row"><button data-m="n7" aria-pressed="true">7 ค่า</button><button data-m="n11" aria-pressed="false">11 ค่า</button><button data-m="n15" aria-pressed="false">15 ค่า</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="แถวข้อมูลที่ยังไม่เรียง เลื่อนไปเรียงจากน้อยไปมาก แล้วระบาย Q1 Q2 Q3 และวงเล็บแบ่งสี่ส่วน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">ข้อมูลใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">จากแผนภาพจุดสู่แผนภาพกล่อง</h2>
+    <p>หาค่าห้าค่า คือ ค่าต่ำสุด Q₁ Q₂ Q₃ และค่าสูงสุด แล้วลากลงมาที่เส้นจำนวน กล่องเริ่มที่ Q₁ จบที่ Q₃ มีเส้นมัธยฐานคั่นกลาง หนวดยื่นจากกล่องไปถึงค่าต่ำสุดและค่าสูงสุด</p>
+    <div class="row"><button data-m="score" aria-pressed="true">คะแนนสอบ</button><button data-m="time" aria-pressed="false">เวลาเดินทาง</button><button data-m="book" aria-pressed="false">หนังสือที่อ่าน</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 340" role="img" aria-label="แผนภาพจุดของข้อมูล เส้นประลากลงมาที่ค่าห้าค่า แล้วกล่องกับหนวดค่อย ๆ งอกออกมา"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">ข้อมูลใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">อ่านแผนภาพกล่อง</h2>
+    <p>ส่วนทั้งสี่ (หนวดซ้าย ครึ่งกล่องซ้าย ครึ่งกล่องขวา หนวดขวา) มีข้อมูลประมาณ 25% เท่ากัน ส่วนที่แคบแปลว่าข้อมูลอยู่ชิดกัน ส่วนที่กว้างแปลว่าข้อมูลกระจาย พิสัยระหว่างควอร์ไทล์ Q₃ − Q₁ บอกการกระจายของข้อมูลครึ่งกลาง</p>
+    <div class="row"><button data-m="quarter" aria-pressed="true">ส่วนละ 25%</button><button data-m="iqr" aria-pressed="false">พิสัยและ IQR</button><button data-m="pct" aria-pressed="false">กี่เปอร์เซ็นต์</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="img" aria-label="แผนภาพกล่องพร้อมจุดข้อมูลที่ระบายสีตามส่วน วงเล็บพิสัย และช่วงที่ระบาย"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">ข้อมูลใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">เทียบข้อมูลสองกลุ่ม</h2>
+    <p>วางแผนภาพกล่องสองกลุ่มบนเส้นจำนวนเดียวกัน เทียบมัธยฐานเพื่อดูว่ากลุ่มไหนมีค่าโดยทั่วไปสูงกว่า และเทียบความกว้างของกล่องเพื่อดูว่ากลุ่มไหนกระจายมากกว่า</p>
+    <div class="row"><button data-m="center" aria-pressed="true">มัธยฐานต่างกัน</button><button data-m="spread" aria-pressed="false">การกระจายต่างกัน</button><button data-m="decide" aria-pressed="false">เลือกนักวิ่ง</button></div>
+    <p class="story" id="story4"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 370" role="img" aria-label="แผนภาพกล่องสองกลุ่มบนเส้นจำนวนเดียวกัน พร้อมเส้นเทียบมัธยฐานและความกว้างของกล่อง"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">ข้อมูลใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>หาควอร์ไทล์ อ่านแผนภาพกล่อง และเทียบข้อมูลสองกลุ่ม</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 3.1 ม.3/1</b> เข้าใจและใช้ความรู้ทางสถิติในการนำเสนอข้อมูลและวิเคราะห์ข้อมูลจากแผนภาพกล่อง และแปลความหมายผลลัพธ์ รวมทั้งนำสถิติไปใช้ในชีวิตจริงโดยใช้เทคโนโลยีที่เหมาะสม</li>
+        </ul>
+        <p class="sub">ต่อยอดแผนภาพจุด แผนภาพต้นและใบ และมัธยฐาน (ม.2 หน่วยที่ 8) บทเรียนนี้เลือกจำนวนข้อมูลเป็น 7, 11, 15, 19 … (ตัวที่หาร n + 1 ด้วย 4 ลงตัว) ตำแหน่งของควอร์ไทล์จึงเป็นจำนวนเต็มเสมอ และได้ค่าเดียวกันทั้งวิธีหาตำแหน่ง r(n + 1)/4 และวิธีหามัธยฐานของข้อมูลครึ่งล่างครึ่งบน ถ้าจำนวนข้อมูลเป็นแบบอื่น ให้ใช้วิธีตามหนังสือเรียนที่ใช้ในห้อง ในโปรแกรมตารางคำนวณ ฟังก์ชัน QUARTILE.EXC ให้ค่าตามตำแหน่ง r(n + 1)/4</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ถ้าเปลี่ยนค่าสูงสุดให้มากขึ้นอีก 50 กล่องเปลี่ยนไหม อะไรเปลี่ยน</li>
+          <li>หนวดซ้ายยาวกว่าหนวดขวามาก บอกอะไรเกี่ยวกับข้อมูล</li>
+          <li>แผนภาพกล่องสองกลุ่มที่มีมัธยฐานเท่ากัน จะต่างกันได้อย่างไรบ้าง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>จับเวลาที่เพื่อนในห้องใช้เดินทางมาโรงเรียน 15 คน แล้วสร้างแผนภาพกล่อง</li>
+          <li>ใช้โปรแกรมตารางคำนวณหาค่าห้าค่าและวาดแผนภาพกล่องจากข้อมูลจริง เช่น อุณหภูมิรายวัน</li>
+          <li>เทียบคะแนนสอบสองห้องด้วยแผนภาพกล่อง แล้วเขียนสรุปสามประโยค</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="05-quadratic-functions.html">← หน่วยที่ 5 กราฟของฟังก์ชันกำลังสอง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.3</a><a href="07-linear-systems.html">หน่วยที่ 7 ระบบสมการเชิงเส้นสองตัวแปร →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+const SUB=['','₁','₂','₃'],QN=['ค่าต่ำสุด','Q₁','Q₂','Q₃','ค่าสูงสุด'],QC=['var(--ink)','var(--ca)','var(--accent)','var(--cb)','var(--ink)'];
+const sortN=a=>[...a].sort((x,y)=>x-y);
+/* five-number summary for n = 4m + 3 (positions (n+1)/4, (n+1)/2, 3(n+1)/4 are whole numbers) */
+function five(v){const s=sortN(v),n=s.length,p=(n+1)/4;return[s[0],s[p-1],s[2*p-1],s[3*p-1],s[n-1]]}
+const okF=F=>F[0]<F[1]&&F[1]<F[2]&&F[2]<F[3]&&F[3]<F[4];
+function genData(n,lo,hi,sk=0,maxStack=99){let v,F;do{v=Array.from({length:n},()=>{let x=lo+(hi-lo)*(Math.random()+Math.random()+(sk?Math.random()*sk:0))/(2+sk);if(sk<0)x=lo+(hi-lo)*Math.pow(Math.random(),1.8);return Math.round(x)});F=five(v)}while(!okF(F)||maxC(v)>maxStack);return v}
+const maxC=v=>{const c={};v.forEach(x=>c[x]=(c[x]||0)+1);return Math.max(...Object.values(c))};
+/* number axis */
+function NumAx(layer,lo,hi,x0,x1,y,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),span=hi-lo,st=[1,2,5,10,20].find(s=>span/s<=(V?10:14));el(g,'line',{class:'axl',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){el(g,'line',{class:'axl',x1:X(v),y1:y,x2:X(v),y2:y+6});T(g,X(v),y+(V?17:19),fN(v),fs||(V?12:14),'fill:var(--soft)')}return{X,g,y}}
+/* box plot: returns parts to animate */
+function drawBox(layer,X,F,y,h,col,o={}){const g=el(layer,'g'),wl=el(g,'line',{class:'wh',x1:X(F[0]),y1:y,x2:X(F[1]),y2:y}),wr=el(g,'line',{class:'wh',x1:X(F[3]),y1:y,x2:X(F[4]),y2:y}),c0=el(g,'line',{class:'wh',x1:X(F[0]),y1:y-h*.3,x2:X(F[0]),y2:y+h*.3}),c1=el(g,'line',{class:'wh',x1:X(F[4]),y1:y-h*.3,x2:X(F[4]),y2:y+h*.3}),
+  r=el(g,'rect',{class:'bxx',x:X(F[1]),y:y-h/2,width:X(F[3])-X(F[1]),height:h,style:`fill:${col}`}),m=el(g,'line',{class:'md',x1:X(F[2]),y1:y-h/2,x2:X(F[2]),y2:y+h/2});
+  if(o.lab)F.forEach((v,i)=>T(g,X(v),i===2?y-h/2-(V?10:12):y+h/2+(V?14:16),fN(v),V?12:14,`fill:${QC[i]}`));return{g,wl,wr,c0,c1,r,m}}
+async function growBox(B,X,F,al,fa){[B.wl,B.wr,B.c0,B.c1].forEach(e=>e.style.opacity=0);await anim(fa?0:900,t=>{if(!al())return false;const e=ease(t),a=X(F[2])+(X(F[1])-X(F[2]))*e,b=X(F[2])+(X(F[3])-X(F[2]))*e;B.r.setAttribute('x',a);B.r.setAttribute('width',b-a)});if(!al())return;
+  [B.wl,B.wr].forEach(e=>e.style.opacity=1);await anim(fa?0:800,t=>{if(!al())return false;const e=ease(t);B.wl.setAttribute('x1',X(F[1])+(X(F[0])-X(F[1]))*e);B.wr.setAttribute('x2',X(F[3])+(X(F[4])-X(F[3]))*e)});[B.c0,B.c1].forEach(e=>{e.style.opacity=1;popE(e)})}
+const brcH=(layer,x1,x2,y,col,txt,up=1)=>{const d=6*up;el(layer,'path',{class:'brc',d:`M${x1} ${y}v${-d}H${x2}v${d}`,style:`stroke:${col}`});const t=T(layer,(x1+x2)/2,y-d-(V?11:13)*up,txt,V?13:15,`fill:${col}`);popE(t);return t};
+const boxCol=['light-dark(rgba(77,171,247,.35),rgba(77,171,247,.35))','light-dark(rgba(255,146,43,.35),rgba(255,146,43,.35))'];
+
+/* ---------- part 1: sort and split ---------- */
+const QD={n7:{n:7,lo:1,hi:10,t:'คะแนนสอบย่อย (เต็ม 10) ของนักเรียน 7 คน'},n11:{n:11,lo:2,hi:20,t:'ชั่วโมงที่ใช้เล่นเกมในหนึ่งสัปดาห์ของนักเรียน 11 คน'},n15:{n:15,lo:38,hi:65,t:'น้ำหนัก (กิโลกรัม) ของนักเรียน 15 คน'}};
+function gen1(m){const D=QD[m];return{m,v:genData(D.n,D.lo,D.hi)}}
+function QuartScene(svg,Q){const D=QD[Q.m],n=Q.v.length,p=(n+1)/4,H=V?300:300;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),bg=el(ov,'g'),fg=el(ov,'g'),fs=V?(n>11?13:15):17,cw=Math.min(V?34:46,(VW-16)/n),x0=(VW-n*cw)/2,yR=V?54:58,yS=V?150:150,ch=V?30:34;
+  const tt=T(ov,VW/2,V?18:20,D.t,V?14:16,'fill:var(--soft)');fit(tt,VW-16);const work=Work(ov,H-(V?18:20),V?15:17);
+  const s=sortN(Q.v),ord=Q.v.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v||a.i-b.i),pos=new Array(n);ord.forEach((o,k)=>pos[o.i]=k);
+  const cx=i=>x0+i*cw+cw/2;Q.v.forEach((v,i)=>el(bg,'rect',{class:'cell',x:x0+i*cw+1,y:yR-ch/2,width:cw-2,height:ch,rx:6}));const tx=Q.v.map((v,i)=>T(fg,cx(i),yR,fN(v),fs));let cells=[];
+  const S=[async()=>[`ข้อมูล ${n} ค่า ยังไม่ได้เรียง`,'ก่อนหาควอร์ไทล์ ต้องเรียงข้อมูลจากน้อยไปมากก่อนเสมอ'],
+    async(al,fa)=>{cells=s.map((v,k)=>el(bg,'rect',{class:'cell',x:x0+k*cw+1,y:yS-ch/2,width:cw-2,height:ch,rx:6}));s.forEach((v,k)=>T(bg,cx(k),yS+ch/2+(V?11:13),String(k+1),V?10:12,'fill:var(--soft)'));if(x0>50)T(bg,x0-4,yS+ch/2+(V?11:13),'ตำแหน่ง',V?10:12,'fill:var(--soft);text-anchor:end');
+      await anim(fa?0:1400,t=>{if(!al())return false;const e=ease(t);tx.forEach((el2,i)=>{el2.setAttribute('x',cx(i)+(cx(pos[i])-cx(i))*e);el2.setAttribute('y',yR+(yS-yR)*e)})});return['เรียงจากน้อยไปมาก',`ค่าน้อยสุด ${fN(s[0])} อยู่ตำแหน่งที่ 1 ค่ามากสุด ${fN(s[n-1])} อยู่ตำแหน่งที่ ${n}`]},
+    async()=>{const k=2*p-1;cells[k].setAttribute('class','cq2');popE(T(fg,cx(k),yS-ch/2-(V?14:16),'Q₂',V?15:17,'fill:var(--accent)'));work(`ตำแหน่งของ Q₂ = (${n} + 1)/2 = ${2*p}`,'var(--accent)');return[`มัธยฐาน Q₂ อยู่ตำแหน่งที่ ${2*p} คือ <span class="c">${fN(s[k])}</span>`,`มีข้อมูลน้อยกว่าและมากกว่ามัธยฐานข้างละ ${2*p-1} ค่า`]},
+    async()=>{[[p-1,'cq1','Q₁','var(--ca)'],[3*p-1,'cq3','Q₃','var(--cb)']].forEach(([k,c,l,col])=>{cells[k].setAttribute('class',c);popE(T(fg,cx(k),yS-ch/2-(V?14:16),l,V?15:17,`fill:${col}`))});work(`ตำแหน่งของ Q₁ = (${n} + 1)/4 = ${p} · ตำแหน่งของ Q₃ = 3(${n} + 1)/4 = ${3*p}`);
+      return[`Q₁ = <span class="c">${fN(s[p-1])}</span> และ Q₃ = <span class="c">${fN(s[3*p-1])}</span>`,'Q₁ คือมัธยฐานของครึ่งล่าง Q₃ คือมัธยฐานของครึ่งบน']},
+    async()=>{const yb=yS+ch/2+(V?30:36);[[0,p-2],[p,2*p-2],[2*p,3*p-2],[3*p,n-1]].forEach(([a,b],j)=>{if(b<a)return;el(fg,'path',{class:'brc',d:`M${x0+a*cw+3} ${yb}v6H${x0+(b+1)*cw-3}v-6`,style:'stroke:var(--ok)'});popE(T(fg,(x0+a*cw+x0+(b+1)*cw)/2,yb+(V?20:22),`${p-1} ค่า`,V?12:14,'fill:var(--ok)'))});
+      return[`Q₁ Q₂ Q₃ แบ่งข้อมูลอีก ${n-3} ค่าออกเป็นสี่ส่วน ส่วนละ ${p-1} ค่าเท่ากัน`,'แต่ละส่วนจึงมีข้อมูลประมาณหนึ่งในสี่ หรือ 25% ของทั้งหมด']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'n7',gen1,QuartScene);
+
+/* ---------- part 2: dot plot to box plot ---------- */
+const BD={score:{n:15,lo:0,hi:20,t:'คะแนนสอบ (เต็ม 20) ของนักเรียน 15 คน',g:()=>genData(15,3,20,0,4)},time:{n:19,lo:5,hi:30,t:'เวลา (นาที) ที่นักเรียน 19 คนใช้เดินทางมาโรงเรียน',g:()=>genData(19,5,30,0,4)},book:{n:19,lo:0,hi:15,t:'จำนวนหนังสือที่นักเรียน 19 คนอ่านในหนึ่งภาคเรียน',g:()=>genData(19,0,15,-1,5)}};
+function gen2(m){return{m,v:BD[m].g()}}
+function BoxScene(svg,Q){const D=BD[Q.m],F=five(Q.v),H=V?340:340;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),bg=el(ov,'g'),fg=el(ov,'g'),tt=T(ov,VW/2,V?16:18,D.t,V?14:16,'fill:var(--soft)');fit(tt,VW-16);
+  const yA=V?190:196,ax=NumAx(bg,D.lo,D.hi,V?24:40,VW-(V?24:40),yA),sp=ax.X(1)-ax.X(0),r=Math.min(sp*.42,V?7.5:9),cnt={},dots=[];sortN(Q.v).forEach(v=>{const k=cnt[v]=(cnt[v]||0);cnt[v]++;dots.push({v,e:el(fg,'circle',{class:'dt',cx:ax.X(v),cy:yA-r-2-k*(2*r+1),r,style:'fill:var(--soft)'})})});
+  const yB=V?262:272,bh=V?34:40,work=Work(ov,H-(V?14:16),V?14:17);let B;
+  const S=[async()=>[`แผนภาพจุดของข้อมูล ${Q.v.length} ค่า`,'แต่ละจุดคือข้อมูลหนึ่งค่า จุดเรียงจากน้อยไปมากอยู่แล้ว'],
+    async()=>{const s=sortN(Q.v),p=(s.length+1)/4,idx=[0,p-1,2*p-1,3*p-1,s.length-1];idx.forEach((k,i)=>{const d=dots[k];d.e.style.fill=QC[i];d.e.setAttribute('r',r*1.25);line(bg,P2(ax.X(F[i]),yA+22),P2(ax.X(F[i]),yB+bh/2),'vl');popE(T(fg,Math.max(26,Math.min(VW-26,ax.X(F[i]))),Math.min(yA-r-2-(cnt[F[i]])*(2*r+1),yA-24)-6-(i%2?14:0),['ต่ำสุด','Q₁','Q₂','Q₃','สูงสุด'][i],V?12:14,`fill:${QC[i]}`))});
+      work(`${F.map((v,i)=>`${QN[i].replace('ค่าต่ำสุด','ต่ำสุด').replace('ค่าสูงสุด','สูงสุด')} ${fN(v)}`).join(' · ')}`);return['หาค่าห้าค่า: ค่าต่ำสุด Q₁ Q₂ Q₃ ค่าสูงสุด',`ตำแหน่งของ Q₁ Q₂ Q₃ คือ ${p}, ${2*p}, ${3*p}`]},
+    async(al,fa)=>{B=drawBox(fg,ax.X,F,yB,bh,boxCol[0]);await growBox(B,ax.X,F,al,fa);return['กล่องเริ่มที่ Q₁ จบที่ Q₃ เส้นแดงในกล่องคือมัธยฐาน แล้วยื่นหนวดไปถึงค่าต่ำสุดและค่าสูงสุด','ได้แผนภาพกล่อง']},
+    async()=>{work(`พิสัย = ${fN(F[4])} − ${fN(F[0])} = ${fN(F[4]-F[0])} · พิสัยระหว่างควอร์ไทล์ = ${fN(F[3])} − ${fN(F[1])} = ${fN(F[3]-F[1])}`,'var(--accent)');return[`ข้อมูลครึ่งกลาง (ในกล่อง) อยู่ระหว่าง ${fN(F[1])} ถึง ${fN(F[3])}`,`พิสัยระหว่างควอร์ไทล์ (IQR) = Q₃ − Q₁ = ${fN(F[3]-F[1])}`]}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const P2=(x,y)=>({x,y});
+const draw2=wire(2,'score',gen2,BoxScene);
+
+/* ---------- part 3: reading ---------- */
+const PCT=[[0,1,25,'ไม่เกิน'],[3,4,25,'ตั้งแต่'],[1,3,50,'ระหว่าง'],[2,4,50,'ตั้งแต่'],[0,3,75,'ไม่เกิน'],[1,4,75,'ตั้งแต่']];
+function gen3(m){const v=genData(19,10,50,m==='quarter'?1:0,3);return{m,v,k:rnd(0,PCT.length-1)}}
+const pctQ=(F,c,u='คะแนน')=>c[3]==='ไม่เกิน'?`ได้ไม่เกิน ${fN(F[c[1]])} ${u}`:c[3]==='ตั้งแต่'?`ได้ตั้งแต่ ${fN(F[c[0]])} ${u}ขึ้นไป`:`ได้ระหว่าง ${fN(F[c[0]])} ถึง ${fN(F[c[1]])} ${u}`;
+function ReadScene(svg,Q){const F=five(Q.v),H=V?300:300;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),bg=el(ov,'g'),fg=el(ov,'g'),tt=T(ov,VW/2,V?16:18,'คะแนนสอบ (เต็ม 50) ของนักเรียน 19 คน',V?14:16,'fill:var(--soft)');fit(tt,VW-16);
+  const lo=Math.floor(F[0]/5)*5-5<0?0:Math.floor(F[0]/5)*5-5,hi=Math.min(55,Math.ceil(F[4]/5)*5+5),yA=V?220:226,ax=NumAx(bg,lo,hi,V?24:40,VW-(V?24:40),yA),yB=V?170:176,bh=V?38:44,sh=el(bg,'g'),B=drawBox(fg,ax.X,F,yB,bh,boxCol[0],{lab:false}),work=Work(ov,H-(V?16:18),V?14:17);
+  F.forEach((v,i)=>T(fg,ax.X(v),yB-bh/2-(V?10:12),fN(v),V?12:14,`fill:${QC[i]}`));let S;
+  if(Q.m==='quarter'){const s=sortN(Q.v),p=5,cols=['var(--ca)','var(--cd)','var(--cb)','var(--ok)'];
+    S=[async()=>['แผนภาพกล่องของคะแนนนักเรียน 19 คน','ส่วนทั้งสี่มีความยาวไม่เท่ากัน แต่มีข้อมูลเท่ากันไหม'],
+      async(al,fa)=>{const yD=V?100:96;for(let k=0;k<s.length;k++){if(!al())return;const v=s[k],part=k<p-1?0:k===p-1?-1:k<2*p-1?1:k===2*p-1?-1:k<3*p-1?2:k===3*p-1?-1:3,same=s.slice(0,k).filter(x=>x===v).length;const d=el(fg,'circle',{class:'dt',cx:ax.X(v),cy:yD-same*12,r:V?5:6,style:`fill:${part<0?'var(--accent)':cols[part]}`});popE(d);if(!fa)await sleep(90)}
+        return['ข้อมูลจริงทั้ง 19 ค่า: สีแดงคือ Q₁ Q₂ Q₃ ที่เหลือระบายสีตามส่วน','แต่ละส่วนมีข้อมูล 4 ค่าเท่ากัน']},
+      async()=>{const w=[F[1]-F[0],F[2]-F[1],F[3]-F[2],F[4]-F[3]],mn=w.indexOf(Math.min(...w)),mx=w.indexOf(Math.max(...w)),nm=['หนวดซ้าย','ครึ่งกล่องซ้าย','ครึ่งกล่องขวา','หนวดขวา'];
+        el(sh,'rect',{class:'shade',x:ax.X(F[mn]),y:yB-bh/2-4,width:ax.X(F[mn+1])-ax.X(F[mn]),height:bh+8});work(`${nm[mn]}แคบที่สุด (${fN(w[mn])}) · ${nm[mx]}กว้างที่สุด (${fN(w[mx])})`);
+        return[`${nm[mn]}แคบที่สุด ข้อมูลในช่วงนั้นอยู่ชิดกัน`,`${nm[mx]}กว้างที่สุด ข้อมูลในช่วงนั้นกระจายมาก ทั้งที่มีจำนวนข้อมูลเท่ากัน`]},
+      async()=>['ทุกส่วนมีข้อมูลประมาณ 25% ความยาวของส่วนบอกความหนาแน่น ไม่ได้บอกจำนวน','ส่วนยาวไม่ได้แปลว่ามีข้อมูลมากกว่า']]}
+  else if(Q.m==='iqr'){S=[async()=>['แผนภาพกล่องของคะแนนนักเรียน 19 คน','อ่านค่าห้าค่าจากแผนภาพ'],
+      async()=>{brcH(bg,ax.X(F[0]),ax.X(F[4]),yB-bh/2-(V?30:34),'var(--cd)',`พิสัย ${fN(F[4]-F[0])}`);work(`พิสัย = ค่าสูงสุด − ค่าต่ำสุด = ${fN(F[4])} − ${fN(F[0])} = ${fN(F[4]-F[0])}`,'var(--cd)');return[`พิสัย = <span class="c">${fN(F[4]-F[0])}</span>`,'บอกความกว้างของข้อมูลทั้งหมด']},
+      async()=>{brcH(bg,ax.X(F[1]),ax.X(F[3]),yB+bh/2+6,'var(--accent)',`IQR ${fN(F[3]-F[1])}`,-1);work(`IQR = Q₃ − Q₁ = ${fN(F[3])} − ${fN(F[1])} = ${fN(F[3]-F[1])}`,'var(--accent)');return[`พิสัยระหว่างควอร์ไทล์ = <span class="c">${fN(F[3]-F[1])}</span>`,'คือความกว้างของกล่อง ข้อมูลครึ่งกลางอยู่ในช่วงนี้']},
+      async()=>['พิสัยขึ้นกับค่าต่ำสุดกับค่าสูงสุดเพียงสองค่า แต่ IQR ไม่ถูกค่าที่โดดออกไปดึง','ถ้าคนได้คะแนนสูงสุดได้เพิ่มอีก 10 คะแนน พิสัยเปลี่ยน แต่กล่องยังเหมือนเดิม']]}
+  else{const c=PCT[Q.k];S=[async()=>[`นักเรียนประมาณกี่เปอร์เซ็นต์${pctQ(F,c)}`,'ใช้ข้อเท็จจริงว่าแต่ละส่วนมีข้อมูลประมาณ 25%'],
+      async()=>{el(sh,'rect',{class:'shade',x:ax.X(F[c[0]]),y:yB-bh/2-8,width:ax.X(F[c[1]])-ax.X(F[c[0]]),height:bh+16});return[`ระบายช่วง ${fN(F[c[0]])} ถึง ${fN(F[c[1]])}`,`ตั้งแต่${QN[c[0]]}ถึง${QN[c[1]]}`]},
+      async()=>{const k=c[1]-c[0];for(let j=0;j<k;j++)popE(T(fg,(ax.X(F[c[0]+j])+ax.X(F[c[0]+j+1]))/2,yB+bh/2+(V?14:16),'25%',V?13:15,'fill:var(--ok)'));work(`${k} ส่วน × 25% = ${c[2]}%`,'var(--ok)');return[`ช่วงนี้มี ${k} ส่วน`,'']},
+      async()=>[`ประมาณ <span class="c">${c[2]}%</span> หรือประมาณ ${Math.round(19*c[2]/100)} คน จาก 19 คน`,'เป็นค่าประมาณ เพราะข้อมูลอาจซ้ำกันที่ขอบของแต่ละส่วน']]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'quarter',gen3,ReadScene);
+
+/* ---------- part 4: compare ---------- */
+function mkF(c,w,sk=0){const q1=c-Math.round(w/2)-sk,q3=c+Math.round(w/2);return[q1-rnd(3,6),q1,c,q3,q3+rnd(3,6)]}
+function gen4(m){if(m==='center'){const c=rnd(22,28),d=rnd(5,8);return{m,A:mkF(c,rnd(6,9)),B:mkF(c+d,rnd(6,9)),la:'ห้อง ก',lb:'ห้อง ข',u:'คะแนน',lo:5,hi:50}}
+  if(m==='spread'){const c=rnd(24,30);return{m,A:mkF(c,4),B:mkF(c,rnd(12,16)),la:'ห้อง ก',lb:'ห้อง ข',u:'คะแนน',lo:5,hi:50}}
+  const c=rnd(60,64);return{m,A:[c-9,c-5,c-2,c+6,c+11],B:[c-3,c-1,c+1,c+3,c+5],la:'นักวิ่ง ก',lb:'นักวิ่ง ข',u:'วินาที',lo:45,hi:80}}
+function CmpScene(svg,Q){const{A,B}=Q,H=V?370:370;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),bg=el(ov,'g'),fg=el(ov,'g'),mk=el(ov,'g');
+  const yA=V?282:290,ax=NumAx(bg,Q.lo,Q.hi,V?60:90,VW-(V?20:30),yA),ya=V?56:60,yb=V?186:194,bh=V?40:46,work=Work(ov,H-(V?16:18),V?14:17);
+  T(bg,V?6:10,ya,Q.la,V?13:16,'text-anchor:start;fill:var(--ca)');T(bg,V?6:10,yb,Q.lb,V?13:16,'text-anchor:start;fill:var(--cb)');let BA,BB;
+  const iA=A[3]-A[1],iB=B[3]-B[1];
+  const S=[async(al,fa)=>{BA=drawBox(fg,ax.X,A,ya,bh,boxCol[0],{lab:true});await growBox(BA,ax.X,A,al,fa);return[`แผนภาพกล่องของ${Q.la}`,`มัธยฐาน ${fN(A[2])} ${Q.u}`]},
+    async(al,fa)=>{BB=drawBox(fg,ax.X,B,yb,bh,boxCol[1],{lab:true});await growBox(BB,ax.X,B,al,fa);return[`แผนภาพกล่องของ${Q.lb} บนเส้นจำนวนเดียวกัน`,`มัธยฐาน ${fN(B[2])} ${Q.u}`]},
+    async()=>{[A,B].forEach((F,i)=>line(mk,P2(ax.X(F[2]),i?yb:ya),P2(ax.X(F[2]),yA),'vl'));const d=B[2]-A[2];work(d?`มัธยฐานต่างกัน ${fN(Math.abs(d))} ${Q.u}`:`มัธยฐานเท่ากัน ${fN(A[2])} ${Q.u}`,'var(--accent)');
+      return[d===0?'มัธยฐานเท่ากัน ค่ากลางของสองกลุ่มใกล้เคียงกัน':`มัธยฐานของ${d>0?Q.lb:Q.la}สูงกว่า ${fN(Math.abs(d))} ${Q.u}`,Q.m==='decide'?'เวลายิ่งน้อยยิ่งดี':'']},
+    async()=>{brcH(mk,ax.X(A[1]),ax.X(A[3]),ya+bh/2+(V?22:26),'var(--ca)',`IQR ${fN(iA)}`,-1);brcH(mk,ax.X(B[1]),ax.X(B[3]),yb+bh/2+(V?22:26),'var(--cb)',`IQR ${fN(iB)}`,-1);
+      return[iA===iB?'กล่องกว้างเท่ากัน การกระจายใกล้เคียงกัน':`กล่องของ${iA>iB?Q.la:Q.lb}กว้างกว่า ข้อมูลกระจายมากกว่า`,`IQR ${fN(iA)} กับ ${fN(iB)}`]},
+    async()=>Q.m==='center'?[`โดยทั่วไป${B[2]>A[2]?Q.lb:Q.la}ได้คะแนนสูงกว่า`,`แม้แต่ Q₁ ของ${Q.lb}ยัง${B[1]>A[2]?'สูงกว่ามัธยฐานของ'+Q.la:'ใกล้มัธยฐานของ'+Q.la}`]:Q.m==='spread'?[`ค่ากลางใกล้กัน แต่คะแนน${iA<iB?Q.la:Q.lb}เกาะกลุ่มกว่า`,`${iA<iB?Q.lb:Q.la}มีทั้งคนที่ได้คะแนนสูงมากและต่ำมาก`]:
+      [`${Q.la}เร็วกว่าโดยทั่วไป แต่${Q.lb}สม่ำเสมอกว่ามาก`,`ถ้าต้องการคนที่วางใจได้ทุกครั้ง เลือก${Q.lb} ถ้าต้องการลุ้นเวลาที่ดีที่สุด เลือก${Q.la} (ค่าต่ำสุด ${fN(A[0])} วินาที)`]];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const CST={center:Q=>'คะแนนสอบวิชาคณิตศาสตร์ (เต็ม 50) ของนักเรียนสองห้อง ห้องละ 19 คน',spread:Q=>'คะแนนสอบวิชาคณิตศาสตร์ (เต็ม 50) ของนักเรียนสองห้อง ห้องละ 19 คน',decide:Q=>'เวลาที่นักวิ่งสองคนใช้วิ่ง 400 เมตร ในการซ้อม 15 ครั้ง ต้องเลือกหนึ่งคนไปแข่ง'};
+const draw4=wire(4,'center',gen4,CmpScene,Q=>CST[Q.m](Q));
+
+/* ---------- game ---------- */
+function MiniBox(svg,F,lines,lo=0,hi=50){return{n:1,step:async()=>{const H=V?180:170;stageOf(svg,H);const ov=el(svg,'g'),ax=NumAx(ov,lo,hi,V?24:40,VW-(V?24:40),V?110:104);drawBox(ov,ax.X,F,V?66:62,V?36:40,boxCol[0]);F.forEach((v,i)=>T(ov,ax.X(v),V?36:30,fN(v),V?12:14,`fill:${QC[i]}`));
+  (lines||[]).forEach((l,i)=>T(ov,VW/2,(V?146:144)+i*22,l[0],V?14:16,`fill:${l[1]||'var(--ink)'}`));return[lines?lines[lines.length-1][0]:'','']}}}
+const PLAN=['q2','q1','q3','iqr','range','pct','cmp','spread'];
+function makeQ(t){
+  if(t==='q2'||t==='q1'||t==='q3'){const n=t==='q2'?7:11,v=genData(n,1,30),s=sortN(v),p=(n+1)/4,k=t==='q1'?p:t==='q2'?2*p:3*p,R=s[k-1];banner(v.map(fN).join(', '));
+    return{ask:`ข้อมูล ${v.map(fN).join(', ')} มี ${t==='q2'?'มัธยฐาน (Q₂)':t==='q1'?'ควอร์ไทล์ที่ 1 (Q₁)':'ควอร์ไทล์ที่ 3 (Q₃)'} เท่ากับเท่าไร`,num:true,right:R,opts:numOpts(R,[v[k-1],s[k-2],s[k],s[Math.min(n-1,k+1)],v[(n-1)/2],R+1,R-1,R+2]),S:()=>textScene([[`เรียง: ${s.map(fN).join(', ')}`],[`ตำแหน่ง ${t==='q2'?`(${n} + 1)/2`:t==='q1'?`(${n} + 1)/4`:`3(${n} + 1)/4`} = ${k}`],[`ค่าที่ตำแหน่ง ${k} คือ ${fN(R)}`,'var(--ok)']]),msg:'เรียงข้อมูลก่อน แล้วนับตำแหน่ง'}}
+  const F=mkF(rnd(20,30),rnd(6,14));
+  if(t==='iqr'||t==='range'){const R=t==='iqr'?F[3]-F[1]:F[4]-F[0];runS(MiniBox(g,F)).step(0,()=>true);return{ask:t==='iqr'?'จากแผนภาพกล่อง พิสัยระหว่างควอร์ไทล์เท่ากับเท่าไร':'จากแผนภาพกล่อง พิสัยของข้อมูลเท่ากับเท่าไร',num:true,right:R,opts:numOpts(R,[F[4]-F[0],F[3]-F[1],F[3]-F[2],F[2]-F[0],F[4]-F[1]]),S:()=>runS(MiniBox(g,F,[[t==='iqr'?`Q₃ − Q₁ = ${F[3]} − ${F[1]} = ${R}`:`สูงสุด − ต่ำสุด = ${F[4]} − ${F[0]} = ${R}`,'var(--ok)']])),msg:t==='iqr'?'IQR = Q₃ − Q₁ คือความกว้างของกล่อง':'พิสัย = ค่าสูงสุด − ค่าต่ำสุด'}}
+  if(t==='pct'){const c=pick(PCT),R=c[2];runS(MiniBox(g,F)).step(0,()=>true);return{ask:`จากแผนภาพกล่องคะแนนสอบ นักเรียนประมาณกี่เปอร์เซ็นต์${pctQ(F,c)}`,num:true,unit:'%',right:R,opts:[25,50,75,100].filter(x=>x!==R).concat([R]),S:()=>runS(MiniBox(g,F,[[`${c[1]-c[0]} ส่วน × 25% = ${R}%`,'var(--ok)']])),msg:'นับว่าช่วงนั้นครอบคลุมกี่ส่วน ส่วนละ 25%'}}
+  const Q=gen4(t==='cmp'?'center':'spread'),R=t==='cmp'?(Q.B[2]>Q.A[2]?Q.lb:Q.la):((Q.A[3]-Q.A[1])>(Q.B[3]-Q.B[1])?Q.la:Q.lb);{const sc=CmpScene(g,Q);(async()=>{await sc.step(0,()=>true,true);await sc.step(1,()=>true,true)})()}
+  return{ask:t==='cmp'?'จากแผนภาพกล่อง ห้องใดได้คะแนนโดยทั่วไปสูงกว่า':'จากแผนภาพกล่อง คะแนนของห้องใดกระจายมากกว่า (ดูช่วงครึ่งกลาง)',key:sk,right:R,opts:[Q.la,Q.lb],S:()=>runS(CmpScene(g,Q)),msg:t==='cmp'?'เทียบมัธยฐาน (เส้นในกล่อง)':'เทียบความกว้างของกล่อง (IQR)'}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>

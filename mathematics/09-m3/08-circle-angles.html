@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มุมในวงกลม · คณิตศาสตร์ ม.3</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.3 หน่วยที่ 8 วงกลม มุมที่จุดศูนย์กลาง มุมในส่วนโค้งของวงกลม มุมในครึ่งวงกลม มุมฉาก ส่วนโค้งเดียวกัน รูปสี่เหลี่ยมแนบในวงกลม มุมตรงข้าม 180 องศา มุมภายนอก พิสูจน์ รูปสามเหลี่ยมหน้าจั่ว และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.cir{fill:none;stroke:var(--ink);stroke-width:2.5}
+.sd{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.rad{stroke:var(--ca);stroke-width:2.5;stroke-linecap:round}
+.dia{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}
+.ext{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:6 5}
+.o{fill:var(--ink)}
+.pv{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.hdl{fill:var(--cd);stroke:var(--card);stroke-width:3;cursor:grab}
+.hdl2{fill:var(--cb);stroke:var(--card);stroke-width:3;cursor:grab}
+.am{fill:none;stroke-width:2.5}
+.amf{stroke:none;opacity:.22}
+.rm{fill:none;stroke:var(--accent);stroke-width:2.2}
+.tk{stroke:var(--ok);stroke-width:2.5}
+.quad{fill:light-dark(rgba(77,171,247,.15),rgba(77,171,247,.2));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.3</a>
+    <h1>มุมในวงกลม</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 3 · หน่วยที่ 8 · ลากจุดบนวงกลมแล้วดูมุมที่เกิดขึ้น มุมในส่วนโค้งของวงกลมเท่ากับครึ่งหนึ่งของมุมที่จุดศูนย์กลาง มุมในครึ่งวงกลมเป็นมุมฉาก มุมที่รองรับด้วยส่วนโค้งเดียวกันเท่ากัน และมุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมรวมกันได้ 180°</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">มุมที่จุดศูนย์กลางกับมุมในส่วนโค้ง</h2>
+    <p>มุมที่จุดศูนย์กลาง AOB กับมุมในส่วนโค้ง APB รองรับด้วยส่วนโค้ง AB เดียวกัน ลากจุด P (สีม่วง) ไปตามวงกลมแล้วดูว่ามุมเปลี่ยนไหม ก่อนดูคำอธิบายลองเดาความสัมพันธ์ของสองมุมนี้ก่อน</p>
+    <div class="row"><button data-m="explore" aria-pressed="true">ทดลองลาก</button><button data-m="proof" aria-pressed="false">พิสูจน์</button><button data-m="reflex" aria-pressed="false">P อยู่ส่วนโค้งเล็ก</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 400" role="img" aria-label="วงกลมที่มีมุมที่จุดศูนย์กลางและมุมในส่วนโค้ง พร้อมขนาดมุมที่เปลี่ยนตามการลากจุด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">จุดใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">มุมในครึ่งวงกลม และมุมที่รองรับด้วยส่วนโค้งเดียวกัน</h2>
+    <p>ทุกมุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกันมีขนาดเท่ากัน เพราะต่างก็เป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลางมุมเดียวกัน ถ้าส่วนโค้งนั้นเป็นครึ่งวงกลม มุมที่จุดศูนย์กลางเป็นมุมตรง 180° มุมในครึ่งวงกลมจึงเป็นมุมฉาก</p>
+    <div class="row"><button data-m="semi" aria-pressed="true">ครึ่งวงกลม</button><button data-m="same" aria-pressed="false">ส่วนโค้งเดียวกัน</button><button data-m="opp" aria-pressed="false">คนละฝั่ง</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 400" role="img" aria-label="วงกลมที่มีมุมในส่วนโค้งสองมุม เคลื่อนที่ไปตามวงกลมโดยขนาดมุมคงเดิม"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">จุดใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">รูปสี่เหลี่ยมแนบในวงกลม</h2>
+    <p>รูปสี่เหลี่ยมที่จุดยอดทั้งสี่อยู่บนวงกลมเรียกว่ารูปสี่เหลี่ยมแนบในวงกลม มุมตรงข้ามกันรวมกันได้ 180° เสมอ ลากจุดยอดสีส้มไปตามวงกลมเพื่อทดลอง</p>
+    <div class="row"><button data-m="sum" aria-pressed="true">มุมตรงข้าม</button><button data-m="proof" aria-pressed="false">พิสูจน์</button><button data-m="ext" aria-pressed="false">มุมภายนอก</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 400" role="img" aria-label="รูปสี่เหลี่ยมแนบในวงกลมพร้อมขนาดมุมทั้งสี่ และผลบวกของมุมตรงข้าม"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">รูปใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">หาขนาดของมุม</h2>
+    <p>ใช้ทฤษฎีบททีละขั้น และเขียนเหตุผลกำกับทุกบรรทัด ทฤษฎีบทเรื่องวงกลมมักใช้คู่กับสมบัติของรูปสามเหลี่ยมหน้าจั่ว (รัศมียาวเท่ากัน) และผลบวกของมุมภายในรูปสามเหลี่ยม</p>
+    <div class="row"><button data-m="c" aria-pressed="true">จากมุมที่จุดศูนย์กลาง</button><button data-m="iso" aria-pressed="false">รูปสามเหลี่ยมหน้าจั่ว</button><button data-m="quad" aria-pressed="false">รูปสี่เหลี่ยมแนบใน</button></div>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 380" role="img" aria-label="รูปวงกลมที่กำหนดขนาดมุมบางมุม พร้อมบรรทัดการหามุมและเหตุผล"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>หามุมในส่วนโค้ง มุมที่จุดศูนย์กลาง มุมในครึ่งวงกลม และรูปสี่เหลี่ยมแนบในวงกลม</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ม.3/3</b> เข้าใจและใช้ทฤษฎีบทเกี่ยวกับวงกลมในการแก้ปัญหาคณิตศาสตร์</li>
+        </ul>
+        <p class="sub">ต่อยอดมุมภายนอกของรูปสามเหลี่ยมและรูปสามเหลี่ยมหน้าจั่ว (ม.2) การพิสูจน์ในส่วนแรกแยกกรณีที่จุดศูนย์กลางอยู่ภายในมุม APB ถ้าจุดศูนย์กลางอยู่นอกมุม ใช้วิธีเดียวกันแต่เป็นผลต่างแทนผลบวก หน่วยที่ 9 ต่อด้วยคอร์ดและเส้นสัมผัส</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ถ้าลาก P ไปจนเกือบทับ A มุม APB ยังเท่าเดิมไหม เส้น PA กลายเป็นอะไร</li>
+          <li>รูปสี่เหลี่ยมด้านขนานแบบใดบ้างที่แนบในวงกลมได้</li>
+          <li>จะใช้ไม้ฉากหาจุดศูนย์กลางของจานกลมได้อย่างไร (ใช้มุมในครึ่งวงกลม)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>วาดวงกลมด้วยวงเวียน เลือกจุดบนวงกลมหลาย ๆ จุด แล้ววัดมุมที่รองรับด้วยส่วนโค้งเดียวกันด้วยโพรแทรกเตอร์</li>
+          <li>วางไม้ฉากให้มุมฉากแตะขอบจาน แล้วขีดจุดที่ขาทั้งสองตัดขอบ ทำสองครั้งเพื่อหาจุดศูนย์กลาง</li>
+          <li>ตัดกระดาษเป็นรูปสี่เหลี่ยมแนบในวงกลม ฉีกมุมตรงข้ามมาต่อกันให้เห็นว่าเป็นมุมตรง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="07-linear-systems.html">← หน่วยที่ 7 ระบบสมการเชิงเส้นสองตัวแปร</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.3</a><a href="09-chords-tangents.html">หน่วยที่ 9 คอร์ดและเส้นสัมผัสวงกลม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+const ptr=(svg,e)=>{const M=svg.getScreenCTM();return M?new DOMPoint(e.clientX,e.clientY).matrixTransform(M.inverse()):null};
+const P2=(x,y)=>({x,y}),D2R=Math.PI/180,md=d=>((d%360)+360)%360;
+const dirD=(V,Q)=>md(Math.atan2(-(Q.y-V.y),Q.x-V.x)/D2R);
+/* circle geometry, angles in degrees counter-clockwise from the right */
+function Circ(c,R){return{c,R,P:d=>P2(c.x+R*Math.cos(d*D2R),c.y-R*Math.sin(d*D2R)),deg:p=>dirD(c,p)}}
+/* arc mark at V from direction d1 counter-clockwise by span degrees */
+function arcD(layer,V,d1,span,r,col,lab,fs){const g=el(layer,'g'),a=d1*D2R,b=(d1+span)*D2R,s=P2(V.x+r*Math.cos(a),V.y-r*Math.sin(a)),e=P2(V.x+r*Math.cos(b),V.y-r*Math.sin(b)),lg=span>180?1:0;
+  el(g,'path',{class:'amf',d:`M${V.x} ${V.y}L${s.x} ${s.y}A${r} ${r} 0 ${lg} 0 ${e.x} ${e.y}Z`,style:`fill:${col}`});el(g,'path',{class:'am',d:`M${s.x} ${s.y}A${r} ${r} 0 ${lg} 0 ${e.x} ${e.y}`,style:`stroke:${col}`});
+  if(lab!=null){const m=(d1+span/2)*D2R,rr=r+(fs||(V?13:15))*1.1;T(g,V.x+rr*Math.cos(m),V.y-rr*Math.sin(m),lab,fs||(V?13:15),`fill:${col}`)}return g}
+/* the non-reflex angle at V between rays VA and VB */
+function angM(layer,V,A,B,r,col,lab,fs){let d1=dirD(V,A),d2=dirD(V,B),sp=md(d2-d1);if(sp>180){[d1,d2]=[d2,d1];sp=360-sp}return arcD(layer,V,d1,sp,r,col,lab,fs)}
+const angAt=(V,A,B)=>{const s=md(dirD(V,B)-dirD(V,A));return s>180?360-s:s};
+function rAng(layer,V,A,B,s){const u=(Q)=>{const d=Math.hypot(Q.x-V.x,Q.y-V.y);return P2((Q.x-V.x)/d,(Q.y-V.y)/d)},a=u(A),b=u(B);return el(layer,'path',{class:'rm',d:`M${V.x+a.x*s} ${V.y+a.y*s}L${V.x+(a.x+b.x)*s} ${V.y+(a.y+b.y)*s}L${V.x+b.x*s} ${V.y+b.y*s}`})}
+const vlab=(layer,C,p,n,col)=>{const d=C.deg(p)*D2R,r=C.R+(V?15:18);return T(layer,C.c.x+r*Math.cos(d),C.c.y-r*Math.sin(d),n,V?15:17,`fill:${col||'var(--ink)'}`)};
+const tick=(layer,p,q,n=1)=>{const m=P2((p.x+q.x)/2,(p.y+q.y)/2),d=Math.hypot(q.x-p.x,q.y-p.y),u=P2((q.x-p.x)/d,(q.y-p.y)/d),nv=P2(-u.y,u.x);for(let i=0;i<n;i++){const o=(i-(n-1)/2)*5;el(layer,'line',{class:'tk',x1:m.x+u.x*o-nv.x*7,y1:m.y+u.y*o-nv.y*7,x2:m.x+u.x*o+nv.x*7,y2:m.y+u.y*o+nv.y*7})}};
+const dg=x=>`${Math.round(x*10)/10}°`;
+/* standard stage: circle left (desktop) or top (mobile), notes right or below */
+function stage(svg,H){stageOf(svg,H);const ov=el(svg,'g'),R=V?118:132,c=V?P2(VW/2,R+30):P2(R+40,H/2),C=Circ(c,R),bg=el(ov,'g'),dy=el(ov,'g'),fg=el(ov,'g'),nx=V?16:2*R+90,note=Notes(ov,nx,V?2*R+94:50,V?28:38,V?15:17,V?VW-28:VW-nx-10);el(bg,'circle',{class:'cir',cx:c.x,cy:c.y,r:R});return{ov,C,c,R,bg,dy,fg,note}}
+/* drag a handle along the circle, keeping its degree inside [lo, lo+span] */
+function circDrag(svg,C,get,set,lo,span,step=2){let on=false;svg.onpointerdown=e=>{if(!e.target.dataset||!e.target.dataset.h)return;on=e.target.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()};svg.onpointerup=svg.onpointercancel=()=>{on=false};
+  svg.onpointermove=e=>{if(!on)return;const p=ptr(svg,e);if(!p)return;let d=C.deg(p),rel=md(d-lo);if(rel>span)rel=rel-span<(360-span)/2?span:0;set(on,md(lo+Math.round(rel/step)*step))}}
+
+/* ---------- part 1: central vs inscribed ---------- */
+function gen1(m){const a=200+2*rnd(0,15),b=340-2*rnd(0,15);return{m,a,b,p:m==='reflex'?(a+b)/2+2*rnd(-8,8):m==='proof'?md((a+b)/2-180+2*rnd(-6,6)):md(90+2*rnd(-25,25))}}
+function CentScene(svg,Q){const H=V?400:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,bg,dy,fg,note}=S0,A=C.P(Q.a),B=C.P(Q.b),cen=Q.b-Q.a;let p=Q.p;
+  el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x+(V?12:14),c.y-4,'O',V?14:16);[[A,'A'],[B,'B']].forEach(([q,n])=>{el(fg,'circle',{class:'pv',cx:q.x,cy:q.y,r:5});vlab(fg,C,q,n)});
+  const cg=el(bg,'g'),showC=()=>{line(cg,c,A,'rad');line(cg,c,B,'rad');if(Q.m==='reflex')arcD(cg,c,Q.b,360-cen,V?22:26,'var(--ca)',`${360-cen}°`);else arcD(cg,c,Q.a,cen,V?22:26,'var(--ca)',`${cen}°`)};
+  const rd=el(S0.ov,'text',{class:'vd',x:V?VW/2:S0.R*2+90+120,y:V?2*S0.R+60:H-30,style:`font-size:${V?16:19}px;fill:var(--cd)`});let live=false;
+  const drawP=()=>{dy.innerHTML='';const P=C.P(p);line(dy,P,A,'sd');line(dy,P,B,'sd');const v=Q.m==='reflex'?(360-cen)/2:cen/2;angM(dy,P,A,B,V?24:28,'var(--cd)',Q.m==='proof'?null:`${v}°`);el(dy,'circle',{class:'hdl',cx:P.x,cy:P.y,r:V?11:12,'data-h':'p'});vlab(dy,C,P,'P','var(--cd)');
+    if(live){rd.textContent=`∠APB = ${v}° · ∠AOB = ${Q.m==='reflex'?360-cen:cen}°`;fit(rd,V?VW-20:VW-2*S0.R-100)}};
+  const lo=Q.m==='reflex'?Q.a+8:Q.b+12,span=Q.m==='reflex'?cen-16:360-cen-24;circDrag(svg,C,()=>p,(h,d)=>{p=d;live=true;drawP()},lo,span);
+  let S;
+  if(Q.m==='explore')S=[async()=>{showC();note(`∠AOB = ${cen}°`,'var(--ca)');return['มุมที่จุดศูนย์กลาง AOB รองรับด้วยส่วนโค้ง AB (ด้านล่าง)','ทายก่อน: มุมที่จุด P บนวงกลมจะมีขนาดเท่าไร']},
+    async()=>{drawP();note(`∠APB = ${cen/2}°`,'var(--cd)');return[`มุมในส่วนโค้ง APB รองรับด้วยส่วนโค้ง AB เดียวกัน มีขนาด ${cen/2}°`,'P อยู่บนส่วนโค้งอีกด้านหนึ่งของวงกลม']},
+    async(al,fa)=>{const p0=p;await anim(fa?0:2600,t=>{if(!al())return false;p=md(lo+span*(.5-.5*Math.cos(t*2*Math.PI)));p=Math.round(p/2)*2;drawP()});if(!al())return;p=p0;drawP();live=true;drawP();return['เลื่อน P ไปที่ใดบนส่วนโค้งนี้ มุม APB ก็ยังเท่าเดิม','ลองลากจุด P เอง']},
+    async()=>{note(`${cen/2}° = ½ × ${cen}°`,'var(--accent)');return['มุมในส่วนโค้งของวงกลมมีขนาดเป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลางที่รองรับด้วยส่วนโค้งเดียวกัน','∠APB = ½∠AOB']}];
+  else if(Q.m==='reflex')S=[async()=>{drawP();note(`∠APB = ${(360-cen)/2}°`,'var(--cd)');return['คราวนี้ P อยู่บนส่วนโค้งเล็ก AB','มุม APB จึงรองรับด้วยส่วนโค้งใหญ่ (ด้านบน)']},
+    async()=>{showC();note(`มุมกลับ AOB = 360° − ${cen}° = ${360-cen}°`,'var(--ca)');return['มุมที่จุดศูนย์กลางที่รองรับด้วยส่วนโค้งใหญ่คือมุมกลับ AOB',`${360-cen}°`]},
+    async(al,fa)=>{const p0=p;await anim(fa?0:2200,t=>{if(!al())return false;p=md(lo+span*(.5-.5*Math.cos(t*2*Math.PI)));p=Math.round(p/2)*2;drawP()});if(!al())return;p=p0;live=true;drawP();return['ลาก P ไปตามส่วนโค้งเล็ก มุมยังเท่าเดิม','']},
+    async()=>{note(`${(360-cen)/2}° = ½ × ${360-cen}°`,'var(--accent)');return['ทฤษฎีบทเดิมยังใช้ได้ เพียงแต่ใช้มุมกลับที่จุดศูนย์กลาง','มุมในส่วนโค้งเล็กจึงเป็นมุมป้าน']}];
+  else{const P=C.P(p),Dd=C.P(p+180),x=md(md(p+180)-Q.a)/2,y=md(Q.b-md(p+180))/2;drawP();
+    S=[async()=>{line(bg,P,Dd,'dia');el(fg,'circle',{class:'pv',cx:Dd.x,cy:Dd.y,r:5});vlab(fg,C,Dd,'D');line(bg,c,A,'rad');line(bg,c,B,'rad');return['ลากเส้นผ่านศูนย์กลาง PD และรัศมี OA OB','แบ่งมุม APB เป็นสองส่วน x กับ y']},
+      async()=>{tick(bg,c,A);tick(bg,c,P);angM(dy,P,A,Dd,V?34:40,'var(--ok)','x');angM(dy,A,P,c,V?22:26,'var(--ok)','x');arcD(dy,c,Q.a,md(p+180-Q.a),V?20:24,'var(--ok)','2x');note('OA = OP (รัศมี) △OAP หน้าจั่ว','var(--ok)');note('∠OAP = ∠OPA = x และ ∠AOD = 2x','var(--ok)');return['△OAP เป็นรูปสามเหลี่ยมหน้าจั่ว มุมที่ฐานเท่ากัน = x','∠AOD เป็นมุมภายนอก จึงเท่ากับ x + x = 2x']},
+      async()=>{tick(bg,c,B,2);angM(dy,P,Dd,B,V?44:52,'var(--cb)','y');angM(dy,B,P,c,V?22:26,'var(--cb)','y');arcD(dy,c,md(p+180),md(Q.b-p-180),V?32:38,'var(--cb)','2y');note('ทำนองเดียวกัน ∠BOD = 2y','var(--cb)');return['△OBP ก็เป็นรูปสามเหลี่ยมหน้าจั่ว ได้ ∠BOD = 2y','']},
+      async()=>{note('∠AOB = 2x + 2y = 2(x + y) = 2∠APB','var(--accent)');note(`ตรวจ: x = ${dg(x)}, y = ${dg(y)} → ${dg(2*(x+y))} = ${cen}° ✓`);return['ดังนั้น ∠AOB = 2∠APB หรือ ∠APB = ½∠AOB','ใช้แค่รูปสามเหลี่ยมหน้าจั่วกับมุมภายนอก']}];
+    svg.onpointerdown=null}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'explore',gen1,CentScene);
+
+/* ---------- part 2: semicircle, same arc, opposite arcs ---------- */
+function gen2(m){if(m==='semi')return{m,a:180,b:360,p:90+2*rnd(-25,25)};const a=200+2*rnd(0,12),b=340-2*rnd(0,12);return{m,a,b,p:md(60+2*rnd(0,10)),q:md(120+2*rnd(0,10)),r:(a+b)/2+2*rnd(-6,6)}}
+function SameScene(svg,Q){const H=V?400:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,bg,dy,fg,note}=S0,A=C.P(Q.a),B=C.P(Q.b),cen=md(Q.b-Q.a)||180;let p=Q.p,q=Q.m==='opp'?Q.r:Q.q;
+  el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x+(V?12:14),c.y+(Q.m==='semi'?16:-4),'O',V?14:16);[[A,'A'],[B,'B']].forEach(([z,n])=>{el(fg,'circle',{class:'pv',cx:z.x,cy:z.y,r:5});vlab(fg,C,z,n)});
+  const dP=el(dy,'g'),dQ=el(dy,'g');let showQ=false;
+  const drawPt=(g,d,n,cls,col)=>{g.innerHTML='';const P=C.P(d);line(g,P,A,'sd');line(g,P,B,'sd');const v=angAt(P,A,B);if(Q.m==='semi'){rAng(g,P,A,B,V?14:16);T(g,P.x,P.y+(V?34:40),'90°',V?13:15,'fill:var(--accent)')}else angM(g,P,A,B,V?24:28,col,`${Math.round(v)}°`);el(g,'circle',{class:cls,cx:P.x,cy:P.y,r:V?11:12,'data-h':n});vlab(g,C,P,n,col)};
+  const lo=Q.m==='semi'?8:Q.b+12,span=Q.m==='semi'?164:360-cen-24;const drawAll=()=>{drawPt(dP,p,'P','hdl','var(--cd)');if(showQ)drawPt(dQ,q,'Q','hdl2','var(--cb)')};
+  circDrag(svg,C,null,(h,d)=>{if(h==='P')p=d;else if(Q.m==='opp')q=Math.max(Q.a+8,Math.min(Q.b-8,d));else q=d;drawAll()},lo,span);
+  let S;
+  if(Q.m==='semi')S=[async()=>{line(bg,A,B,'rad');note('AB เป็นเส้นผ่านศูนย์กลาง','var(--ca)');note('∠AOB = 180° (มุมตรง)','var(--ca)');return['AB เป็นเส้นผ่านศูนย์กลาง มุม AOB จึงเป็นมุมตรง 180°','ส่วนโค้ง AB คือครึ่งวงกลม']},
+    async()=>{drawAll();note('∠APB = ½ × 180° = 90°','var(--accent)');return['มุมในส่วนโค้ง APB = ครึ่งหนึ่งของ 180° = 90°','']},
+    async(al,fa)=>{const p0=p;await anim(fa?0:2400,t=>{if(!al())return false;p=lo+span*(.5-.5*Math.cos(t*2*Math.PI));drawAll()});if(!al())return;p=p0;drawAll();return['P อยู่ที่ไหนบนครึ่งวงกลม มุม APB ก็เป็นมุมฉากเสมอ','ลองลาก P เอง']},
+    async()=>['มุมในครึ่งวงกลมเป็นมุมฉาก','รูปสามเหลี่ยมที่มีด้านหนึ่งเป็นเส้นผ่านศูนย์กลางและจุดยอดอยู่บนวงกลม เป็นรูปสามเหลี่ยมมุมฉากเสมอ']];
+  else if(Q.m==='same')S=[async()=>{drawAll();note(`∠APB = ${cen/2}°`,'var(--cd)');return['มุม APB รองรับด้วยส่วนโค้ง AB (ด้านล่าง)','']},
+    async()=>{showQ=true;drawAll();note(`∠AQB = ${cen/2}°`,'var(--cb)');return['เพิ่มจุด Q บนส่วนโค้งเดียวกับ P','มุม AQB รองรับด้วยส่วนโค้ง AB เดียวกัน']},
+    async(al,fa)=>{const p0=p,q0=q;await anim(fa?0:2600,t=>{if(!al())return false;const w=.5-.5*Math.cos(t*2*Math.PI);p=md(lo+span*w);q=md(lo+span*(1-w));drawAll()});if(!al())return;p=p0;q=q0;drawAll();return['ลากทั้ง P และ Q ไปที่ไหนบนส่วนโค้งนี้ สองมุมก็เท่ากันเสมอ','']},
+    async()=>{line(bg,c,A,'rad');line(bg,c,B,'rad');arcD(bg,c,Q.a,cen,V?22:26,'var(--ca)',`${cen}°`);note(`ทั้งสองมุม = ½ × ${cen}°`,'var(--accent)');return['มุมที่รองรับด้วยส่วนโค้งเดียวกันมีขนาดเท่ากัน','เพราะต่างก็เป็นครึ่งหนึ่งของ ∠AOB มุมเดียวกัน']}];
+  else S=[async()=>{drawAll();note(`∠APB = ${cen/2}°`,'var(--cd)');return['P อยู่บนส่วนโค้งใหญ่ มุม APB รองรับด้วยส่วนโค้งเล็ก AB','']},
+    async()=>{showQ=true;drawAll();note(`∠AQB = ${(360-cen)/2}°`,'var(--cb)');return['Q อยู่บนส่วนโค้งเล็ก มุม AQB รองรับด้วยส่วนโค้งใหญ่','P กับ Q อยู่คนละฝั่งของคอร์ด AB']},
+    async()=>{line(bg,c,A,'rad');line(bg,c,B,'rad');arcD(bg,c,Q.a,cen,V?20:24,'var(--cd)',`${cen}°`);arcD(bg,c,Q.b,360-cen,V?30:34,'var(--cb)',`${360-cen}°`);note(`${cen}° + ${360-cen}° = 360°`);return['มุมที่จุดศูนย์กลางสองมุมรวมกันได้รอบจุด 360°','']},
+    async()=>{note(`${cen/2}° + ${(360-cen)/2}° = 180°`,'var(--accent)');return['ดังนั้นมุมในส่วนโค้งคนละฝั่งรวมกันได้ครึ่งหนึ่งของ 360° = 180°','APBQ เป็นรูปสี่เหลี่ยมแนบในวงกลม มุมตรงข้ามจึงรวมกันได้ 180° (ส่วนถัดไป)']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw2=wire(2,'semi',gen2,SameScene);
+
+/* ---------- part 3: cyclic quadrilateral ---------- */
+function gen3(m){let t;do{t=[20+2*rnd(0,20),110+2*rnd(0,20),200+2*rnd(0,15),280+2*rnd(0,20)]}while(t[3]-t[2]<40||t[1]-t[0]<50);return{m,t}}
+function CycScene(svg,Q){const H=V?400:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,bg,dy,fg,note}=S0,t=[...Q.t],nm=['A','B','C','D'],col=['var(--ca)','var(--cb)','var(--ca)','var(--cb)'];let mk=true;
+  const ang=i=>md(t[(i+3)%4]-t[(i+1)%4])/2;/* angle at vertex i = half the arc between its neighbours not containing it */
+  const rd=el(S0.ov,'text',{class:'vd',x:V?VW/2:S0.R*2+90+130,y:V?2*S0.R+56:H-28,style:`font-size:${V?15:18}px;fill:var(--accent)`});
+  const draw=()=>{dy.innerHTML='';const Pp=t.map(d=>C.P(d));poly(dy,Pp,'quad');if(mk)Pp.forEach((P,i)=>angM(dy,P,Pp[(i+1)%4],Pp[(i+3)%4],V?20:24,col[i],`${ang(i)}°`));Pp.forEach((P,i)=>{el(dy,'circle',i===0?{class:'hdl2',cx:P.x,cy:P.y,r:V?11:12,'data-h':'a'}:{class:'pv',cx:P.x,cy:P.y,r:5});vlab(dy,C,P,nm[i])});
+    rd.textContent=`∠A + ∠C = ${ang(0)+ang(2)}° · ∠B + ∠D = ${ang(1)+ang(3)}°`;fit(rd,V?VW-20:VW-2*S0.R-100)};
+  circDrag(svg,C,null,(h,d)=>{t[0]=d;draw()},md(t[3]+10),md(t[1]-t[3])-20);
+  el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4});let S;
+  if(Q.m==='sum')S=[async()=>{draw();return['รูปสี่เหลี่ยม ABCD มีจุดยอดทั้งสี่อยู่บนวงกลม','เรียกว่ารูปสี่เหลี่ยมแนบในวงกลม']},
+    async()=>{note(`∠A + ∠C = ${ang(0)}° + ${ang(2)}° = ${ang(0)+ang(2)}°`,'var(--ca)');note(`∠B + ∠D = ${ang(1)}° + ${ang(3)}° = ${ang(1)+ang(3)}°`,'var(--cb)');return['บวกมุมตรงข้ามกันทีละคู่','ทั้งสองคู่ได้ 180°']},
+    async(al,fa)=>{const a0=t[0],lo=md(t[3]+10),sp=md(t[1]-t[3])-20;await anim(fa?0:2600,e=>{if(!al())return false;t[0]=md(lo+Math.round(sp*(.5-.5*Math.cos(e*2*Math.PI))/2)*2);draw()});if(!al())return;t[0]=a0;draw();return['เลื่อนจุด A (สีส้ม) ไปตามวงกลม มุมเปลี่ยน แต่ผลบวกยังเป็น 180° เสมอ','ลองลากเอง']},
+    async()=>['มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมรวมกันได้ 180°','ในทางกลับกัน รูปสี่เหลี่ยมที่มุมตรงข้ามรวมกันได้ 180° ก็แนบในวงกลมได้']];
+  else if(Q.m==='proof'){mk=false;S=[async()=>{draw();return['รูปสี่เหลี่ยมแนบในวงกลม ABCD','จะพิสูจน์ว่า ∠A + ∠C = 180°']},
+    async()=>{const Bp=C.P(t[1]),Dp=C.P(t[3]);line(bg,c,Bp,'rad');line(bg,c,Dp,'rad');const s1=md(t[3]-t[1]);arcD(bg,c,t[1],s1,V?20:24,'var(--ca)','2a');arcD(bg,c,t[3],360-s1,V?30:34,'var(--cb)','2c');note('มุมที่จุดศูนย์กลางรอบจุด O: 2a + 2c = 360°');return['ลากรัศมี OB และ OD แบ่งรอบจุด O เป็นสองมุม','ให้มุมสีฟ้าเป็น 2a มุมสีส้มเป็น 2c']},
+    async()=>{const Pp=t.map(d=>C.P(d));angM(dy,Pp[2],Pp[1],Pp[3],V?22:26,'var(--ca)','a');angM(dy,Pp[0],Pp[1],Pp[3],V?22:26,'var(--cb)','c');note('∠C = ½(2a) = a','var(--ca)');note('∠A = ½(2c) = c','var(--cb)');return['∠C รองรับด้วยส่วนโค้งที่มีมุมที่จุดศูนย์กลาง 2a จึงเท่ากับ a','∠A รองรับด้วยส่วนโค้งอีกฝั่ง จึงเท่ากับ c']},
+    async()=>{note('∠A + ∠C = a + c = ½ × 360° = 180°','var(--accent)');return['∠A + ∠C = 180° และทำนองเดียวกัน ∠B + ∠D = 180°','']}]}
+  else{mk=true;S=[async()=>{draw();return['รูปสี่เหลี่ยมแนบในวงกลม ABCD','ต่อด้าน DC ออกไปทาง C ถึง E']},
+    async()=>{const Cp=C.P(t[2]),Dp=C.P(t[3]),u=P2(Cp.x-Dp.x,Cp.y-Dp.y),l=Math.hypot(u.x,u.y),E=P2(Cp.x+u.x/l*(V?70:80),Cp.y+u.y/l*(V?70:80));line(bg,Cp,E,'ext');T(fg,E.x+(u.x>0?10:-10),E.y,'E',V?15:17);angM(fg,Cp,C.P(t[1]),E,V?30:36,'var(--accent)',`${180-ang(2)}°`);note(`∠BCE = 180° − ∠BCD = 180° − ${ang(2)}° = ${180-ang(2)}°`,'var(--accent)');return['∠BCE เป็นมุมภายนอกที่จุด C','∠BCE กับ ∠BCD รวมกันเป็นมุมตรง']},
+    async()=>{note(`∠A = 180° − ∠C = ${ang(0)}°`,'var(--ca)');return[`∠BCE = ∠A = ${ang(0)}°`,'เพราะทั้งคู่เท่ากับ 180° − ∠C']},
+    async()=>['มุมภายนอกของรูปสี่เหลี่ยมแนบในวงกลม เท่ากับมุมภายในที่อยู่ตรงข้าม','ใช้หามุมได้เร็วโดยไม่ต้องลบจาก 180° ซ้ำ']]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'sum',gen3,CycScene);
+
+/* ---------- part 4: find the angle ---------- */
+function gen4(m){if(m==='c'){const cen=2*rnd(30,70),a=270-cen/2;return{m,cen,a,b:a+cen,p:md(90+2*rnd(-25,-8)),q:md(90+2*rnd(8,25))}}if(m==='iso'){const x=2*rnd(14,35),a=270-x;return{m,x,a,b:a+2*x,p:md(90+2*rnd(-15,15))}}const t=[30+2*rnd(0,15),120+2*rnd(0,15),210+2*rnd(0,10),290+2*rnd(0,15)];return{m,t}}
+function FindScene(svg,Q){const H=V?400:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,bg,dy,fg}=S0,lx=V?16:2*S0.R+90,ly=V?2*S0.R+78:50,lh=V?32:46,mw=V?VW-28:VW-lx-10;svg.onpointerdown=null;
+  const L=(i,h,why,col)=>{const e=el(S0.ov,'text',{class:'vd',x:lx,y:ly+i*lh,style:`font-size:${V?15:18}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,mw);popE(e);if(why&&!V){const w=T(S0.ov,lx+4,ly+i*lh+19,why,13,'text-anchor:start;fill:var(--soft)');fit(w,mw)}};
+  el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x+(V?12:14),c.y-4,'O',V?14:16);let S;
+  if(Q.m==='c'){const A=C.P(Q.a),B=C.P(Q.b),P=C.P(Q.p),Qp=C.P(Q.q);line(bg,c,A,'rad');line(bg,c,B,'rad');arcD(bg,c,Q.a,Q.cen,V?22:26,'var(--ca)',`${Q.cen}°`);[[P,'var(--cd)'],[Qp,'var(--cb)']].forEach(([X,cl])=>{line(bg,X,A,'sd');line(bg,X,B,'sd')});
+    [[A,'A'],[B,'B'],[P,'P'],[Qp,'Q']].forEach(([z,n])=>{el(fg,'circle',{class:'pv',cx:z.x,cy:z.y,r:5});vlab(fg,C,z,n)});
+    S=[async()=>[`กำหนด ∠AOB = ${Q.cen}° หา ∠APB และ ∠AQB`,''],
+      async()=>{angM(dy,P,A,B,V?26:30,'var(--cd)',`${Q.cen/2}°`);L(0,`∠APB = ½ × ${Q.cen}° = ${Q.cen/2}°`,'มุมในส่วนโค้งเป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลาง','var(--cd)');return[`∠APB = ${Q.cen/2}°`,'']},
+      async()=>{angM(dy,Qp,A,B,V?26:30,'var(--cb)',`${Q.cen/2}°`);L(1,`∠AQB = ∠APB = ${Q.cen/2}°`,'รองรับด้วยส่วนโค้ง AB เดียวกัน','var(--cb)');return[`∠AQB = ${Q.cen/2}°`,'']},
+      async()=>[`∠APB = ∠AQB = <span class="c">${Q.cen/2}°</span>`,'']]}
+  else if(Q.m==='iso'){const A=C.P(Q.a),B=C.P(Q.b),P=C.P(Q.p),r=(180-2*Q.x)/2;line(bg,P,A,'sd');line(bg,P,B,'sd');line(bg,A,B,'sd');[[A,'A'],[B,'B'],[P,'P']].forEach(([z,n])=>{el(fg,'circle',{class:'pv',cx:z.x,cy:z.y,r:5});vlab(fg,C,z,n)});angM(dy,P,A,B,V?26:30,'var(--cd)',`${Q.x}°`);
+    S=[async()=>[`กำหนด ∠APB = ${Q.x}° หา ∠OAB`,'ต้องลากรัศมี OA และ OB ก่อน'],
+      async()=>{line(bg,c,A,'rad');line(bg,c,B,'rad');arcD(dy,c,Q.a,2*Q.x,V?20:24,'var(--ca)',`${2*Q.x}°`);L(0,`∠AOB = 2 × ${Q.x}° = ${2*Q.x}°`,'มุมที่จุดศูนย์กลางเป็นสองเท่าของมุมในส่วนโค้ง','var(--ca)');return[`∠AOB = ${2*Q.x}°`,'']},
+      async()=>{tick(bg,c,A);tick(bg,c,B);L(1,'OA = OB → △OAB หน้าจั่ว','รัศมียาวเท่ากัน มุมที่ฐานจึงเท่ากัน','var(--ok)');return['△OAB เป็นรูปสามเหลี่ยมหน้าจั่ว ∠OAB = ∠OBA','']},
+      async()=>{angM(dy,A,c,B,V?22:26,'var(--accent)',`${r}°`);angM(dy,B,c,A,V?22:26,'var(--accent)',`${r}°`);L(2,`∠OAB = (180° − ${2*Q.x}°) ÷ 2 = ${r}°`,'มุมภายในรูปสามเหลี่ยมรวมกันได้ 180°','var(--accent)');return[`∠OAB = <span class="c">${r}°</span>`,`สังเกต: ${r}° = 90° − ${Q.x}°`]}]}
+  else{const t=Q.t,P=t.map(d=>C.P(d)),nm=['A','B','C','D'],ang=i=>md(t[(i+3)%4]-t[(i+1)%4])/2;poly(bg,P,'quad');P.forEach((z,i)=>{el(fg,'circle',{class:'pv',cx:z.x,cy:z.y,r:5});vlab(fg,C,z,nm[i])});angM(dy,P[0],P[1],P[3],V?22:26,'var(--ca)',`${ang(0)}°`);angM(dy,P[1],P[2],P[0],V?22:26,'var(--cb)',`${ang(1)}°`);angM(dy,P[2],P[3],P[1],V?22:26,'var(--accent)','x');angM(dy,P[3],P[0],P[2],V?22:26,'var(--accent)','y');
+    S=[async()=>[`ABCD แนบในวงกลม ∠A = ${ang(0)}° และ ∠B = ${ang(1)}° หา x และ y`,''],
+      async()=>{L(0,`x = 180° − ${ang(0)}° = ${ang(2)}°`,'∠C อยู่ตรงข้ามกับ ∠A','var(--ca)');return[`x = ${ang(2)}°`,'']},
+      async()=>{L(1,`y = 180° − ${ang(1)}° = ${ang(3)}°`,'∠D อยู่ตรงข้ามกับ ∠B','var(--cb)');return[`y = ${ang(3)}°`,'']},
+      async()=>{L(2,`ตรวจ: ${ang(0)} + ${ang(1)} + ${ang(2)} + ${ang(3)} = 360 ✓`);return[`x = <span class="c">${ang(2)}°</span>, y = <span class="c">${ang(3)}°</span>`,'มุมภายในรูปสี่เหลี่ยมรวมกันได้ 360°']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw4=wire(4,'c',gen4,FindScene);
+
+/* ---------- game ---------- */
+function Fig(svg,o){return{n:1,step:async()=>{const H=V?300:280;stageOf(svg,H);const ov=el(svg,'g'),R=V?104:112,c=V?P2(VW/2,R+24):P2(VW*.32,H/2),C=Circ(c,R),g2=el(ov,'g');el(ov,'circle',{class:'cir',cx:c.x,cy:c.y,r:R});o.draw(g2,C,c);
+  (o.lines||[]).forEach((l,i)=>{const e=el(ov,'text',{class:'vd',x:V?VW/2:VW*.72,y:V?2*R+60+i*24:H/2-20+i*34,style:`font-size:${V?14:17}px;fill:${l[1]||'var(--ink)'}`});e.textContent=l[0];fit(e,V?VW-20:VW*.5)});return[o.lines?o.lines[o.lines.length-1][0]:'','']}}}
+const pts=(g2,C,L)=>L.forEach(([d,n])=>{const z=C.P(d);el(g2,'circle',{class:'pv',cx:z.x,cy:z.y,r:5});vlab(g2,C,z,n)});
+const PLAN=['half','double','semi','same','quad','ext','iso','reflex'];
+function makeQ(t){
+  if(t==='half'||t==='double'||t==='reflex'){const cen=2*rnd(25,75),a=270-cen/2,b=a+cen,p=t==='reflex'?270+2*rnd(-8,8):90+2*rnd(-20,20),R=t==='half'?cen/2:t==='double'?cen:(360-cen)/2,giv=t==='double'?`∠APB = ${cen/2}°`:`∠AOB = ${cen}°`;
+    const dr=(g2,C,c)=>{const A=C.P(a),B=C.P(b),P=C.P(p);line(g2,c,A,'rad');line(g2,c,B,'rad');line(g2,P,A,'sd');line(g2,P,B,'sd');el(g2,'circle',{class:'o',cx:c.x,cy:c.y,r:4});T(g2,c.x+12,c.y-4,'O',14);pts(g2,C,[[a,'A'],[b,'B'],[p,'P']]);if(t==='double')angM(g2,P,A,B,24,'var(--cd)',`${cen/2}°`);else arcD(g2,c,a,cen,22,'var(--ca)',`${cen}°`)};
+    runS(Fig(g,{draw:dr})).step(0,()=>true);return{ask:t==='half'?`∠AOB = ${cen}° จงหา ∠APB`:t==='double'?`∠APB = ${cen/2}° จงหา ∠AOB`:`∠AOB = ${cen}° และ P อยู่บนส่วนโค้งเล็ก AB จงหา ∠APB`,num:true,unit:'องศา',right:R,opts:numOpts(R,[cen,cen/2,2*cen,360-cen,180-cen/2,(360-cen)/2,cen/4]),S:()=>runS(Fig(g,{draw:dr,lines:[[giv],[t==='half'?`∠APB = ½ × ${cen}°`:t==='double'?`∠AOB = 2 × ${cen/2}°`:`มุมกลับ AOB = ${360-cen}° → ∠APB = ½ × ${360-cen}°`],[`= ${R}°`,'var(--ok)']]})),msg:t==='reflex'?'P อยู่ส่วนโค้งเล็ก ใช้มุมกลับที่จุดศูนย์กลาง':'มุมในส่วนโค้ง = ½ มุมที่จุดศูนย์กลาง'}}
+  if(t==='semi'){const A0=2*rnd(8,17),p=2*A0,R=90-A0;const dr=(g2,C,c)=>{const A=C.P(180),B=C.P(0),P=C.P(p);line(g2,A,B,'rad');line(g2,P,A,'sd');line(g2,P,B,'sd');el(g2,'circle',{class:'o',cx:c.x,cy:c.y,r:4});pts(g2,C,[[180,'A'],[0,'B'],[p,'P']]);angM(g2,A,P,B,30,'var(--ca)',`${A0}°`)};
+    runS(Fig(g,{draw:dr})).step(0,()=>true);return{ask:`AB เป็นเส้นผ่านศูนย์กลาง ถ้า ∠PAB = ${A0}° จงหา ∠PBA`,num:true,unit:'องศา',right:R,opts:numOpts(R,[A0,180-A0,90+A0,2*A0]),S:()=>runS(Fig(g,{draw:dr,lines:[['∠APB = 90° (มุมในครึ่งวงกลม)'],[`∠PBA = 180° − 90° − ${A0}°`],[`= ${R}°`,'var(--ok)']]})),msg:'มุมในครึ่งวงกลมเป็นมุมฉาก'}}
+  if(t==='same'){const v=2*rnd(15,40);banner(`∠APB = ${v}°`,'P และ Q อยู่บนส่วนโค้งเดียวกัน');return{ask:`จุด P และ Q อยู่บนส่วนโค้งเดียวกันของวงกลม ถ้า ∠APB = ${v}° แล้ว ∠AQB เท่ากับเท่าไร`,num:true,unit:'องศา',right:v,opts:numOpts(v,[2*v,180-v,v/2,90-v]),S:()=>textScene([['รองรับด้วยส่วนโค้ง AB เดียวกัน'],[`∠AQB = ∠APB = ${v}°`,'var(--ok)']]),msg:'มุมที่รองรับด้วยส่วนโค้งเดียวกันเท่ากัน'}}
+  if(t==='quad'||t==='ext'){const Q=gen4('quad'),T4=Q.t,ang=i=>md(T4[(i+3)%4]-T4[(i+1)%4])/2,R=t==='quad'?ang(2):ang(0);const dr=(g2,C)=>{const P=T4.map(d=>C.P(d));poly(g2,P,'quad');pts(g2,C,T4.map((d,i)=>[d,'ABCD'[i]]));if(t==='quad')angM(g2,P[0],P[1],P[3],20,'var(--ca)',`${ang(0)}°`);else{const u=P2(P[2].x-P[3].x,P[2].y-P[3].y),l=Math.hypot(u.x,u.y),E=P2(P[2].x+u.x/l*60,P[2].y+u.y/l*60);line(g2,P[2],E,'ext');angM(g2,P[2],P[1],E,26,'var(--accent)',`${180-ang(2)}°`)}};
+    runS(Fig(g,{draw:dr})).step(0,()=>true);return{ask:t==='quad'?`ABCD แนบในวงกลม ∠A = ${ang(0)}° จงหา ∠C`:`ABCD แนบในวงกลม ต่อ DC ออกไป มุมภายนอกที่ C เท่ากับ ${180-ang(2)}° จงหา ∠A`,num:true,unit:'องศา',right:R,opts:numOpts(R,[180-R,360-R,R/2,90-R/2]),S:()=>runS(Fig(g,{draw:dr,lines:[[t==='quad'?'∠A + ∠C = 180°':'มุมภายนอก = มุมภายในที่อยู่ตรงข้าม'],[`= ${R}°`,'var(--ok)']]})),msg:t==='quad'?'มุมตรงข้ามรวมกันได้ 180°':'มุมภายนอกเท่ากับมุมภายในที่อยู่ตรงข้าม'}}
+  const Q=gen4('iso'),R=90-Q.x;runS(FindScene(g,Q)).step(0,()=>true);return{ask:`∠APB = ${Q.x}° จงหา ∠OAB`,num:true,unit:'องศา',right:R,opts:numOpts(R,[Q.x,2*Q.x,180-2*Q.x,90+Q.x]),S:()=>runS(FindScene(g,Q)),msg:'หา ∠AOB ก่อน แล้วใช้รูปสามเหลี่ยมหน้าจั่ว'}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>

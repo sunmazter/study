@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คอร์ดและเส้นสัมผัสวงกลม · คณิตศาสตร์ ม.3</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.3 หน่วยที่ 9 คอร์ด เส้นสัมผัสวงกลม จุดสัมผัส รัศมีตั้งฉากกับเส้นสัมผัส เส้นตั้งฉากแบ่งครึ่งคอร์ด คอร์ดยาวเท่ากัน ระยะห่างจากจุดศูนย์กลาง เส้นสัมผัสจากจุดภายนอกยาวเท่ากัน ทฤษฎีบทพีทาโกรัส และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.cir{fill:none;stroke:var(--ink);stroke-width:2.5}
+.sd{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.ch{stroke:var(--cb);stroke-width:3.5;stroke-linecap:round}
+.ch2{stroke:var(--cd);stroke-width:3.5;stroke-linecap:round}
+.rad{stroke:var(--ca);stroke-width:2.5;stroke-linecap:round}
+.prp{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.tl{stroke:var(--cd);stroke-width:3.5;stroke-linecap:round}
+.tq{stroke:var(--soft);stroke-width:2;stroke-dasharray:5 4}
+.o{fill:var(--ink)}
+.pv{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.hdl{fill:var(--cd);stroke:var(--card);stroke-width:3;cursor:grab}
+.am{fill:none;stroke-width:2.5}
+.amf{stroke:none;opacity:.22}
+.rm{fill:none;stroke:var(--accent);stroke-width:2.2}
+.tk{stroke:var(--ok);stroke-width:2.5}
+.trf{fill:light-dark(rgba(105,219,124,.25),rgba(47,158,68,.3));stroke:none}
+.trf2{fill:light-dark(rgba(255,146,43,.22),rgba(255,146,43,.28));stroke:none}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.3</a>
+    <h1>คอร์ดและเส้นสัมผัสวงกลม</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 3 · หน่วยที่ 9 · เส้นตั้งฉากจากจุดศูนย์กลางแบ่งครึ่งคอร์ดเสมอ เลื่อนเส้นตัดวงกลมออกไปจนเหลือจุดร่วมจุดเดียวจะได้เส้นสัมผัส ซึ่งตั้งฉากกับรัศมีที่จุดสัมผัส และเส้นสัมผัสสองเส้นที่ลากจากจุดภายนอกจุดเดียวกันยาวเท่ากัน ทั้งหมดหาความยาวได้ด้วยทฤษฎีบทพีทาโกรัส</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เส้นตั้งฉากจากจุดศูนย์กลางแบ่งครึ่งคอร์ด</h2>
+    <p>คอร์ดคือส่วนของเส้นตรงที่ปลายทั้งสองอยู่บนวงกลม ลากเส้นจากจุดศูนย์กลางมาตั้งฉากกับคอร์ด จะแบ่งคอร์ดออกเป็นสองส่วนยาวเท่ากันเสมอ ลากจุดสีม่วงเพื่อเลื่อนคอร์ดขึ้นลงได้</p>
+    <div class="row"><button data-m="bisect" aria-pressed="true">แบ่งครึ่งคอร์ด</button><button data-m="len" aria-pressed="false">หาความยาวคอร์ด</button><button data-m="eq" aria-pressed="false">คอร์ดยาวเท่ากัน</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 430" role="img" aria-label="วงกลมที่มีคอร์ดและเส้นตั้งฉากจากจุดศูนย์กลาง พร้อมความยาวสองส่วนของคอร์ด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">คอร์ดใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เส้นสัมผัสตั้งฉากกับรัศมี</h2>
+    <p>เลื่อนเส้นตัดวงกลมออกจากจุดศูนย์กลางเรื่อย ๆ จุดตัดสองจุดจะเข้าใกล้กันจนเหลือจุดเดียว เส้นนั้นคือเส้นสัมผัส และจุดนั้นคือจุดสัมผัส รัศมีที่ลากไปยังจุดสัมผัสตั้งฉากกับเส้นสัมผัสเสมอ</p>
+    <div class="row"><button data-m="secant" aria-pressed="true">จากเส้นตัดสู่เส้นสัมผัส</button><button data-m="perp" aria-pressed="false">ทำไมจึงตั้งฉาก</button><button data-m="find" aria-pressed="false">หาความยาว</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 430" role="img" aria-label="วงกลมกับเส้นตรงที่เลื่อนจากเส้นตัดเป็นเส้นสัมผัส พร้อมเครื่องหมายมุมฉากที่จุดสัมผัส"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">ค่าใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เส้นสัมผัสสองเส้นจากจุดภายนอก</h2>
+    <p>จากจุด P นอกวงกลม ลากเส้นสัมผัสได้สองเส้น สัมผัสที่ A และ B ความยาว PA กับ PB เท่ากันเสมอ ลากจุด P เพื่อทดลอง แล้วพิสูจน์ด้วยทฤษฎีบทพีทาโกรัส</p>
+    <div class="row"><button data-m="equal" aria-pressed="true">ยาวเท่ากัน</button><button data-m="angle" aria-pressed="false">มุม APB กับ AOB</button><button data-m="bisect" aria-pressed="false">OP แบ่งครึ่งมุม</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 430" role="img" aria-label="วงกลมกับเส้นสัมผัสสองเส้นจากจุดภายนอก พร้อมความยาวและมุม"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">จุดใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">หาความยาวและมุม</h2>
+    <p>ในรูปที่มีคอร์ดหรือเส้นสัมผัส ให้มองหารูปสามเหลี่ยมมุมฉากที่มีรัศมีเป็นด้านหนึ่ง แล้วใช้ทฤษฎีบทพีทาโกรัสหรือผลบวกของมุม เขียนเหตุผลกำกับทุกบรรทัด</p>
+    <div class="row"><button data-m="chord" aria-pressed="true">ระยะจากจุดศูนย์กลาง</button><button data-m="tan" aria-pressed="false">ความยาวเส้นสัมผัส</button><button data-m="ang" aria-pressed="false">มุมจากเส้นสัมผัส</button></div>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 430" role="img" aria-label="รูปวงกลมที่กำหนดความยาวหรือมุม พร้อมบรรทัดการคำนวณและเหตุผล"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>ความยาวคอร์ด ระยะจากจุดศูนย์กลาง เส้นสัมผัส และมุมที่เกิดจากเส้นสัมผัส</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.2 ม.3/3</b> เข้าใจและใช้ทฤษฎีบทเกี่ยวกับวงกลมในการแก้ปัญหาคณิตศาสตร์</li>
+        </ul>
+        <p class="sub">ต่อยอดทฤษฎีบทพีทาโกรัส (ม.2 หน่วยที่ 1) และความเท่ากันทุกประการแบบ ฉ.ด.ด. (ม.2 หน่วยที่ 10) บทเรียนนี้ยังไม่รวมทฤษฎีบทมุมที่เส้นสัมผัสทำกับคอร์ด ถ้าหนังสือเรียนที่ใช้มีเรื่องนี้ ให้เสริมต่อจากส่วน "มุมจากเส้นสัมผัส"</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>คอร์ดที่ยาวที่สุดของวงกลมคือคอร์ดใด อยู่ห่างจากจุดศูนย์กลางเท่าไร</li>
+          <li>ถ้าจุด P อยู่ไกลจากวงกลมมาก ๆ มุม APB จะเป็นอย่างไร</li>
+          <li>จะหาจุดศูนย์กลางของวงกลมจากคอร์ดสองเส้นได้อย่างไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>พับกระดาษวงกลมให้ปลายคอร์ดทับกัน รอยพับผ่านจุดศูนย์กลางและแบ่งครึ่งคอร์ด ทำสองครั้งเพื่อหาจุดศูนย์กลาง</li>
+          <li>วางไม้บรรทัดแตะขอบจานกลมจุดเดียว แล้ววัดมุมระหว่างไม้บรรทัดกับรัศมี</li>
+          <li>ใช้เชือกพันรอบล้อแล้วดึงตึงออกมาสองเส้น วัดความยาวทั้งสองเส้น</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="08-circle-angles.html">← หน่วยที่ 8 มุมในวงกลม</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.3</a><a href="10-surface-area-solids.html">หน่วยที่ 10 พื้นที่ผิวของพีระมิด กรวย และทรงกลม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+const ptr=(svg,e)=>{const M=svg.getScreenCTM();return M?new DOMPoint(e.clientX,e.clientY).matrixTransform(M.inverse()):null};
+const P2=(x,y)=>({x,y}),D2R=Math.PI/180,md=d=>((d%360)+360)%360;
+const dirD=(V,Q)=>md(Math.atan2(-(Q.y-V.y),Q.x-V.x)/D2R);
+/* circle geometry, angles in degrees counter-clockwise from the right */
+function Circ(c,R){return{c,R,P:d=>P2(c.x+R*Math.cos(d*D2R),c.y-R*Math.sin(d*D2R)),deg:p=>dirD(c,p)}}
+/* arc mark at V from direction d1 counter-clockwise by span degrees */
+function arcD(layer,V,d1,span,r,col,lab,fs){const g=el(layer,'g'),a=d1*D2R,b=(d1+span)*D2R,s=P2(V.x+r*Math.cos(a),V.y-r*Math.sin(a)),e=P2(V.x+r*Math.cos(b),V.y-r*Math.sin(b)),lg=span>180?1:0;
+  el(g,'path',{class:'amf',d:`M${V.x} ${V.y}L${s.x} ${s.y}A${r} ${r} 0 ${lg} 0 ${e.x} ${e.y}Z`,style:`fill:${col}`});el(g,'path',{class:'am',d:`M${s.x} ${s.y}A${r} ${r} 0 ${lg} 0 ${e.x} ${e.y}`,style:`stroke:${col}`});
+  if(lab!=null){const m=(d1+span/2)*D2R,rr=r+(fs||(V?13:15))*1.1;T(g,V.x+rr*Math.cos(m),V.y-rr*Math.sin(m),lab,fs||(V?13:15),`fill:${col}`)}return g}
+/* the non-reflex angle at V between rays VA and VB */
+function angM(layer,V,A,B,r,col,lab,fs){let d1=dirD(V,A),d2=dirD(V,B),sp=md(d2-d1);if(sp>180){[d1,d2]=[d2,d1];sp=360-sp}return arcD(layer,V,d1,sp,r,col,lab,fs)}
+const angAt=(V,A,B)=>{const s=md(dirD(V,B)-dirD(V,A));return s>180?360-s:s};
+function rAng(layer,V,A,B,s){const u=(Q)=>{const d=Math.hypot(Q.x-V.x,Q.y-V.y);return P2((Q.x-V.x)/d,(Q.y-V.y)/d)},a=u(A),b=u(B);return el(layer,'path',{class:'rm',d:`M${V.x+a.x*s} ${V.y+a.y*s}L${V.x+(a.x+b.x)*s} ${V.y+(a.y+b.y)*s}L${V.x+b.x*s} ${V.y+b.y*s}`})}
+const vlab=(layer,C,p,n,col)=>{const d=C.deg(p)*D2R,r=C.R+(V?15:18);return T(layer,C.c.x+r*Math.cos(d),C.c.y-r*Math.sin(d),n,V?15:17,`fill:${col||'var(--ink)'}`)};
+const tick=(layer,p,q,n=1)=>{const m=P2((p.x+q.x)/2,(p.y+q.y)/2),d=Math.hypot(q.x-p.x,q.y-p.y),u=P2((q.x-p.x)/d,(q.y-p.y)/d),nv=P2(-u.y,u.x);for(let i=0;i<n;i++){const o=(i-(n-1)/2)*5;el(layer,'line',{class:'tk',x1:m.x+u.x*o-nv.x*7,y1:m.y+u.y*o-nv.y*7,x2:m.x+u.x*o+nv.x*7,y2:m.y+u.y*o+nv.y*7})}};
+const dg=x=>`${Math.round(x*10)/10}°`;
+/* standard stage: circle left (desktop) or top (mobile), notes right or below */
+function stage(svg,H){stageOf(svg,H);const ov=el(svg,'g'),R=V?118:132,c=V?P2(VW/2,R+30):P2(R+40,H/2),C=Circ(c,R),bg=el(ov,'g'),dy=el(ov,'g'),fg=el(ov,'g'),nx=V?16:2*R+90,note=Notes(ov,nx,V?2*R+94:50,V?28:38,V?15:17,V?VW-28:VW-nx-10);el(bg,'circle',{class:'cir',cx:c.x,cy:c.y,r:R});return{ov,C,c,R,bg,dy,fg,note}}
+/* drag a handle along the circle, keeping its degree inside [lo, lo+span] */
+function circDrag(svg,C,get,set,lo,span,step=2){let on=false;svg.onpointerdown=e=>{if(!e.target.dataset||!e.target.dataset.h)return;on=e.target.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()};svg.onpointerup=svg.onpointercancel=()=>{on=false};
+  svg.onpointermove=e=>{if(!on)return;const p=ptr(svg,e);if(!p)return;let d=C.deg(p),rel=md(d-lo);if(rel>span)rel=rel-span<(360-span)/2?span:0;set(on,md(lo+Math.round(rel/step)*step))}}
+const sq=x=>Math.sqrt(x),rt=x=>{const s=Math.round(Math.sqrt(x));return s*s===x?fN(s):`√${x}`},f1=x=>fN(Math.round(x*10)/10);
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[12,16,20]];
+const midP=(p,q)=>P2((p.x+q.x)/2,(p.y+q.y)/2),lenLab=(layer,p,q,txt,col,off=14)=>{const m=midP(p,q),d=Math.hypot(q.x-p.x,q.y-p.y),n=P2(-(q.y-p.y)/d,(q.x-p.x)/d);return T(layer,m.x+n.x*off,m.y+n.y*off,txt,V?13:15,`fill:${col}`)};
+
+/* ---------- part 1: chords ---------- */
+function gen1(m){if(m==='len'){const[d,h,r]=pick(TRI);return{m,d,h,r}}if(m==='eq')return{m,d:.45+.05*rnd(0,4),rot:2*rnd(30,70)};return{m,d:.35+.05*rnd(0,6)}}
+function ChordScene(svg,Q){const H=V?430:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,R,bg,dy,fg,note}=S0;el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x-(V?12:14),c.y-6,'O',V?14:16);let S;
+  if(Q.m==='bisect'){let d=Q.d;const rd=el(S0.ov,'text',{class:'vd',x:V?VW/2:2*R+90+130,y:V?2*R+62:H-28,style:`font-size:${V?16:19}px;fill:var(--accent)`});let shown=0;
+    const draw=()=>{dy.innerHTML='';const y=c.y+d*R,hw=R*Math.sqrt(1-d*d),A=P2(c.x-hw,y),B=P2(c.x+hw,y),M=P2(c.x,y);line(dy,A,B,'ch');vlab(dy,C,A,'A');vlab(dy,C,B,'B');
+      if(shown>=1){line(dy,c,M,'prp');rAng(dy,M,A,c,10);T(dy,M.x-6,M.y-14,'M',V?14:16,'text-anchor:end');lenLab(dy,A,M,f1(hw/R*5),'var(--cb)',16);lenLab(dy,M,B,f1(hw/R*5),'var(--cb)',16);rd.textContent=`AM = MB = ${f1(hw/R*5)} (รัศมี 5)`}
+      if(shown>=2){line(dy,c,A,'rad');line(dy,c,B,'rad');poly(dy,[c,M,A],'trf');poly(dy,[c,M,B],'trf2');tick(dy,c,A);tick(dy,c,B)}
+      el(dy,'circle',{class:'hdl',cx:c.x+hw*.55,cy:y,r:V?11:12,'data-h':'c'})};
+    let on=false;svg.onpointerdown=e=>{if(e.target.dataset&&e.target.dataset.h){on=true;svg.setPointerCapture(e.pointerId);e.preventDefault()}};svg.onpointerup=svg.onpointercancel=()=>{on=false};svg.onpointermove=e=>{if(!on)return;const p=ptr(svg,e);if(!p)return;d=Math.max(.1,Math.min(.92,Math.round((p.y-c.y)/R*20)/20));draw()};
+    S=[async()=>{draw();return['คอร์ด AB ของวงกลมที่มีจุดศูนย์กลาง O','ลากจุดสีม่วงเพื่อเลื่อนคอร์ด']},
+      async()=>{shown=1;draw();note('OM ⟂ AB','var(--accent)');return['ลาก OM ตั้งฉากกับ AB','วัดได้ AM = MB']},
+      async()=>{shown=2;draw();note('OA = OB (รัศมี)','var(--ca)');note('OM = OM (ด้านร่วม)');note('∠OMA = ∠OMB = 90°');note('△OMA ≅ △OMB (ฉ.ด.ด.)','var(--ok)');return['△OMA กับ △OMB เท่ากันทุกประการแบบ ฉาก-ด้าน-ด้าน','จึงได้ AM = MB']},
+      async(al,fa)=>{const d0=d;await anim(fa?0:2400,t=>{if(!al())return false;d=.2+.6*(.5-.5*Math.cos(t*2*Math.PI));draw()});if(!al())return;d=d0;draw();return['เลื่อนคอร์ดไปที่ไหน เส้นตั้งฉากจากจุดศูนย์กลางก็แบ่งครึ่งคอร์ดเสมอ','คอร์ดยิ่งใกล้จุดศูนย์กลางยิ่งยาว คอร์ดที่ผ่านจุดศูนย์กลางคือเส้นผ่านศูนย์กลาง']}]}
+  else if(Q.m==='len'){const{d,h,r}=Q,u=R/r,y=c.y+d*u,A=P2(c.x-h*u,y),B=P2(c.x+h*u,y),M=P2(c.x,y);line(bg,A,B,'ch');vlab(fg,C,A,'A');vlab(fg,C,B,'B');
+    S=[async()=>{line(dy,c,M,'prp');rAng(dy,M,B,c,10);T(dy,M.x-8,M.y+16,'M',V?14:16,'text-anchor:end');lenLab(dy,c,M,`${d}`,'var(--accent)',-12);note(`รัศมี ${r} ซม. · OM = ${d} ซม.`);return[`วงกลมรัศมี ${r} ซม. คอร์ด AB อยู่ห่างจากจุดศูนย์กลาง ${d} ซม. คอร์ดยาวเท่าไร`,'ระยะห่างจากจุดศูนย์กลางวัดตามแนวตั้งฉาก']},
+      async()=>{line(dy,c,B,'rad');poly(dy,[c,M,B],'trf');lenLab(dy,c,B,`${r}`,'var(--ca)',14);return['ลากรัศมี OB ได้รูปสามเหลี่ยมมุมฉาก OMB','OB เป็นด้านตรงข้ามมุมฉาก']},
+      async()=>{lenLab(dy,M,B,`${h}`,'var(--cb)',16);note(`MB² = ${r}² − ${d}² = ${r*r-d*d}`,'var(--cb)');note(`MB = ${h} ซม.`,'var(--cb)');return[`MB = √(${r}² − ${d}²) = ${h} ซม.`,'ทฤษฎีบทพีทาโกรัส']},
+      async()=>{note(`AB = 2 × ${h} = ${2*h} ซม.`,'var(--accent)');return[`คอร์ด AB ยาว <span class="c">${2*h} ซม.</span>`,'เพราะ OM แบ่งครึ่งคอร์ด AB = 2MB']}]}
+  else{const{d,rot}=Q,hw=R*Math.sqrt(1-d*d),mk=(deg)=>{const n=P2(Math.cos(deg*D2R),-Math.sin(deg*D2R)),t=P2(-n.y,n.x),M=P2(c.x+n.x*d*R,c.y+n.y*d*R);return{M,A:P2(M.x+t.x*hw,M.y+t.y*hw),B:P2(M.x-t.x*hw,M.y-t.y*hw)}},c1=mk(270),c2=mk(270+rot);
+    S=[async()=>{line(dy,c1.A,c1.B,'ch');line(dy,c2.A,c2.B,'ch2');vlab(fg,C,c1.A,'A');vlab(fg,C,c1.B,'B');vlab(fg,C,c2.A,'C');vlab(fg,C,c2.B,'D');tick(dy,c1.A,c1.M);tick(dy,c1.M,c1.B);tick(dy,c2.A,c2.M);tick(dy,c2.M,c2.B);note('AB = CD');return['คอร์ด AB กับ CD ยาวเท่ากัน','อยู่คนละตำแหน่งบนวงกลม']},
+      async()=>{line(dy,c,c1.M,'prp');line(dy,c,c2.M,'prp');rAng(dy,c1.M,c1.A,c,9);rAng(dy,c2.M,c2.A,c,9);note('OM ⟂ AB, ON ⟂ CD','var(--accent)');return['ลาก OM และ ON ตั้งฉากกับคอร์ดทั้งสอง','M และ N เป็นจุดกึ่งกลางของคอร์ด']},
+      async()=>{line(dy,c,c1.A,'rad');line(dy,c,c2.A,'rad');poly(dy,[c,c1.M,c1.A],'trf');poly(dy,[c,c2.M,c2.A],'trf2');note('OM² = r² − (AB/2)²','var(--ok)');note('ON² = r² − (CD/2)²','var(--ok)');return['ใช้ทฤษฎีบทพีทาโกรัสกับรูปสามเหลี่ยมมุมฉากสองรูป','รัศมีเท่ากัน และครึ่งคอร์ดเท่ากัน']},
+      async()=>{note('ดังนั้น OM = ON','var(--accent)');return['คอร์ดที่ยาวเท่ากันอยู่ห่างจากจุดศูนย์กลางเท่ากัน','ในทางกลับกัน คอร์ดที่อยู่ห่างจากจุดศูนย์กลางเท่ากันก็ยาวเท่ากัน']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'bisect',gen1,ChordScene);
+
+/* ---------- part 2: tangent ---------- */
+function gen2(m){if(m==='find'){const[t,r,d]=pick(TRI);return{m,r,t,d}}return{m,deg:2*rnd(10,40)}}
+function TanScene(svg,Q){const H=V?430:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,R,bg,dy,fg,note}=S0;el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x-(V?12:14),c.y-6,'O',V?14:16);let S;
+  if(Q.m==='secant'){let d=.3;const rd=el(S0.ov,'text',{class:'vd',x:V?VW/2:2*R+90+130,y:V?2*R+62:H-28,style:`font-size:${V?16:19}px;fill:var(--accent)`});
+    const draw=()=>{dy.innerHTML='';const y=c.y+d*R,L=R*1.45;line(dy,P2(c.x-L,y),P2(c.x+L,y),'tl');if(d<.999){const hw=R*Math.sqrt(1-d*d);[c.x-hw,c.x+hw].forEach(x=>el(dy,'circle',{class:'pv',cx:x,cy:y,r:6}));rd.textContent='จุดร่วม 2 จุด: เส้นตัด'}else if(d<=1.001){el(dy,'circle',{class:'pv',cx:c.x,cy:y,r:6,style:'fill:var(--accent)'});rd.textContent='จุดร่วม 1 จุด: เส้นสัมผัส'}else rd.textContent='ไม่มีจุดร่วม';fit(rd,V?VW-20:VW-2*R-100);
+      el(dy,'circle',{class:'hdl',cx:c.x+R*1.2,cy:y,r:V?11:12,'data-h':'d'})};
+    let on=false;svg.onpointerdown=e=>{if(e.target.dataset&&e.target.dataset.h){on=true;svg.setPointerCapture(e.pointerId);e.preventDefault()}};svg.onpointerup=svg.onpointercancel=()=>{on=false};svg.onpointermove=e=>{if(!on)return;const p=ptr(svg,e);if(!p)return;let v=(p.y-c.y)/R;v=Math.abs(v-1)<.06?1:Math.round(v*20)/20;d=Math.max(0,Math.min(1.15,v));draw()};
+    S=[async()=>{draw();return['เส้นตรงที่ตัดวงกลมสองจุดเรียกว่าเส้นตัด','ลากจุดสีม่วงเพื่อเลื่อนเส้นตรงขึ้นลง']},
+      async(al,fa)=>{await anim(fa?0:2000,t=>{if(!al())return false;d=.3+.7*ease(t);draw()});d=1;draw();return['เลื่อนเส้นออกไป จุดตัดสองจุดเข้าใกล้กันจนเหลือจุดเดียว','เส้นตรงที่มีจุดร่วมกับวงกลมเพียงจุดเดียวคือเส้นสัมผัส จุดนั้นคือจุดสัมผัส']},
+      async()=>{const T0=P2(c.x,c.y+R);line(fg,c,T0,'rad');rAng(fg,T0,P2(T0.x+20,T0.y),c,11);T(fg,T0.x-12,T0.y+16,'T',V?15:17,'text-anchor:end');note('OT ⟂ เส้นสัมผัส','var(--accent)');return['ลากรัศมี OT ไปยังจุดสัมผัส T จะตั้งฉากกับเส้นสัมผัส','']},
+      async()=>['รัศมีที่ลากไปยังจุดสัมผัสตั้งฉากกับเส้นสัมผัสเสมอ','ในทางกลับกัน เส้นตรงที่ตั้งฉากกับรัศมีที่ปลายรัศมีเป็นเส้นสัมผัส']]}
+  else if(Q.m==='perp'){const td=270-Q.deg,T0=C.P(td),u=P2(Math.cos(td*D2R),-Math.sin(td*D2R)),tv=P2(-u.y,u.x),Lp=(s)=>P2(T0.x+tv.x*s,T0.y+tv.y*s);let s=R*.9;
+    line(bg,Lp(-R*1.5),Lp(R*1.5),'tl');line(bg,c,T0,'rad');vlab(fg,C,T0,'T');rAng(fg,T0,Lp(20),c,11);
+    const rd=el(S0.ov,'text',{class:'vd',x:V?VW/2:2*R+90+130,y:V?2*R+62:H-28,style:`font-size:${V?16:19}px;fill:var(--accent)`});
+    const draw=()=>{dy.innerHTML='';const Qp=Lp(s);line(dy,c,Qp,'tq');el(dy,'circle',{class:'hdl',cx:Qp.x,cy:Qp.y,r:V?11:12,'data-h':'q'});T(dy,Qp.x+14,Qp.y+(Qp.y>c.y?14:-14),'Q',V?15:17,'fill:var(--cd)');const oq=Math.hypot(Qp.x-c.x,Qp.y-c.y)/R;rd.textContent=`OQ = ${fd2(oq)} × รัศมี`;fit(rd,V?VW-20:VW-2*R-100)};
+    let on=false;svg.onpointerdown=e=>{if(e.target.dataset&&e.target.dataset.h){on=true;svg.setPointerCapture(e.pointerId);e.preventDefault()}};svg.onpointerup=svg.onpointercancel=()=>{on=false};svg.onpointermove=e=>{if(!on)return;const p=ptr(svg,e);if(!p)return;s=Math.max(-R*1.4,Math.min(R*1.4,(p.x-T0.x)*tv.x+(p.y-T0.y)*tv.y));draw()};
+    S=[async()=>{note('T เป็นจุดสัมผัส');return['เส้นสีม่วงสัมผัสวงกลมที่ T','จุดอื่นทุกจุดบนเส้นนี้อยู่นอกวงกลม']},
+      async()=>{draw();note('Q อยู่นอกวงกลม → OQ > OT','var(--cd)');return['เลือกจุด Q อื่นบนเส้นสัมผัส Q อยู่นอกวงกลม จึงได้ OQ ยาวกว่ารัศมี','ลากจุด Q ไปตามเส้นได้']},
+      async(al,fa)=>{await anim(fa?0:2400,t=>{if(!al())return false;s=R*1.3*Math.cos(t*Math.PI);draw()});s=R*.9;draw();return['ไม่ว่า Q อยู่ที่ไหน OQ ยาวกว่า OT เสมอ','OT จึงเป็นระยะที่สั้นที่สุดจาก O ถึงเส้นตรงนี้']},
+      async()=>{note('ระยะสั้นที่สุดจากจุดถึงเส้นตรงคือแนวตั้งฉาก','var(--accent)');return['ส่วนของเส้นตรงที่สั้นที่สุดจากจุดหนึ่งไปยังเส้นตรงคือเส้นตั้งฉาก','ดังนั้น OT ⟂ เส้นสัมผัส']}]}
+  else{const{r,t,d}=Q,u=R/r,td=200,T0=C.P(td),uu=P2(Math.cos(td*D2R),-Math.sin(td*D2R)),tv=P2(-uu.y,uu.x),P=P2(T0.x+tv.x*t*u,T0.y+tv.y*t*u);
+    S=[async()=>{line(bg,T0,P,'tl');el(fg,'circle',{class:'pv',cx:P.x,cy:P.y,r:5});T(fg,P.x+(P.x>c.x?12:-12),P.y,'P',V?15:17);vlab(fg,C,T0,'T');line(bg,c,P,'sd');lenLab(dy,c,P,`${d}`,'var(--ink)',12);note(`OP = ${d} ซม. · รัศมี ${r} ซม.`);return[`PT สัมผัสวงกลมที่ T ถ้า OP = ${d} ซม. และรัศมี ${r} ซม. PT ยาวเท่าไร`,'']},
+      async()=>{line(bg,c,T0,'rad');rAng(fg,T0,P,c,11);poly(dy,[c,T0,P],'trf');lenLab(dy,c,T0,`${r}`,'var(--ca)',-12);note('∠OTP = 90° (รัศมีตั้งฉากกับเส้นสัมผัส)','var(--accent)');return['ลากรัศมี OT ได้ ∠OTP = 90°','△OTP เป็นรูปสามเหลี่ยมมุมฉาก มี OP เป็นด้านตรงข้ามมุมฉาก']},
+      async()=>{note(`PT² = ${d}² − ${r}² = ${d*d-r*r}`,'var(--cd)');return[`PT² = OP² − OT² = ${d*d} − ${r*r} = ${d*d-r*r}`,'']},
+      async()=>{lenLab(dy,T0,P,`${t}`,'var(--cd)',-14);note(`PT = ${t} ซม.`,'var(--cd)');return[`PT ยาว <span class="c">${t} ซม.</span>`,'']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const fd2=x=>fN(Math.round(x*100)/100);
+const draw2=wire(2,'secant',gen2,TanScene);
+
+/* ---------- part 3: two tangents ---------- */
+function gen3(m){return{m,k:1.55+.05*rnd(0,8),deg:2*rnd(-15,15)}}
+function tanPts(c,R,P){const D=Math.hypot(P.x-c.x,P.y-c.y),a=Math.atan2(P.y-c.y,P.x-c.x),b=Math.acos(R/D);return[P2(c.x+R*Math.cos(a-b),c.y+R*Math.sin(a-b)),P2(c.x+R*Math.cos(a+b),c.y+R*Math.sin(a+b))]}
+function TwoScene(svg,Q){const H=V?420:340;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),R=V?92:110,c=V?P2(R+26,R+34):P2(R+30,H/2),C=Circ(c,R),bg=el(ov,'g'),dy=el(ov,'g'),fg=el(ov,'g'),nx=V?16:VW*.6,note=Notes(ov,nx,V?2*R+104:50,V?28:38,V?15:17,V?VW-28:VW-nx-10);
+  el(bg,'circle',{class:'cir',cx:c.x,cy:c.y,r:R});el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x-12,c.y-8,'O',V?14:16);let D=Q.k*R,deg=Q.deg,stage2=0;const maxD=V?VW-c.x-24:VW*.56-c.x;D=Math.min(D,maxD);
+  const rd=el(ov,'text',{class:'vd',x:V?VW/2:VW*.78,y:V?2*R+76:H-26,style:`font-size:${V?15:18}px;fill:var(--accent)`});
+  const draw=()=>{dy.innerHTML='';const P=P2(c.x+D*Math.cos(deg*D2R),c.y-D*Math.sin(deg*D2R)),[A,B]=tanPts(c,R,P),pa=Math.hypot(P.x-A.x,P.y-A.y)/R*5;
+    line(dy,P,A,'tl');line(dy,P,B,'tl');vlab(dy,C,A,'A');vlab(dy,C,B,'B');T(dy,P.x+14,P.y-10,'P',V?15:17,'fill:var(--cd);text-anchor:start');
+    if(stage2>=1){line(dy,c,A,'rad');line(dy,c,B,'rad');rAng(dy,A,P,c,10);rAng(dy,B,P,c,10)}
+    if(stage2>=2&&Q.m!=='angle'){line(dy,c,P,'sd');if(Q.m==='equal'){poly(dy,[c,A,P],'trf');poly(dy,[c,B,P],'trf2')}}
+    if(Q.m==='equal'){lenLab(dy,P,A,f1(pa),'var(--cd)',-14);lenLab(dy,P,B,f1(pa),'var(--cd)',14);rd.textContent=`PA = PB = ${f1(pa)} (รัศมี 5)`}
+    else{const apb=Math.round(2*Math.asin(R/Math.hypot(P.x-c.x,P.y-c.y))/D2R);angM(dy,P,A,B,V?26:30,'var(--cd)',Q.m==='bisect'&&stage2>=2?null:`${apb}°`);if(Q.m==='angle'&&stage2>=1)angM(dy,c,A,B,V?20:24,'var(--ca)',`${180-apb}°`);
+      if(Q.m==='bisect'&&stage2>=2){angM(dy,P,A,c,V?30:36,'var(--ok)',`${apb/2}°`);angM(dy,P,c,B,V?40:46,'var(--cb)',`${apb/2}°`)}rd.textContent=Q.m==='angle'?`∠APB + ∠AOB = ${apb}° + ${180-apb}° = 180°`:`∠APB = ${apb}°`}
+    fit(rd,V?VW-20:VW*.42);el(dy,'circle',{class:'hdl',cx:P.x,cy:P.y,r:V?11:12,'data-h':'p'})};
+  let on=false;svg.onpointerdown=e=>{if(e.target.dataset&&e.target.dataset.h){on=true;svg.setPointerCapture(e.pointerId);e.preventDefault()}};svg.onpointerup=svg.onpointercancel=()=>{on=false};
+  svg.onpointermove=e=>{if(!on)return;const p=ptr(svg,e);if(!p)return;D=Math.max(R*1.15,Math.min(maxD,Math.hypot(p.x-c.x,p.y-c.y)));deg=Math.max(-40,Math.min(40,-Math.atan2(p.y-c.y,p.x-c.x)/D2R));draw()};
+  let S;
+  if(Q.m==='equal')S=[async()=>{draw();return['จากจุด P ลากเส้นสัมผัสวงกลมได้สองเส้น สัมผัสที่ A และ B','ลากจุด P แล้วดูความยาว PA กับ PB']},
+    async()=>{stage2=1;draw();note('OA ⟂ PA, OB ⟂ PB','var(--accent)');return['ลากรัศมี OA, OB ตั้งฉากกับเส้นสัมผัส','']},
+    async()=>{stage2=2;draw();note('PA² = PO² − OA²','var(--ok)');note('PB² = PO² − OB²','var(--cb)');note('OA = OB → PA² = PB²');return['ลาก PO ได้รูปสามเหลี่ยมมุมฉากสองรูปที่มีด้านตรงข้ามมุมฉาก PO ร่วมกัน','ใช้ทฤษฎีบทพีทาโกรัส']},
+    async()=>{note('ดังนั้น PA = PB','var(--accent)');return['เส้นสัมผัสสองเส้นที่ลากจากจุดภายนอกจุดเดียวกัน ยาวเท่ากัน','']}];
+  else if(Q.m==='angle')S=[async()=>{draw();return['มุม APB ระหว่างเส้นสัมผัสสองเส้น','ลากจุด P ใกล้หรือไกลวงกลม มุมเปลี่ยน']},
+    async()=>{stage2=1;draw();note('∠OAP = ∠OBP = 90°','var(--accent)');return['ลากรัศมี OA, OB ได้รูปสี่เหลี่ยม OAPB ที่มีมุมฉากสองมุม','']},
+    async()=>{note('∠APB + ∠AOB = 360° − 90° − 90°','var(--ok)');note('= 180°','var(--ok)');return['มุมภายในรูปสี่เหลี่ยมรวมกันได้ 360°','']},
+    async()=>['∠APB กับ ∠AOB รวมกันได้ 180° เสมอ','P ยิ่งไกล มุม APB ยิ่งเล็ก และมุม AOB ยิ่งใหญ่']];
+  else S=[async()=>{draw();return['มุม APB ระหว่างเส้นสัมผัสสองเส้น','']},
+    async()=>{stage2=1;draw();note('OA = OB (รัศมี)','var(--ca)');note('PA = PB (เส้นสัมผัสจากจุดเดียวกัน)','var(--cd)');note('OP = OP (ด้านร่วม)');return['△OAP กับ △OBP มีด้านเท่ากันสามคู่','']},
+    async()=>{stage2=2;draw();note('△OAP ≅ △OBP (ด.ด.ด.)','var(--ok)');return['รูปสามเหลี่ยมทั้งสองเท่ากันทุกประการ ∠APO = ∠BPO','']},
+    async()=>['OP แบ่งครึ่งมุม APB และแบ่งครึ่งมุม AOB ด้วย','จุดศูนย์กลางอยู่บนเส้นแบ่งครึ่งมุมที่เกิดจากเส้นสัมผัสสองเส้น']];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'equal',gen3,TwoScene);
+
+/* ---------- part 4: problems ---------- */
+function gen4(m){if(m==='ang')return{m,x:2*rnd(42,60)};const[a,b,c]=pick(TRI);return m==='chord'?{m,d:a,h:b,r:c}:{m,r:b,t:a,d:c}}
+function FindScene(svg,Q){const H=V?430:340,S0=stage(svg,H);svg.dataset.q=JSON.stringify(Q);const{C,c,R,bg,dy,fg}=S0,lx=V?16:2*R+90,ly=V?2*R+80:50,lh=V?32:46,mw=V?VW-28:VW-lx-10;svg.onpointerdown=null;
+  const L=(i,h,why,col)=>{const e=el(S0.ov,'text',{class:'vd',x:lx,y:ly+i*lh,style:`font-size:${V?15:18}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,mw);popE(e);if(why&&!V){const w=T(S0.ov,lx+4,ly+i*lh+19,why,13,'text-anchor:start;fill:var(--soft)');fit(w,mw)}};
+  el(fg,'circle',{class:'o',cx:c.x,cy:c.y,r:4.5});T(fg,c.x-12,c.y-8,'O',V?14:16);let S;
+  if(Q.m==='chord'){const{d,h,r}=Q,u=R/r,y=c.y+d*u,A=P2(c.x-h*u,y),B=P2(c.x+h*u,y),M=P2(c.x,y);line(bg,A,B,'ch');vlab(fg,C,A,'A');vlab(fg,C,B,'B');lenLab(fg,A,P2(c.x,y),`${2*h} ซม. (ทั้งคอร์ด)`,'var(--cb)',18);
+    S=[async()=>[`วงกลมรัศมี ${r} ซม. มีคอร์ดยาว ${2*h} ซม. คอร์ดนี้อยู่ห่างจากจุดศูนย์กลางเท่าไร`,''],
+      async()=>{line(dy,c,M,'prp');rAng(dy,M,B,c,10);T(dy,M.x-8,M.y+16,'M',V?14:16,'text-anchor:end');L(0,`MB = ${2*h} ÷ 2 = ${h}`,'เส้นตั้งฉากจากจุดศูนย์กลางแบ่งครึ่งคอร์ด','var(--cb)');return[`MB = ${h} ซม.`,'']},
+      async()=>{line(dy,c,B,'rad');poly(dy,[c,M,B],'trf');L(1,`OM² = ${r}² − ${h}² = ${r*r-h*h}`,'ทฤษฎีบทพีทาโกรัส (OB = รัศมี)','var(--ca)');return['ใช้รูปสามเหลี่ยมมุมฉาก OMB','']},
+      async()=>{L(2,`OM = ${d} ซม.`,'','var(--accent)');return[`คอร์ดอยู่ห่างจากจุดศูนย์กลาง <span class="c">${d} ซม.</span>`,'']}]}
+  else if(Q.m==='tan'){const{r,t,d}=Q,u=R/r,P=P2(c.x+Math.min(d*u,V?VW-c.x-30:VW*.56-c.x),c.y),[A,B]=tanPts(c,R,P);line(bg,P,A,'tl');line(bg,P,B,'tl');vlab(fg,C,A,'A');vlab(fg,C,B,'B');T(fg,P.x+12,P.y,'P',V?15:17,'text-anchor:start');line(bg,c,P,'sd');lenLab(fg,c,P,`${d}`,'var(--ink)',12);
+    S=[async()=>[`PA และ PB สัมผัสวงกลมรัศมี ${r} ซม. ที่ A และ B ถ้า OP = ${d} ซม. หา PA และ PB`,''],
+      async()=>{line(dy,c,A,'rad');rAng(dy,A,P,c,10);poly(dy,[c,A,P],'trf');L(0,'∠OAP = 90°','รัศมีตั้งฉากกับเส้นสัมผัสที่จุดสัมผัส','var(--accent)');return['ลากรัศมี OA ได้มุมฉากที่ A','']},
+      async()=>{L(1,`PA² = ${d}² − ${r}² = ${d*d-r*r} → PA = ${t}`,'ทฤษฎีบทพีทาโกรัส','var(--cd)');return[`PA = ${t} ซม.`,'']},
+      async()=>{L(2,`PB = PA = ${t} ซม.`,'เส้นสัมผัสจากจุดภายนอกเดียวกันยาวเท่ากัน','var(--cd)');return[`PA = PB = <span class="c">${t} ซม.</span>`,'']}]}
+  else{const{x}=Q,P=P2(c.x+R/Math.sin(x/2*D2R),c.y),Pc=P,[A,B]=tanPts(c,R,Pc),Cc=C.P(180);line(bg,Pc,A,'tl');line(bg,Pc,B,'tl');line(bg,Cc,A,'sd');line(bg,Cc,B,'sd');vlab(fg,C,A,'A');vlab(fg,C,B,'B');vlab(fg,C,Cc,'C');T(fg,Pc.x+12,Pc.y,'P',V?15:17,'text-anchor:start');
+    const X=x;angM(fg,Pc,A,B,V?24:28,'var(--cd)',`${X}°`);
+    S=[async()=>[`PA และ PB สัมผัสวงกลมที่ A และ B ถ้า ∠APB = ${X}° หา ∠ACB`,'C อยู่บนวงกลมฝั่งตรงข้ามกับ P'],
+      async()=>{line(dy,c,A,'rad');line(dy,c,B,'rad');rAng(dy,A,Pc,c,10);rAng(dy,B,Pc,c,10);angM(dy,c,A,B,V?20:24,'var(--ca)',`${180-X}°`);L(0,`∠AOB = 180° − ${X}° = ${180-X}°`,'OAPB มีมุมฉากสองมุม มุมภายในรวม 360°','var(--ca)');return[`∠AOB = ${180-X}°`,'']},
+      async()=>{angM(dy,Cc,A,B,V?26:30,'var(--accent)',`${(180-X)/2}°`);L(1,`∠ACB = ½ × ${180-X}° = ${(180-X)/2}°`,'มุมในส่วนโค้งเป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลาง (หน่วยที่ 8)','var(--accent)');return[`∠ACB = ${(180-X)/2}°`,'']},
+      async()=>[`∠ACB = <span class="c">${(180-X)/2}°</span>`,`สังเกต: ∠ACB = 90° − ½∠APB`]]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw4=wire(4,'chord',gen4,FindScene);
+
+/* ---------- game ---------- */
+const PLAN=['half','dist','perp','tanlen','two','apb','eq','combo'];
+function makeQ(t){
+  const[a,b,c]=pick(TRI);
+  if(t==='half'){banner(`รัศมี ${c} ซม. · ห่างจากจุดศูนย์กลาง ${a} ซม.`);return{ask:`วงกลมรัศมี ${c} ซม. คอร์ดเส้นหนึ่งอยู่ห่างจากจุดศูนย์กลาง ${a} ซม. คอร์ดยาวกี่เซนติเมตร`,num:true,unit:'ซม.',right:2*b,opts:numOpts(2*b,[b,c+a,2*c,c-a,2*a]),S:()=>runS(ChordScene(g,{m:'len',d:a,h:b,r:c})),msg:'หาครึ่งคอร์ดด้วยพีทาโกรัส แล้วคูณ 2'}}
+  if(t==='dist'){const Q={m:'chord',d:a,h:b,r:c};runS(FindScene(g,Q)).step(0,()=>true);return{ask:`วงกลมรัศมี ${c} ซม. มีคอร์ดยาว ${2*b} ซม. คอร์ดอยู่ห่างจากจุดศูนย์กลางกี่เซนติเมตร`,num:true,unit:'ซม.',right:a,opts:numOpts(a,[b,c-b,2*a,c,2*b-c]),S:()=>runS(FindScene(g,Q)),msg:'ใช้ครึ่งหนึ่งของคอร์ด ไม่ใช่ทั้งคอร์ด'}}
+  if(t==='perp'){const x=rnd(25,65);banner(`PT สัมผัสวงกลมที่ T · ∠TPO = ${x}°`);return{ask:`PT สัมผัสวงกลมจุดศูนย์กลาง O ที่จุด T ถ้า ∠TPO = ${x}° แล้ว ∠TOP เท่ากับกี่องศา`,num:true,unit:'องศา',right:90-x,opts:numOpts(90-x,[x,180-x,90+x,180-2*x]),S:()=>textScene([['∠OTP = 90° (รัศมีตั้งฉากกับเส้นสัมผัส)'],[`∠TOP = 180° − 90° − ${x}°`],[`= ${90-x}°`,'var(--ok)']]),msg:'รัศมีตั้งฉากกับเส้นสัมผัสที่จุดสัมผัส'}}
+  if(t==='tanlen'||t==='two'){const Q={m:'tan',r:b,t:a,d:c};runS(FindScene(g,Q)).step(0,()=>true);if(t==='two')return{ask:`PA และ PB สัมผัสวงกลมที่ A และ B ถ้า PA = ${a} ซม. แล้ว PB ยาวกี่เซนติเมตร`,num:true,unit:'ซม.',right:a,opts:numOpts(a,[b,c,2*a,c-b]),S:()=>textScene([['เส้นสัมผัสจากจุดภายนอกเดียวกันยาวเท่ากัน'],[`PB = PA = ${a} ซม.`,'var(--ok)']]),msg:'เส้นสัมผัสสองเส้นจากจุดเดียวกันยาวเท่ากัน'};
+    return{ask:`PA สัมผัสวงกลมรัศมี ${b} ซม. ที่ A ถ้า OP = ${c} ซม. แล้ว PA ยาวกี่เซนติเมตร`,num:true,unit:'ซม.',right:a,opts:numOpts(a,[c-b,c+b,b,2*a]),S:()=>runS(FindScene(g,Q)),msg:'∠OAP = 90° แล้วใช้พีทาโกรัส'}}
+  if(t==='apb'){const x=2*rnd(15,40);banner(`∠APB = ${x}°`,'PA, PB สัมผัสวงกลมที่ A, B');return{ask:`PA และ PB สัมผัสวงกลมจุดศูนย์กลาง O ที่ A และ B ถ้า ∠APB = ${x}° แล้ว ∠AOB เท่ากับกี่องศา`,num:true,unit:'องศา',right:180-x,opts:numOpts(180-x,[x,2*x,90-x/2,360-x]),S:()=>textScene([['∠OAP = ∠OBP = 90°'],[`∠AOB = 360° − 90° − 90° − ${x}°`],[`= ${180-x}°`,'var(--ok)']]),msg:'รูปสี่เหลี่ยม OAPB มีมุมฉากสองมุม'}}
+  if(t==='eq'){banner('AB = CD',`OM = ${a} ซม.`);return{ask:`คอร์ด AB และ CD ยาวเท่ากัน ถ้า AB อยู่ห่างจากจุดศูนย์กลาง ${a} ซม. แล้ว CD อยู่ห่างจากจุดศูนย์กลางกี่เซนติเมตร`,num:true,unit:'ซม.',right:a,opts:numOpts(a,[2*a,b,c,a+1]),S:()=>textScene([['คอร์ดที่ยาวเท่ากันอยู่ห่างจากจุดศูนย์กลางเท่ากัน'],[`${a} ซม.`,'var(--ok)']]),msg:'คอร์ดยาวเท่ากัน ระยะห่างจากจุดศูนย์กลางเท่ากัน'}}
+  const Q=gen4('ang'),R=(180-Q.x)/2;banner(`∠APB = ${Q.x}°`);return{ask:`PA และ PB สัมผัสวงกลมที่ A และ B ถ้า ∠APB = ${Q.x}° และ C อยู่บนวงกลมฝั่งตรงข้ามกับ P แล้ว ∠ACB เท่ากับกี่องศา`,num:true,unit:'องศา',right:R,opts:numOpts(R,[180-Q.x,Q.x,Q.x/2,90+Q.x/2]),S:()=>runS(FindScene(g,Q)),msg:'หา ∠AOB ก่อน แล้วใช้มุมในส่วนโค้ง'}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>

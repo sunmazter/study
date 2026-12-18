@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พื้นที่ผิวของพีระมิด กรวย และทรงกลม · คณิตศาสตร์ ม.3</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.3 หน่วยที่ 10 พื้นที่ผิว พีระมิด สูงเอียง รูปคลี่ กรวย เซกเตอร์ πrℓ ทรงกลม 4πr² ครึ่งทรงกลม ทฤษฎีบทพีทาโกรัส หลังคาทรงกรวย ลูกบอล โดม และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.nf{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.nb{fill:light-dark(rgba(255,146,43,.7),rgba(255,146,43,.55))}
+.ns{fill:light-dark(rgba(116,192,252,.75),rgba(77,171,247,.55))}
+.edg{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.hid{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;opacity:.6}
+.sl{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.ht{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 4}
+.rtf{fill:light-dark(rgba(255,212,59,.5),rgba(255,212,59,.35));stroke:none}
+.face{fill:light-dark(rgba(116,192,252,.75),rgba(77,171,247,.55));stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.face2{fill:light-dark(rgba(140,233,154,.8),rgba(64,192,87,.5));stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.cone{fill:light-dark(rgba(116,192,252,.6),rgba(77,171,247,.45));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.base{fill:light-dark(rgba(255,146,43,.7),rgba(255,146,43,.55));stroke:var(--ink);stroke-width:2.5}
+.sec{fill:light-dark(rgba(116,192,252,.6),rgba(77,171,247,.45));stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.sph{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--ink);stroke-width:2.5}
+.eq{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;opacity:.6}
+.disk{fill:none;stroke:var(--ink);stroke-width:2}
+.peel{fill:light-dark(rgba(255,146,43,.75),rgba(255,146,43,.6));stroke:none}
+.cyl{fill:light-dark(rgba(116,192,252,.25),rgba(77,171,247,.2));stroke:var(--ink);stroke-width:2.5}
+.bnd{fill:light-dark(rgba(224,49,49,.35),rgba(250,82,82,.4));stroke:var(--accent);stroke-width:1.5}
+.rect{fill:light-dark(rgba(116,192,252,.45),rgba(77,171,247,.35));stroke:var(--ink);stroke-width:2}
+.roof{fill:light-dark(rgba(224,49,49,.55),rgba(250,82,82,.45));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.wall{fill:light-dark(#f1f3f5,#343a40);stroke:var(--ink);stroke-width:2}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.3</a>
+    <h1>พื้นที่ผิวของพีระมิด กรวย และทรงกลม</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 3 · หน่วยที่ 10 · กางพีระมิดออกเป็นรูปคลี่แล้วรวมพื้นที่ทุกหน้า ผ่าผิวข้างของกรวยออกเป็นเซกเตอร์แล้วตัดเรียงใหม่ให้เห็นว่าเท่ากับ πrℓ และใช้เปลือกส้มกับทรงกระบอกที่ครอบพอดีให้เห็นว่าพื้นที่ผิวทรงกลมเท่ากับ 4πr² แล้วนำไปแก้โจทย์หลังคา ลูกบอล และโดม</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">พื้นที่ผิวของพีระมิด</h2>
+    <p>พีระมิดฐานสี่เหลี่ยมจัตุรัสกางออกได้เป็นฐานหนึ่งรูปกับรูปสามเหลี่ยมหน้าจั่วสี่รูป ความสูงของรูปสามเหลี่ยมแต่ละรูปเรียกว่าสูงเอียง (ℓ) ซึ่งไม่ใช่ความสูงของพีระมิด หาได้จากทฤษฎีบทพีทาโกรัส</p>
+    <div class="row"><button data-m="net" aria-pressed="true">กางรูปคลี่</button><button data-m="slant" aria-pressed="false">หาสูงเอียง</button><button data-m="rule" aria-pressed="false">สูตรผิวข้าง</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 360" role="img" aria-label="พีระมิดที่กางออกเป็นรูปคลี่ รูปสามเหลี่ยมมุมฉากภายในพีระมิด และหน้าข้างสี่หน้าที่เรียงต่อกัน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">พีระมิดใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">พื้นที่ผิวของกรวย</h2>
+    <p>ผ่าผิวข้างของกรวยตามแนวสูงเอียงแล้วคลี่ออก ได้เซกเตอร์ของวงกลมรัศมี ℓ ที่มีความยาวส่วนโค้งเท่ากับเส้นรอบวงฐาน 2πr ตัดเซกเตอร์เป็นชิ้นเล็ก ๆ เรียงสลับกัน ได้รูปเกือบเป็นสี่เหลี่ยมด้านขนาน กว้าง πr สูง ℓ</p>
+    <div class="row"><button data-m="sector" aria-pressed="true">คลี่เป็นเซกเตอร์</button><button data-m="slice" aria-pressed="false">ตัดเรียงใหม่</button><button data-m="total" aria-pressed="false">พื้นที่ผิวทั้งหมด</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 360" role="img" aria-label="กรวยที่ถูกคลี่เป็นเซกเตอร์ แล้วตัดเป็นชิ้นเล็กเรียงสลับเป็นรูปเกือบสี่เหลี่ยมด้านขนาน"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">กรวยใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">พื้นที่ผิวของทรงกลม</h2>
+    <p>ปอกเปลือกส้มทรงกลมแล้วนำเปลือกมาวางในวงกลมที่มีรัศมีเท่ากับส้ม จะเต็มพอดีสี่วง และผิวทรงกลมยังเท่ากับผิวข้างของทรงกระบอกที่ครอบพอดี 2πr × 2r พื้นที่ผิวทรงกลมจึงเท่ากับ 4πr²</p>
+    <div class="row"><button data-m="orange" aria-pressed="true">เปลือกส้ม</button><button data-m="cyl" aria-pressed="false">ทรงกระบอกที่ครอบ</button><button data-m="half" aria-pressed="false">ครึ่งทรงกลม</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 360" role="img" aria-label="ทรงกลมกับวงกลมสี่วงที่ถูกเติมเปลือก และทรงกลมในทรงกระบอกที่ครอบพอดี"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">รัศมีใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ปัญหา</h2>
+    <p>แยกให้ออกว่าโจทย์ต้องการผิวส่วนไหน (ผิวข้าง ฐาน หรือทั้งหมด) ใช้ค่า π ตามที่โจทย์กำหนด และแปลงหน่วยให้ตรงกันก่อนคำนวณราคาหรือปริมาณ</p>
+    <div class="row"><button data-m="roof" aria-pressed="true">หลังคาทรงกรวย</button><button data-m="ball" aria-pressed="false">ลูกบอลหนัง</button><button data-m="dome" aria-pressed="false">ทาสีโดม</button></div>
+    <p class="story" id="story4"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 360" role="img" aria-label="ภาพหลังคาทรงกรวย ลูกบอล หรือโดม พร้อมบรรทัดการคำนวณ"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>พื้นที่ผิวพีระมิด สูงเอียง พื้นที่ผิวกรวย ทรงกลม และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 2.1 ม.3/1</b> ประยุกต์ใช้ความรู้เรื่องพื้นที่ผิวของพีระมิด กรวย และทรงกลมในการแก้ปัญหาคณิตศาสตร์และปัญหาในชีวิตจริง</li>
+        </ul>
+        <p class="sub">ต่อยอดรูปคลี่และพื้นที่ผิวของปริซึมและทรงกระบอก (ม.2 หน่วยที่ 3) และทฤษฎีบทพีทาโกรัส (ม.2 หน่วยที่ 1) ค่า π ใช้ 22/7 เมื่อรัศมีเป็นพหุคูณของ 7 และใช้ 3.14 ในกรณีอื่น โดยบอกในโจทย์ทุกครั้ง</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>สูงเอียงของพีระมิดยาวกว่าหรือสั้นกว่าความสูงเสมอ เพราะอะไร</li>
+          <li>ถ้ารัศมีของลูกบอลเพิ่มเป็นสองเท่า พื้นที่ผิวเพิ่มเป็นกี่เท่า</li>
+          <li>หมวกทรงกรวยที่ไม่มีฐาน ใช้กระดาษเท่าไร ต่างจากพื้นที่ผิวทั้งหมดอย่างไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ตัดกระดาษเป็นเซกเตอร์แล้วม้วนเป็นกรวย วัดรัศมีฐานกับสูงเอียง เทียบกับมุมของเซกเตอร์</li>
+          <li>วาดวงกลมรัศมีเท่าส้มสี่วง ปอกเปลือกส้มแล้ววางเปลือกลงในวงกลม</li>
+          <li>ประดิษฐ์พีระมิดจากกระดาษแข็ง วัดสูงเอียงจริงแล้วเทียบกับที่คำนวณ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="09-chords-tangents.html">← หน่วยที่ 9 คอร์ดและเส้นสัมผัสวงกลม</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.3</a><a href="11-volume-solids.html">หน่วยที่ 11 ปริมาตรของพีระมิด กรวย และทรงกลม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+const rad=d=>d*Math.PI/180,P2=(x,y)=>({x,y});
+const fx=n=>fN(Math.round(n*100)/100);
+const PI=r=>(2*r)%7===0?{v:22/7,s:'22/7'}:{v:3.14,s:'3.14'};
+/* ---------- folding nets (from ม.2 หน่วยที่ 3) ---------- */
+const v3={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]};
+const rotA=(p,a,u,th)=>{const q=v3.sub(p,a),c=Math.cos(th),s=Math.sin(th);return v3.add(a,v3.add(v3.add(v3.mul(q,c),v3.mul(v3.cross(u,q),s)),v3.mul(u,v3.dot(u,q)*(1-c))))};
+function mkNet(faces){faces.forEach(F=>{F.P3=F.pts.map(([x,z])=>[x,0,z]);if(F.parent<0)return;const a=[F.hinge[0][0],0,F.hinge[0][1]],b=[F.hinge[1][0],0,F.hinge[1][1]],u=v3.mul(v3.sub(b,a),1/Math.hypot(...v3.sub(b,a)));
+    const c=F.P3.reduce((s,p)=>v3.add(s,p),[0,0,0]).map(x=>x/F.P3.length),t=rotA(c,a,u,.1);F.a=a;F.u=u;F.sg=t[1]>0?1:-1});return faces}
+function foldPt(net,fi,p,t){let q=p,F=net[fi];while(F.parent>=0){q=rotA(q,F.a,F.u,F.sg*rad(F.ang)*t);F=net[F.parent]}return q}
+function foldAll(net,t){return net.map((F,i)=>F.P3.map(p=>foldPt(net,i,p,t)))}
+function center3(net){const pts=foldAll(net,1).flat();return pts.reduce((s,p)=>v3.add(s,p),[0,0,0]).map(x=>x/pts.length)}
+function NetView(layer,net,o){const{yaw=35,pitch=32,cx,cy,s}=o,cY=Math.cos(rad(yaw)),sY=Math.sin(rad(yaw)),cP=Math.cos(rad(pitch)),sP=Math.sin(rad(pitch)),off=o.off||[0,0,0];
+  const T3=p=>{const[x,y,z]=v3.sub(p,off),x1=x*cY+z*sY,z1=-x*sY+z*cY;return[cx+x1*s,cy-(y*cP-z1*sP)*s,y*sP+z1*cP]};const g=el(layer,'g');
+  return{draw(t){g.innerHTML='';const F3=foldAll(net,t),Pz=F3.map(f=>f.map(T3)),ord=Pz.map((f,i)=>[f.reduce((s,p)=>s+p[2],0)/f.length,i]).sort((a,b)=>a[0]-b[0]);
+    ord.forEach(([,i])=>{const f=Pz[i];el(g,'path',{class:'nf '+net[i].cls,d:'M'+f.map(p=>`${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')+'Z',style:'fill-opacity:.9'});if(net[i].lab&&t<.02){const c=f.reduce((s,p)=>[s[0]+p[0],s[1]+p[1]],[0,0]).map(x=>x/f.length);const e=T(g,c[0],c[1],net[i].lab,o.fs||(V?12:15));fit(e,net[i].lw||80)}});return F3},g}}
+function viewIn(svg,net,box){const c=center3(net),flat=net.map(F=>F.P3).flat(),xs=flat.map(p=>p[0]),zs=flat.map(p=>p[2]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs)),
+  fc=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...zs)+Math.max(...zs))/2],s=Math.min(box.w/(span*1.1),box.h/(span*.9));return{view:NetView(svg,net,{cx:box.x+box.w/2,cy:box.y+box.h/2,s,off:[(c[0]+fc[0])/2,0,(c[2]+fc[1])/2]}),s}}
+function pyrNet(a,l){const ang=180-Math.acos((a/2)/l)/Math.PI*180,lab=`½ × ${a} × ${fx(l)}`;return mkNet([{pts:[[0,0],[a,0],[a,a],[0,a]],parent:-1,cls:'nb',lab:`${a} × ${a}`},
+  {pts:[[0,0],[a/2,-l],[a,0]],parent:0,hinge:[[0,0],[a,0]],ang,cls:'ns',lab},{pts:[[0,a],[a,a],[a/2,a+l]],parent:0,hinge:[[0,a],[a,a]],ang,cls:'ns',lab},
+  {pts:[[0,0],[0,a],[-l,a/2]],parent:0,hinge:[[0,0],[0,a]],ang,cls:'ns',lab},{pts:[[a,0],[a+l,a/2],[a,a]],parent:0,hinge:[[a,0],[a,a]],ang,cls:'ns',lab}])}
+/* simple 2D drawings */
+function pyr2D(layer,o,a,h,k){const dx=a*k*.45,dy=a*k*.28,F1=P2(o.x,o.y),F2=P2(o.x+a*k,o.y),B2=P2(o.x+a*k+dx,o.y-dy),B1=P2(o.x+dx,o.y-dy),C=P2((F1.x+B2.x)/2,(F1.y+B2.y)/2),A=P2(C.x,C.y-h*k),M=P2((F1.x+F2.x)/2,F1.y);
+  const g=el(layer,'g');poly(g,[F1,F2,A],'face');poly(g,[F2,B2,A],'face2');[[F1,B1],[B1,B2],[A,B1]].forEach(([p,q])=>line(g,p,q,'hid'));return{F1,F2,B1,B2,C,A,M,g}}
+function cone2D(layer,cx,yb,R,Hh){const g=el(layer,'g'),ry=R*.3,A=P2(cx,yb-Hh);el(g,'path',{class:'cone',d:`M${cx-R} ${yb}L${A.x} ${A.y}L${cx+R} ${yb}A${R} ${ry} 0 0 1 ${cx-R} ${yb}Z`});el(g,'path',{class:'hid',d:`M${cx-R} ${yb}A${R} ${ry} 0 0 1 ${cx+R} ${yb}`});return{g,A,ry}}
+function sph2D(layer,cx,cy,R){const g=el(layer,'g');el(g,'circle',{class:'sph',cx,cy,r:R});el(g,'path',{class:'eq',d:`M${cx-R} ${cy}A${R} ${R*.28} 0 0 0 ${cx+R} ${cy}`});el(g,'path',{class:'eq',d:`M${cx-R} ${cy}A${R} ${R*.28} 0 0 1 ${cx+R} ${cy}`,style:'opacity:.25'});return g}
+const secPath=(c,R,a0,a1)=>{const s=P2(c.x+R*Math.cos(a0),c.y-R*Math.sin(a0)),e=P2(c.x+R*Math.cos(a1),c.y-R*Math.sin(a1));return`M${c.x} ${c.y}L${s.x} ${s.y}A${R} ${R} 0 ${a1-a0>Math.PI?1:0} 0 ${e.x} ${e.y}Z`};
+const W=(ov,H)=>Work(ov,H-(V?16:18),V?14:17);
+
+/* ---------- part 1: pyramid ---------- */
+const PT=[[3,4,5],[5,12,13],[6,8,10],[4,3,5],[8,6,10]];
+function gen1(m){if(m==='slant'){const[hb,h,l]=pick(PT);return{m,a:2*hb,h,l}}const a=pick([6,8,10,12]),l=a/2+rnd(2,7);return{m,a,l}}
+function PyrScene(svg,Q){const H=V?380:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),fs=V?14:17,work=W(ov,H),nx=V?16:VW*.6,note=Notes(ov,nx,V?H-108:50,V?26:40,V?14:17,V?VW-28:VW-nx-10);let S;const{a,l}=Q;
+  if(Q.m==='net'){const net=pyrNet(a,l),box=V?{x:10,y:6,w:VW-20,h:H-120}:{x:6,y:6,w:VW*.56,h:H-40},{view}=viewIn(ov,net,box);view.draw(1);
+    S=[async()=>[`พีระมิดฐานสี่เหลี่ยมจัตุรัส ด้านฐาน ${a} ซม. สูงเอียง ${l} ซม.`,'มีฐานหนึ่งหน้า (สีส้ม) และหน้าข้างสี่หน้า (สีฟ้า)'],
+      async(al,fa)=>{await anim(fa?0:2200,t=>{if(!al())return false;view.draw(1-ease(t))});if(!al())return;view.draw(0);return['กางพีระมิดออกเป็นรูปคลี่','หน้าข้างทุกหน้าเป็นรูปสามเหลี่ยมหน้าจั่วที่เท่ากันทุกประการ']},
+      async()=>{note(`ฐาน = ${a} × ${a} = ${a*a}`,'var(--cb)');note(`หน้าข้าง 4 × ½ × ${a} × ${l} = ${2*a*l}`,'var(--ca)');return['หาพื้นที่ทีละส่วน',`รูปสามเหลี่ยมแต่ละรูปมีฐาน ${a} สูง ${l} (สูงเอียง)`]},
+      async()=>{work(`พื้นที่ผิว = ${a*a} + ${2*a*l} = ${a*a+2*a*l} ตร.ซม.`,'var(--accent)');return[`พื้นที่ผิวทั้งหมด <span class="c">${a*a+2*a*l} ตร.ซม.</span>`,'พื้นที่ผิว = พื้นที่ฐาน + พื้นที่ผิวข้าง']}]}
+  else if(Q.m==='slant'){const{h}=Q,pw=V?VW-60:VW*.5,k=Math.min(pw/(a*1.45),(V?H-140:H-60)/(h+a*.28)),o=P2(V?(VW-a*k*1.45)/2:20,V?H-128:H-30),P=pyr2D(ov,o,a,h,k),mk=el(ov,'g');
+    S=[async()=>{line(mk,P.A,P.C,'ht');T(mk,P.A.x+8,(P.A.y+P.C.y)/2,`h = ${h}`,fs,'text-anchor:start;fill:var(--cd)');T(mk,P.M.x,P.M.y+(V?16:18),`${a}`,fs,'fill:var(--cb)');return[`พีระมิดสูง ${h} ซม. ด้านฐาน ${a} ซม. สูงเอียงยาวเท่าไร`,'ความสูง (เส้นประสีม่วง) ตั้งฉากกับฐานที่จุดกึ่งกลาง']},
+      async()=>{poly(mk,[P.A,P.C,P.M],'rtf');line(mk,P.A,P.M,'sl');line(mk,P.C,P.M,'ht');T(mk,(P.C.x+P.M.x)/2-12,(P.C.y+P.M.y)/2,`${a/2}`,fs,'fill:var(--cd)');T(mk,(P.A.x+P.M.x)/2-12,(P.A.y+P.M.y)/2,'ℓ',fs+2,'fill:var(--accent)');return['สูงเอียง ℓ คือความสูงของหน้าข้าง ลากจากยอดลงมาตั้งฉากที่จุดกึ่งกลางของขอบฐาน',`ได้รูปสามเหลี่ยมมุมฉากที่มีด้านประกอบมุมฉาก ${h} กับ ${a}/2 = ${a/2}`]},
+      async()=>{note(`ℓ² = ${h}² + ${a/2}² = ${h*h+a*a/4}`,'var(--accent)');note(`ℓ = ${l} ซม.`,'var(--accent)');return[`ℓ = √(${h}² + ${a/2}²) = <span class="c">${l} ซม.</span>`,'ทฤษฎีบทพีทาโกรัส']},
+      async()=>{work(`พื้นที่ผิวข้าง = 4 × ½ × ${a} × ${l} = ${2*a*l} ตร.ซม.`,'var(--ca)');return[`พื้นที่ผิวข้าง ${2*a*l} ตร.ซม. รวมฐาน ${a*a} ได้ ${2*a*l+a*a} ตร.ซม.`,'ต้องใช้สูงเอียง ไม่ใช่ความสูง']}]}
+  else{const pw=V?VW-40:VW*.56,k=Math.min(pw/(4*a+3*a*.25),(V?H-150:H-110)/l),gap=a*.25*k,yb=V?H-150:H-110+l*k-l*k+ (V?0:0),yB=V?20+l*k:30+l*k,x0=V?20:14,tris=[];
+    for(let i=0;i<4;i++){const xa=x0+i*(a*k+gap);tris.push({s:[P2(xa,yB),P2(xa+a*k,yB),P2(xa+a*k/2,yB-l*k)],e:i%2===0?[P2(x0+(i/2)*a*k,yB),P2(x0+(i/2+1)*a*k,yB),P2(x0+(i/2)*a*k+a*k/2,yB-l*k)]:[P2(x0+((i-1)/2)*a*k+a*k*1.5,yB-l*k),P2(x0+((i-1)/2)*a*k+a*k/2,yB-l*k),P2(x0+((i+1)/2)*a*k,yB)],el:null})}void yb;
+    const draw=t=>{tris.forEach((T0,i)=>{if(T0.el)T0.el.remove();T0.el=poly(ov,T0.s.map((p,j)=>P2(p.x+(T0.e[j].x-p.x)*t,p.y+(T0.e[j].y-p.y)*t)),i%2?'face2':'face')})};draw(0);
+    S=[async()=>{note(`หน้าข้าง 4 รูป ฐาน ${a} สูงเอียง ${l}`);return['หน้าข้างทั้งสี่ของพีระมิดฐานจัตุรัส','']},
+      async(al,fa)=>{await anim(fa?0:1800,t=>{if(!al())return false;draw(ease(t))});if(!al())return;draw(1);return['กลับหัวรูปที่สองและสี่แล้วเลื่อนมาต่อกัน','ได้รูปสี่เหลี่ยมด้านขนาน']},
+      async()=>{T(ov,x0+a*k*1.25,yB+(V?16:18),`2 × ${a} = ${2*a} (ครึ่งหนึ่งของความยาวรอบฐาน)`,V?13:15,'fill:var(--cb)');note(`ฐาน ${2*a} สูง ${l}`,'var(--cb)');return[`ฐานของรูปสี่เหลี่ยมด้านขนานยาว 2a = ${2*a} คือครึ่งหนึ่งของความยาวรอบฐาน ${4*a}`,`สูง ℓ = ${l}`]},
+      async()=>{work(`ผิวข้าง = ½ × ${4*a} × ${l} = ${2*a*l} ตร.ซม.`,'var(--accent)');return['พื้นที่ผิวข้างของพีระมิดฐานรูปหลายเหลี่ยมด้านเท่ามุมเท่า = ½ × ความยาวรอบฐาน × สูงเอียง',`= ½ × ${4*a} × ${l} = ${2*a*l} ตร.ซม.`]}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'net',gen1,PyrScene);
+
+/* ---------- part 2: cone ---------- */
+const CT=[[3,4,5],[5,12,13],[6,8,10],[7,24,25],[8,15,17],[9,12,15]];
+function gen2(m){if(m==='total'){const[r,h,l]=pick(CT);return{m,r,h,l}}const[r,l]=pick([[3,9],[4,8],[5,10],[6,9],[7,14],[4,12],[3,5]]);return{m,r,l,h:Math.sqrt(l*l-r*r)}}
+function ConeScene(svg,Q){const H=V?400:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),pic=el(ov,'g'),fs=V?14:17,work=W(ov,H),{r,l,h}=Q,pi=PI(r),th=2*Math.PI*r/l;let S;
+  const cw=V?VW*.4:VW*.3,k=Math.min(cw/(2*r),(V?(Q.m==='total'?190:150):H-90)/h),cx=V?(Q.m==='total'?VW/2:VW*.3):VW*.17,yb=V?20+h*k:H-74,Cn=cone2D(pic,cx,yb,r*k,h*k);T(pic,cx,yb+r*k*.3+(V?16:18),`r = ${r}`,fs,'fill:var(--cb)');const sl=line(pic,Cn.A,P2(cx+r*k,yb),'sl');T(pic,cx+r*k*.5+12,(Cn.A.y+yb)/2,`ℓ = ${fx(l)}`,fs,'text-anchor:start;fill:var(--accent)');
+  const sl2=Q.m==='slice',avW=V?VW-40:VW*.5,avH=sl2?(H-130)/2:(V?H-290:H-110),wf=th>=Math.PI?2:2*Math.sin(th/2),k2=Math.min(avW/(l*wf),avH/(l*(1+(th>Math.PI?Math.sin((th-Math.PI)/2):0))),sl2?avW/(Math.PI*r):1e9),R2=l*k2,up=th>Math.PI?R2*Math.sin((th-Math.PI)/2):0,
+    sc=V?(sl2?P2(VW/2,30+up):P2(VW/2,228+up)):(sl2?P2(VW*.66,30+up):P2(VW*.72,40+up)),a0=-Math.PI/2-th/2;
+  if(Q.m==='sector'){const sg=el(ov,'g');S=[async()=>[`กรวยรัศมีฐาน ${r} ซม. สูงเอียง ${fx(l)} ซม.`,'สูงเอียงคือระยะจากยอดถึงขอบฐาน'],
+      async()=>{sl.style.strokeWidth=5;return['ผ่าผิวข้างตามแนวสูงเอียง (เส้นแดง)','']},
+      async(al,fa)=>{const cc=P2(sc.x,sc.y);await anim(fa?0:1800,t=>{if(!al())return false;sg.innerHTML='';const a=th*ease(t);el(sg,'path',{class:'sec',d:secPath(cc,R2,-Math.PI/2-a/2,-Math.PI/2+a/2)})});if(!al())return;const aP=P2(cc.x+R2*Math.cos(a0),cc.y-R2*Math.sin(a0));void aP;
+        el(sg,'path',{class:'arc',d:(()=>{const s=P2(cc.x+R2*Math.cos(a0),cc.y-R2*Math.sin(a0)),e=P2(cc.x+R2*Math.cos(a0+th),cc.y-R2*Math.sin(a0+th));return`M${s.x} ${s.y}A${R2} ${R2} 0 ${th>Math.PI?1:0} 0 ${e.x} ${e.y}`})()});T(sg,cc.x,cc.y+R2+(V?16:18),'ส่วนโค้ง = 2πr',fs,'fill:var(--accent)');T(sg,cc.x+(V?20:24),cc.y+R2*.45,`ℓ = ${fx(l)}`,fs,'text-anchor:start');
+        return['คลี่ออกได้เซกเตอร์ของวงกลมรัศมี ℓ','ส่วนโค้งของเซกเตอร์ยาวเท่าเส้นรอบวงฐานของกรวย = 2πr']},
+      async()=>{work(`พื้นที่เซกเตอร์ = (2πr / 2πℓ) × πℓ² = πrℓ`,'var(--accent)');return['เซกเตอร์คิดเป็นส่วน 2πr / 2πℓ = r/ℓ ของวงกลมรัศมี ℓ',`พื้นที่ผิวข้าง = (r/ℓ) × πℓ² = πrℓ = ${pi.s} × ${r} × ${fx(l)} = ${fx(pi.v*r*l)} ตร.ซม.`]}]}
+  else if(Q.m==='slice'){const n=12,cc=P2(sc.x,sc.y),wd=th/n,slices=[],rowW=Math.PI*r*k2,x0=V?(VW-rowW)/2:sc.x-rowW/2,yTop=sc.y-up+R2+30,sg=el(ov,'g');
+    for(let i=0;i<n;i++){const b0=a0+i*wd,b1=b0+wd,s0=[cc,P2(cc.x+R2*Math.cos(b0),cc.y-R2*Math.sin(b0)),P2(cc.x+R2*Math.cos(b1),cc.y-R2*Math.sin(b1))],bw=2*Math.PI*r*k2/n,j=Math.floor(i/2),up=i%2===0;
+      const e0=up?[P2(x0+j*bw+bw/2,yTop),P2(x0+j*bw,yTop+R2),P2(x0+(j+1)*bw,yTop+R2)]:[P2(x0+(j+1)*bw,yTop+R2),P2(x0+j*bw+bw/2,yTop),P2(x0+(j+1)*bw+bw/2,yTop)];slices.push({s0,e0,el:null})}
+    const draw=t=>{sg.innerHTML='';slices.forEach((s,i)=>poly(sg,s.s0.map((p,j)=>P2(p.x+(s.e0[j].x-p.x)*t,p.y+(s.e0[j].y-p.y)*t)),i%2?'face2':'face'))};pic.style.opacity=V?.0:1;draw(0);
+    S=[async()=>[`ผิวข้างของกรวยรัศมี ${r} สูงเอียง ${fx(l)} คลี่ออกเป็นเซกเตอร์ แล้วตัดเป็น ${n} ชิ้น`,'แต่ละชิ้นเกือบเป็นรูปสามเหลี่ยม'],
+      async(al,fa)=>{await anim(fa?0:2200,t=>{if(!al())return false;draw(ease(t))});if(!al())return;draw(1);return['เรียงชิ้นสลับหัวกลับหาง','ได้รูปเกือบเป็นสี่เหลี่ยมด้านขนาน ยิ่งตัดชิ้นเล็กยิ่งใกล้เคียง']},
+      async()=>{T(ov,x0+rowW/2,yTop+R2+(V?16:18),'กว้าง = ครึ่งหนึ่งของ 2πr = πr',fs,'fill:var(--cb)');T(ov,x0-8,yTop+R2/2,'ℓ',fs+2,'text-anchor:end;fill:var(--accent)');return['ด้านกว้างคือส่วนโค้งครึ่งหนึ่ง = πr','ด้านสูงคือรัศมีของเซกเตอร์ = ℓ']},
+      async()=>{work(`ผิวข้าง = πr × ℓ = ${pi.s} × ${r} × ${fx(l)} = ${fx(pi.v*r*l)} ตร.ซม.`,'var(--accent)');return['พื้นที่ผิวข้างของกรวย = πrℓ','']}]}
+  else{const lat=pi.v*r*l,bs=pi.v*r*r;sl.style.opacity=0;const mk=el(ov,'g'),nt=Notes(ov,V?16:VW*.42,V?H-128:60,V?26:42,V?14:17,V?VW-28:VW*.56);
+    S=[async()=>{line(mk,Cn.A,P2(cx,yb),'ht');T(mk,cx-8,(Cn.A.y+yb)/2,`h = ${h}`,fs,'text-anchor:end;fill:var(--cd)');return[`กรวยรัศมี ${r} ซม. สูง ${h} ซม. (ใช้ π ≈ ${pi.s})`,'ต้องหาสูงเอียงก่อน']},
+      async()=>{poly(mk,[Cn.A,P2(cx,yb),P2(cx+r*k,yb)],'rtf');line(mk,Cn.A,P2(cx+r*k,yb),'sl');nt(`ℓ = √(${h}² + ${r}²) = ${l} ซม.`,'var(--accent)');return[`สูงเอียง ℓ = √(${h}² + ${r}²) = ${l} ซม.`,'ทฤษฎีบทพีทาโกรัส']},
+      async()=>{nt(`ผิวข้าง = πrℓ = ${pi.s} × ${r} × ${l} = ${fx(lat)}`,'var(--ca)');nt(`ฐาน = πr² = ${pi.s} × ${r}² = ${fx(bs)}`,'var(--cb)');return['ผิวข้าง πrℓ และฐาน πr²','']},
+      async()=>{work(`พื้นที่ผิวทั้งหมด = ${fx(lat)} + ${fx(bs)} = ${fx(lat+bs)} ตร.ซม.`,'var(--accent)');return[`พื้นที่ผิวทั้งหมด <span class="c">${fx(lat+bs)} ตร.ซม.</span>`,'= πrℓ + πr²']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw2=wire(2,'sector',gen2,ConeScene);
+
+/* ---------- part 3: sphere ---------- */
+function gen3(m){return{m,r:pick([7,14,3,5,10,21])}}
+function SphScene(svg,Q){const H=V?400:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),fs=V?14:17,work=W(ov,H),{r}=Q,pi=PI(r),A4=4*pi.v*r*r;let S;
+  if(Q.m==='orange'){const R=V?52:62,c=V?P2(VW/2,R+16):P2(R+30,H/2-10);sph2D(ov,c.x,c.y,R);line(ov,c,P2(c.x+R,c.y),'sl');T(ov,c.x+R/2,c.y-10,`r = ${r}`,fs,'fill:var(--accent)');
+    const cs=[0,1,2,3].map(i=>V?P2(VW/2+(i-1.5)*(R*1.7+6)*.92,c.y+R*2+40):P2(c.x+R*2.2+(i%2)*(R*2.1)+R+20,(i<2?H/2-R-14:H/2+R-4)-10)),rr=V?R*.78:R*.92,pg=el(ov,'g');
+    S=[async()=>[`ส้มทรงกลมรัศมี ${r} ซม.`,'ผิวทรงกลมเป็นผิวโค้ง กางออกเป็นรูปแบนไม่ได้พอดี'],
+      async()=>{cs.forEach(p=>el(ov,'circle',{class:'disk',cx:p.x,cy:p.y,r:rr}));return['วาดวงกลมรัศมีเท่ากับส้มไว้สี่วง','วงกลมแต่ละวงมีพื้นที่ πr²']},
+      async(al,fa)=>{for(let i=0;i<4;i++){const p=cs[i];await anim(fa?0:700,t=>{if(!al())return false;[...pg.children].filter(e=>e.dataset.i==i).forEach(e=>e.remove());const e=el(pg,'path',{class:'peel',d:secPath(p,rr,Math.PI/2,Math.PI/2+Math.max(.01,2*Math.PI*t-.0001))});e.dataset.i=i});if(!al())return}return['ปอกเปลือกส้มแล้วนำมาวางในวงกลม เต็มพอดีสี่วง','(ภาพจำลองการทดลองจริง)']},
+      async()=>{work(`พื้นที่ผิวทรงกลม = 4πr² = 4 × ${pi.s} × ${r}² = ${fx(A4)} ตร.ซม.`,'var(--accent)');return['พื้นที่ผิวทรงกลม = 4 × πr² = 4πr²',`= ${fx(A4)} ตร.ซม.`]}]}
+  else if(Q.m==='cyl'){const R=V?70:84,c=V?P2(VW*.3,R+30):P2(R+40,H/2-6),ry=R*.28;el(ov,'path',{class:'cyl',d:`M${c.x-R} ${c.y-R}L${c.x-R} ${c.y+R}A${R} ${ry} 0 0 0 ${c.x+R} ${c.y+R}L${c.x+R} ${c.y-R}`});el(ov,'ellipse',{class:'cyl',cx:c.x,cy:c.y-R,rx:R,ry});sph2D(ov,c.x,c.y,R);const bd=el(ov,'g');
+    const rw=V?VW*.36:VW*.34,rh=rw*2/(2*Math.PI),rx0=V?VW*.58:VW*.5,ry0=c.y-rh/2;
+    S=[async()=>{T(ov,c.x+R+8,c.y,`2r`,fs,'text-anchor:start;fill:var(--cd)');return[`ทรงกลมรัศมี ${r} ใส่ในทรงกระบอกที่ครอบพอดี`,'ทรงกระบอกมีรัศมี r และสูง 2r']},
+      async()=>{el(ov,'rect',{class:'rect',x:rx0,y:ry0,width:rw,height:rh});T(ov,rx0+rw/2,ry0-10,'2πr',fs,'fill:var(--accent)');T(ov,rx0+rw+6,ry0+rh/2,'2r',fs,'text-anchor:start;fill:var(--cd)');work('ผิวข้างทรงกระบอก = 2πr × 2r = 4πr²','var(--ca)');return['คลี่ผิวข้างของทรงกระบอกได้รูปสี่เหลี่ยมมุมฉาก 2πr × 2r','= 4πr²']},
+      async(al,fa)=>{await anim(fa?0:2600,t=>{if(!al())return false;bd.innerHTML='';const z=-.85+1.7*t,y=c.y-z*R,hw=Math.sqrt(1-z*z)*R,bh=R*.12;el(bd,'rect',{class:'bnd',x:c.x-R,y:y-bh/2,width:2*R,height:bh,style:'opacity:.45'});el(bd,'path',{class:'bnd',d:`M${c.x-hw} ${y-bh/2}L${c.x+hw} ${y-bh/2}L${c.x+hw} ${y+bh/2}L${c.x-hw} ${y+bh/2}Z`});el(bd,'rect',{class:'bnd',x:rx0,y:ry0+rh*(1-z)/2-rh*.06/2,width:rw,height:rh*.06})});if(!al())return;
+        return['อาร์คิมิดีสพบว่า ถ้าตัดเป็นแถบบาง ๆ ที่ความสูงเดียวกัน แถบบนทรงกลมกับแถบบนทรงกระบอกมีพื้นที่เท่ากัน','แถบบนทรงกลมแคบกว่าแต่เอียงมากกว่า ทั้งสองผลจึงหักล้างกันพอดี']},
+      async()=>{work(`ผิวทรงกลม = 4πr² = 4 × ${pi.s} × ${r}² = ${fx(A4)} ตร.ซม.`,'var(--accent)');return['พื้นที่ผิวทรงกลม = ผิวข้างของทรงกระบอกที่ครอบพอดี = 4πr²','']}]}
+  else{const R=V?96:110,c=V?P2(VW/2,R+40):P2(R+50,H/2+40),ry=R*.28;el(ov,'path',{class:'sph',d:`M${c.x-R} ${c.y}A${R} ${R} 0 0 1 ${c.x+R} ${c.y}A${R} ${ry} 0 0 1 ${c.x-R} ${c.y}Z`});const bs=el(ov,'ellipse',{class:'base',cx:c.x,cy:c.y,rx:R,ry,style:'opacity:0'});line(ov,c,P2(c.x+R,c.y),'sl');T(ov,c.x+R/2,c.y-10,`r = ${r}`,fs,'fill:var(--accent)');
+    const nt=Notes(ov,V?16:VW*.5,V?2*R+20:60,V?28:42,V?15:17,V?VW-28:VW*.48),cv=2*pi.v*r*r,bb=pi.v*r*r;
+    S=[async()=>[`ครึ่งทรงกลมตันรัศมี ${r} ซม. (ใช้ π ≈ ${pi.s})`,'มีผิวโค้งและฐานแบนเป็นวงกลม'],
+      async()=>{nt(`ผิวโค้ง = ½ × 4πr² = 2πr² = ${fx(cv)}`,'var(--cb)');return['ผิวโค้งเป็นครึ่งหนึ่งของผิวทรงกลม = 2πr²','']},
+      async()=>{bs.style.opacity=1;popE(bs);nt(`ฐาน = πr² = ${fx(bb)}`,'var(--cb)');return['ฐานเป็นวงกลมรัศมี r มีพื้นที่ πr²','']},
+      async()=>{work(`พื้นที่ผิวทั้งหมด = 3πr² = ${fx(cv+bb)} ตร.ซม.`,'var(--accent)');return[`ครึ่งทรงกลมตันมีพื้นที่ผิว 2πr² + πr² = 3πr² = <span class="c">${fx(cv+bb)} ตร.ซม.</span>`,'ถ้าเป็นชามกลวง (ไม่มีฝา) ใช้แค่ 2πr²']}]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'orange',gen3,SphScene);
+
+/* ---------- part 4: problems ---------- */
+function gen4(m){if(m==='roof'){const r=pick([2,3,4,3.5,7]),l=pick([4,5,6,10]),pr=pick([150,200,250]);return{m,r,l:Math.max(l,r+1),pr}}if(m==='ball')return{m,r:pick([7,10.5,14,3.5]),n:pick([10,20,50])};return{m,r:pick([7,14,5,10]),cov:pick([10,12,20])}}
+function ProbScene(svg,Q){const H=V?400:340;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),fs=V?14:17,pic=el(ov,'g'),nt=Notes(ov,V?16:VW*.48,V?210:50,V?30:44,V?15:18,V?VW-28:VW*.5),pi=PI(Q.r);let S;
+  const cx=V?VW/2:VW*.22;
+  if(Q.m==='roof'){const{r,l,pr}=Q,h=Math.sqrt(l*l-r*r),k=Math.min((V?120:140)/r,(V?100:150)/h),yb=V?130:200;el(pic,'rect',{class:'wall',x:cx-r*k*.8,y:yb,width:r*k*1.6,height:V?60:100});const Cn=cone2D(pic,cx,yb,r*k,h*k);Cn.g.firstChild.setAttribute('class','roof');line(pic,Cn.A,P2(cx+r*k,yb),'sl');T(pic,cx+r*k/2+12,(Cn.A.y+yb)/2,`ℓ = ${fx(l)} ม.`,fs,'text-anchor:start;fill:var(--accent)');T(pic,cx,yb-6,`r = ${fx(r)} ม.`,V?12:14,'fill:var(--cb)');
+    const A=pi.v*r*l;S=[async()=>['ต้องมุงเฉพาะผิวข้างของหลังคา ไม่มีฐาน',`ใช้ π ≈ ${pi.s}`],
+      async()=>{nt(`ผิวข้าง = πrℓ = ${pi.s} × ${fx(r)} × ${fx(l)}`,'var(--ca)');nt(`= ${fx(A)} ตร.ม.`,'var(--ca)');return[`พื้นที่หลังคา ${fx(A)} ตร.ม.`,'']},
+      async()=>{nt(`ค่ากระเบื้อง = ${fx(A)} × ${pr} = ${fx(A*pr)} บาท`,'var(--accent)');return['คูณด้วยราคาต่อตารางเมตร','']},
+      async()=>[`ต้องจ่ายค่ากระเบื้อง <span class="c">${fx(A*pr)} บาท</span>`,'']]}
+  else if(Q.m==='ball'){const{r,n}=Q,R=V?70:90;sph2D(pic,cx,V?90:H/2,R);line(pic,P2(cx,V?90:H/2),P2(cx+R,V?90:H/2),'sl');T(pic,cx+R/2,(V?90:H/2)-10,`r = ${fx(r)} ซม.`,fs,'fill:var(--accent)');const A=4*pi.v*r*r;
+    S=[async()=>[`ลูกบอลรัศมี ${fx(r)} ซม. ใช้หนังหุ้มรอบลูก`,`ใช้ π ≈ ${pi.s}`],
+      async()=>{nt(`ผิวทรงกลม = 4πr² = 4 × ${pi.s} × ${fx(r)}²`,'var(--ca)');nt(`= ${fx(A)} ตร.ซม.`,'var(--ca)');return[`หนัง 1 ลูก ${fx(A)} ตร.ซม.`,'']},
+      async()=>{nt(`${n} ลูก: ${fx(A)} × ${n} = ${fx(A*n)} ตร.ซม.`,'var(--accent)');return[`ทำ ${n} ลูก`,'']},
+      async()=>[`ใช้หนังอย่างน้อย <span class="c">${fx(A*n)} ตร.ซม.</span> หรือประมาณ ${fx(A*n/10000)} ตร.ม.`,'1 ตร.ม. = 10,000 ตร.ซม.']]}
+  else{const{r,cov}=Q,R=V?90:110,yb=V?120:H/2+60;el(pic,'path',{class:'sph',d:`M${cx-R} ${yb}A${R} ${R} 0 0 1 ${cx+R} ${yb}Z`});line(pic,P2(cx-R-20,yb),P2(cx+R+20,yb),'edg');line(pic,P2(cx,yb),P2(cx+R,yb),'sl');T(pic,cx+R/2,yb+16,`r = ${r} ม.`,fs,'fill:var(--accent)');const A=2*pi.v*r*r,L=Math.ceil(A/cov);
+    S=[async()=>[`ทาสีผิวด้านนอกของโดมครึ่งทรงกลมรัศมี ${r} เมตร`,`สี 1 ลิตรทาได้ ${cov} ตร.ม. ใช้ π ≈ ${pi.s}`],
+      async()=>{nt(`ผิวโค้ง = 2πr² = 2 × ${pi.s} × ${r}²`,'var(--ca)');nt(`= ${fx(A)} ตร.ม.`,'var(--ca)');return['ทาแค่ผิวโค้ง ไม่รวมพื้น','']},
+      async()=>{nt(`${fx(A)} ÷ ${cov} = ${fx(A/cov)} ลิตร`,'var(--accent)');return['หารด้วยพื้นที่ที่สี 1 ลิตรทาได้','']},
+      async()=>[`ต้องซื้อสีอย่างน้อย <span class="c">${L} ลิตร</span>`,'ปัดขึ้น เพราะสีต้องพอทาทั้งโดม']]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const PST={roof:Q=>`หลังคาทรงกรวยรัศมีฐาน ${fx(Q.r)} เมตร สูงเอียง ${fx(Q.l)} เมตร มุงกระเบื้องราคาตารางเมตรละ ${Q.pr} บาท ต้องจ่ายค่ากระเบื้องเท่าไร`,ball:Q=>`ลูกบอลรัศมี ${fx(Q.r)} เซนติเมตร ต้องใช้หนังหุ้มกี่ตารางเซนติเมตร ถ้าทำ ${Q.n} ลูก`,dome:Q=>`โดมครึ่งทรงกลมรัศมี ${Q.r} เมตร ทาสีด้านนอก สี 1 ลิตรทาได้ ${Q.cov} ตารางเมตร ต้องใช้สีอย่างน้อยกี่ลิตร`};
+const draw4=wire(4,'roof',gen4,ProbScene,Q=>PST[Q.m](Q));
+
+/* ---------- game ---------- */
+const PLAN=['pyrSA','slant','pyrLat','coneLat','coneSA','sph','hemi','word'];
+function makeQ(t){
+  if(t==='pyrSA'||t==='pyrLat'){const a=pick([6,8,10]),l=a/2+rnd(2,6),R=t==='pyrSA'?a*a+2*a*l:2*a*l;banner(`ด้านฐาน ${a} ซม. · สูงเอียง ${l} ซม.`);return{ask:`พีระมิดฐานสี่เหลี่ยมจัตุรัส ด้านฐาน ${a} ซม. สูงเอียง ${l} ซม. ${t==='pyrSA'?'มีพื้นที่ผิวทั้งหมด':'มีพื้นที่ผิวข้าง'}กี่ตารางเซนติเมตร`,num:true,unit:'ตร.ซม.',right:R,opts:numOpts(R,[a*a+4*a*l,2*a*l,a*a+2*a*l,4*a*l,a*a+a*l]),S:()=>textScene([[`ผิวข้าง = 4 × ½ × ${a} × ${l} = ${2*a*l}`],t==='pyrSA'?[`+ ฐาน ${a*a} = ${R}`,'var(--ok)']:[`= ${R} ตร.ซม.`,'var(--ok)']]),msg:'รูปสามเหลี่ยมแต่ละหน้ามีพื้นที่ ½ × ฐาน × สูงเอียง'}}
+  if(t==='slant'){const[hb,h,l]=pick(PT);banner(`สูง ${h} ซม. · ด้านฐาน ${2*hb} ซม.`);return{ask:`พีระมิดฐานสี่เหลี่ยมจัตุรัสสูง ${h} ซม. ด้านฐานยาว ${2*hb} ซม. สูงเอียงยาวกี่เซนติเมตร`,num:true,unit:'ซม.',right:l,opts:numOpts(l,[h+hb,Math.round(Math.sqrt(h*h+4*hb*hb)*10)/10,h,2*hb]),S:()=>runS(PyrScene(g,{m:'slant',a:2*hb,h,l})),msg:'ใช้ครึ่งหนึ่งของด้านฐานกับความสูง'}}
+  if(t==='coneLat'||t==='coneSA'){const[r,h,l]=pick(CT.filter(x=>x[0]%7===0||t==='coneLat')),pi=PI(r),R=Math.round((t==='coneLat'?pi.v*r*l:pi.v*r*l+pi.v*r*r)*100)/100;banner(`r = ${r} ซม. · ${t==='coneLat'?`ℓ = ${l}`:`h = ${h}`} ซม.`);
+    return{ask:t==='coneLat'?`กรวยรัศมีฐาน ${r} ซม. สูงเอียง ${l} ซม. มีพื้นที่ผิวข้างกี่ตารางเซนติเมตร (π ≈ ${pi.s})`:`กรวยรัศมีฐาน ${r} ซม. สูง ${h} ซม. มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร (π ≈ ${pi.s})`,num:true,unit:'ตร.ซม.',right:R,opts:numOpts(R,[pi.v*r*h,pi.v*r*l,pi.v*r*h+pi.v*r*r,2*pi.v*r*l,pi.v*r*r].map(x=>Math.round(x*100)/100)),S:()=>runS(ConeScene(g,{m:'total',r,h,l})),msg:t==='coneLat'?'ผิวข้าง = πrℓ':'หาสูงเอียงก่อน แล้ว πrℓ + πr²'}}
+  if(t==='sph'||t==='hemi'){const r=pick([7,14,3.5,21]),pi=PI(r),R=Math.round((t==='sph'?4:3)*pi.v*r*r*100)/100;banner(`r = ${fx(r)} ซม.`);return{ask:t==='sph'?`ทรงกลมรัศมี ${fx(r)} ซม. มีพื้นที่ผิวกี่ตารางเซนติเมตร (π ≈ ${pi.s})`:`ครึ่งทรงกลมตันรัศมี ${fx(r)} ซม. มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร (π ≈ ${pi.s})`,num:true,unit:'ตร.ซม.',right:R,opts:numOpts(R,[2,3,4,1].map(k=>Math.round(k*pi.v*r*r*100)/100)),S:()=>runS(SphScene(g,{m:t==='sph'?'orange':'half',r})),msg:t==='sph'?'4πr²':'ผิวโค้ง 2πr² + ฐาน πr²'}}
+  const Q={m:'roof',r:7,l:pick([10,12,15]),pr:pick([100,150,200])},A=22/7*7*Q.l,R=Math.round(A*Q.pr*100)/100;banner(`หลังคาทรงกรวย r = 7 ม. · ℓ = ${Q.l} ม.`);return{ask:PST.roof(Q)+' (π ≈ 22/7)',num:true,unit:'บาท',right:R,opts:numOpts(R,[A,Math.round((A+22/7*49)*Q.pr*100)/100,R*2,Math.round(A*Q.pr/2*100)/100]),S:()=>runS(ProbScene(g,Q)),msg:'หลังคาใช้แค่ผิวข้าง πrℓ'}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>

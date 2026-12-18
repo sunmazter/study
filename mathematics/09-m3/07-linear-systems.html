@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบสมการเชิงเส้นสองตัวแปร · คณิตศาสตร์ ม.3</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.3 หน่วยที่ 7 ระบบสมการเชิงเส้นสองตัวแปร กราฟเส้นตรง จุดตัด คำตอบเดียว ไม่มีคำตอบ มีคำตอบมากมาย วิธีแทนค่า วิธีกำจัดตัวแปร โจทย์ปัญหา ราคาสินค้า ไก่กับกระต่าย ตามน้ำทวนน้ำ และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.l1{stroke:var(--ca);stroke-width:3.5;stroke-linecap:round}
+.l2{stroke:var(--cb);stroke-width:3.5;stroke-linecap:round}
+.l2d{stroke:var(--cb);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 8}
+.ix{fill:var(--accent);stroke:var(--card);stroke-width:3}
+.hdl{fill:var(--cb);stroke:var(--card);stroke-width:3;cursor:grab}
+.sep{stroke:var(--ink);stroke-width:2}
+.cx{stroke:var(--accent);stroke-width:2.5}
+.head{stroke:var(--ink);stroke-width:1.5}
+.leg{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.leg2{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.water{fill:light-dark(rgba(77,171,247,.25),rgba(28,126,214,.3))}
+.arw{stroke-width:5;stroke-linecap:round}
+.item{stroke:var(--ink);stroke-width:1.5}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← คณิตศาสตร์ ม.3</a>
+    <h1>ระบบสมการเชิงเส้นสองตัวแปร</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 3 · หน่วยที่ 7 · สมการเชิงเส้นสองตัวแปรแต่ละสมการมีกราฟเป็นเส้นตรง คำตอบของระบบสมการคือจุดที่อยู่บนทั้งสองเส้น หาได้จากกราฟ จากการแทนค่า หรือจากการกำจัดตัวแปร แล้วนำไปแก้โจทย์ราคาสินค้า ไก่กับกระต่าย และเรือตามน้ำทวนน้ำ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">คำตอบคือจุดตัดของกราฟ</h2>
+    <p>ทุกจุดบนเส้นตรงทำให้สมการของเส้นนั้นเป็นจริง จุดที่อยู่บนทั้งสองเส้นจึงทำให้ทั้งสองสมการเป็นจริงพร้อมกัน ระบบสมการมีคำตอบเดียวเมื่อเส้นตัดกัน ไม่มีคำตอบเมื่อเส้นขนานกัน และมีคำตอบมากมายเมื่อเส้นทับกัน ลากจุดสีส้มเพื่อเลื่อนเส้นที่สองได้</p>
+    <div class="row"><button data-m="one" aria-pressed="true">ตัดกัน</button><button data-m="none" aria-pressed="false">ขนานกัน</button><button data-m="many" aria-pressed="false">ทับกัน</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 360" role="img" aria-label="ระบบพิกัดที่มีเส้นตรงสองเส้น พร้อมจุดตัดและการตรวจคำตอบ"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">ระบบใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">วิธีแทนค่า</h2>
+    <p>ถ้าสมการหนึ่งบอกว่าตัวแปรตัวหนึ่งเท่ากับอะไร ก็นำสิ่งนั้นไปแทนในอีกสมการ จะเหลือตัวแปรเดียว แก้ได้ แล้วนำค่าที่ได้ไปแทนกลับเพื่อหาอีกตัวแปร</p>
+    <div class="row"><button data-m="y" aria-pressed="true">y = …</button><button data-m="x" aria-pressed="false">x = …</button><button data-m="solve" aria-pressed="false">จัดรูปก่อน</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 250" role="img" aria-label="บรรทัดการแก้ระบบสมการด้วยการแทนค่า นิพจน์ลอยจากสมการหนึ่งไปแทนในอีกสมการ"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">ระบบใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">วิธีกำจัดตัวแปร</h2>
+    <p>ถ้าสัมประสิทธิ์ของตัวแปรเดียวกันเป็นจำนวนตรงข้ามกัน ให้นำสองสมการมาบวกกัน ถ้าเท่ากัน ให้ลบกัน ถ้ายังไม่เท่า ให้คูณสมการด้วยจำนวนที่เหมาะสมก่อน ตัวแปรนั้นจะหายไป</p>
+    <div class="row"><button data-m="add" aria-pressed="true">บวกกัน</button><button data-m="sub" aria-pressed="false">ลบกัน</button><button data-m="mul" aria-pressed="false">คูณก่อน</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 240" role="img" aria-label="สมการสองบรรทัดเรียงตามหลัก พจน์ที่ตัดกันได้ขีดฆ่าแล้วรวมเป็นสมการตัวแปรเดียว"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">ระบบใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">โจทย์ปัญหา</h2>
+    <p>ตั้งตัวแปรสองตัวแทนสิ่งที่ไม่รู้ เขียนสมการสองสมการจากข้อมูลสองข้อ แก้ระบบสมการ แล้วตรวจคำตอบกับโจทย์</p>
+    <div class="row"><button data-m="price" aria-pressed="true">ราคาสินค้า</button><button data-m="animal" aria-pressed="false">ไก่กับกระต่าย</button><button data-m="boat" aria-pressed="false">ตามน้ำทวนน้ำ</button></div>
+    <p class="story" id="story4"></p>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 360" role="img" aria-label="ภาพสถานการณ์ของโจทย์คู่กับบรรทัดสมการและการแก้"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">โจทย์ใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>ตรวจคำตอบ จำนวนคำตอบ แทนค่า กำจัดตัวแปร และโจทย์ปัญหา</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ค 1.3 ม.3/3</b> ประยุกต์ใช้ระบบสมการเชิงเส้นสองตัวแปรในการแก้ปัญหาคณิตศาสตร์และปัญหาในชีวิตจริง</li>
+        </ul>
+        <p class="sub">ต่อยอดสมการเชิงเส้นตัวแปรเดียวและกราฟของความสัมพันธ์เชิงเส้น (ม.1) วิธีให้ไก่ทุกตัวมีสองขาก่อนในโจทย์ไก่กับกระต่าย คือวิธีกำจัดตัวแปรที่เขียนเป็นภาพ (สมการที่สองลบสองเท่าของสมการแรก)</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ดูจากสมการโดยไม่วาดกราฟ จะรู้ได้อย่างไรว่าเส้นตรงสองเส้นขนานกัน</li>
+          <li>เมื่อไรวิธีแทนค่าสะดวกกว่า เมื่อไรวิธีกำจัดตัวแปรสะดวกกว่า</li>
+          <li>ถ้าคำตอบจากกราฟเป็นเศษส่วน อ่านจากกราฟได้แม่นไหม ควรทำอย่างไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>แต่งโจทย์ราคาสินค้าจากใบเสร็จร้านค้าสองใบ ให้เพื่อนหาราคาต่อชิ้น</li>
+          <li>ใช้โปรแกรมวาดกราฟวาดสองสมการ แล้วเปลี่ยนค่าคงตัวให้เส้นขนานหรือทับกัน</li>
+          <li>นับหัวและขาของสัตว์จากภาพ แล้วตั้งระบบสมการแบบไก่กับกระต่าย</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="06-box-plots.html">← หน่วยที่ 6 แผนภาพกล่อง</a><a href="index.html">หน้ารวมคณิตศาสตร์ ม.3</a><a href="08-circle-angles.html">หน่วยที่ 8 มุมในวงกลม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+const ptr=(svg,e)=>{const M=svg.getScreenCTM();return M?new DOMPoint(e.clientX,e.clientY).matrixTransform(M.inverse()):null};
+const fd=x=>fN(Math.round(x*100)/100);
+const tm=(a,v)=>a===1?v:a===-1?'−'+v:fN(a)+v,tmN=(a,v)=>` ${a<0?'−':'+'} ${Math.abs(a)===1?'':Math.abs(a)}${v}`;
+function eqS(a,b,c){return(a?tm(a,'x'):'')+(b?(a?tmN(b,'y'):tm(b,'y')):'')+' = '+fN(c)}
+const lin=(m,k,v)=>(m?tm(m,v):'')+(k?(m?` ${k<0?'−':'+'} ${Math.abs(k)}`:fN(k)):(m?'':'0'));
+const det=(L1,L2)=>L1[0]*L2[1]-L2[0]*L1[1];
+const solve2=(L1,L2)=>{const d=det(L1,L2);return{x:(L1[2]*L2[1]-L2[2]*L1[1])/d,y:(L1[0]*L2[2]-L2[0]*L1[2])/d}};
+const P2=(x,y)=>({x,y}),chk=(L,x,y)=>`${tm(L[0],'').replace(/^$/,'')}(${fd(x)}) ${L[1]<0?'−':'+'} ${Math.abs(L[1])===1?'':Math.abs(L[1])}(${fd(y)}) = ${fN(L[2])} ✓`.replace(/^−\(/,'−(');
+/* clip a line ax + by = c to the square [-R,R]² and draw it */
+function drawLn(layer,pl,L,cls,R=6){const[a,b,c]=L,pts=[];if(b!==0){[-R,R].forEach(x=>pts.push([x,(c-a*x)/b]))}else{pts.push([c/a,-R],[c/a,R])}
+  let[[x1,y1],[x2,y2]]=pts;const clip=(x,y,xo,yo)=>{if(y>R){x=x+(xo-x)*(y-R)/(y-yo);y=R}if(y<-R){x=x+(xo-x)*(y+R)/(y-yo);y=-R}return[x,y]};[x1,y1]=clip(x1,y1,x2,y2);[x2,y2]=clip(x2,y2,x1,y1);return el(layer,'line',{class:cls,x1:pl.X(x1),y1:pl.Y(y1),x2:pl.X(x2),y2:pl.Y(y2)})}
+const intPts=(L,R=5)=>{const o=[];for(let x=-R;x<=R;x++){if(L[1]===0)continue;const y=(L[2]-L[0]*x)/L[1];if(Number.isInteger(y)&&Math.abs(y)<=R)o.push([x,y])}return o};
+const pick2=a=>{const s=shuffle([...a]);return s.slice(0,2)};
+
+/* ---------- part 1: graphs ---------- */
+function gen1(m){for(;;){const x0=rnd(-3,3),y0=rnd(-3,3),C=[[1,1],[1,-1],[2,1],[1,2],[2,-1],[1,-2],[1,3],[3,1],[2,3],[3,-2]],[p,q]=pick2(C),L1=[p[0],p[1],p[0]*x0+p[1]*y0];
+  if(m==='one'){const L2=[q[0],-q[1],q[0]*x0-q[1]*y0];if(det(L1,L2)!==0&&intPts(L1).length>=2&&intPts(L2).length>=2)return{m,L1,L2}}
+  else if(m==='none'){const k=pick([1,2]),d=pick([-3,-2,2,3]),L2=[k*p[0],k*p[1],k*(L1[2]+d*(p[1]||1))];if(intPts(L1).length>=2&&intPts(L2).length>=2)return{m,L1,L2}}
+  else{const k=pick([2,3,-1]),L2=L1.map(v=>v*k);if(intPts(L1).length>=2)return{m,L1,L2}}}}
+function GraphScene(svg,Q){const H=V?470:360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),pg=el(ov,'g'),lg=el(ov,'g'),mk=el(ov,'g'),hg=el(ov,'g');let L2=[...Q.L2];const{L1}=Q;
+  const box=V?{x:10,y:6,w:VW-20,h:290}:{x:6,y:6,w:VW*.52,h:H-12},pl=Plane(pg,{x0:-6,x1:6,y0:-6,y1:6,box,eq:true,gx:1,gy:1,lx:2,ly:2}),nx=V?14:VW*.56,note=Notes(ov,nx,V?322:44,V?30:40,V?15:17,V?VW-24:VW*.43);
+  let l2e=null,ixg=el(mk,'g'),drag=false;const rd=el(ov,'text',{class:'vd',x:V?VW/2:VW*.77,y:V?H-16:H-24,style:`font-size:${V?15:17}px;fill:var(--accent)`});
+  const ptsOn=(L,cls,col)=>intPts(L,5).slice(0,3).forEach(([x,y])=>popE(el(mk,'circle',{cx:pl.X(x),cy:pl.Y(y),r:V?4.5:5,style:`fill:${col}`})));
+  const showIx=()=>{ixg.innerHTML='';if(det(L1,L2)===0){rd.textContent=L1[2]*L2[0]===L2[2]*L1[0]?'เส้นทับกัน: มีคำตอบมากมาย':'เส้นขนาน: ไม่มีคำตอบ';return}const s=solve2(L1,L2);if(Math.abs(s.x)<=6&&Math.abs(s.y)<=6)popE(el(ixg,'circle',{class:'ix',cx:pl.X(s.x),cy:pl.Y(s.y),r:8}));rd.textContent=`จุดตัด (${fd(s.x)}, ${fd(s.y)})`;fit(rd,V?VW-20:VW*.42)};
+  const handle=()=>{hg.innerHTML='';if(L2[1]===0)return;const yi=L2[2]/L2[1];if(Math.abs(yi)>6)return;el(hg,'circle',{class:'hdl',cx:pl.X(0),cy:pl.Y(yi),r:V?11:12,'data-h':1})};
+  svg.onpointerdown=e=>{if(!e.target.dataset||!e.target.dataset.h)return;drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()};svg.onpointerup=svg.onpointercancel=()=>{drag=false};
+  svg.onpointermove=e=>{if(!drag)return;const p=ptr(svg,e);if(!p)return;const v=pl.inv(p.x,p.y),yi=Math.max(-5.5,Math.min(5.5,Math.round(v.y*2)/2));L2=[L2[0],L2[1],L2[1]*yi];lg.innerHTML='';drawLn(lg,pl,L1,'l1');l2e=drawLn(lg,pl,L2,Q.m==='many'?'l2d':'l2');handle();showIx()};
+  const S=[async()=>{drawLn(lg,pl,L1,'l1');ptsOn(L1,'','var(--ca)');note(`(1) ${eqS(...L1)}`,'var(--ca)');return[`กราฟของ ${eqS(...L1)} เป็นเส้นตรง`,'จุดบนเส้นทุกจุดทำให้สมการ (1) เป็นจริง']},
+    async()=>{l2e=drawLn(lg,pl,L2,Q.m==='many'?'l2d':'l2');ptsOn(L2,'','var(--cb)');note(`(2) ${eqS(...L2)}`,'var(--cb)');return[`เพิ่มกราฟของ ${eqS(...L2)}`,Q.m==='many'?'สมการ (2) คือสมการ (1) คูณด้วย '+fN(L2[0]/L1[0]||L2[1]/L1[1]):'']},
+    async()=>{if(Q.m==='one'){const s=solve2(L1,L2);popE(el(ixg,'circle',{class:'ix',cx:pl.X(s.x),cy:pl.Y(s.y),r:8}));note(chk(L1,s.x,s.y),'var(--ca)');note(chk(L2,s.x,s.y),'var(--cb)');return[`เส้นตัดกันที่ (${fN(s.x)}, ${fN(s.y)}) จึงได้ x = ${fN(s.x)}, y = ${fN(s.y)}`,'แทนในทั้งสองสมการแล้วเป็นจริงทั้งคู่']}
+      if(Q.m==='none'){note('ความชันเท่ากัน แต่ตัดแกน Y ต่างที่','var(--accent)');return['เส้นตรงสองเส้นขนานกัน ไม่มีจุดร่วมเลย','ระบบสมการนี้ไม่มีคำตอบ']}
+      note('ทุกจุดบนเส้นเป็นคำตอบ','var(--accent)');return['เส้นตรงสองเส้นทับกันสนิท ทุกจุดเป็นจุดร่วม','ระบบสมการนี้มีคำตอบมากมาย']},
+    async()=>{handle();showIx();return['ลากจุดสีส้มขึ้นลงเพื่อเลื่อนเส้นที่สอง แล้วดูว่าคำตอบเปลี่ยนอย่างไร','ความชันยังเท่าเดิม แค่จุดตัดแกน Y เปลี่ยน']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'one',gen1,GraphScene);
+
+/* ---------- part 2: substitution ---------- */
+function gen2(m){for(;;){const x0=rnd(-3,5),y0=rnd(-3,5);if(m==='y'){const mm=pick([2,3,-1,-2,1]),k=y0-mm*x0,a=pick([2,3,4,1]),b=pick([1,2,-1,3]);if(a+b*mm!==0&&Math.abs(k)<=9)return{m,x0,y0,mm,k,a,b,c:a*x0+b*y0}}
+  else if(m==='x'){const mm=pick([2,3,-1,-2,1]),k=x0-mm*y0,a=pick([2,3,1,-1]),b=pick([1,2,3,4]);if(a*mm+b!==0&&Math.abs(k)<=9)return{m,x0,y0,mm,k,a,b,c:a*x0+b*y0}}
+  else{const b1=pick([2,3,-2,-1]),a2=pick([2,3,4]),b2=pick([1,-1,2,-3]);if(b2-a2*b1!==0)return{m,x0,y0,b1,c1:x0+b1*y0,a2,b2,c2:a2*x0+b2*y0}}}}
+function SubScene(svg,Q){const H=V?250:250;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),fs=V?17:19,x0=V?14:30,lh=V?36:38,L=(i,h,col)=>{const e=el(ov,'text',{class:'vd',x:x0,y:22+i*lh,style:`font-size:${fs}px;text-anchor:start;${col?'fill:'+col:''}`});e.innerHTML=h;fit(e,VW-x0-10);popE(e);return e};
+  let u,v,m,k,E1,E2,p,q,c;if(Q.m==='y'){u='y';v='x';m=Q.mm;k=Q.k;E1=`y = ${lin(m,k,'x')}`;E2=eqS(Q.a,Q.b,Q.c);p=Q.b;q=Q.a;c=Q.c}
+  else if(Q.m==='x'){u='x';v='y';m=Q.mm;k=Q.k;E1=`x = ${lin(m,k,'y')}`;E2=eqS(Q.a,Q.b,Q.c);p=Q.a;q=Q.b;c=Q.c}
+  else{u='x';v='y';m=-Q.b1;k=Q.c1;E1=eqS(1,Q.b1,Q.c1);E2=eqS(Q.a2,Q.b2,Q.c2);p=Q.a2;q=Q.b2;c=Q.c2}
+  const ex=lin(m,k,v),cv=p*m+q,rv=c-p*k,vv=rv/cv,uv=m*vv+k,col=(s,cc)=>`<tspan style="fill:${cc}">${s}</tspan>`;let ln=2;
+  const S=[async()=>{L(0,`(1) ${E1}`,'var(--ca)');L(1,`(2) ${E2}`,'var(--cb)');return['ระบบสมการสองสมการ สองตัวแปร',Q.m==='solve'?'ยังไม่มีสมการไหนอยู่ในรูป x = … หรือ y = …':`สมการ (1) บอกว่า ${u} เท่ากับอะไรอยู่แล้ว`]},
+    async()=>{if(Q.m==='solve'){L(ln++,`จาก (1): x = ${ex}`,'var(--ca)');return[`ย้าย ${tm(Q.b1,'y')} ไปอีกข้าง ได้ x = ${ex}`,'สัมประสิทธิ์ของ x เป็น 1 จัดรูปง่ายที่สุด']}L(ln++,`${u} = ${col(ex,'var(--accent)')}`);return[`ตัวแปร ${u} มีค่าเท่ากับ ${ex}`,`จะนำ ${ex} ไปแทน ${u} ในสมการ (2)`]},
+    async(al,fa)=>{const sub=u==='y'?`${tm(q,'x')} ${p<0?'−':'+'} ${Math.abs(p)===1?'':Math.abs(p)}(${col(ex,'var(--accent)')}) = ${fN(c)}`:`${p===1?'':p===-1?'−':fN(p)}(${col(ex,'var(--accent)')})${tmN(q,'y')} = ${fN(c)}`;
+      const fly=T(ov,x0+60,22+(ln-1)*lh,ex,fs,'fill:var(--accent)');await anim(fa?0:700,t=>{if(!al())return false;fly.setAttribute('y',22+(ln-1)*lh+lh*ease(t))});fly.remove();if(!al())return;
+      L(ln++,`แทนใน (2): ${sub}`);L(ln++,`${fN(cv)}${v} = ${fN(rv)} → ${v} = ${fd(vv)}`,'var(--accent)');return[`เหลือตัวแปรเดียว แก้ได้ ${v} = <span class="c">${fd(vv)}</span>`,`กระจายแล้วรวมพจน์: ${fN(p*m)}${v} + ${pN(q)}${v} = ${fN(cv)}${v}`]},
+    async()=>{L(ln++,`${u} = ${m===1?'':m===-1?'−':fN(m)}(${fd(vv)})${k?` ${k<0?'−':'+'} ${Math.abs(k)}`:''} = ${fd(uv)}`,'var(--ok)');const xs=u==='x'?uv:vv,ys=u==='y'?uv:vv;return[`คำตอบคือ x = ${fd(xs)}, y = ${fd(ys)} หรือคู่อันดับ <span class="c">(${fd(xs)}, ${fd(ys)})</span>`,`ตรวจใน (2): ${chk(Q.m==='solve'?[Q.a2,Q.b2,Q.c2]:[Q.a,Q.b,Q.c],xs,ys)}`]}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw2=wire(2,'y',gen2,SubScene);
+
+/* ---------- part 3: elimination ---------- */
+function gen3(m){for(;;){const x0=rnd(-2,6),y0=rnd(-2,6);let A,B;
+  if(m==='add'){const b=pick([1,2,3]),a1=pick([1,2,3]),a2=pick([1,2,4]);A=[a1,b];B=[a2,-b]}
+  else if(m==='sub'){const a=pick([1,2,3]),b1=pick([1,3,4]),b2=pick([-1,1,2,-2]);if(b1===b2)continue;A=[a,b1];B=[a,b2]}
+  else{const a1=pick([1,2,3]),b1=pick([1,-1]),a2=pick([2,3,5]),b2=pick([2,3,-2,-3]);A=[a1,b1];B=[a2,b2];if(det([...A,0],[...B,0])===0||Math.abs(b2)===Math.abs(b1))continue}
+  if(det([...A,0],[...B,0])===0)continue;return{m,x0,y0,L1:[A[0],A[1],A[0]*x0+A[1]*y0],L2:[B[0],B[1],B[0]*x0+B[1]*y0]}}}
+function ElimScene(svg,Q){const H=V?230:240;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),fs=V?17:20,lh=V?34:38,cx=V?[56,140,162,228,250,330]:[80,190,216,290,316,400],y0=24;
+  const row=(i,L,tag,col,o={})=>{const g=el(ov,'g'),y=y0+i*lh;if(tag)T(g,cx[0]-4,y,tag,V?13:15,`text-anchor:end;fill:${col||'var(--soft)'}`);const tx=T(g,cx[1],y,L[0]?tm(L[0],'x'):'0',fs,`text-anchor:end;fill:${o.cx||col||'var(--ink)'}`),sg=T(g,cx[2],y,L[1]<0?'−':'+',fs,`fill:${o.cy||col||'var(--ink)'}`),ty=T(g,cx[3],y,L[1]?(Math.abs(L[1])===1?'y':Math.abs(L[1])+'y'):'0',fs,`text-anchor:end;fill:${o.cy||col||'var(--ink)'}`);T(g,cx[4],y,'=',fs,`fill:${col||'var(--ink)'}`);T(g,cx[5],y,fN(L[2]),fs,`text-anchor:end;fill:${col||'var(--ink)'}`);popE(g);return{g,tx,ty,sg,y}};
+  const note=Work(ov,H-16,V?15:17);let{L1,L2}=Q,k1=1,k2=1,op;
+  if(Q.m==='add'){op='+'}else if(Q.m==='sub'){op='−'}else{const b1=L1[1],b2=L2[1];k1=Math.abs(b2);k2=Math.abs(b1);op=Math.sign(b1*k1)===Math.sign(b2*k2)?'−':'+'}
+  const M1=L1.map(v=>v*k1),M2=L2.map(v=>v*k2),R=op==='+'?M1.map((v,i)=>v+M2[i]):M1.map((v,i)=>v-M2[i]),elimY=R[1]===0,vv=elimY?R[2]/R[0]:R[2]/R[1],other=elimY?(L1[2]-L1[0]*vv)/L1[1]:(L1[2]-L1[1]*vv)/L1[0];let r1,r2,ln=2;
+  const S=[async()=>{r1=row(0,L1,'(1)','var(--ca)');r2=row(1,L2,'(2)','var(--cb)');return['เรียงพจน์ x ใต้ x และพจน์ y ใต้ y',Q.m==='add'?'สัมประสิทธิ์ของ y เป็นจำนวนตรงข้ามกัน':Q.m==='sub'?'สัมประสิทธิ์ของ x เท่ากัน':'ยังไม่มีสัมประสิทธิ์คู่ไหนที่เท่ากันหรือตรงข้ามกัน']},
+    async()=>{if(Q.m==='mul'){r1.g.remove();r2.g.remove();r1=row(0,M1,`(1)×${k1}`,'var(--ca)',{cy:'var(--accent)'});r2=row(1,M2,`(2)×${k2}`,'var(--cb)',{cy:'var(--accent)'});
+        return[`คูณ (1) ด้วย ${k1} และ (2) ด้วย ${k2} ให้พจน์ y มีสัมประสิทธิ์ ${fN(Math.abs(M1[1]))} เท่ากัน`,'คูณทั้งสองข้างของสมการ สมการยังเป็นจริงเหมือนเดิม']}
+      const e=elimY?[r1.ty,r2.ty,r1.sg,r2.sg]:[r1.tx,r2.tx];e.forEach(t=>{t.style.fill='var(--accent)';popE(t)});return[Q.m==='add'?`${tm(L1[1],'y')} กับ ${tm(L2[1],'y')} บวกกันได้ 0`:`${tm(L1[0],'x')} กับ ${tm(L2[0],'x')} ลบกันได้ 0`,`จึงนำสองสมการมา${op==='+'?'บวก':'ลบ'}กัน`]},
+    async(al,fa)=>{const y=y0+1.5*lh;el(ov,'line',{class:'sep',x1:cx[0]-10,y1:y,x2:cx[5]+6,y2:y});T(ov,cx[0]+14,y0+lh*.5,op,fs+4,'fill:var(--accent)');
+      [elimY?r1.ty:r1.tx,elimY?r2.ty:r2.tx].forEach(t=>{const b=t.getBBox?t.getBBox():null;if(b)popE(el(ov,'line',{class:'cx',x1:b.x-2,y1:b.y+b.height,x2:b.x+b.width+2,y2:b.y}))});await sleep(fa?0:500);
+      const rr=row(2,R,'','var(--ink)');const vn=elimY?'x':'y',cf=elimY?R[0]:R[1];const t=T(ov,cx[0],y0+3*lh,`${tm(cf,vn)} = ${fN(R[2])} → ${vn} = ${fd(vv)}`,fs,'text-anchor:start;fill:var(--accent)');fit(t,VW-cx[0]-10);popE(t);void rr;
+      return[`${elimY?'y':'x'} หายไป เหลือ ${tm(cf,vn)} = ${fN(R[2])}`,`ได้ ${vn} = <span class="c">${fd(vv)}</span>`]},
+    async()=>{const vn=elimY?'x':'y',on=elimY?'y':'x',xs=elimY?vv:other,ys=elimY?other:vv;const t=T(ov,cx[0],y0+4*lh,`แทน ${vn} = ${fd(vv)} ใน (1): ${on} = ${fd(other)}`,fs,'text-anchor:start;fill:var(--ok)');fit(t,VW-cx[0]-10);popE(t);note(`ตรวจ (2): ${chk(L2,xs,ys)}`);
+      return[`คำตอบคือ <span class="c">(${fd(xs)}, ${fd(ys)})</span>`,'แทนในสมการที่ยังไม่ได้ใช้เพื่อตรวจ']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'add',gen3,ElimScene);
+
+/* ---------- part 4: word problems ---------- */
+const ITEM={pen:['ปากกา','ด้าม','var(--ca)'],book:['สมุด','เล่ม','var(--cb)']};
+function gen4(m){if(m==='price'){for(;;){const p=rnd(4,15),b=rnd(10,25),a1=rnd(1,3),b1=rnd(1,3),a2=rnd(1,4),b2=rnd(1,3);if(a1*b2-a2*b1===0||(a1===a2&&b1===b2))continue;if(a1*b2-a2*b1!==0&&Math.abs(a1*b2-a2*b1)>0)return{m,p,b,a1,b1,a2,b2,t1:a1*p+b1*b,t2:a2*p+b2*b}}}
+  if(m==='animal'){const H=rnd(10,18),r=rnd(2,H-3);return{m,H,c:H-r,r,L:2*(H-r)+4*r}}const v=pick([[8,2],[10,2],[12,3],[9,3],[15,5]]),[b,w]=v,s1=b+w,s2=b-w,gcd=(x,y)=>y?gcd(y,x%y):x,d=s1*s2/gcd(s1,s2);return{m,b,w,d,t1:d/s1,t2:d/s2}}
+function WordScene(svg,Q){const H=V?(Q.m==='boat'?340:400):360;stageOf(svg,H);svg.dataset.q=JSON.stringify(Q);const ov=el(svg,'g'),pic=el(ov,'g'),fs=V?15:17,x0=V?14:VW*.5,yL=V?(Q.m==='animal'?206:200):40,lh=V?30:40,L=(i,h,col)=>{const e=el(ov,'text',{class:'vd',x:x0,y:yL+i*lh,style:`font-size:${fs}px;text-anchor:start;${col?'fill:'+col:''}`});e.innerHTML=h;fit(e,V?VW-24:VW*.49);popE(e)};let S;
+  const pw=V?VW-20:VW*.46;
+  if(Q.m==='price'){const{p,b,a1,b1,a2,b2,t1,t2}=Q,rowI=(y,na,nb,t)=>{let x=10;for(let i=0;i<na;i++){el(pic,'rect',{class:'item',x,y:y-24,width:10,height:48,rx:3,style:'fill:var(--ca)'});x+=18}x+=8;for(let i=0;i<nb;i++){el(pic,'rect',{class:'item',x,y:y-20,width:32,height:40,rx:4,style:'fill:var(--cb)'});x+=40}T(pic,x+10,y,`= ${t} บาท`,fs,'text-anchor:start')};
+    rowI(V?40:60,a1,b1,t1);rowI(V?110:140,a2,b2,t2);T(pic,10,V?166:206,'ปากกาสีฟ้า (x บาท) · สมุดสีส้ม (y บาท)',V?13:15,'text-anchor:start;fill:var(--soft)');
+    const k1=b2,k2=b1,P1=[a1*k1,b1*k1,t1*k1],P2_=[a2*k2,b2*k2,t2*k2],dx=P1[0]-P2_[0];
+    S=[async()=>{L(0,`(1) ${eqS(a1,b1,t1)}`,'var(--ca)');L(1,`(2) ${eqS(a2,b2,t2)}`,'var(--cb)');return['ให้ปากการาคาด้ามละ x บาท สมุดราคาเล่มละ y บาท','ภาพแต่ละแถวให้สมการหนึ่งสมการ']},
+      async()=>{L(2,`(1)×${k1}: ${eqS(...P1)}`);L(3,`(2)×${k2}: ${eqS(...P2_)}`);return[`คูณให้พจน์ y เท่ากัน (${fN(b1*b2)}y)`,'แล้วลบกัน']},
+      async()=>{L(4,`ลบกัน: ${fN(dx)}x = ${fN(P1[2]-P2_[2])} → x = ${p}`,'var(--accent)');L(5,`แทนใน (1): ${a1===1?'':a1}(${p}) + ${b1===1?'':b1}y = ${t1} → y = ${b}`,'var(--accent)');return[`x = ${p}, y = ${b}`,'']},
+      async()=>[`ปากกาด้ามละ <span class="c">${p} บาท</span> สมุดเล่มละ <span class="c">${b} บาท</span>`,`ตรวจ (2): ${a2} × ${p} + ${b2} × ${b} = ${t2} ✓`]]}
+  else if(Q.m==='animal'){const{H:Hd,c,r,L:Lg}=Q,cols=V?Math.min(9,Hd):Math.min(9,Hd),sp=V?40:34,ox=V?(VW-cols*sp)/2+sp/2:20+sp/2,oy=V?30:40,rowH=V?84:70,hd=[];
+    for(let i=0;i<Hd;i++){const x=ox+(i%cols)*sp,y=oy+Math.floor(i/cols)*rowH,g=el(pic,'g');el(g,'circle',{class:'head',cx:x,cy:y,r:11,style:'fill:light-dark(#fff3bf,#5c4a00)'});hd.push({x,y,g})}
+    S=[async()=>{L(0,`(1) x + y = ${Hd}`,'var(--ca)');L(1,`(2) 2x + 4y = ${Lg}`,'var(--cb)');return[`ให้มีไก่ x ตัว กระต่าย y ตัว · หัว ${Hd} หัว ขา ${Lg} ขา`,'ไก่มี 2 ขา กระต่ายมี 4 ขา']},
+      async(al,fa)=>{for(const h of hd){if(!al())return;el(h.g,'line',{class:'leg',x1:h.x-4,y1:h.y+11,x2:h.x-6,y2:h.y+30});el(h.g,'line',{class:'leg',x1:h.x+4,y1:h.y+11,x2:h.x+6,y2:h.y+30});if(!fa)await sleep(60)}L(2,`ให้ทุกตัวมี 2 ขา: 2 × ${Hd} = ${2*Hd} ขา`);return[`ให้ทุกตัวมี 2 ขาก่อน ใช้ไป ${2*Hd} ขา`,`ขายังเหลือ ${Lg} − ${2*Hd} = ${Lg-2*Hd} ขา`]},
+      async(al,fa)=>{for(let i=0;i<r;i++){if(!al())return;const h=hd[Hd-1-i];el(h.g,'line',{class:'leg2',x1:h.x-9,y1:h.y+8,x2:h.x-14,y2:h.y+26});el(h.g,'line',{class:'leg2',x1:h.x+9,y1:h.y+8,x2:h.x+14,y2:h.y+26});el(h.g,'path',{class:'leg',d:`M${h.x-5} ${h.y-10}l-2 -12M${h.x+5} ${h.y-10}l2 -12`});if(!fa)await sleep(120)}
+        L(3,`ขาที่เหลือแจกตัวละ 2: y = ${Lg-2*Hd} ÷ 2 = ${r}`,'var(--accent)');L(4,`x = ${Hd} − ${r} = ${c}`,'var(--accent)');return['แจกขาที่เหลือให้ตัวละ 2 ขา ตัวที่ได้เพิ่มคือกระต่าย',`เท่ากับคิด (2) − 2 × (1): 2y = ${Lg-2*Hd}`]},
+      async()=>[`ไก่ <span class="c">${c} ตัว</span> กระต่าย <span class="c">${r} ตัว</span>`,`ตรวจ: ${c} × 2 + ${r} × 4 = ${Lg} ขา ✓`]]}
+  else{const{b,w,d,t1,t2}=Q,u=(pw-60)/(b+w),ya=V?40:50,yb=V?110:130;el(pic,'rect',{class:'water',x:6,y:ya-26,width:pw,height:(yb-ya)+52,rx:12});
+    const arr=(y,x,len,col,lab)=>{const g=el(pic,'g');el(g,'line',{class:'arw',x1:x,y1:y,x2:x+len,y2:y,style:`stroke:${col}`});el(g,'path',{d:len>0?`M${x+len+8} ${y}l-12 -7v14z`:`M${x+len-8} ${y}l12 -7v14z`,style:`fill:${col}`});T(g,x+len/2,y-14,lab,V?12:14,`fill:${col}`);popE(g);return g};
+    T(pic,16,ya-12,'ตามน้ำ',V?12:14,'text-anchor:start;fill:var(--soft)');T(pic,16,yb-12,'ทวนน้ำ',V?12:14,'text-anchor:start;fill:var(--soft)');
+    S=[async()=>{arr(ya,30,b*u,'var(--ca)','เรือ x');arr(ya,30+b*u+10,w*u,'var(--cb)','น้ำ y');L(0,`ตามน้ำ: x + y = ${d} ÷ ${t1} = ${d/t1}`,'var(--ca)');return[`ให้ความเร็วเรือในน้ำนิ่ง x กม./ชม. ความเร็วกระแสน้ำ y กม./ชม.`,'ตามน้ำ กระแสน้ำช่วยดัน ความเร็วรวมเป็น x + y']},
+      async()=>{arr(yb,30,b*u,'var(--ca)','เรือ x');arr(yb,30+b*u,-w*u,'var(--cb)','น้ำ y');L(1,`ทวนน้ำ: x − y = ${d} ÷ ${t2} = ${d/t2}`,'var(--cb)');return['ทวนน้ำ กระแสน้ำดันกลับ ความเร็วรวมเป็น x − y','ความเร็ว = ระยะทาง ÷ เวลา']},
+      async()=>{L(2,`บวกกัน: 2x = ${d/t1+d/t2} → x = ${b}`,'var(--accent)');L(3,`y = ${d/t1} − ${b} = ${w}`,'var(--accent)');return['สัมประสิทธิ์ของ y ตรงข้ามกัน นำมาบวกกัน','']},
+      async()=>[`เรือแล่นในน้ำนิ่ง <span class="c">${b} กม./ชม.</span> กระแสน้ำ <span class="c">${w} กม./ชม.</span>`,`ตรวจ: (${b} − ${w}) × ${t2} = ${d} กม. ✓`]]}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const WST={price:Q=>`ซื้อปากกา ${Q.a1} ด้ามกับสมุด ${Q.b1} เล่ม จ่าย ${Q.t1} บาท ซื้อปากกา ${Q.a2} ด้ามกับสมุด ${Q.b2} เล่ม จ่าย ${Q.t2} บาท ปากกาและสมุดราคาเท่าไร`,animal:Q=>`ในคอกมีไก่กับกระต่ายรวมกัน นับหัวได้ ${Q.H} หัว นับขาได้ ${Q.L} ขา มีไก่และกระต่ายอย่างละกี่ตัว`,boat:Q=>`เรือแล่นตามน้ำได้ระยะทาง ${Q.d} กิโลเมตรใน ${Q.t1} ชั่วโมง และแล่นทวนน้ำระยะทางเท่ากันใน ${Q.t2} ชั่วโมง เรือแล่นในน้ำนิ่งเร็วเท่าไร`};
+const draw4=wire(4,'price',gen4,WordScene,Q=>WST[Q.m](Q));
+
+/* ---------- game ---------- */
+const PLAN=['check','count','sub','elim','pair','price','animal','boat'];
+const sysBanner=(L1,L2)=>banner(eqS(...L1),eqS(...L2));
+function makeQ(t){
+  if(t==='check'){const Q=gen1('one'),s=solve2(Q.L1,Q.L2),yes=rnd(0,1)===1,pt=yes?s:{x:s.x+pick([1,-1]),y:s.y},R=yes?'เป็นคำตอบ':'ไม่เป็นคำตอบ',ok1=Q.L1[0]*pt.x+Q.L1[1]*pt.y===Q.L1[2],ok2=Q.L2[0]*pt.x+Q.L2[1]*pt.y===Q.L2[2];sysBanner(Q.L1,Q.L2);
+    return{ask:`(${fN(pt.x)}, ${fN(pt.y)}) เป็นคำตอบของระบบสมการนี้หรือไม่`,key:sk,right:R,opts:['เป็นคำตอบ','ไม่เป็นคำตอบ'],S:()=>textScene([[`(1): ${fN(Q.L1[0]*pt.x+Q.L1[1]*pt.y)} ${ok1?'=':'≠'} ${fN(Q.L1[2])}`],[`(2): ${fN(Q.L2[0]*pt.x+Q.L2[1]*pt.y)} ${ok2?'=':'≠'} ${fN(Q.L2[2])}`],[R,'var(--ok)']]),msg:'ต้องเป็นจริงทั้งสองสมการ'}}
+  if(t==='count'){const m=pick(['one','none','many']),Q=gen1(m),R={one:'คำตอบเดียว',none:'ไม่มีคำตอบ',many:'มีคำตอบมากมาย'}[m];sysBanner(Q.L1,Q.L2);return{ask:'ระบบสมการนี้มีคำตอบกี่คำตอบ',key:sk,right:R,opts:['คำตอบเดียว','ไม่มีคำตอบ','มีคำตอบมากมาย'],S:()=>runS(GraphScene(g,Q)),msg:'เส้นตัดกัน คำตอบเดียว · ขนาน ไม่มีคำตอบ · ทับกัน มากมาย'}}
+  if(t==='sub'){let Q;do{Q=gen2('y')}while(Q.x0<1);banner(`y = ${lin(Q.mm,Q.k,'x')}`,eqS(Q.a,Q.b,Q.c));return{ask:`แก้ระบบสมการ y = ${lin(Q.mm,Q.k,'x')} และ ${eqS(Q.a,Q.b,Q.c)} ค่าของ x เท่ากับเท่าไร`,num:true,right:Q.x0,opts:numOpts(Q.x0,[Math.abs(Q.y0),Q.x0+1,Q.x0+2,Q.x0*2,Math.abs(Q.x0-1)||3]),S:()=>runS(SubScene(g,Q)),msg:'แทน y ในสมการที่สอง'}}
+  if(t==='elim'||t==='pair'){let Q;do{Q=gen3(t==='elim'?'add':'mul')}while(Q.y0<1||Q.x0<1);sysBanner(Q.L1,Q.L2);
+    if(t==='elim')return{ask:'แก้ระบบสมการนี้ ค่าของ y เท่ากับเท่าไร',num:true,right:Q.y0,opts:numOpts(Q.y0,[Q.x0,Q.y0+1,Q.y0*2,Q.y0+2,Math.abs(Q.y0-1)||4]),S:()=>runS(ElimScene(g,Q)),msg:'บวกสองสมการเพื่อกำจัดตัวแปรตัวหนึ่ง'};
+    const R=`(${Q.x0}, ${Q.y0})`;return{ask:'คำตอบของระบบสมการนี้คือคู่อันดับใด',key:sk,right:R,opts:mkOpts(R,[`(${Q.y0}, ${Q.x0})`,`(${Q.x0+1}, ${Q.y0})`,`(${Q.x0}, ${Q.y0+1})`,`(${Q.x0-1}, ${Q.y0+1})`],sk),S:()=>runS(ElimScene(g,Q)),msg:'คูณให้สัมประสิทธิ์ตรงกันแล้วกำจัดตัวแปร'}}
+  const Q=gen4(t);banner(t==='price'?'ราคาปากกาด้ามละเท่าไร':t==='animal'?`หัว ${Q.H} ขา ${Q.L}`:`ตามน้ำ ${Q.d} กม. ${Q.t1} ชม. · ทวนน้ำ ${Q.t2} ชม.`);
+  const R=t==='price'?Q.p:t==='animal'?Q.r:Q.b,wrong=t==='price'?[Q.b,Q.p+1,Q.p+2,Q.t1-Q.b]:t==='animal'?[Q.c,Q.r+1,Q.L/4,Q.H-Q.r+1]:[Q.w,Q.b+Q.w,Q.b-Q.w,Q.d/Q.t1];
+  return{ask:t==='price'?WST.price(Q).replace('ปากกาและสมุดราคาเท่าไร','ปากการาคาด้ามละกี่บาท'):t==='animal'?WST.animal(Q).replace('มีไก่และกระต่ายอย่างละกี่ตัว','มีกระต่ายกี่ตัว'):WST.boat(Q),num:true,unit:t==='price'?'บาท':t==='animal'?'ตัว':'กม./ชม.',right:R,opts:numOpts(R,wrong),S:()=>runS(WordScene(g,Q)),msg:'ตั้งสมการสองสมการจากข้อมูลสองข้อ'}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>
