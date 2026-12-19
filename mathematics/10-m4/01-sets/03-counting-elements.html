@@ -249,7 +249,7 @@ h2 .tk{margin-left:10px;font-size:15px;position:relative;top:-3px}
 </section>
 </main>
 
-<footer class="band"><div class="wrap row"><a href="02-set-operations.html">← บทที่ 1.2 ยูเนียน อินเตอร์เซกชัน คอมพลีเมนต์</a><a href="index.html">หน้ารวมหน่วยที่ 1</a><a href="../index.html">หน้ารวม ม.4</a></div></footer>
+<footer class="band"><div class="wrap row"><a href="02-set-operations.html">← บทที่ 1.2 ยูเนียน อินเตอร์เซกชัน คอมพลีเมนต์</a><a href="index.html">หน้ารวมหน่วยที่ 1</a><a href="../index.html">หน้ารวม ม.4</a><a href="../02-logic/01-propositions.html">บทที่ 2.1 ประพจน์และตัวเชื่อม →</a></div></footer>
 
 <script>
 {
@@ -265,11 +265,11 @@ const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0
 const f=n=>n.toLocaleString('en-US');
 
 /* voice (Thai only, if the device has a Thai voice) */
-let voice=null,soundOn=true,spoken=false;
+let voice=null,soundOn=true,spoken=false,sayFix=null;
 const sayBtn=$('say');
 const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
 if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
-const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const t=decW(plain(h).replace(/(\d),(?=\d)/g,'$1')).replace(/∉/g,' ไม่เป็นสมาชิกของ ').replace(/∈/g,' เป็นสมาชิกของ ').replace(/⊄/g,' ไม่เป็นสับเซตของ ').replace(/⊂/g,' เป็นสับเซตของ ').replace(/∪/g,' ยูเนียน ').replace(/∩/g,' อินเตอร์เซกชัน ').replace(/′/g,' คอมพลีเมนต์ ').replace(/∅/g,' เซตว่าง ').replace(/[{}|]/g,' ').replace(/≤/g,' น้อยกว่าหรือเท่ากับ ').replace(/≥/g,' มากกว่าหรือเท่ากับ ').replace(/…/g,' ไปเรื่อย ๆ ').replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();let t0=decW(plain(h).replace(/(\d),(?=\d)/g,'$1'));if(sayFix)t0=sayFix(t0);const t=t0.replace(/∉/g,' ไม่เป็นสมาชิกของ ').replace(/∈/g,' เป็นสมาชิกของ ').replace(/⊄/g,' ไม่เป็นสับเซตของ ').replace(/⊂/g,' เป็นสับเซตของ ').replace(/∪/g,' ยูเนียน ').replace(/∩/g,' อินเตอร์เซกชัน ').replace(/′/g,' คอมพลีเมนต์ ').replace(/∅/g,' เซตว่าง ').replace(/[{}|]/g,' ').replace(/≤/g,' น้อยกว่าหรือเท่ากับ ').replace(/≥/g,' มากกว่าหรือเท่ากับ ').replace(/…/g,' ไปเรื่อย ๆ ').replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
 document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
 sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});

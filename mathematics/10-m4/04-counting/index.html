@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 หลักการนับเบื้องต้น · คณิตศาสตร์ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 3 จำนวนจริงและพหุนาม คณิตศาสตร์ ม.4 มี 5 บทเรียน ระบบจำนวนจริง จำนวนตรรกยะ อตรรกยะ สมบัติของจำนวนจริง ช่วง อสมการ การหารสังเคราะห์ ทฤษฎีบทเศษเหลือ ทฤษฎีบทตัวประกอบ สมการพหุนาม อสมการพหุนาม ตารางเครื่องหมาย เศษส่วนของพหุนาม ค่าสัมบูรณ์ รายวิชาเพิ่มเติม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.tt{fill:var(--card);stroke:var(--ink);stroke-width:3}.th{fill:#ffe8a3}.tl{stroke:var(--line);stroke-width:2}.tv{font:700 26px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tv.t{fill:#0c9b74}.tv.f{fill:#e5383b}.thd{font:700 24px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.cvH{fill:none;stroke:#7048e8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;animation:dr2 2s ease-out .2s both}@keyframes dr2{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sgn{font:700 30px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}.sgn.p{fill:#0c9b74}.sgn.m{fill:#e5383b}
+@media(prefers-reduced-motion:reduce){.cvH{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์ ม.4</a>
+      <h1>หน่วยที่ 4 หลักการนับเบื้องต้น</h1>
+      <p class="lead"><span class="tk b">พื้นฐาน</span> 3 บทเรียนเรื่องหลักการบวกและหลักการคูณ การเรียงสับเปลี่ยนเชิงเส้น และการจัดหมู่ ของสิ่งที่แตกต่างกันทั้งหมด ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-addition-multiplication.html">เริ่มบทที่ 4.1: หลักการบวกและหลักการคูณ</a>
+      <div class="facts">
+        <div><b>3</b>บทเรียน</div>
+        <div><b>12</b>ภาพเคลื่อนไหว</div>
+        <div><b>24</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="แผนภาพต้นไม้ เลือก A หรือ B แล้วเลือก 1, 2 หรือ 3 ได้ปลายกิ่ง 6 แบบ 2 × 3 = 6"><line x1="70" y1="175" x2="250" y2="100" style="stroke:#2f6fdf;stroke-width:5;stroke-linecap:round"/><line x1="70" y1="175" x2="250" y2="250" style="stroke:#e8590c;stroke-width:5;stroke-linecap:round"/><line x1="250" y1="100" x2="440" y2="50" style="stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;opacity:.75"/><line x1="250" y1="100" x2="440" y2="100" style="stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;opacity:.75"/><line x1="250" y1="100" x2="440" y2="150" style="stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;opacity:.75"/><line x1="250" y1="250" x2="440" y2="200" style="stroke:#e8590c;stroke-width:4;stroke-linecap:round;opacity:.75"/><line x1="250" y1="250" x2="440" y2="250" style="stroke:#e8590c;stroke-width:4;stroke-linecap:round;opacity:.75"/><line x1="250" y1="250" x2="440" y2="300" style="stroke:#e8590c;stroke-width:4;stroke-linecap:round;opacity:.75"/><circle class="dt" cx="70" cy="175" r="12"/><circle class="pop" style="animation-delay:0.4s;fill:#2f6fdf;stroke:#fff;stroke-width:3" cx="250" cy="100" r="20"/><text class="lbs pop" style="animation-delay:0.4s;fill:#fff;font-weight:700;dominant-baseline:central" x="250" y="100">A</text><circle class="pop" style="animation-delay:0.6s;fill:#e8590c;stroke:#fff;stroke-width:3" cx="250" cy="250" r="20"/><text class="lbs pop" style="animation-delay:0.6s;fill:#fff;font-weight:700;dominant-baseline:central" x="250" y="250">B</text><circle class="pop" style="animation-delay:1.00s;fill:var(--card);stroke:#2f6fdf;stroke-width:3" cx="440" cy="50" r="17"/><text class="lbs pop" style="animation-delay:1.00s;fill:var(--ink);dominant-baseline:central" x="440" y="50">1</text><text class="lbs pop" style="animation-delay:1.00s;text-anchor:start;font-weight:700;fill:#2f6fdf;dominant-baseline:central" x="472" y="50">A1</text><circle class="pop" style="animation-delay:1.22s;fill:var(--card);stroke:#2f6fdf;stroke-width:3" cx="440" cy="100" r="17"/><text class="lbs pop" style="animation-delay:1.22s;fill:var(--ink);dominant-baseline:central" x="440" y="100">2</text><text class="lbs pop" style="animation-delay:1.22s;text-anchor:start;font-weight:700;fill:#2f6fdf;dominant-baseline:central" x="472" y="100">A2</text><circle class="pop" style="animation-delay:1.44s;fill:var(--card);stroke:#2f6fdf;stroke-width:3" cx="440" cy="150" r="17"/><text class="lbs pop" style="animation-delay:1.44s;fill:var(--ink);dominant-baseline:central" x="440" y="150">3</text><text class="lbs pop" style="animation-delay:1.44s;text-anchor:start;font-weight:700;fill:#2f6fdf;dominant-baseline:central" x="472" y="150">A3</text><circle class="pop" style="animation-delay:1.66s;fill:var(--card);stroke:#e8590c;stroke-width:3" cx="440" cy="200" r="17"/><text class="lbs pop" style="animation-delay:1.66s;fill:var(--ink);dominant-baseline:central" x="440" y="200">1</text><text class="lbs pop" style="animation-delay:1.66s;text-anchor:start;font-weight:700;fill:#e8590c;dominant-baseline:central" x="472" y="200">B1</text><circle class="pop" style="animation-delay:1.88s;fill:var(--card);stroke:#e8590c;stroke-width:3" cx="440" cy="250" r="17"/><text class="lbs pop" style="animation-delay:1.88s;fill:var(--ink);dominant-baseline:central" x="440" y="250">2</text><text class="lbs pop" style="animation-delay:1.88s;text-anchor:start;font-weight:700;fill:#e8590c;dominant-baseline:central" x="472" y="250">B2</text><circle class="pop" style="animation-delay:2.10s;fill:var(--card);stroke:#e8590c;stroke-width:3" cx="440" cy="300" r="17"/><text class="lbs pop" style="animation-delay:2.10s;fill:var(--ink);dominant-baseline:central" x="440" y="300">3</text><text class="lbs pop" style="animation-delay:2.10s;text-anchor:start;font-weight:700;fill:#e8590c;dominant-baseline:central" x="472" y="300">B3</text><rect x="70" y="340" width="480" height="50" rx="14" style="fill:var(--card);stroke:var(--line);stroke-width:3"/><text class="sgn pop" style="animation-delay:2.5s;fill:#7048e8;font-size:26px" x="310" y="365">2 × 3 = 6 แบบ</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>หน่วยนี้เป็นรายวิชาพื้นฐานทั้งหน่วย (ค 3.2 ม.4/1) สายวิทย์เปิดเรียนก่อนได้ เรียนตามลำดับ 4.1 → 4.2 → 4.3 เพราะการเรียงสับเปลี่ยนใช้หลักการคูณ และการจัดหมู่สร้างจากการเรียงสับเปลี่ยน ขอบเขตตามหลักสูตรพื้นฐาน: สิ่งของแตกต่างกันทั้งหมด เรียงเป็นแถว (ไม่มีการเรียงเป็นวงกลม และไม่มีของซ้ำ)</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k prb">หลักการนับ</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>บทที่ 4.1 · ค 3.2 ม.4/1</small>หลักการบวกและหลักการคูณ</h3>
+        <p>เลือกทางหนึ่ง "หรือ" อีกทางหนึ่งเป็นการบวก ทำขั้นแรก "แล้ว" ทำขั้นต่อไปเป็นการคูณ แผนภาพต้นไม้ และการนับด้วยช่องว่าง (รหัสผ่าน เลขห้ามซ้ำ หลักแรกห้ามเป็น 0)</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดวิ่งไปตามเส้นทางบนแผนที่ทีละเส้น ต้นไม้แตกกิ่งทีละชั้น และตัวเลขบินลงช่องว่างทีละตำแหน่ง</p>
+        <div class="st"><a href="01-addition-multiplication.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k prb">หลักการนับ</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>บทที่ 4.2 · ค 3.2 ม.4/1</small>การเรียงสับเปลี่ยนเชิงเส้น</h3>
+        <p>n! และ 0! = 1 · P(n, r) = n!/(n − r)! สำหรับรางวัล ตำแหน่ง และการเรียงตัวอักษร · นั่งติดกัน ไม่ติดกัน และตำแหน่งที่มีเงื่อนไข (หัวท้ายแถว ชายหญิงสลับกัน)</p>
+        <p class="an">ภาพเคลื่อนไหว: คนเดินไปนั่งเก้าอี้ทีละตัว ตัวคูณของ n! ถูกขีดตัดกับ (n − r)! และคนที่ต้องติดกันถูกมัดเป็นก้อนเดียวแล้วสลับที่</p>
+        <div class="st"><a href="02-permutations.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k prb">หลักการนับ</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>บทที่ 4.3 · ค 3.2 ม.4/1</small>การจัดหมู่</h3>
+        <p>C(n, r) = P(n, r)/r! · คณะกรรมการ การจับมือ เส้นตรงและสามเหลี่ยมจากจุดบนวงกลม · เลือกจากสองกลุ่ม ต้องมีบางคน อย่างน้อยหนึ่งคน · แยกโจทย์ที่ลำดับสำคัญกับไม่สำคัญ</p>
+        <p class="an">ภาพเคลื่อนไหว: แบบที่มีลำดับเลื่อนไปรวมกลุ่มละ r! แบบ เส้นจับมือลากทีละคู่ สามเหลี่ยมระบายทีละรูป และบัตรโจทย์บินลงกล่อง P หรือ C</p>
+        <div class="st"><a href="03-combinations.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวน ม.3</h3><p>แผนภาพต้นไม้และการเขียนผลลัพธ์ทั้งหมดของการทดลองสุ่ม (ม.3 หน่วยที่ 12) ใช้ตั้งแต่บทที่ 4.1</p></div>
+      <div><h3>อ่านสัญลักษณ์ให้คล่อง</h3><p>n! = n × (n − 1) × … × 1 · 0! = 1 · P(n, r) เรียง r จาก n สิ่ง · C(n, r) เลือก r จาก n สิ่ง ไม่สนลำดับ</p></div>
+      <div><h3>ใช้ต่อในหน่วยถัดไป</h3><p>หน่วยที่ 5 ความน่าจะเป็น นับจำนวนสมาชิกของปริภูมิตัวอย่างและเหตุการณ์ด้วย P(n, r) และ C(n, r)</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 4 ของชุดคณิตศาสตร์ ม.4 · <a href="../03-real-numbers/" style="color:inherit;font-weight:700">หน่วยที่ 3 จำนวนจริงและพหุนาม</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ประโยคเปิดและตัวบ่งปริมาณ · คณิตศาสตร์ ม.4</title>
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์ ม.4 หน่วยที่ 2 ตรรกศาสตร์ บทที่ 2.4 ประโยคเปิด เซตคำตอบ ตัวบ่งปริมาณ สำหรับทุก มีอย่างน้อยหนึ่ง ∀ ∃ เอกภพสัมพัทธ์ จำนวนนับ จำนวนเต็ม จำนวนจริง ตัวอย่างค้าน นิเสธของตัวบ่งปริมาณ รายวิชาเพิ่มเติม และเกม 8 ข้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#e5383b,#ff6b6b);--ok:light-dark(#2f9e44,#40c057);
+--ca:light-dark(#1971c2,#4dabf7);--cb:light-dark(#e8590c,#ff922b);--cc:light-dark(#2b8a3e,#69db7c);--cd:light-dark(#7048e8,#b197fc);--ce:light-dark(#c2255c,#f783ac);--cf:light-dark(#b35c00,#ffd43b);
+--stage:light-dark(#fff4e6,#241a10);--col:light-dark(#fff,#2a2218);--cl:light-dark(#e8c9a0,#5c4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.vd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.rl{font:700 12px Mali,sans-serif;fill:var(--soft)}
+.cardr{fill:var(--card);stroke-width:2}
+.cap{font:700 16px Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cd{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.bar{fill:rgba(77,171,247,.28);stroke:var(--ca);stroke-width:2.5}.bar.w{fill:rgba(255,146,43,.28);stroke:var(--cb)}.bar.u{fill:rgba(229,56,59,.08);stroke:var(--accent);stroke-dasharray:8 5}
+.bl{font-family:Mali,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bl.u{fill:var(--accent)}
+.nl{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.story{font-size:clamp(19px,2.8vw,23px);font-weight:600;line-height:1.5;margin:12px 0 10px;max-width:60ch;min-height:1.5em}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.45;min-height:1.4em;margin:12px 0 4px}
+.say1 .c{color:var(--accent)}.say1 .g{color:var(--ok)}.say1 .a{color:var(--ca)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.6;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:26px;min-width:96px;min-height:72px;border-radius:22px}
+.choices button.w{font-size:20px;min-width:0;padding:8px 18px;text-align:left;line-height:1.45}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;line-height:1.7;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+.nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{font-family:Mali,sans-serif;font-weight:700;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+.lab{font:700 16px Mali,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bv{font:700 15px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1408}
+.br{fill:none;stroke:var(--ink);stroke-width:2}
+.out{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.chip rect{fill:var(--col);stroke:var(--line);stroke-width:2}
+.chip text{fill:var(--soft)}
+.say1 .p{color:var(--cd)}.say1 .m{color:var(--cc)}.say1 .s{color:var(--cb)}
+.ac{fill:var(--accent)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-size:.86em;font-weight:700}
+.fr>span{padding:0 .18em;min-width:1em;text-align:center}.fr>span:last-child{border-top:.09em solid currentColor}
+.fr.mx{margin-left:.05em}.fr.hl>span:first-child{color:var(--cb)}.fr.hl>span:last-child{color:var(--ca)}
+.sub .fr{font-size:.8em}.choices .fr{font-size:1.12em}.ask .fr{font-size:.8em}
+.pc{fill:var(--col)}.pc.on{fill:var(--cb)}.pl{stroke:var(--ink);stroke-width:1.6}.bfr{fill:none;stroke:var(--ink);stroke-width:3}
+.one{fill:none;stroke:var(--ca);stroke-width:3.5}.cutl{stroke:var(--cd);stroke-width:2.5;stroke-dasharray:4 3}
+.brk{fill:none;stroke:var(--cd);stroke-width:2.5}.fok{fill:none;stroke:var(--ok);stroke-width:3.5}.fpart{fill:none;stroke:var(--cf);stroke-width:3.5;stroke-dasharray:7 4}
+.endl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}.dif{fill:rgba(250,82,82,.18);stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4}
+.axis{stroke:var(--ink);stroke-width:3}.tkb{stroke:var(--ink);stroke-width:2.5}.tks{stroke:var(--ink);stroke-width:1.5}.pinl{stroke:var(--soft);stroke-width:1.5}
+.pc.on2{fill:var(--ca)}.pc.gone{fill:light-dark(#ffe3e3,#4a1f1f);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3}
+.sep{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}.hopw{fill:none;stroke:var(--cc);stroke-width:3}.hopp{fill:none;stroke:var(--cb);stroke-width:2.5}.xk{fill:none;stroke:var(--accent);stroke-width:3}
+.story .fr{font-size:.8em}
+.pc.on3{fill:var(--cd)}.pl2{stroke:var(--ink);stroke-width:.8;opacity:.5}.zl{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.zr{fill:none;stroke:var(--accent);stroke-width:2.5}
+.hdr{stroke:var(--line);stroke-width:2}.cellb{fill:var(--col);stroke:var(--line);stroke-width:2}.dot{fill:var(--ink)}.zf{fill:var(--soft);opacity:.13}.nopo{pointer-events:none}
+.hib{fill:light-dark(#fff3bf,#4a3b0b);stroke:var(--accent);stroke-width:3}.dn{white-space:nowrap}#s1 [data-i]{cursor:pointer}
+.brc{fill:none;stroke-width:2}
+
+.pgl{stroke:var(--line);stroke-width:1}
+.pax{stroke:var(--ink);stroke-width:2.5}
+.pah{fill:var(--ink)}
+.ptd{stroke:var(--card);stroke-width:2.5}
+.gln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke-width:2;stroke-dasharray:5 4}
+
+.gl{stroke:var(--line);stroke-width:1}
+.trg{fill:light-dark(#fff,#2a2218);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.qa{fill:light-dark(rgba(77,171,247,.55),rgba(77,171,247,.45));stroke:var(--ca);stroke-width:2.5}
+.qb{fill:light-dark(rgba(255,146,43,.55),rgba(255,146,43,.45));stroke:var(--cb);stroke-width:2.5}
+.qc{fill:light-dark(rgba(64,192,87,.5),rgba(64,192,87,.4));stroke:var(--ok);stroke-width:2.5}
+.cut{fill:light-dark(rgba(250,82,82,.28),rgba(250,82,82,.25));stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.bx{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 5}
+.t4{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.rm{fill:none;stroke:var(--ink);stroke-width:2}
+.hdl{fill:var(--accent);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}.hit{fill:transparent;cursor:grab;touch-action:none}
+.rng{display:flex;align-items:center;gap:.6em;margin:.3em 0;flex-wrap:wrap;font-weight:600}.rng input{width:min(300px,64vw)}.rng output{min-width:3em;font-weight:700;color:var(--accent)}
+.drag{cursor:grab;touch-action:none}
+.nl0{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tk{stroke:var(--ink);stroke-width:2}.tk0{stroke:var(--ink);stroke-width:3.5}
+.pt{stroke:var(--card);stroke-width:3}
+.cp circle{stroke:light-dark(rgba(42,32,19,.7),rgba(251,241,220,.6));stroke-width:2}
+.cp.p circle{fill:light-dark(#ffd43b,#e6b000)}.cp.n circle{fill:light-dark(#fa5252,#c92a2a)}
+.cp text{font:700 18px Mali,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cp.p text{fill:#2a2013}.cp.n text{fill:#fff}
+.cp.b circle{stroke-dasharray:4 3;stroke-width:2.5}
+.lane{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04));stroke:var(--line);stroke-width:2}
+.zl{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.hopa{fill:none;stroke-width:3;stroke-linecap:round}
+.mirror{fill:none;stroke:var(--cd);stroke-width:2.5;stroke-dasharray:6 5}
+.tk{display:inline-block;font-size:14px;font-weight:700;line-height:1.5;padding:0 10px;border-radius:999px;border:2px solid currentColor;background:var(--card);white-space:nowrap;vertical-align:middle}
+.tk.b{color:light-dark(#0c7b5c,#38d9a9)}.tk.a{color:var(--cd)}.tk.ba{color:light-dark(#c2410c,#ff922b)}
+h2 .tk{margin-left:10px;font-size:15px;position:relative;top:-3px}
+.lead .tk{margin-right:8px}
+.ttb{fill:var(--col);stroke:var(--ink);stroke-width:2.5}
+.tth{fill:light-dark(#fff3bf,#3b2f08)}
+.ttr{fill:transparent;transition:fill .3s}
+.ttv{stroke:var(--line);stroke-width:2}.ttv2{stroke:var(--ink);stroke-width:2.5}
+.ttl{stroke:var(--line);stroke-width:1.2}
+.tcol{fill:none;stroke-width:3.5}
+.led{stroke:var(--soft);stroke-width:2.5;transition:stroke .3s}
+.lnd{fill:var(--col);stroke:var(--ink);stroke-width:2.5}
+
+
+.chp{fill:var(--col);stroke:var(--ink);stroke-width:2.5;transition:fill .3s}
+.rng{fill:none;stroke-width:4}
+.nlr{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.seg{stroke-width:8;stroke-linecap:round;opacity:.75}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← หน่วยที่ 2 ตรรกศาสตร์</a>
+    <h1>ประโยคเปิดและตัวบ่งปริมาณ</h1>
+    <p class="lead"><span class="tk a">เพิ่มเติม</span>มัธยมศึกษาปีที่ 4 · หน่วยที่ 2 · บทที่ 2.4 · แทนค่าสมาชิกของเอกภพสัมพัทธ์ลงในประโยคเปิดทีละตัวเพื่อหาเซตคำตอบ ใช้ ∀ และ ∃ เปลี่ยนประโยคเปิดเป็นประพจน์ ดูค่าความจริงเปลี่ยนไปเมื่อเปลี่ยนเอกภพสัมพัทธ์ และหานิเสธของประโยคที่มีตัวบ่งปริมาณ</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ประโยคเปิดและเซตคำตอบ</h2>
+    <p><b>ประโยคเปิด</b> P(x) เป็นประโยคที่มีตัวแปร ยังไม่เป็นประพจน์ แต่เมื่อแทน x ด้วยสมาชิกของ <b>เอกภพสัมพัทธ์</b> U จะได้ประพจน์ เซตของสมาชิกใน U ที่ทำให้ P(x) เป็นจริง เรียกว่า <b>เซตคำตอบ</b> เขียนว่า {x | P(x)}</p>
+    <p>ประโยคเปิดเชื่อมด้วยตัวเชื่อมได้เหมือนประพจน์: เซตคำตอบของ P(x) ∧ Q(x) คือส่วนร่วม ของ P(x) ∨ Q(x) คือยูเนียน และของ ~P(x) คือคอมพลีเมนต์</p>
+    <div class="row"><button data-m="one" aria-pressed="true">ประโยคเปิดเดียว</button><button data-m="two" aria-pressed="false">สองประโยคเปิด</button><button data-m="not" aria-pressed="false">นิเสธ</button></div>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="img" aria-label="แถวสมาชิกของเอกภพสัมพัทธ์ แทนค่าลงในประโยคเปิดทีละตัว ตัวที่ทำให้เป็นจริงถูกระบายสีเขียว"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <p class="sub" id="sub1"></p>
+    <div class="row"><button class="main" id="st1">ทีละขั้น</button><button id="new1">ประโยคใหม่</button><button id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ตัวบ่งปริมาณ ∀ และ ∃</h2>
+    <p><b>∀x[P(x)]</b> อ่านว่า “สำหรับ x ทุกตัว P(x)” เป็นจริงเมื่อสมาชิกทุกตัวของ U ทำให้ P(x) จริง ถ้าพบแม้ตัวเดียวที่ทำให้เท็จ (ตัวอย่างค้าน) ก็เป็นเท็จ</p>
+    <p><b>∃x[P(x)]</b> อ่านว่า “สำหรับ x บางตัว P(x)” หรือ “มี x อย่างน้อยหนึ่งตัวที่ P(x)” เป็นจริงเมื่อพบอย่างน้อยหนึ่งตัวที่ทำให้ P(x) จริง เป็นเท็จเมื่อไม่มีตัวใดเลย</p>
+    <div class="row"><button data-m="all" aria-pressed="true">สำหรับทุก (∀)</button><button data-m="ex" aria-pressed="false">มีอย่างน้อยหนึ่ง (∃)</button><button data-m="cmp" aria-pressed="false">เทียบ ∀ กับ ∃</button></div>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="img" aria-label="ตรวจสมาชิกของเอกภพสัมพัทธ์ทีละตัว หยุดเมื่อพบตัวอย่างค้านหรือตัวที่ทำให้จริง แล้วบอกค่าความจริง"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <p class="sub" id="sub2"></p>
+    <div class="row"><button class="main" id="st2">ทีละขั้น</button><button id="new2">ประโยคใหม่</button></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เปลี่ยนเอกภพสัมพัทธ์</h2>
+    <p>ประโยคเดียวกันอาจมีค่าความจริงต่างกันเมื่อเอกภพสัมพัทธ์ต่างกัน เช่น ∃x[x + 5 = 2] เป็นเท็จเมื่อ U เป็นเซตของจำนวนนับ (N) แต่เป็นจริงเมื่อ U เป็นเซตของจำนวนเต็ม (I) เพราะมี −3 จึงต้องบอก U ทุกครั้ง</p>
+    <div class="row"><button data-m="ex" aria-pressed="true">มีอย่างน้อยหนึ่ง (∃)</button><button data-m="all" aria-pressed="false">สำหรับทุก (∀)</button></div>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 380" role="img" aria-label="เส้นจำนวนสามเส้นของจำนวนนับ จำนวนเต็ม และจำนวนจริง ระบายจุดหรือช่วงที่ทำให้ประโยคเปิดจริงหรือเท็จ พร้อมค่าความจริงของแต่ละเส้น"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <p class="sub" id="sub3"></p>
+    <div class="row"><button class="main" id="st3">ทีละขั้น</button><button id="new3">ประโยคใหม่</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">นิเสธของประโยคที่มีตัวบ่งปริมาณ</h2>
+    <p>~∀x[P(x)] ≡ ∃x[~P(x)] คือ “ไม่จริงที่ทุกตัว…” เหมือนกับ “มีบางตัวที่ไม่…” · ~∃x[P(x)] ≡ ∀x[~P(x)] คือ “ไม่มีตัวใดที่…” เหมือนกับ “ทุกตัวไม่…” เปลี่ยน ∀ เป็น ∃ หรือ ∃ เป็น ∀ แล้วเติมนิเสธที่ประโยคเปิด</p>
+    <p>ถ้าประโยคเปิดเป็นประพจน์ซ้อน ให้ใช้นิเสธจากบทที่ 2.2 ต่อ เช่น ~∀x[P(x) → Q(x)] ≡ ∃x[P(x) ∧ ~Q(x)]</p>
+    <div class="row"><button data-m="nall" aria-pressed="true">นิเสธของ ∀</button><button data-m="nex" aria-pressed="false">นิเสธของ ∃</button><button data-m="words" aria-pressed="false">ข้อความ</button></div>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 320" role="img" aria-label="แถวสมาชิกที่ระบายตามประโยคเปิด แล้วสลับเป็นนิเสธของประโยคเปิด เพื่อเทียบค่าความจริงของสองข้างที่สมมูลกัน"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <p class="sub" id="sub4"></p>
+    <div class="row"><button class="main" id="st4">ทีละขั้น</button><button id="new4">ประโยคใหม่</button></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">ฝึกคิด 8 ข้อ</h2>
+    <p>ประโยคเปิด ตัวบ่งปริมาณ เอกภพสัมพัทธ์ และนิเสธ</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 280" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t10">
+  <div class="wrap">
+    <h2 id="t10">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ผลการเรียนรู้และเส้นทาง</h3>
+        <ul>
+          <li><b>เพิ่มเติม ข้อ 1.2</b> เข้าใจและใช้ความรู้เกี่ยวกับตรรกศาสตร์เบื้องต้นในการสื่อสาร สื่อความหมาย และอ้างเหตุผล (ประโยคที่มีตัวบ่งปริมาณตัวเดียว)</li>
+        </ul>
+        <p class="sub">บทนี้เป็นเนื้อหารายวิชาเพิ่มเติม อยู่ในเส้นทางสายวิทย์ ใช้เฉพาะประโยคที่มีตัวบ่งปริมาณตัวเดียวตามผลการเรียนรู้ เซตคำตอบเชื่อมกับยูเนียน อินเตอร์เซกชัน และคอมพลีเมนต์ในหน่วยที่ 1 และช่วงบนเส้นจำนวนใช้ต่อในหน่วยที่ 3</p>
+      </div>
+      <div>
+        <h3>ชวนนักเรียนคิด</h3>
+        <ul>
+          <li>ถ้า U เป็นเซตว่าง ∀x[P(x)] และ ∃x[P(x)] มีค่าความจริงเป็นอะไร</li>
+          <li>ทำไมการยกตัวอย่างที่เป็นจริงหลายตัว จึงพิสูจน์ ∀x[P(x)] ไม่ได้ แต่ตัวอย่างค้านตัวเดียวพิสูจน์ว่าเท็จได้</li>
+          <li>นิเสธของ “นักเรียนทุกคนมาเรียน” คือ “นักเรียนทุกคนไม่มาเรียน” หรือไม่</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ให้ทั้งห้องเป็นเอกภพสัมพัทธ์ ครูพูดประโยค “ทุกคน…” หรือ “มีบางคน…” ให้นักเรียนยืนเมื่อตนทำให้ประโยคเปิดเป็นจริง แล้วตัดสินค่าความจริง</li>
+          <li>หาประโยคโฆษณาที่ใช้คำว่า “ทุก” หรือ “ไม่มี” แล้วเขียนนิเสธ</li>
+          <li>ให้นักเรียนแต่งประโยค ∃x[P(x)] ที่เท็จใน N แต่จริงใน I และที่เท็จใน I แต่จริงใน R</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="03-arguments.html">← บทที่ 2.3 การอ้างเหตุผล</a><a href="index.html">หน้ารวมหน่วยที่ 2</a><a href="../index.html">หน้ารวม ม.4</a><a href="../03-real-numbers/01-real-number-system.html">บทที่ 3.1 ระบบจำนวนจริงและสมบัติ →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const anim=(dur,step)=>new Promise(res=>{const t0=performance.now();dur=reduce?0:dur;if(!dur){step(1);res();return}const fr=now=>{const t=Math.min(1,(now-t0)/dur);if(step(t)===false){res();return}if(t<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+const f=n=>n.toLocaleString('en-US');
+
+/* voice (Thai only, if the device has a Thai voice) */
+let voice=null,soundOn=true,spoken=false,sayFix=null;
+const sayBtn=$('say');
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;sayBtn.hidden=false}}catch(e){}};
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+const say=h=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();let t0=decW(plain(h).replace(/(\d),(?=\d)/g,'$1'));if(sayFix)t0=sayFix(t0);const t=t0.replace(/∉/g,' ไม่เป็นสมาชิกของ ').replace(/∈/g,' เป็นสมาชิกของ ').replace(/⊄/g,' ไม่เป็นสับเซตของ ').replace(/⊂/g,' เป็นสับเซตของ ').replace(/∪/g,' ยูเนียน ').replace(/∩/g,' อินเตอร์เซกชัน ').replace(/′/g,' คอมพลีเมนต์ ').replace(/∅/g,' เซตว่าง ').replace(/[{}|]/g,' ').replace(/≤/g,' น้อยกว่าหรือเท่ากับ ').replace(/≥/g,' มากกว่าหรือเท่ากับ ').replace(/…/g,' ไปเรื่อย ๆ ').replace(/÷/g,' หารด้วย ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/>/g,' มากกว่า ').replace(/</g,' น้อยกว่า ').replace(/[○□]/g,' อะไร ').replace(/[()]/g,' ').replace(/[·→←✓✗①②③④⑤]/g,' ');const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',()=>{spoken=true},{once:true,capture:true});
+document.addEventListener('keydown',()=>{spoken=true},{once:true,capture:true});
+sayBtn.addEventListener('click',()=>{soundOn=!soundOn;sayBtn.setAttribute('aria-pressed',soundOn);sayBtn.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด')});
+
+const V=matchMedia('(max-width:560px)').matches,VW=V?400:680;
+const el=(parent,tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+const popE=e=>{e.classList.remove('pop');void e.getBoundingClientRect();e.classList.add('pop')};
+const T=(layer,x,y,t,fs,st='')=>{const e=el(layer,'text',{class:'vd',x,y,style:`font-size:${fs}px;${st}`});e.textContent=t;return e};
+const fit=(t,maxW)=>{let w=0;try{w=t.getComputedTextLength()}catch(e){}if(w>maxW){const fs=parseFloat(t.style.fontSize);t.style.fontSize=(fs*maxW/w).toFixed(1)+'px'}return t};
+const stageOf=(svg,h)=>{svg.innerHTML=`<rect class="stage" width="${VW}" height="${h}"/>`;svg.setAttribute('viewBox',`0 0 ${VW} ${h}`)};
+function pill(layer,x,y,txt,fs,col){const g=el(layer,'g'),r=el(g,'rect',{rx:fs*.6,style:`fill:${col}`}),t=T(g,x,y,txt,fs,'fill:#fff');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=txt.length*fs*.55;
+  r.setAttribute('x',x-w/2-fs*.5);r.setAttribute('y',y-fs*.85);r.setAttribute('width',w+fs);r.setAttribute('height',fs*1.7);return g}
+const Work=(layer,y,fs)=>{const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});return h=>{t.style.fontSize=fs+'px';t.innerHTML=h;fit(t,VW-20);popE(t)}};
+const A_=s=>`<tspan class="ac">${s}</tspan>`;
+const line=(layer,p,q,cls)=>el(layer,'line',{class:cls,x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+async function drawL(layer,p,q,cls,alive,fast){const l=line(layer,p,p,cls);await anim(fast?150:650,t=>{if(!alive())return false;l.setAttribute('x2',p.x+(q.x-p.x)*t);l.setAttribute('y2',p.y+(q.y-p.y)*t)});l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);return alive()}
+const sub2=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),len=v=>Math.hypot(v.x,v.y),unit=v=>{const l=len(v);return{x:v.x/l,y:v.y/l}},add=(a,v,k=1)=>({x:a.x+v.x*k,y:a.y+v.y*k});
+/* ----- reading numbers and fractions ----- */
+const DG=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const rd=n=>{if(!n)return'ศูนย์';const t=Math.floor(n/10),o=n%10;let s='';if(t===1)s='สิบ';else if(t===2)s='ยี่สิบ';else if(t)s=DG[t]+'สิบ';if(o===1&&t)s+='เอ็ด';else if(o)s+=DG[o];return s};
+const frH=(n,d,c='')=>`<span class="fr${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`;
+const mxH=(w,n,d,c='')=>w&&n?`${w}<span class="fr mx${c?' '+c:''}"><span>${n}</span><span>${d}</span></span>`:w?String(w):frH(n,d,c);
+const rdN=n=>{if(n<100)return rd(n);const k=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;return(k?DG[k]+'พัน':'')+(h?DG[h]+'ร้อย':'')+(r===1?'เอ็ด':r?rd(r):'')};
+const frW=(n,d)=>`${rdN(n)}ส่วน${rdN(d)}`;
+const plain=h=>h.replace(/(\d+)<span class="fr mx[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(_,w,n,d)=>` ${rdN(+w)}เศษ${frW(+n,+d)} `).replace(/<span class="fr[^"]*"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(_,n,d)=>/^\d+$/.test(n)&&/^\d+$/.test(d)?` ${frW(+n,+d)} `:` ${n} ส่วน ${d} `).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* step-by-step controller shared by every section */
+function stepper(btn,sayE,subE){let S=null,k=0,tok=0,busy=false;
+  btn.addEventListener('click',async()=>{if(!S||busy||k>=S.n)return;busy=true;btn.disabled=true;const me=tok,alive=()=>me===tok;const r=await S.step(k,alive,false);if(!alive()||!r)return;k++;sayE.innerHTML=r[0];subE.innerHTML=r[1]||'';say(r[0]+' '+(r[1]||''));busy=false;btn.disabled=k>=S.n});
+  return{set(s,q,hint){tok++;S=s;k=0;busy=false;btn.disabled=false;sayE.innerHTML=q;subE.innerHTML=hint||'กด “ทีละขั้น”'}}}
+async function runAll(S,alive){let r=null;for(let i=0;i<S.n;i++){r=await S.step(i,alive,true);if(!alive())return null}return r}
+
+/* ----- fractions drawn in SVG ----- */
+const fW=(n,d,fs)=>Math.max(String(n).length,String(d).length)*fs*.62+fs*.34;
+function fracS(layer,x,y,n,d,fs,o={}){const g=el(layer,'g'),w=fW(n,d,fs);
+  const a=T(g,x,y-fs*.6,String(n),fs,`fill:${o.nc||'var(--cb)'}`),b=T(g,x,y+fs*.62,String(d),fs,`fill:${o.dc||'var(--ca)'}`);
+  el(g,'line',{x1:x-w/2,x2:x+w/2,y1:y,y2:y,style:`stroke:var(--ink);stroke-width:${Math.max(2,fs*.08).toFixed(1)};stroke-linecap:round`});
+  return{g,w,set(n2,d2){if(n2!=null){a.textContent=n2;popE(a)}if(d2!=null){b.textContent=d2;popE(b)}}}}
+const itemW=(it,fs)=>it.d?dS(it.d).length*fs*.62+fs*.1:it.f?fW(it.f[0],it.f[1],fs):it.m?(it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0)+fW(it.m[1],it.m[2],fs):String(it.t).length*fs*.62+fs*.1;
+/* a row of fractions, mixed numbers and signs, centred at cx */
+function eqRow(layer,cx,cy,items,fs){const g=el(layer,'g'),gap=fs*.45,ws=items.map(it=>itemW(it,fs)),tot=ws.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=cx-tot/2;
+  items.forEach((it,i)=>{const w=ws[i],c=x+w/2;if(it.f)fracS(g,c,cy,it.f[0],it.f[1],fs,it.o||{});else if(it.m){const ww=it.m[0]?String(it.m[0]).length*fs*.7+fs*.2:0;if(it.m[0])T(g,x+ww/2-fs*.05,cy,String(it.m[0]),fs*1.2,'fill:var(--cc)');fracS(g,x+ww+(w-ww)/2,cy,it.m[1],it.m[2],fs)}else if(it.d){const e=T(g,c,cy,'',fs*1.1);e.innerHTML=decSvg(it.d)}else T(g,c,cy,it.t,fs*1.1,it.st||'');x+=w+gap});popE(g);return g}
+const mixItem=(w,n,d)=>n?{m:[w,n,d]}:{t:String(w)};
+
+/* ----- decimals: a decimal is {w, f} where f is the string of digits after the point ----- */
+const DW=d=>+d?DG[+d]:'ศูนย์';
+function decW(s){return s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>' '+rdN(+a)+'จุด'+[...b].map(DW).join('')+' ')}
+const dS=D=>D.f?`${D.w}.${D.f}`:String(D.w);
+const dV=D=>D.w*1000+ +((D.f+'000').slice(0,3));
+const dR=D=>rdN(D.w)+(D.f?'จุด'+[...D.f].map(DW).join(''):'');
+const mkD=(v,p)=>({w:Math.floor(v/1000),f:p?String(v%1000).padStart(3,'0').slice(0,p):''});
+const trimD=D=>({w:D.w,f:D.f.replace(/0+$/,'')});
+const PN={2:'ร้อย',1:'สิบ',0:'หน่วย','-1':'ส่วนสิบ','-2':'ส่วนร้อย','-3':'ส่วนพัน'};
+const PC={2:'var(--cf)',1:'var(--ce)',0:'var(--cc)','-1':'var(--cb)','-2':'var(--ca)','-3':'var(--cd)'};
+const DEN={'-1':10,'-2':100,'-3':1000};
+const pVal=(d,q)=>!d?'0':q>=0?String(d*10**q):'0.'+'0'.repeat(-q-1)+d;
+const digitsOf=D=>{const r={},ws=String(D.w);[...ws].forEach((c,i)=>r[ws.length-1-i]=+c);[...D.f].forEach((c,i)=>r[-1-i]=+c);return r};
+const fmtX=(u,k)=>{const s=String(u).padStart(k+1,'0'),w=s.slice(0,s.length-k),fr=s.slice(s.length-k).replace(/0+$/,'');return fr?`${+w}.${fr}`:String(+w)};
+const decSvg=D=>{const ws=String(D.w);return[...ws].map((c,i)=>`<tspan style="fill:${PC[ws.length-1-i]||'var(--ink)'}">${c}</tspan>`).join('')+(D.f?'.'+[...D.f].map((c,i)=>`<tspan style="fill:${PC[-1-i]}">${c}</tspan>`).join(''):'')};
+const dH=D=>`<span class="dn">${decSvg(D).replace(/<tspan style="fill:/g,'<span style="color:').replace(/<\/tspan>/g,'</span>')}</span>`;
+/* a pill label kept inside the picture */
+function pillIn(layer,x,y,txt,fs,col){const o=el(layer,'g'),p=pill(o,x,y,txt,fs,col);try{const b=o.getBBox();let dx=0;if(b.x<4)dx=4-b.x;else if(b.x+b.width>VW-4)dx=VW-4-b.x-b.width;if(dx)o.setAttribute('transform',`translate(${dx.toFixed(1)},0)`)}catch(e){}popE(p);return o}
+/* a decimal drawn digit by digit, so one digit can be boxed */
+function numRow(layer,cx,y,D,fs,hiQ){const g=el(layer,'g'),ws=String(D.w),ch=[...[...ws].map((c,i)=>({c,q:ws.length-1-i})),...(D.f?[{c:'.',q:null}]:[]),...[...D.f].map((c,i)=>({c,q:-1-i}))];
+  const wd=o=>o.q===null?fs*.32:fs*.64,tot=ch.reduce((s,o)=>s+wd(o),0);let x=cx-tot/2;
+  ch.forEach(o=>{const w=wd(o);if(hiQ!=null&&o.q===hiQ)el(g,'rect',{class:'hib',x:x-3,y:y-fs*.62,width:w+6,height:fs*1.24,rx:8});T(g,x+w/2,y,o.c,fs,o.q===null?'':`fill:${PC[o.q]||'var(--ink)'}`);x+=w});popE(g);return g}
+
+
+const tline=(layer,cx,cy,txt,fs,st)=>{const e=T(layer,cx,cy,txt,fs,st);fit(e,VW-16);popE(e);return e};
+const R=(a,b)=>`${f(a)} : ${f(b)}`;
+const eqR=(a,b,c,d)=>a*d===b*c;
+function brace(layer,xa,xb,y,dir,lab,col,fs){const g=el(layer,'g'),h=8*dir;el(g,'path',{class:'brc',style:`stroke:${col}`,d:`M${xa} ${y-h}V${y}H${xb}V${y-h}`});
+  if(lab!=null){const t=T(g,(xa+xb)/2,y+dir*(fs*.9)+(dir>0?fs*.35:0),lab,fs,`text-anchor:middle;fill:${col}`)}popE(g);return g}
+
+/* integers written with a true minus sign; a negative second term goes in brackets */
+const fN=n=>n<0?'−'+f(-n):f(n===0?0:n),pN=n=>n<0?`(${fN(n)})`:fN(n);
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+/* ---------- vertical number line ---------- */
+function VLine(layer,x,yTop,yBot,lo,hi,o={}){const k=(yBot-yTop)/(hi-lo),Y=v=>yTop+(hi-v)*k,g=el(layer,'g'),fs=o.fs||(V?11:13),step=(hi-lo)>24?5:(hi-lo)>14?2:1;
+  el(g,'line',{class:'nl0',x1:x,y1:yTop-8,x2:x,y2:yBot+8});for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:x-(big?9:5),y1:Y(v),x2:x+(big?9:5),y2:Y(v)});if(big)T(g,x-(o.right?-16:16),Y(v),fN(v)+(o.unit||''),fs,`text-anchor:${o.right?'start':'end'};fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{Y,k,g}}
+const dot=(layer,x,y,col,lab,fs,side=1)=>{const g=el(layer,'g');el(g,'circle',{class:'pt',cx:x,cy:y,r:9,style:`fill:${col}`});if(lab)T(g,x+side*20,y,lab,fs,`text-anchor:${side>0?'start':'end'};fill:${col}`);return g};
+/* notes written to the right of the line */
+function Notes(layer,x,y0,lh,fs,maxW){let k=0;return(h,col)=>{const e=el(layer,'text',{class:'vd',x,y:y0+k*lh,style:`font-size:${fs}px;text-anchor:start;fill:${col||'var(--ink)'}`});e.innerHTML=h;fit(e,maxW);popE(e);k++;return e}}
+
+function wire(n,def,gen,scene,story){const P=stepper($('st'+n),$('say'+n),$('sub'+n));let m=def;const sec=$('st'+n).closest('section');
+  const draw=()=>{const Q=gen(m);if(story)$('story'+n).innerHTML=story(Q);P.set(scene($('s'+n),Q),'กด “ทีละขั้น”');sec.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  sec.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;draw()}));$('new'+n).addEventListener('click',draw);return draw}
+/* ---------- chips ---------- */
+/* two lanes: +1 chips on the top lane, −1 chips on the bottom lane; a chip is a group placed with transform */
+function Chips(layer,o){const{x0,w,yP,yN,r}=o,sp=Math.min(r*2.3,w/18.5),g=el(layer,'g'),lanes={p:[],n:[]};
+  el(g,'rect',{class:'lane',x:x0-6,y:yP-r-6,width:w+12,height:2*r+12,rx:r+6});el(g,'rect',{class:'lane',x:x0-6,y:yN-r-6,width:w+12,height:2*r+12,rx:r+6});
+  const pos=(s,i)=>({x:x0+r+i*sp,y:s==='p'?yP:yN});
+  const mk=(s,b)=>{const c=el(g,'g',{class:'cp '+s+(b?' b':'')});el(c,'circle',{cx:0,cy:0,r});const tx=el(c,'text',{x:0,y:1,style:`font-size:${(r*1.25).toFixed(1)}px`});tx.textContent=s==='p'?'+':'−';return c};
+  const place=(c,p)=>c.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  return{lanes,sp,
+    async add(s,k,al,fa,b){for(let i=0;i<k;i++){const c=mk(s,b),p=pos(s,lanes[s].length);lanes[s].push(c);place(c,{x:p.x,y:p.y-30});c.style.opacity=0;await anim(fa?0:180,t=>{if(!al())return false;c.style.opacity=t;place(c,{x:p.x,y:p.y-30*(1-t)})});if(!al())return false}return true},
+    async addPairs(k,al,fa){for(let i=0;i<k;i++){if(!await this.add('p',1,al,fa,false))return false;if(!await this.add('n',1,al,fa,false))return false;const a=pos('p',lanes.p.length-1),b=pos('n',lanes.n.length-1);const l=el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r,style:'opacity:.6'});popE(l)}return true},
+    async cancel(al,fa){const k=Math.min(lanes.p.length,lanes.n.length),ls=[];for(let i=0;i<k;i++){const a=pos('p',i),b=pos('n',i);ls.push(el(g,'line',{class:'zl',x1:a.x,y1:a.y+r,x2:b.x,y2:b.y-r}))}
+      if(!fa){await sleep(600);if(!al())return false}const P=lanes.p.splice(0,k),N=lanes.n.splice(0,k);await anim(fa?0:600,t=>{if(!al())return false;[...P,...N,...ls].forEach(c=>c.style.opacity=1-t)});[...P,...N,...ls].forEach(c=>c.remove());
+      for(const s of['p','n'])lanes[s].forEach((c,i)=>place(c,pos(s,i)));return k},
+    async take(s,k,al,fa){const out=lanes[s].splice(lanes[s].length-k,k);await anim(fa?0:700,t=>{if(!al())return false;out.forEach(c=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(c.getAttribute('transform'));c.style.opacity=1-t;c.setAttribute('transform',`translate(${m[1]} ${(+m[2]-3*t).toFixed(1)})`)})});out.forEach(c=>c.remove());return true},
+    value:()=>lanes.p.length-lanes.n.length}}
+/* horizontal number line with a hop */
+function HLine(layer,x0,x1,y,lo,hi,fs){const k=(x1-x0)/(hi-lo),X=v=>x0+(v-lo)*k,g=el(layer,'g'),step=(hi-lo)>22?5:(hi-lo)>12?2:1;el(g,'line',{class:'nl0',x1:x0-8,y1:y,x2:x1+8,y2:y});
+  for(let v=lo;v<=hi;v++){const big=v%step===0;el(g,'line',{class:v===0?'tk0':'tk',x1:X(v),y1:y-(big?8:4),x2:X(v),y2:y+(big?8:4)});if(big)T(g,X(v),y+(V?17:20),fN(v),fs,`fill:${v===0?'var(--ink)':v>0?'var(--cb)':'var(--ca)'}`)}
+  return{X,hop(a,b,col,lab){const xa=X(a),xb=X(b),h=Math.min(46,16+Math.abs(xb-xa)*.25);el(g,'path',{class:'hopa',style:`stroke:${col}`,d:`M${xa} ${y-10}Q${(xa+xb)/2} ${y-10-h*2} ${xb} ${y-10}`});el(g,'path',{style:`fill:${col}`,d:`M${xb} ${y-8}l${xb>xa?-11:11} -5l${xb>xa?2:-2} 11z`});if(lab)pillIn(g,(xa+xb)/2,y-10-h-4,lab,fs,col)},
+    mark(v,col){el(g,'circle',{class:'pt',cx:X(v),cy:y,r:8,style:`fill:${col}`})}}}
+
+const sgn=n=>n>0?'p':'n';
+
+/* ---------- coordinate plane: data range, a box in px, grid, axes and tick labels ---------- */
+function Plane(layer,o){const{x0,x1,y0,y1,box}=o;let sx=box.w/(x1-x0),sy=box.h/(y1-y0);if(o.eq){const s=Math.min(sx,sy);sx=sy=s}const ox=box.x+(box.w-(x1-x0)*sx)/2,oy=box.y+(box.h-(y1-y0)*sy)/2;
+  const X=v=>ox+(v-x0)*sx,Y=v=>oy+(y1-v)*sy,g=el(layer,'g'),fs=o.fs||(V?11:13),gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v+=gx)el(g,'line',{class:'pgl',x1:X(v),y1:Y(y0),x2:X(v),y2:Y(y1)});for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v+=gy)el(g,'line',{class:'pgl',x1:X(x0),y1:Y(v),x2:X(x1),y2:Y(v)});
+  const ax=x0<=0&&x1>=0?0:x0,ay=y0<=0&&y1>=0?0:y0;el(g,'line',{class:'pax',x1:X(x0)-6,y1:Y(ay),x2:X(x1)+10,y2:Y(ay)});el(g,'line',{class:'pax',x1:X(ax),y1:Y(y0)+6,x2:X(ax),y2:Y(y1)-10});
+  el(g,'path',{class:'pah',d:`M${X(x1)+12} ${Y(ay)}l-10 -5v10z`});el(g,'path',{class:'pah',d:`M${X(ax)} ${Y(y1)-12}l-5 10h10z`});
+  for(let v=Math.ceil(x0/lx)*lx;v<=x1+1e-9;v+=lx){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(v),Y(ay)+(V?13:15),o.fx?o.fx(v):fN(Math.round(v*100)/100),fs,'fill:var(--soft)')}
+  for(let v=Math.ceil(y0/ly)*ly;v<=y1+1e-9;v+=ly){if(Math.abs(v)<1e-9&&ax===0&&ay===0)continue;T(g,X(ax)-(V?8:10),Y(v),o.fy?o.fy(v):fN(Math.round(v*100)/100),fs,'text-anchor:end;fill:var(--soft)')}
+  if(ax===0&&ay===0)T(g,X(0)-9,Y(0)+13,'O',fs,'fill:var(--soft)');if(o.xl)T(g,X(x1)+8,Y(ay)-(V?12:14),o.xl,fs,'text-anchor:end;fill:var(--ink)');if(o.yl)T(g,X(ax)+8,Y(y1)-4,o.yl,fs,'text-anchor:start;fill:var(--ink)');
+  return{X,Y,g,sx,sy,P:(x,y)=>({x:X(x),y:Y(y)}),inv:(px,py)=>({x:x0+(px-ox)/sx,y:y1-(py-oy)/sy})}}
+
+const poly=(layer,P,cls,st='')=>el(layer,'path',{class:cls,d:'M'+P.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')+'Z',style:st});
+const cen=P=>({x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length});
+const rmark=(layer,R,u,v,s)=>el(layer,'path',{class:'rm',d:`M${R.x+u.x*s} ${R.y+u.y*s}L${R.x+(u.x+v.x)*s} ${R.y+(u.y+v.y)*s}L${R.x+v.x*s} ${R.y+v.y*s}`});
+const uvec=(p,q)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);return{x:(q.x-p.x)/d,y:(q.y-p.y)/d}};
+
+/* ---------- game (shared): makeQ(t) draws on g and returns {ask, opts, right, key, fmt, unit, wide, S, msg} ---------- */
+const g=$('g'),ask=$('ask'),choices=$('choices'),fb=$('fb'),nextBtn=$('next'),qn=$('qn'),scoreEl=$('score');
+let q=0,score=0,cur=null,gtok=0;
+const numK=s=>String(parseFloat(String(s).replace(/,/g,'')));
+function mkOpts(right,cands,key=numK){const s=[right],seen=new Set([key(right)]);for(const c of cands){if(s.length>=4)break;if(c==null)continue;const k=key(c);if(seen.has(k)||k==='NaN')continue;seen.add(k);s.push(c)}return s}
+const numOpts=(A,w)=>mkOpts(A,w.filter(x=>x>0&&Number.isFinite(x)&&Math.abs(x-Math.round(x*1000)/1000)<1e-9).map(x=>Math.round(x*1000)/1000));
+const banner=(t,sub)=>{stageOf(g,V?100:110);tline(g,VW/2,V?50:56,t,V?22:28);if(sub)tline(g,VW/2,V?84:92,sub,V?14:16,'fill:var(--soft)')};
+const textScene=lines=>({n:1,step:async()=>{stageOf(g,(V?40:44)*lines.length+20);lines.forEach((l,i)=>tline(g,VW/2,(V?32:36)+i*(V?40:44),l[0],V?16:19,l[1]?`fill:${l[1]}`:''));return[lines[lines.length-1][0],'']}});
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function askQ(){
+  gtok++;if(q===0){score=0;scoreEl.textContent=0}
+  fb.textContent='';nextBtn.disabled=true;nextBtn.textContent='ข้อต่อไป';qn.textContent=q+1;
+  const Q=makeQ(PLAN[q]),key=Q.key||(Q.num?numK:(x=>String(x))),fmt=Q.fmt||(Q.num?(x=>f(+x)):(x=>x));
+  cur={...Q,done:false,right:key(Q.right)};ask.innerHTML=Q.ask;
+  choices.innerHTML=shuffle(Q.opts.slice()).map(o=>`<button${Q.wide?' class="w"':''} data-k="${escA(key(o))}">${fmt(o)}${Q.unit?' '+Q.unit:''}</button>`).join('');
+  say(ask.textContent);
+}
+function end(ok,msg){
+  cur.done=true;if(ok){score++;scoreEl.textContent=score}
+  q++;nextBtn.disabled=false;const last=q>=8;if(last){nextBtn.textContent='เล่นอีกรอบ';q=0}
+  fb.innerHTML=(ok?'ถูกต้อง! ':'ยังไม่ใช่นะ ')+msg+(last?` · จบแล้ว ตอบถูก ${score} จาก 8 ข้อ`:'');
+  say(fb.innerHTML);
+}
+choices.addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn||!cur||cur.done)return;
+  gtok++;const ok=btn.dataset.k===cur.right,me=gtok,alive=()=>me===gtok;
+  for(const x of choices.children){x.disabled=true;if(x.dataset.k===cur.right)x.classList.add('ok');else if(x===btn)x.classList.add('no')}
+  const r=await runAll(cur.S(),alive);if(!r)return;
+  end(ok,cur.msg||(r[0]+(r[1]?' · '+r[1]:'')));
+});
+nextBtn.addEventListener('click',askQ);
+
+const runS=sc=>({n:1,step:async(i,al)=>{let r;for(let k=0;k<sc.n;k++)r=await sc.step(k,al,true);return r}}),sk=x=>String(x);
+
+/* ---------- propositional logic (built in lesson 2.1, reused in 2.2–2.3) ---------- */
+/* a formula is {t:'v',n:'p'} | {t:'~',a} | {t:'∧'|'∨'|'→'|'↔',a,b} */
+const TV=b=>b?'T':'F',tvH=b=>`<span class="${b?'g':'c'}">${TV(b)}</span>`,tvCol=b=>b?'var(--ok)':'var(--accent)';
+const CIRC='①②③④⑤⑥⑦⑧⑨';
+sayFix=s=>s.replace(/(~?[pqrs]) → (~?[pqrs])(?![ ∧∨])/g,'ถ้า $1 แล้ว $2').replace(/→/g,' แล้ว ').replace(/↔/g,' ก็ต่อเมื่อ ').replace(/∧/g,' และ ').replace(/∨/g,' หรือ ').replace(/~/g,' นิเสธ ').replace(/≡/g,' สมมูลกับ ').replace(/∀/g,' สำหรับทุก ').replace(/∃/g,' มีบาง ').replace(/\bT\b/g,' จริง ').replace(/\bF\b/g,' เท็จ ').replace(/[\[\]⑥⑦⑧⑨∴]/g,' ');
+function lParse(src){const tk=[...src.replace(/\s+/g,'')];let i=0;const pk=()=>tk[i],nx=()=>tk[i++];
+  const un=()=>{if(pk()==='~'){nx();return{t:'~',a:un()}}const c=nx();if(c==='('||c==='['){const e=bic();nx();return e}if(/[a-z]/.test(c))return{t:'v',n:c};throw Error('lParse '+src)};
+  const ao=()=>{let a=un();while(pk()==='∧'||pk()==='∨'){const t=nx();a={t,a,b:un()}}return a};
+  const imp=()=>{const a=ao();if(pk()==='→'){nx();return{t:'→',a,b:imp()}}return a};
+  const bic=()=>{let a=imp();while(pk()==='↔'){nx();a={t:'↔',a,b:imp()}}return a};
+  const e=bic();if(i<tk.length)throw Error('lParse rest '+src);return e}
+const OPF={'~':a=>!a,'∧':(a,b)=>a&&b,'∨':(a,b)=>a||b,'→':(a,b)=>!a||b,'↔':(a,b)=>a===b};
+const lEval=(n,E)=>n.t==='v'?!!E[n.n]:n.t==='~'?!lEval(n.a,E):OPF[n.t](lEval(n.a,E),lEval(n.b,E));
+function lStr(n){if(n.t==='v')return n.n;const w=c=>{const s=lStr(c);return c.t==='v'||c.t==='~'?s:s.includes('(')?`[${s}]`:`(${s})`};
+  return n.t==='~'?'~'+w(n.a):`${w(n.a)} ${n.t} ${w(n.b)}`}
+const lNorm=s=>lStr(lParse(s));
+function lVars(n){const s=new Set(),w=x=>{if(x.t==='v')s.add(x.n);if(x.a)w(x.a);if(x.b)w(x.b)};w(n);return'pqrs'.split('').filter(c=>s.has(c))}
+const lRows=vs=>[...Array(1<<vs.length)].map((_,i)=>Object.fromEntries(vs.map((v,j)=>[v,!((i>>(vs.length-1-j))&1)])));
+/* non-variable parts of a formula, inner first, each once */
+function lSubs(n,out=[],seen=new Set()){if(n.t==='v')return out;lSubs(n.a,out,seen);if(n.b)lSubs(n.b,out,seen);const s=lStr(n);if(!seen.has(s)){seen.add(s);out.push(n)}return out}
+const lTaut=n=>lRows(lVars(n)).every(E=>lEval(n,E));
+const lSame=(a,b)=>{const vs=[...new Set([...lVars(a),...lVars(b)])].sort();return lRows(vs).every(E=>lEval(a,E)===lEval(b,E))};
+const lKey=(s,vs)=>{const n=lParse(s);return lRows(vs||lVars(n)).map(E=>+lEval(n,E)).join('')};
+/* reasons used when a value is worked out */
+const RULE={'~':'นิเสธมีค่าตรงข้าม','∧':'“และ” เป็นจริงเมื่อจริงทั้งคู่','∨':'“หรือ” เป็นเท็จเมื่อเท็จทั้งคู่','→':'“ถ้า…แล้ว” เป็นเท็จกรณีเดียว คือ T แล้ว F','↔':'“ก็ต่อเมื่อ” เป็นจริงเมื่อค่าเหมือนกัน'};
+const valTxt=(n,va,vb)=>n.t==='~'?`~${TV(va)}`:`${TV(va)} ${n.t} ${TV(vb)}`;
+
+/* deduce values from goals [{ast,val}] by pushing values down and up; stops at the first contradiction */
+function lSolve(goals){const nv=new Map(),env={},steps=[],all=[];let contra=null;
+  const walk=n=>{all.push(n);if(n.a)walk(n.a);if(n.b)walk(n.b)};goals.forEach(G=>walk(G.ast));
+  const get=n=>n.t==='v'?env[n.n]:nv.get(n);
+  const put=(n,v,gv)=>{const o=get(n);if(o!==undefined){if(o!==v&&!contra)contra={n,had:o,want:v};return false}if(n.t==='v')env[n.n]=v;else nv.set(n,v);gv.push({n,v});return true};
+  for(const G of goals){const gv=[];put(G.ast,G.val,gv);steps.push({from:null,gives:gv,kind:'given',val:G.val,ast:G.ast})}
+  const back=n=>{const v=get(n);if(v===undefined||n.t==='v')return[];const a=n.a,b=n.b,va=get(a),vb=b?get(b):undefined,r=[];
+    if(n.t==='~')r.push([a,!v]);
+    else if(n.t==='∧'){if(v)r.push([a,true],[b,true]);else if(va===true)r.push([b,false]);else if(vb===true)r.push([a,false])}
+    else if(n.t==='∨'){if(!v)r.push([a,false],[b,false]);else if(va===false)r.push([b,true]);else if(vb===false)r.push([a,true])}
+    else if(n.t==='→'){if(!v)r.push([a,true],[b,false]);else if(va===true)r.push([b,true]);else if(vb===false)r.push([a,false])}
+    else{if(va!==undefined)r.push([b,v?va:!va]);else if(vb!==undefined)r.push([a,v?vb:!vb])}
+    return r.filter(([c,cv])=>get(c)!==cv)};
+  const fwd=n=>{if(n.t==='v')return null;const va=get(n.a),vb=n.b?get(n.b):false;if(va===undefined||vb===undefined)return null;const v=OPF[n.t](va,vb);return get(n)===v?null:v};
+  for(let guard=0;!contra&&guard<60;guard++){let did=false;
+    for(const n of all){const r=back(n);if(r.length){const gv=[];for(const[c,cv]of r){put(c,cv,gv);if(contra)break}steps.push({from:n,gives:gv,kind:'back',contra});did=true;break}}
+    if(contra)break;if(did)continue;
+    for(const n of all){const v=fwd(n);if(v!=null){const gv=[];put(n,v,gv);steps.push({from:n,gives:gv,kind:'fwd',contra});did=true;break}}
+    if(!did)break}
+  return{steps,contra,env,get}}
+/* one sentence for a solver step */
+function lWhy(st,get){const gs=st.gives.map(o=>`${lStr(o.n)} เป็น ${TV(o.v)}`).join(' และ ');
+  if(st.kind==='given')return[`สมมติให้ ${lStr(st.ast)} เป็น ${TV(st.val)}`,''];
+  const n=st.from;
+  if(st.kind==='fwd'){const v=OPF[n.t](get(n.a),n.b?get(n.b):false);return[`${lStr(n)} = ${valTxt(n,get(n.a),n.b?get(n.b):0)} = ${TV(v)}`,RULE[n.t]]}
+  const v=get(n);return[`${lStr(n)} เป็น ${TV(v)} จึงได้ ${gs||'…'}`,RULE[n.t]]}
+
+/* truth table drawn column by column; long headings are written with the circled numbers of earlier columns */
+function TTable(layer,o){const vars=o.vars,rows=lRows(vars),N=rows.length,fs=o.fs||(V?14:16),rh=o.rh||(V?27:30),g=el(layer,'g');
+  const its=[...vars.map(n=>({ast:{t:'v',n},s:n,v:1})),...o.cols.map(a=>({ast:a,s:lStr(a)}))],ix=new Map(its.map((t,i)=>[t.s,i])),LM=o.lm||(V?7:11),ref=new Set();let k=0;its.forEach(t=>{if(!t.v)t.c=CIRC[k++]});
+  const lab=c=>{if(c.t==='v')return c.n;const s=lStr(c);if(s.length<=6)return s;const i=ix.get(s);if(i==null)return s;ref.add(i);return its[i].c};
+  const wr=c=>{const s=lab(c);return c.t==='v'||c.t==='~'||CIRC.includes(s)?s:`(${s})`};
+  its.forEach(t=>{t.h=t.v||t.s.length<=LM?t.s:t.ast.t==='~'?'~'+wr(t.ast.a):`${wr(t.ast.a)} ${t.ast.t} ${wr(t.ast.b)}`});
+  const tagH=ref.size?fs*1.25:0,hh=rh*1.25,hs=its.map(t=>T(g,0,tagH+hh/2,t.h,fs,''));
+  const ws=hs.map((h,i)=>{let w=0;try{w=h.getComputedTextLength()}catch(e){}if(!(w>0))w=its[i].h.length*fs*.6;return Math.max(rh*1.5,w+fs*1.2)});
+  const xs=[];let x=0;ws.forEach(w=>{xs.push(x+w/2);x+=w});const TW=x,mw=o.mark?fs*2.4:0,H=tagH+hh+N*rh;hs.forEach((h,i)=>h.setAttribute('x',xs[i]));
+  const bg=document.createElementNS(NS,'g');g.insertBefore(bg,g.firstChild);
+  el(bg,'rect',{class:'ttb',x:0,y:tagH,width:TW,height:H-tagH,rx:10});el(bg,'path',{class:'tth',d:`M0 ${tagH+hh}V${tagH+10}q0 -10 10 -10H${TW-10}q10 0 10 10V${tagH+hh}Z`});
+  const y0=tagH+hh,Y=r=>y0+(r+.5)*rh,rr=rows.map((_,r)=>el(bg,'rect',{class:'ttr',x:1,y:y0+r*rh,width:TW-2,height:rh}));
+  for(let r=1;r<N;r++)el(bg,'line',{class:'ttl',x1:0,x2:TW,y1:y0+r*rh,y2:y0+r*rh});el(bg,'line',{class:'ttv2',x1:0,x2:TW,y1:y0,y2:y0});
+  for(let i=1;i<its.length;i++){const xx=xs[i]-ws[i]/2;el(bg,'line',{class:i===vars.length?'ttv2':'ttv',x1:xx,x2:xx,y1:tagH,y2:H})}
+  for(const i of ref)T(g,xs[i],tagH*.45,its[i].c,fs,'fill:var(--cd)');
+  const C=rows.map(()=>its.map((t,i)=>T(g,xs[i],Y(0),'',fs+1,'')));C.forEach((row,r)=>row.forEach(c=>c.setAttribute('y',Y(r))));
+  const s=Math.min(o.up||(V?1.3:1),o.w/(TW+mw)),ox=o.x+(o.w-(TW+mw)*s)/2;g.setAttribute('transform',`translate(${ox.toFixed(1)} ${o.y}) scale(${s.toFixed(3)})`);
+  const val=(r,i)=>lEval(its[i].ast,rows[r]),setC=(r,i)=>{const v=val(r,i),c=C[r][i];c.textContent=TV(v);c.style.fill=tvCol(v);popE(c)};
+  const tb={g,its,rows,N,s,ox,TW,bottom:o.y+H*s,val,setC,X:i=>ox+xs[i]*s,Y:r=>o.y+Y(r)*s,ix:t=>ix.get(t),
+    async fill(i,al,fa){for(let r=0;r<N;r++){setC(r,i);if(!fa){await sleep(N>4?55:90);if(!al())return false}}return al()},
+    fillNow(i){for(let r=0;r<N;r++)setC(r,i)},
+    async fillVars(al,fa){for(let i=0;i<vars.length;i++)if(!await tb.fill(i,al,fa))return false;return true},
+    rowsHi(set,col){rr.forEach((e,r)=>{const on=set.includes(r);e.style.fill=on?col:'';e.style.fillOpacity=on?.2:''})},
+    dim(set){C.forEach((row,r)=>row.forEach(c=>c.style.opacity=set.includes(r)?1:.25))},
+    undim(){C.forEach(row=>row.forEach(c=>c.style.opacity=1))},
+    colHi(i,col){const e=el(g,'rect',{class:'tcol',x:xs[i]-ws[i]/2+2,y:tagH+2,width:ws[i]-4,height:H-tagH-4,rx:8,style:`stroke:${col}`});popE(e);return e},
+    mark(r,t,col){const e=T(g,TW+mw/2,Y(r),t,fs*1.15,`fill:${col}`);popE(e);return e}};
+  return tb}
+
+/* formula tree: variables on the bottom row, the main connective on top */
+function LTree(layer,ast,o){const g=el(layer,'g'),fs=o.fs||(V?14:16),ns=[];let lc=0,md=0;
+  const walk=(n,d,par)=>{const N={ast:n,d,par,kids:[]};ns.push(N);md=Math.max(md,d);if(n.t==='v')N.leaf=lc++;else N.kids=(n.t==='~'?[n.a]:[n.a,n.b]).map(c=>walk(c,d+1,N));return N};
+  const root=walk(ast,0,null),dy=md?o.h/md:0;
+  const place=N=>{if(N.ast.t==='v'){N.x=o.x+(N.leaf+.5)*o.w/lc;N.y=o.y+o.h}else{N.kids.forEach(place);N.x=N.kids.reduce((s,k)=>s+k.x,0)/N.kids.length;N.y=o.y+N.d*dy}};place(root);
+  const eg=el(g,'g'),ng=el(g,'g'),fx=el(g,'g');
+  ns.forEach(N=>{if(N.par)N.e=el(eg,'line',{class:'led',x1:N.x,y1:N.y,x2:N.par.x,y2:N.par.y})});
+  ns.forEach(N=>{const G=el(ng,'g'),s=N.ast.t==='v'?N.ast.n:lStr(N.ast),t=T(G,N.x,N.y,s,N.ast.t==='v'?fs+3:fs,'');let w=0;try{w=t.getComputedTextLength()}catch(e){}if(!(w>0))w=s.length*fs*.6;
+    N.w=Math.max(fs*2.3,w+fs*1.3);N.hh=fs*2.1;N.r=el(G,'rect',{class:'lnd',x:N.x-N.w/2,y:N.y-N.hh/2,width:N.w,height:N.hh,rx:N.hh/2});G.insertBefore(N.r,t);N.G=G});
+  const badge=(N,v,bad)=>{if(N.b)N.b.remove();const B=el(N.G,'g'),bx=N.x+N.w/2-2,by=N.y-N.hh/2+2;el(B,'circle',{cx:bx,cy:by,r:fs*.8,style:`fill:${bad?'var(--accent)':tvCol(v)};stroke:var(--card);stroke-width:2`});T(B,bx,by,bad?'✗':TV(v),fs*.9,'fill:#fff');N.b=B;N.v=v;N.r.style.stroke=bad?'var(--accent)':tvCol(v);N.r.style.strokeWidth=3.5;popE(B)};
+  const travel=async(A,B,col,al)=>{const c=el(fx,'circle',{cx:A.x,cy:A.y,r:7,style:`fill:${col}`});await anim(420,t=>{if(!al())return false;const e=ease(t);c.setAttribute('cx',A.x+(B.x-A.x)*e);c.setAttribute('cy',A.y+(B.y-A.y)*e)});c.remove();return al()};
+  const of=a=>a.t==='v'?ns.filter(N=>N.ast.t==='v'&&N.ast.n===a.n):ns.filter(N=>N.ast===a);
+  const post=[];const pw=N=>{N.kids.forEach(pw);if(N.kids.length)post.push(N)};pw(root);
+  const edge=(A,B,col)=>{const e=A.par===B?A.e:B.par===A?B.e:null;if(e){e.style.stroke=col;e.style.strokeWidth=4}};
+  return{g,ns,root,post,of,badge,
+    /* give a value to a node (or every leaf of a variable); froms are nodes it comes from */
+    async set(a,v,al,fa,froms=[]){const tg=a.ast?[a]:of(a),fr=froms.flatMap(x=>x.ast?[x]:of(x)).filter(Boolean);
+      if(!fa&&fr.length){await Promise.all(tg.flatMap(N=>fr.filter(F=>F!==N).map(F=>travel(F,N,tvCol(v),al))));if(!al())return false}
+      tg.forEach(N=>{badge(N,v);fr.forEach(F=>edge(F,N,tvCol(v)))});return true},
+    bad(a){of(a).forEach(N=>badge(N,false,true))},
+    hi(a,col){of(a).forEach(N=>{N.r.style.fill=col;N.r.style.fillOpacity=.18})}}}
+
+/* small helpers shared by the logic lessons */
+const envTxt=(E,vs)=>vs.map(v=>`${v} เป็น ${TV(E[v])}`).join(' · ');
+function envLine(layer,y,E,vs,fs){const t=el(layer,'text',{class:'vd',x:VW/2,y,style:`font-size:${fs}px`});t.innerHTML=vs.map(v=>`${v} = <tspan style="fill:${tvCol(E[v])}">${TV(E[v])}</tspan>`).join('   ·   ');popE(t);return t}
+const rndE=vs=>Object.fromEntries(vs.map(v=>[v,Math.random()<.5]));
+const evalSteps=(tr,E)=>tr.post.map(N=>async(al,fa)=>{const va=lEval(N.kids[0].ast,E),vb=N.kids[1]?lEval(N.kids[1].ast,E):0,v=lEval(N.ast,E);if(!await tr.set(N,v,al,fa,N.kids))return;return[`${lStr(N.ast)} = ${valTxt(N.ast,va,vb)} = ${TV(v)}`,RULE[N.ast.t]]});
+const fitH=(svg,h)=>{h=Math.ceil(h);svg.setAttribute('viewBox',`0 0 ${VW} ${h}`);const st=svg.querySelector('.stage');if(st)st.setAttribute('height',h)};
+
+
+/* ---------- shared: open sentences and a row of the members of U ---------- */
+const PRED=[{s:'x + 3 > 8',f:x=>x+3>8,sb:x=>`${pN(x)} + 3 > 8`},{s:'x เป็นจำนวนคู่',f:x=>x%2===0,sb:x=>`${fN(x)} เป็นจำนวนคู่`},{s:'x² < 20',f:x=>x*x<20,sb:x=>`${pN(x)}² < 20`},{s:'2x − 1 ≤ 7',f:x=>2*x-1<=7,sb:x=>`2(${fN(x)}) − 1 ≤ 7`},
+  {s:'x เป็นจำนวนเฉพาะ',f:x=>[2,3,5,7,11,13].includes(x),sb:x=>`${fN(x)} เป็นจำนวนเฉพาะ`},{s:'x > 0',f:x=>x>0,sb:x=>`${fN(x)} > 0`},{s:'x² = 4',f:x=>x*x===4,sb:x=>`${pN(x)}² = 4`},{s:'x + 2 < 5',f:x=>x+2<5,sb:x=>`${pN(x)} + 2 < 5`},{s:'3x > 12',f:x=>3*x>12,sb:x=>`3(${fN(x)}) > 12`},{s:'x หารด้วย 3 ลงตัว',f:x=>x%3===0,sb:x=>`${fN(x)} หารด้วย 3 ลงตัว`}];
+const ALWAYS=[{s:'x² ≥ 0',f:x=>x*x>=0,sb:x=>`${pN(x)}² ≥ 0`},{s:'x + 1 > x',f:()=>true,sb:x=>`${pN(x)} + 1 > ${fN(x)}`},{s:'x² + 1 > 0',f:x=>x*x+1>0,sb:x=>`${pN(x)}² + 1 > 0`}],NEVER=[{s:'x² < 0',f:x=>x*x<0,sb:x=>`${pN(x)}² < 0`},{s:'x + 1 = x',f:()=>false,sb:x=>`${pN(x)} + 1 = ${fN(x)}`},{s:'x² = −1',f:()=>false,sb:x=>`${pN(x)}² = −1`}];
+const US=[{u:[1,2,3,4,5,6,7,8,9,10],s:'{1, 2, 3, …, 10}'},{u:[-4,-3,-2,-1,0,1,2,3,4,5],s:'{−4, −3, …, 5}'},{u:[1,2,3,4,5,6],s:'{1, 2, 3, 4, 5, 6}'},{u:[-3,-2,-1,0,1,2,3],s:'{−3, −2, …, 3}'}];
+const setL=a=>a.length?`{${a.map(fN).join(', ')}}`:'∅';
+function URow(layer,U,y,fs){const n=U.length,two=V&&n>6,cols=two?Math.ceil(n/2):n,sp=Math.min(V?70:62,(VW-40)/cols),r=Math.min(V?22:24,sp*.4),g2=el(layer,'g'),C=[];
+  U.forEach((x,i)=>{const row=two?Math.floor(i/cols):0,c=two?i%cols:i,cx=VW/2+(c-(cols-1)/2)*sp,cy=y+row*(r*2+64),G=el(g2,'g'),b=el(G,'circle',{class:'chp',cx,cy,r});T(G,cx,cy,fN(x),fs+2,'');C.push({x,cx,cy,r,b,G,top:el(G,'g'),bot:el(G,'g')})});
+  const ring=(i,col)=>{const c=C[i],e=el(g2,'circle',{class:'rng',cx:c.cx,cy:c.cy,r:c.r+6,style:`stroke:${col}`});popE(e);return e};
+  return{C,ring,bottom:y+(two?r*2+64:0)+r,
+    fill(i,col,op=.35){const c=C[i];c.b.style.fill=col;c.b.style.fillOpacity=op},clear(i){C[i].b.style.fill='';C[i].b.style.fillOpacity=''},
+    tag(i,txt,col,below){const c=C[i],L=below?c.bot:c.top;L.innerHTML='';const e=T(L,c.cx,c.cy+(below?1:-1)*(c.r+14),txt,fs,`fill:${col}`);popE(e);return e},
+    async scan(f,al,fa,stop,on){let hit=-1;for(let i=0;i<C.length;i++){const k=ring(i,'var(--cd)'),v=f(C[i].x);if(on)on(i,v);if(!fa){await sleep(C.length>8?220:300);if(!al())return null}k.remove();if(stop!=null&&v===stop){hit=i;break}}return hit}}}
+const markV=(R,i,v,below,col)=>{R.tag(i,v?'✓':'✗',v?(col||'var(--ok)'):'var(--accent)',below)};
+
+/* ---------- part 1: truth sets ---------- */
+function gen1(m){const U=pick(US),mix=p=>{const k=U.u.filter(p.f).length;return k>0&&k<U.u.length},ps=shuffle(PRED.filter(p=>(U.u[0]>0||!/จำนวนเฉพาะ|หารด้วย/.test(p.s))&&mix(p)).slice());return{m,U,P:ps[0],Q:ps[1],op:pick(['∧','∨'])}}
+function SetScene(svg,Q){const fs=V?15:16,U=Q.U.u,H=V?320:300;stageOf(svg,H);const ov=el(svg,'g'),P=Q.P,Qq=Q.Q,m=Q.m;
+  const head=m==='two'?`P(x): ${P.s}   ·   Q(x): ${Qq.s}`:`P(x): ${P.s}`;fit(T(ov,VW/2,26,`U = ${Q.U.s}`,fs+1,'fill:var(--soft)'),VW-20);fit(T(ov,VW/2,56,head,fs+3,'fill:var(--cd)'),VW-20);
+  const R=URow(ov,U,V?122:130,fs),cap=T(ov,VW/2,R.bottom+46,'',fs+1,''),res=T(ov,VW/2,R.bottom+80,'',fs+3,'fill:var(--ok)');
+  const tp=U.filter(P.f),tq=U.filter(Qq.f),both=U.filter(x=>Q.op==='∧'?P.f(x)&&Qq.f(x):P.f(x)||Qq.f(x)),np=U.filter(x=>!P.f(x));
+  const scanP=async(F,below,col,al,fa)=>{const r=await R.scan(F.f,al,fa,null,(i,v)=>{markV(R,i,v,below,col);cap.textContent=`x = ${fN(U[i])}: ${F.sb(U[i])} เป็น ${TV(v)}`;cap.style.fill=tvCol(v);popE(cap)});return r!==null};
+  let S=[async()=>[`แทน x ด้วยสมาชิกของ U = ${Q.U.s} ทีละตัว`,'P(x) เป็นประโยคเปิด แทนค่าแล้วได้ประพจน์']];
+  if(m==='one'){S.push(async(al,fa)=>{if(!await scanP(P,false,null,al,fa))return;return[`แทนครบ ${U.length} ตัว เป็นจริง ${tp.length} ตัว`,'']},
+    async()=>{U.forEach((x,i)=>P.f(x)?R.fill(i,'var(--ok)'):0);cap.textContent='';res.textContent=`{x | ${P.s}} = ${setL(tp)}`;fit(res,VW-20);popE(res);return[`เซตคำตอบ ${setL(tp)}`,tp.length?'สมาชิกใน U ที่ทำให้ P(x) เป็นจริง':'ไม่มีสมาชิกใดใน U ทำให้เป็นจริง เซตคำตอบจึงเป็นเซตว่าง']})}
+  else if(m==='two'){S.push(async(al,fa)=>{if(!await scanP(P,false,'var(--ca)',al,fa))return;return[`P(x) เป็นจริงเมื่อ x ∈ ${setL(tp)}`,'เครื่องหมายด้านบนเป็นของ P(x)']},
+    async(al,fa)=>{if(!await scanP(Qq,true,'var(--cb)',al,fa))return;return[`Q(x) เป็นจริงเมื่อ x ∈ ${setL(tq)}`,'เครื่องหมายด้านล่างเป็นของ Q(x)']},
+    async()=>{U.forEach((x,i)=>both.includes(x)?R.fill(i,'var(--ok)'):R.clear(i));cap.textContent='';res.textContent=`{x | P(x) ${Q.op} Q(x)} = ${setL(both)}`;fit(res,VW-20);popE(res);
+      return[`P(x) ${Q.op} Q(x) มีเซตคำตอบ ${setL(both)}`,Q.op==='∧'?'ต้องมี ✓ ทั้งบนและล่าง คือส่วนร่วมของสองเซตคำตอบ':'มี ✓ อย่างน้อยหนึ่งที่ คือยูเนียนของสองเซตคำตอบ']})}
+  else{S.push(async(al,fa)=>{if(!await scanP(P,false,null,al,fa))return;U.forEach((x,i)=>P.f(x)?R.fill(i,'var(--ok)'):0);return[`P(x) มีเซตคำตอบ ${setL(tp)}`,'']},
+    async()=>{U.forEach((x,i)=>P.f(x)?R.clear(i):R.fill(i,'var(--cb)',.45));cap.textContent='';res.textContent=`{x | ~P(x)} = ${setL(np)}`;res.style.fill='var(--cb)';fit(res,VW-20);popE(res);
+      return[`~P(x) เป็นจริงเมื่อ P(x) เป็นเท็จ ได้ ${setL(np)}`,'เซตคำตอบของ ~P(x) คือคอมพลีเมนต์ของเซตคำตอบของ P(x) เทียบกับ U']})}
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw1=wire(1,'one',gen1,SetScene);
+
+/* ---------- part 2: for all, there exists ---------- */
+function gen2(m){const U=pick(US),ok=p=>U.u[0]>0||!/จำนวนเฉพาะ|หารด้วย/.test(p.s),r=Math.random();const P=m==='all'&&r<.35?pick(ALWAYS):m==='ex'&&r<.25?pick(NEVER):pick(PRED.filter(ok));return{m,U,P}}
+const qS=(q,P)=>`${q}x[${P.s}]`;
+function QScene(svg,Q){const fs=V?15:16,U=Q.U.u,P=Q.P,m=Q.m,H=V?330:300;stageOf(svg,H);const ov=el(svg,'g');fit(T(ov,VW/2,26,`U = ${Q.U.s}`,fs+1,'fill:var(--soft)'),VW-20);
+  const ti=T(ov,VW/2,58,m==='cmp'?`${qS('∀',P)}   กับ   ${qS('∃',P)}`:qS(m==='all'?'∀':'∃',P),fs+5,'fill:var(--cd)');fit(ti,VW-20);
+  const R=URow(ov,U,V?124:132,fs),cap=T(ov,VW/2,R.bottom+46,'',fs+1,''),all=U.every(P.f),ex=U.some(P.f),fi=U.findIndex(x=>!P.f(x)),ti2=U.findIndex(P.f);
+  const on=(i,v)=>{markV(R,i,v);if(v)R.fill(i,'var(--ok)');cap.textContent=`x = ${fN(U[i])}: ${P.sb(U[i])} เป็น ${TV(v)}`;cap.style.fill=tvCol(v);popE(cap)};
+  let S;
+  if(m==='all')S=[async()=>[`${qS('∀',P)} จริงเมื่อสมาชิกทุกตัวของ U ทำให้ ${P.s} จริง`,'ตรวจทีละตัว ถ้าพบตัวที่เป็นเท็จให้หยุดได้เลย'],
+    async(al,fa)=>{const h=await R.scan(P.f,al,fa,false,on);if(h===null)return;if(h>=0){R.ring(h,'var(--accent)');R.tag(h,'ตัวอย่างค้าน','var(--accent)',true);return[`x = ${fN(U[h])} ทำให้ ${P.s} เป็นเท็จ`,'พบตัวอย่างค้านแล้ว ไม่ต้องตรวจตัวที่เหลือ']}return[`ทุกตัวทำให้ ${P.s} เป็นจริง`,`ตรวจครบ ${U.length} ตัว ไม่พบตัวอย่างค้าน`]},
+    async()=>[`${qS('∀',P)} มีค่าความจริงเป็น ${tvH(all)}`,all?'สมาชิกทุกตัวของ U ทำให้เป็นจริง':'ตัวอย่างค้านตัวเดียวก็ทำให้เป็นเท็จ']];
+  else if(m==='ex')S=[async()=>[`${qS('∃',P)} จริงเมื่อมีสมาชิกอย่างน้อยหนึ่งตัวของ U ทำให้ ${P.s} จริง`,'ตรวจทีละตัว ถ้าพบตัวที่เป็นจริงให้หยุดได้เลย'],
+    async(al,fa)=>{const h=await R.scan(P.f,al,fa,true,on);if(h===null)return;if(h>=0){R.ring(h,'var(--ok)');R.tag(h,'พบแล้ว','var(--ok)',true);return[`x = ${fN(U[h])} ทำให้ ${P.s} เป็นจริง`,'พบหนึ่งตัวก็พอ ไม่ต้องตรวจตัวที่เหลือ']}return[`ไม่มีตัวใดทำให้ ${P.s} เป็นจริง`,`ตรวจครบทั้ง ${U.length} ตัวแล้ว`]},
+    async()=>[`${qS('∃',P)} มีค่าความจริงเป็น ${tvH(ex)}`,ex?'มีอย่างน้อยหนึ่งตัวที่ทำให้เป็นจริง':'ต้องตรวจครบทุกตัวจึงสรุปได้ว่าเป็นเท็จ']];
+  else S=[async()=>['เทียบ ∀ กับ ∃ ของประโยคเปิดเดียวกัน','ระบายสมาชิกที่ทำให้ประโยคเปิดเป็นจริงทั้งหมดก่อน'],
+    async(al,fa)=>{if(await R.scan(P.f,al,fa,null,on)===null)return;cap.textContent='';const k=U.filter(P.f).length;return[`เป็นจริง ${k} ตัว จาก ${U.length} ตัว`,'']},
+    async()=>{if(fi>=0)R.tag(fi,'ตัวอย่างค้าน','var(--accent)',true);return[`${qS('∀',P)} เป็น ${tvH(all)}`,all?'ระบายครบทุกตัว':`x = ${fN(U[fi])} เป็นตัวอย่างค้าน`]},
+    async()=>[`${qS('∃',P)} เป็น ${tvH(ex)}`,ex?(all?'ถ้า ∀ จริงและ U ไม่ใช่เซตว่าง ∃ ก็จริงด้วย':`มีตัวที่ระบาย เช่น x = ${fN(U[ti2])}`):'ไม่มีตัวที่ระบายเลย']];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw2=wire(2,'all',gen2,QScene);
+
+/* ---------- part 3: changing the universe ---------- */
+const UQ={ex:[{s:'x + 5 = 2',f:x=>x+5===2,pts:[[-3,'−3']]},{s:'x² = 2',f:x=>x*x===2,pts:[[-Math.SQRT2,'−√2'],[Math.SQRT2,'√2']]},{s:'2x = 1',f:x=>2*x===1,pts:[[.5,'1/2']]},{s:'x < 1',f:x=>x<1},{s:'x² = 9',f:x=>x*x===9,pts:[[-3,'−3'],[3,'3']]},{s:'x² < 1',f:x=>x*x<1}],
+  all:[{s:'x² ≥ x',f:x=>x*x>=x,cx:[.5,'1/2']},{s:'x ≥ 1',f:x=>x>=1},{s:'x + 1 > x',f:()=>true},{s:'x² > 0',f:x=>x*x>0},{s:'2x ≥ x',f:x=>2*x>=x},{s:'x² ≥ 1',f:x=>x*x>=1,cx:[.5,'1/2']}]};
+function gen3(m){return{m,...pick(UQ[m])}}
+const UN=[['N','จำนวนนับ',1,9],['I','จำนวนเต็ม',-4,4],['R','จำนวนจริง',-4.5,4.5]];
+function UnivScene(svg,Q){const fs=V?14:16,ex=Q.m==='ex',H=V?440:380;stageOf(svg,H);const ov=el(svg,'g');tline(ov,VW/2,30,`${ex?'∃':'∀'}x[${Q.s}]`,V?22:26,'fill:var(--cd)');
+  const x0=V?24:150,x1=V?VW-24:560,X=v=>x0+(v+4.6)/(9.2)*(x1-x0),rowY=i=>V?112+i*118:104+i*96;
+  const evalU=k=>{if(k<2){const lo=k?-60:1,xs=[];for(let x=lo;x<=60;x++)xs.push(x);const hit=xs.find(x=>ex?Q.f(x):!Q.f(x));return{v:ex?hit!==undefined:hit===undefined,w:hit}}
+    if(ex){if(Q.pts)return{v:true,w:Q.pts[0][0],wl:Q.pts[0][1]};for(let x=-4.5;x<=4.5;x+=.05)if(Q.f(x))return{v:true,w:Math.round(x*100)/100};return{v:false}}
+    if(Q.cx)return{v:false,w:Q.cx[0],wl:Q.cx[1]};for(let x=-4.5;x<=4.5;x+=.05){const y=Math.round(x*100)/100;if(!Q.f(y))return{v:false,w:y}}return{v:true}};
+  const rows=UN.map(([n,nm,lo,hi],k)=>{const y=rowY(k),G=el(ov,'g');T(G,V?24:24,V?y-40:y,`U = ${n}`,fs+3,`text-anchor:start`);T(G,V?110:24,V?y-40:y+26,nm,fs-1,'text-anchor:start;fill:var(--soft)');
+    el(G,'line',{class:'nlr',x1:X(k===0?-4.4:-4.6),x2:X(4.6),y1:y,y2:y});if(k===2){el(G,'path',{class:'pah',d:`M${X(4.6)+10} ${y}l-10 -5v10z`});el(G,'path',{class:'pah',d:`M${X(-4.6)-10} ${y}l10 -5v10z`})}
+    const dots={},P=v=>X(k===0?v-5:v);if(k<2){for(let v=lo;v<=hi;v++){dots[v]=el(G,'circle',{cx:P(v),cy:y,r:7,style:'fill:var(--ink)'});T(G,P(v),y+20,fN(v),fs-1,'fill:var(--soft)')}T(G,X(4.6)+(V?-2:14),y-14,'…',fs+2,'');if(k===1)T(G,X(-4.6)-14,y-14,'…',fs+2,'')}
+    else for(let v=-4;v<=4;v++){el(G,'line',{class:'tk',x1:X(v),x2:X(v),y1:y-6,y2:y+6});T(G,X(v),y+20,fN(v),fs-1,'fill:var(--soft)')}
+    return{y,G,dots,k,P,...evalU(k)}});
+  const verdict=r=>{const t=r.w!==undefined?(ex?`T (x = ${r.wl||fN(r.w)})`:`F (x = ${r.wl||fN(r.w)})`):TV(r.v);pillIn(ov,V?VW-70:620,V?r.y-40:r.y,t,fs,tvCol(r.v))};
+  const shade=async(r,al,fa)=>{const G=r.G;if(r.k<2){for(const v in r.dots){const ok=Q.f(+v);r.dots[v].style.fill=ok?'var(--ok)':'var(--accent)';popE(r.dots[v])}}
+    else{for(const want of[true,false]){let a=null;for(let i=0;i<=460;i++){const x=-4.6+i*.02,ok=Q.f(Math.round(x*100)/100)===want;if(ok&&a===null)a=x;if((!ok||i===460)&&a!==null){if(x-a>.03)el(G,'line',{class:'seg',x1:X(a),x2:X(x),y1:r.y,y2:r.y,style:`stroke:${want?'var(--ok)':'var(--accent)'};opacity:${want?.75:.4}`});a=null}}}(Q.pts||[]).forEach(([v,l])=>{el(G,'circle',{cx:X(v),cy:r.y,r:8,style:'fill:var(--ok)'});T(G,X(v),r.y-20,l,fs,'fill:var(--ok)')});
+      if(Q.cx){el(G,'circle',{cx:X(Q.cx[0]),cy:r.y,r:8,style:'fill:var(--accent)'});T(G,X(Q.cx[0]),r.y-20,Q.cx[1],fs,'fill:var(--accent)')}}
+    if(r.w!==undefined&&r.k<2&&r.dots[r.w]){const c=el(G,'circle',{class:'rng',cx:r.P(r.w),cy:r.y,r:13,style:`stroke:${ex?'var(--ok)':'var(--accent)'}`});popE(c)}if(!fa){await sleep(300);if(!al())return false}verdict(r);return true};
+  const why=r=>ex?(r.v?`มี x = ${r.wl||fN(r.w)} ใน ${UN[r.k][1]} ที่ทำให้จริง`:`ไม่มี${UN[r.k][1]}ใดทำให้ ${Q.s} เป็นจริง`):(r.v?`${UN[r.k][1]}ทุกจำนวนทำให้ ${Q.s} เป็นจริง`:`x = ${r.wl||fN(r.w)} เป็นตัวอย่างค้าน`);
+  const S=[async()=>[`${ex?'∃':'∀'}x[${Q.s}] มีค่าความจริงเท่าไร เมื่อ U ต่างกัน`,'จุดหรือช่วงสีเขียวทำให้ประโยคเปิดเป็นจริง สีแดงทำให้เป็นเท็จ'],
+    ...rows.map(r=>async(al,fa)=>{if(!await shade(r,al,fa))return;return[`U = ${UN[r.k][0]}: ${ex?'∃':'∀'}x[${Q.s}] เป็น ${tvH(r.v)}`,why(r)]}),
+    async()=>{const vs=rows.map(r=>r.v),same=vs.every(v=>v===vs[0]);return[same?'ค่าความจริงเหมือนกันทั้งสามเอกภพสัมพัทธ์':'ค่าความจริงเปลี่ยนไปตามเอกภพสัมพัทธ์',same?'ประโยคนี้ไม่ขึ้นกับว่า U เป็น N, I หรือ R':'จึงต้องบอก U ทุกครั้งที่เขียนตัวบ่งปริมาณ']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw3=wire(3,'ex',gen3,UnivScene);
+
+/* ---------- part 4: negation ---------- */
+const NW=[{s:'นักเรียนทุกคนในห้องชอบคณิตศาสตร์',U:'นักเรียนในห้อง',P:'x ชอบคณิตศาสตร์',sym:'∀x[P(x)]',ns:'∃x[~P(x)]',nw:'มีนักเรียนบางคนในห้องไม่ชอบคณิตศาสตร์',ex:'มีคนหนึ่งไม่ชอบ ข้อความ “ทุกคนชอบ” ก็เป็นเท็จแล้ว'},
+  {s:'มีนักเรียนบางคนได้คะแนนเต็ม',U:'นักเรียนในห้อง',P:'x ได้คะแนนเต็ม',sym:'∃x[P(x)]',ns:'∀x[~P(x)]',nw:'นักเรียนทุกคนไม่ได้คะแนนเต็ม',ex:'ข้อความจะเท็จเมื่อไม่มีใครได้คะแนนเต็มเลย'},
+  {s:'ทุกคนที่ฝึกซ้อมทุกวันได้เหรียญ',U:'นักกีฬาในทีม',P:'x ฝึกซ้อมทุกวัน',Q:'x ได้เหรียญ',sym:'∀x[P(x) → Q(x)]',ns:'∃x[P(x) ∧ ~Q(x)]',nw:'มีบางคนที่ฝึกซ้อมทุกวันแต่ไม่ได้เหรียญ',ex:'นิเสธของ P(x) → Q(x) คือ P(x) ∧ ~Q(x)'},
+  {s:'มีจำนวนเต็มที่ยกกำลังสองแล้วได้ 2',U:'I',P:'x² = 2',sym:'∃x[x² = 2]',ns:'∀x[x² ≠ 2]',nw:'จำนวนเต็มทุกจำนวนยกกำลังสองแล้วไม่เท่ากับ 2',ex:'ประโยคเดิมเป็นเท็จ นิเสธจึงเป็นจริง'},
+  {s:'จำนวนจริงทุกจำนวนมากกว่าศูนย์',U:'R',P:'x > 0',sym:'∀x[x > 0]',ns:'∃x[x ≤ 0]',nw:'มีจำนวนจริงบางจำนวนที่น้อยกว่าหรือเท่ากับศูนย์',ex:'นิเสธของ > คือ ≤'}];
+function gen4(m){if(m==='words')return{m,W:pick(NW)};const U=pick(US),ok=p=>U.u[0]>0||!/จำนวนเฉพาะ|หารด้วย/.test(p.s),r=Math.random();return{m,U,P:m==='nall'&&r<.25?pick(ALWAYS):m==='nex'&&r<.25?pick(NEVER):pick(PRED.filter(ok))}}
+function NegScene(svg,Q){const fs=V?15:16;let S;
+  if(Q.m==='words'){const W=Q.W,H=V?380:320;stageOf(svg,H);const ov=el(svg,'g');fit(T(ov,VW/2,30,`“${W.s}”`,fs+3,'fill:var(--cd)'),VW-20);const nt=Notes(ov,V?16:40,V?76:80,V?36:40,fs+1,VW-(V?32:80));
+    S=[async()=>['เขียนข้อความเป็นสัญลักษณ์ก่อน แล้วจึงหานิเสธ',''],
+      async()=>{nt(`U = ${W.U}`,'var(--soft)');nt(`P(x): ${W.P}${W.Q?`   ·   Q(x): ${W.Q}`:''}`,'var(--soft)');return[`ให้ U เป็น${W.U.length<3?'เซตของ'+(W.U==='I'?'จำนวนเต็ม':'จำนวนจริง'):W.U}`,`P(x): ${W.P}${W.Q?` · Q(x): ${W.Q}`:''}`]},
+      async()=>{nt(`ข้อความ: ${W.sym}`,'var(--cd)');return[`ข้อความเขียนได้เป็น ${W.sym}`,W.sym.startsWith('∀')?'“ทุก” ใช้ ∀':'“มีบาง” ใช้ ∃']},
+      async()=>{nt(`นิเสธ: ~${W.sym} ≡ ${W.ns}`,'var(--cb)');return[`~${W.sym} ≡ ${W.ns}`,`เปลี่ยน ${W.sym[0]} เป็น ${W.ns[0]} แล้วเติมนิเสธที่ประโยคเปิด`]},
+      async()=>{nt(`“${W.nw}”`,'var(--ok)');return[`นิเสธคือ “${W.nw}”`,W.ex]}];
+    return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+  const U=Q.U.u,P=Q.P,na=Q.m==='nall',H=V?350:320;stageOf(svg,H);const ov=el(svg,'g');fit(T(ov,VW/2,24,`U = ${Q.U.s}   ·   P(x): ${P.s}`,fs+1,'fill:var(--soft)'),VW-20);
+  const ti=T(ov,VW/2,56,na?`~∀x[P(x)]   ≡   ∃x[~P(x)]`:`~∃x[P(x)]   ≡   ∀x[~P(x)]`,fs+5,'fill:var(--cd)');
+  const R=URow(ov,U,V?126:132,fs),cap=T(ov,VW/2,R.bottom+46,'',fs+2,''),all=U.every(P.f),ex=U.some(P.f),base=na?all:ex,neg=!base,nps=U.filter(x=>!P.f(x));
+  const line=(t,col)=>{cap.innerHTML=t;cap.style.fill=col;fit(cap,VW-20);popE(cap)};
+  S=[async()=>[na?'นิเสธของ “ทุกตัว…” คือ “มีบางตัวที่ไม่…”':'นิเสธของ “มีบางตัว…” คือ “ทุกตัวไม่…”','ตรวจด้วยการระบายสมาชิกของ U'],
+    async()=>{U.forEach((x,i)=>{const v=P.f(x);markV(R,i,v);if(v)R.fill(i,'var(--ok)')});line(`${na?'∀':'∃'}x[P(x)] เป็น ${TV(base)}`,tvCol(base));return[`ระบายตัวที่ทำให้ P(x) จริง: ${na?'∀':'∃'}x[P(x)] เป็น ${tvH(base)}`,na?(base?'ระบายครบทุกตัว':'มีตัวที่ไม่ได้ระบาย'):(base?'มีตัวที่ระบาย':'ไม่มีตัวที่ระบายเลย')]},
+    async()=>{line(`~${na?'∀':'∃'}x[P(x)] เป็น ${TV(neg)}`,tvCol(neg));return[`นิเสธ ~${na?'∀':'∃'}x[P(x)] จึงเป็น ${tvH(neg)}`,'นิเสธมีค่าตรงข้ามเสมอ']},
+    async()=>{U.forEach((x,i)=>{const v=!P.f(x);R.tag(i,v?'✓':'✗',v?'var(--cb)':'var(--soft)',true);if(v)R.fill(i,'var(--cb)',.45);else R.clear(i)});line(`~P(x) เป็นจริงเมื่อ x ∈ ${setL(nps)}`,'var(--cb)');
+      return[`สลับเป็น ~P(x): ตัวที่ไม่ได้ระบายเดิมกลายเป็นตัวที่ระบาย`,`~P(x) จริงเมื่อ x ∈ ${setL(nps)}`]},
+    async()=>{const v=na?nps.length>0:nps.length===U.length;line(`${na?'∃':'∀'}x[~P(x)] เป็น ${TV(v)}   ตรงกับ   ~${na?'∀':'∃'}x[P(x)]`,tvCol(v));return[`${na?'∃':'∀'}x[~P(x)] เป็น ${tvH(v)} เท่ากับ ~${na?'∀':'∃'}x[P(x)]`,na?'ได้ ~∀x[P(x)] ≡ ∃x[~P(x)]':'ได้ ~∃x[P(x)] ≡ ∀x[~P(x)]']}];
+  return{n:S.length,step:(i,al,fa)=>S[i](al,fa)}}
+const draw4=wire(4,'nall',gen4,NegScene);
+
+/* ---------- game ---------- */
+const PLAN=['set','all','ex','univ','cex','negs','negw','comp'];
+const okP=U=>p=>U.u[0]>0||!/จำนวนเฉพาะ|หารด้วย/.test(p.s);
+function rowG(U,P,mark){return()=>({n:1,step:async()=>{stageOf(g,V?200:150);const R=URow(g,U.u,V?50:70,V?14:15);U.u.forEach((x,i)=>{const v=P.f(x);markV(R,i,v);if(v)R.fill(i,'var(--ok)')});if(mark!=null)R.ring(mark,'var(--accent)');return['','']}})}
+function makeQ(t){
+  if(t==='set'){const U=pick(US),P=pick(PRED.filter(okP(U))),r=setL(U.u.filter(P.f)),w=[setL(U.u.filter(x=>!P.f(x))),setL(U.u.filter(P.f).slice(1)),setL(U.u.filter((x,i)=>i%2===0)),setL(U.u.filter(P.f).concat(U.u.filter(x=>!P.f(x)).slice(0,1)).sort((a,b)=>a-b)),'∅'];banner(`U = ${U.s}`,`P(x): ${P.s}`);
+    return{ask:`U = ${U.s} เซตคำตอบของ ${P.s} คือข้อใด`,key:sk,wide:true,right:r,opts:mkOpts(r,w,sk),S:rowG(U,P),msg:'แทนสมาชิกของ U ทีละตัว เก็บตัวที่ทำให้เป็นจริง'}}
+  if(t==='all'||t==='ex'){const a=t==='all',U=pick(US),P=Math.random()<.3?pick(a?ALWAYS:NEVER):pick(PRED.filter(okP(U))),v=a?U.u.every(P.f):U.u.some(P.f),r=v?'จริง (T)':'เท็จ (F)';banner(qS(a?'∀':'∃',P),`U = ${U.s}`);
+    const h=a?U.u.findIndex(x=>!P.f(x)):U.u.findIndex(P.f);
+    return{ask:`ถ้า U = ${U.s} แล้ว ${qS(a?'∀':'∃',P)} มีค่าความจริงเป็นอะไร`,key:sk,right:r,opts:['จริง (T)','เท็จ (F)'],S:rowG(U,P,h>=0?h:null),msg:a?(v?'ทุกตัวทำให้เป็นจริง':`x = ${fN(U.u[h])} เป็นตัวอย่างค้าน`):(v?`มี x = ${fN(U.u[h])} ที่ทำให้จริง`:'ไม่มีตัวใดทำให้จริงเลย')}}
+  if(t==='univ'){const ns=['N','I','R'],k=rnd(0,2),Xs=[...UQ.ex.map(o=>({...o,q:'∃'})),...UQ.all.map(o=>({...o,q:'∀'}))];
+    const val=(o,u)=>{if(u<2){const xs=[];for(let x=u?-60:1;x<=60;x++)xs.push(x);return o.q==='∃'?xs.some(o.f):xs.every(o.f)}if(o.q==='∃'){if(o.pts)return true;for(let x=-4.5;x<=4.5;x+=.05)if(o.f(Math.round(x*100)/100))return true;return false}if(o.cx)return false;for(let x=-4.5;x<=4.5;x+=.05)if(!o.f(Math.round(x*100)/100))return false;return true};
+    const tr=shuffle(Xs.filter(o=>val(o,k))),fl=shuffle(Xs.filter(o=>!val(o,k)));const want=fl.length>=1&&Math.random()<.5,R=want?fl[0]:tr[0],W=(want?tr:fl).slice(0,3),fmq=o=>`${o.q}x[${o.s}]`;banner(`U = ${ns[k]}`,['เซตของจำนวนนับ','เซตของจำนวนเต็ม','เซตของจำนวนจริง'][k]);
+    return{ask:`ถ้า U = ${ns[k]} ข้อใด${want?'เป็นเท็จ':'เป็นจริง'}`,key:sk,wide:true,right:fmq(R),opts:mkOpts(fmq(R),W.map(fmq),sk),S:()=>textScene([[fmq(R),want?'var(--accent)':'var(--ok)']]),msg:'เอกภพสัมพัทธ์ต่างกัน ค่าความจริงอาจต่างกัน'}}
+  if(t==='cex'){let U,P,bad;do{U=pick(US);P=pick(PRED.filter(okP(U)));bad=U.u.filter(x=>!P.f(x))}while(!bad.length||U.u.filter(P.f).length<3);const r=fN(pick(bad)),w=shuffle(U.u.filter(P.f)).slice(0,3).map(fN);banner(qS('∀',P),`U = ${U.s}`);
+    return{ask:`ถ้า U = ${U.s} ข้อใดเป็นตัวอย่างค้านของ ${qS('∀',P)}`,key:sk,right:r,opts:[r,...w].map(String),S:rowG(U,P,U.u.indexOf(+r.replace('−','-'))),msg:`x = ${r} ทำให้ ${P.s} เป็นเท็จ`}}
+  if(t==='negs'){const P=pick(PRED),na=Math.random()<.5,s=na?`~∀x[${P.s}]`:`~∃x[${P.s}]`,r=na?`∃x[~(${P.s})]`:`∀x[~(${P.s})]`,w=na?[`∀x[~(${P.s})]`,`∃x[${P.s}]`,`~∃x[~(${P.s})]`]:[`∃x[~(${P.s})]`,`∀x[${P.s}]`,`~∀x[~(${P.s})]`];banner(`${s} ≡ ?`);
+    return{ask:`${s} สมมูลกับข้อใด`,key:sk,wide:true,right:r,opts:[r,...w],S:()=>textScene([[`${s} ≡ ${r}`,'var(--ok)']]),msg:na?'~∀x[P(x)] ≡ ∃x[~P(x)]':'~∃x[P(x)] ≡ ∀x[~P(x)]'}}
+  if(t==='negw'){const W=pick(NW.filter(w=>!w.Q&&w.U.length>2));
+    const opts=W.sym.startsWith('∀')?[W.nw,`ทุกคนไม่${W.P.replace('x ','')}`,`มีบางคน${W.P.replace('x ','')}`,`ไม่มีใคร${W.P.replace('x ','')}เลย`]:[W.nw,`มีบางคนไม่${W.P.replace('x ','')}`,`ทุกคน${W.P.replace('x ','')}`,`มีบางคน${W.P.replace('x ','')}`];
+    banner(`นิเสธของ “${W.s}”`);return{ask:`นิเสธของ “${W.s}” คือข้อใด`,key:sk,wide:true,right:W.nw,opts:mkOpts(W.nw,opts.slice(1),sk),S:()=>textScene([[`~${W.sym} ≡ ${W.ns}`],[W.nw,'var(--ok)']]),msg:`~${W.sym} ≡ ${W.ns}`}}
+  const C=pick([['∀x[P(x) → Q(x)]','∃x[P(x) ∧ ~Q(x)]',['∀x[~P(x) → ~Q(x)]','∃x[P(x) → ~Q(x)]','∃x[~P(x) ∧ Q(x)]']],['∀x[P(x) ∧ Q(x)]','∃x[~P(x) ∨ ~Q(x)]',['∃x[~P(x) ∧ ~Q(x)]','∀x[~P(x) ∨ ~Q(x)]','∀x[~P(x) ∧ ~Q(x)]']],['∃x[P(x) ∨ Q(x)]','∀x[~P(x) ∧ ~Q(x)]',['∀x[~P(x) ∨ ~Q(x)]','∃x[~P(x) ∧ ~Q(x)]','∃x[~P(x) ∨ ~Q(x)]']],['∃x[P(x) ∧ ~Q(x)]','∀x[P(x) → Q(x)]',['∀x[~P(x) ∨ ~Q(x)]','∃x[~P(x) ∧ Q(x)]','∀x[P(x) ∧ Q(x)]']]]);
+  banner(`นิเสธของ ${C[0]}`);return{ask:`นิเสธของ ${C[0]} สมมูลกับข้อใด`,key:sk,wide:true,right:C[1],opts:[C[1],...C[2]],S:()=>textScene([[`~${C[0]} ≡ ${C[1]}`,'var(--ok)']]),msg:'เปลี่ยนตัวบ่งปริมาณ แล้วใช้นิเสธของประพจน์ซ้อนจากบทที่ 2.2'}}
+
+const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{draw1();draw2();draw3();draw4();askQ()});
+}
+</script>
+</body>
+</html>
