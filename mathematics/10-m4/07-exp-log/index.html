@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 7 ฟังก์ชันเอกซ์โพเนนเชียลและฟังก์ชันลอการิทึม · คณิตศาสตร์ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 7 ฟังก์ชันเอกซ์โพเนนเชียลและฟังก์ชันลอการิทึม คณิตศาสตร์ ม.4 มี 5 บทเรียน รากที่ n เลขยกกำลังที่มีเลขชี้กำลังเป็นจำนวนตรรกยะ ฟังก์ชันเอกซ์โพเนนเชียล ฟังก์ชันลอการิทึม สมบัติของลอการิทึม การเปลี่ยนฐาน สมการและอสมการ ดอกเบี้ยทบต้น ครึ่งชีวิต pH เดซิเบล ริกเตอร์ รายวิชาเพิ่มเติม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Ring;font-weight:400 700;src:url(data:font/woff;base64,d09GRgABAAAAAANgAAoAAAAAA8AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC8AAABgRjE0UmNtYXAAAAGwAAAAPwAAAFRCtwLhZ2x5ZgAAAgAAAADtAAABIhs1Wi9oZWFkAAAA9AAAADYAAAA2MBaXvGhoZWEAAAEsAAAAIAAAACQF6wFIaG10eAAAAZQAAAAcAAAAHArEAONsb2NhAAAB8AAAABAAAAAQATIBVW1heHAAAAFMAAAAFwAAACAACgAybmFtZQAAAvAAAABKAAAAV1M/cG5wb3N0AAADPAAAACQAAAA64zPpDwABAAAAAQAAbHOL6F8PPPUAAwPoAAAAAOdNqdkAAAAA502p2f/4/9gCbANSAAAAAwACAAAAAAAAeJxjYGRgYG75d4WBgans/4//35hyGIAiKIAdALKxBzV4nGNgZGBgYGcwYGBiAAEIiQQABfwAPQB4nGNgZuxinMDAysDCQBgwCjAwOMI49kAApDweMDC3gPjMLYw6aOoVGBgA3dgE+gABzAAAAcwAQQEnADcCYgAoAPoAAAAy//gCdgBLeJxjYGBgYmBgYAZiESDJCKZZGByANA8DB1COhcFDoVpJQknqAcP//0BRJN7/fffb7768+1KBFawPDgDYcw/TAAAAAAAASgBWAG4AbgB6AJF4nGNgYnBkaGfsZrzIIM6gz8DAKMLOxs6mrKSupq5mamJuZm5mbCQuJi7GbgISUVYCyYqKgESMjUCyjN1iYupqOjpq6mJAoKYOYTnz8oqLS0mJi/PyIliMMFUo6tEUgVgMjAzmTOKMnEyxDMwMDMKmxqLml5jE3dyA4hr/bzDlMAcxcAHFzc2FhY1FlZmVmTWUo2q3TEvZ51bL6GWj/O8m0wWbP4cYcxkY//9gFmOwAqoHmsMMNIfDiVnMxgZojjcDA5M20x4GbgYGY0FjQUUgVgaS3imMEikp/14w7fl3k1H9rwuj9b+jAEU+MrUAAAB4nC2IwQnAIBAE51RIQsBPekkh14EPOQTxIdh/LuA+ZmcXSLwIf8Sd7YHDV0TS5c/JvT2QebQN02qrl4nSGJh3dS46hfkBz5wJbAAAeJxjYGLAD9iB+C4jEyMzAzNDPIM2S3FpQS5LUX5+CQAsyAUM) format('woff');unicode-range:U+2218,U+207B,U+221A,U+E000,U+48}
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Ring,Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Ring,Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Ring,Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Ring,Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.tt{fill:var(--card);stroke:var(--ink);stroke-width:3}.th{fill:#ffe8a3}.tl{stroke:var(--line);stroke-width:2}.tv{font:700 26px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tv.t{fill:#0c9b74}.tv.f{fill:#e5383b}.thd{font:700 24px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.cvH{fill:none;stroke:#7048e8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;animation:dr2 2s ease-out .2s both}@keyframes dr2{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sgn{font:700 30px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}.sgn.p{fill:#0c9b74}.sgn.m{fill:#e5383b}
+@media(prefers-reduced-motion:reduce){.cvH{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์ ม.4</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 7 <span style="white-space:nowrap">ฟังก์ชันเอกซ์โพเนนเชียล</span><span style="white-space:nowrap">และฟังก์ชันลอการิทึม</span></h1>
+      <p class="lead"><span class="tk a">เพิ่มเติม</span> 5 บทเรียนเรื่องรากที่ n และเลขยกกำลังตรรกยะ ฟังก์ชันเอกซ์โพเนนเชียล ฟังก์ชันลอการิทึม สมการและอสมการ และการประยุกต์ ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-radicals-exponents.html">เริ่มบทที่ 7.1: รากที่ n และเลขยกกำลังตรรกยะ</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="กราฟ y = 2 ยกกำลัง x และกราฟ y = log ฐาน 2 ของ x สมมาตรกันข้ามเส้น y = x จุด (2, 4) คู่กับจุด (4, 2)"><path d="M40 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M78 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M116 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M154 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M192 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M230 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M268 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M306 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M344 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M382 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M420 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M458 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M496 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M534 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M572 376V34" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 376H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 338H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 300H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 262H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 224H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 186H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 148H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 110H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 72H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 34H572" style="stroke:var(--line);stroke-width:1.5"/><path d="M40 262H572M230 376V34" style="stroke:var(--ink);stroke-width:3.5"/><path d="M116 376L458 34" style="stroke:var(--soft);stroke-width:3;stroke-dasharray:9 8"/><path d="M40.0 260.8L43.8 260.7L47.6 260.6L51.4 260.5L55.2 260.4L59.0 260.3L62.8 260.2L66.6 260.1L70.4 259.9L74.2 259.8L78.0 259.6L81.8 259.5L85.6 259.3L89.4 259.1L93.2 258.9L97.0 258.6L100.8 258.4L104.6 258.1L108.4 257.9L112.2 257.6L116.0 257.2L119.8 256.9L123.6 256.5L127.4 256.2L131.2 255.7L135.0 255.3L138.8 254.8L142.6 254.3L146.4 253.7L150.2 253.1L154.0 252.5L157.8 251.8L161.6 251.1L165.4 250.3L169.2 249.5L173.0 248.6L176.8 247.6L180.6 246.6L184.4 245.5L188.2 244.3L192.0 243.0L195.8 241.6L199.6 240.2L203.4 238.6L207.2 236.9L211.0 235.1L214.8 233.2L218.6 231.1L222.4 228.9L226.2 226.5L230.0 224.0L233.8 221.3L237.6 218.3L241.4 215.2L245.2 211.9L249.0 208.3L252.8 204.4L256.6 200.3L260.4 195.8L264.2 191.1L268.0 186.0L271.8 180.5L275.6 174.7L279.4 168.4L283.2 161.7L287.0 154.5L290.8 146.8L294.6 138.5L298.4 129.7L302.2 120.2L306.0 110.0L309.8 99.1L313.6 87.4L317.4 74.9L321.2 61.4L325.0 47.0" style="fill:none;stroke:#2f6fdf;stroke-width:6;stroke-linecap:round"/><path d="M234.8 376.0L235.1 372.2L235.5 368.4L235.8 364.6L236.3 360.8L236.7 357.0L237.2 353.2L237.7 349.4L238.3 345.6L238.9 341.8L239.5 338.0L240.2 334.2L240.9 330.4L241.7 326.6L242.5 322.8L243.4 319.0L244.4 315.2L245.4 311.4L246.5 307.6L247.7 303.8L249.0 300.0L250.4 296.2L251.8 292.4L253.4 288.6L255.1 284.8L256.9 281.0L258.8 277.2L260.9 273.4L263.1 269.6L265.5 265.8L268.0 262.0L270.7 258.2L273.7 254.4L276.8 250.6L280.1 246.8L283.7 243.0L287.6 239.2L291.7 235.4L296.2 231.6L300.9 227.8L306.0 224.0L311.5 220.2L317.3 216.4L323.6 212.6L330.3 208.8L337.5 205.0L345.2 201.2L353.5 197.4L362.3 193.6L371.8 189.8L382.0 186.0L392.9 182.2L404.6 178.4L417.1 174.6L430.6 170.8L445.0 167.0L492.2 156.0L534.0 148.0L572.0 141.5" style="fill:none;stroke:#e8590c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><g class="pop" style="animation-delay:0.3s"><circle cx="230" cy="224" r="10" style="fill:#2f6fdf;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:0.6s"><circle cx="268" cy="262" r="10" style="fill:#e8590c;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:0.9s"><circle cx="268" cy="186" r="10" style="fill:#2f6fdf;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:1.2s"><circle cx="306" cy="224" r="10" style="fill:#e8590c;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:1.5s"><circle cx="306" cy="110" r="10" style="fill:#2f6fdf;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:1.8s"><circle cx="382" cy="186" r="10" style="fill:#e8590c;stroke:#fff;stroke-width:3"/></g><text class="sgn" style="fill:#2f6fdf;font-size:26px" x="146.39999999999998" y="148">y = 2<tspan dy="-11" style="font-size:18px">x</tspan></text><text class="sgn" style="fill:#e8590c;font-size:26px" x="496" y="201.2">y = log<tspan dy="8" style="font-size:17px">2</tspan><tspan dy="-8"> x</tspan></text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>หน่วยนี้เป็นรายวิชาเพิ่มเติมทั้งหน่วย อยู่ในเส้นทางสายวิทย์ (เพิ่มเติม จำนวนและพีชคณิต ข้อ 1.3, 2.3 และ 3.4) เรียนตามลำดับ 7.1 → 7.2 → 7.3 → 7.4 → 7.5 บทที่ 7.1 เป็นเรื่องที่รายวิชาพื้นฐานเรียนใน ม.5</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 7.1 · เพิ่มเติม 1.3</small>รากที่ n และเลขยกกำลังที่มีเลขชี้กำลังเป็นจำนวนตรรกยะ</h3>
+        <p>รากที่ n และค่าหลัก · a<sup>m/n</sup> คือรากที่ n ของ a<sup>m</sup> · สมบัติของเลขยกกำลัง · บวก ลบ คูณกรณฑ์ · ทำตัวส่วนให้ไม่มีกรณฑ์</p>
+        <p class="an">ภาพเคลื่อนไหว: ก้าวคูณบนเส้นเลขชี้กำลัง หนึ่งก้าวแบ่งเป็นก้าวย่อยเท่า ๆ กันเป็นเลขชี้กำลังเศษส่วน</p>
+        <div class="st"><a href="01-radicals-exponents.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 7.2 · เพิ่มเติม 2.3</small>ฟังก์ชันเอกซ์โพเนนเชียล</h3>
+        <p>y = a<sup>x</sup> เพิ่มเมื่อ a &gt; 1 ลดเมื่อ 0 &lt; a &lt; 1 · โดเมน เรนจ์ เส้นกำกับ · เลื่อนและสะท้อนกราฟ · เทียบการเติบโตเชิงเส้นกับเอกซ์โพเนนเชียล</p>
+        <p class="an">ภาพเคลื่อนไหว: จำนวนแบคทีเรียคูณสองทุกรอบ แถบเลื่อนฐาน a และการพับกระดาษ</p>
+        <div class="st"><a href="02-exponential-functions.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 7.3 · เพิ่มเติม 2.3</small>ฟังก์ชันลอการิทึม</h3>
+        <p>log<sub>a</sub> x = y ก็ต่อเมื่อ a<sup>y</sup> = x · กราฟ โดเมน เส้นกำกับแนวดิ่ง · log ของผลคูณ ผลหาร และเลขยกกำลัง · log ฐาน 10 และการเปลี่ยนฐาน</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟเอกซ์โพเนนเชียลพับข้ามเส้น y = x และไม้บรรทัดคำนวณที่คูณด้วยการต่อความยาว</p>
+        <div class="st"><a href="03-logarithms.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 7.4 · เพิ่มเติม 3.4</small>สมการและอสมการเอกซ์โพเนนเชียลและลอการิทึม</h3>
+        <p>ทำฐานให้เท่ากัน · ใส่ log ทั้งสองข้าง · ให้ u = a<sup>x</sup> · ตัดคำตอบที่อยู่นอกโดเมน · ฐานน้อยกว่า 1 เครื่องหมายอสมการกลับ</p>
+        <p class="an">ภาพเคลื่อนไหว: คำตอบตกลงบนเส้นจำนวน ตัวที่อยู่นอกโดเมนถูกตัดออก และส่วนของกราฟที่ตรงเงื่อนไขทอดลงเป็นช่วงบนแกน X</p>
+        <div class="st"><a href="04-exp-log-equations.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 7.5 · เพิ่มเติม 2.3 · 3.4</small>การประยุกต์</h3>
+        <p>ดอกเบี้ยทบต้น · ครึ่งชีวิตและอายุจากคาร์บอน-14 · สเกล pH เดซิเบล ริกเตอร์ · หาเวลาด้วยลอการิทึม</p>
+        <p class="an">ภาพเคลื่อนไหว: แท่งเงินฝากโตทีละปี อะตอมหายไปครึ่งหนึ่งทุกช่วง และสี่เหลี่ยมที่พื้นที่เพิ่มสิบเท่าทุกก้าว</p>
+        <div class="st"><a href="05-applications.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนฟังก์ชันผกผัน</h3><p>ลอการิทึมเป็นฟังก์ชันผกผันของเอกซ์โพเนนเชียล ดูการพับกราฟข้ามเส้น y = x ใน<a href="../06-functions/04-inverse-functions.html" style="color:inherit;font-weight:700">บทที่ 6.4</a> และการเลื่อนกราฟใน<a href="../06-functions/02-function-graphs.html" style="color:inherit;font-weight:700">บทที่ 6.2</a></p></div>
+      <div><h3>ค่าประมาณที่ใช้ทั้งหน่วย</h3><p>log 2 ≈ 0.3010 · log 3 ≈ 0.4771 · √2 ≈ 1.414 · √3 ≈ 1.732 โจทย์ที่ต้องใช้จะบอกค่าไว้ทุกครั้ง</p></div>
+      <div><h3>ใช้ต่อในวิชาอื่น</h3><p>pH ในเคมี ครึ่งชีวิตและระดับเสียงในฟิสิกส์ การเติบโตของประชากรในชีววิทยา และดอกเบี้ยทบต้นใน<a href="05-applications.html" style="color:inherit;font-weight:700">บทที่ 7.5</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 7 ของชุดคณิตศาสตร์ ม.4 · <a href="../06-functions/" style="color:inherit;font-weight:700">หน่วยที่ 6 ความสัมพันธ์และฟังก์ชัน</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
