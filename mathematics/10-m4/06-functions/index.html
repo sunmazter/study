@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 ความสัมพันธ์และฟังก์ชัน · คณิตศาสตร์ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 6 ความสัมพันธ์และฟังก์ชัน คณิตศาสตร์ ม.4 มี 4 บทเรียน ความสัมพันธ์ โดเมน เรนจ์ กราฟของฟังก์ชัน ฟังก์ชันหนึ่งต่อหนึ่ง การเลื่อนกราฟ การบวก ลบ คูณ หารฟังก์ชัน ฟังก์ชันประกอบ ฟังก์ชันผกผัน รายวิชาเพิ่มเติม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Ring;font-weight:400 700;src:url(data:font/woff;base64,d09GRgABAAAAAAK8AAoAAAAAAwwAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC0AAABgZmJmdWNtYXAAAAGgAAAAMgAAADwjyB86Z2x5ZgAAAdwAAAB8AAAArKtHixxoZWFkAAAA9AAAADYAAAA2L3OLjGhoZWEAAAEsAAAAIAAAACQFSADCaG10eAAAAZQAAAAMAAAADAS/AHhsb2NhAAAB1AAAAAgAAAAIAEoAVm1heHAAAAFMAAAAFwAAACAABgAybmFtZQAAAlgAAABKAAAAV1M/cG5wb3N0AAACpAAAABcAAAAtclV2cgABAAAAAQAAO/WQ+18PPPUAAwPoAAAAAOdNo+QAAAAA502j5AA3AIcBiwJdAAAAAwACAAAAAAAAeJxjYGRgYG75d4WBgfEMgzmDHGM3A1AEBTADAGxRBA14nGNgZGBgYGYwYGBiAAEIiQQABZAAOQB4nGNgZpzKOIGBlYGFgTjgCGPYAwEDg0K1kgRzC4jP3MKog6ZWgYEBANUlBKEAAAABzAAAAcwAQQEnADd4nGNgYGBiYGBgBmIRIMkIplkYNIA0G5BmZGBSqFaS+P+fgQFC32+/+xKsCggAmmsJPgAAAAAAAABKAFZ4nF2KMQrCQBBF/6yQxWIrkxlImcBMExCySbYWIbfwPBY5XTyRDiKiv3r89xBwwZ022iE4A1THKlZ9Z2o6T2UpSx6FhePkT9+5bWp/8uiWNmbTYVDj19TedE1JpG1FUvoSfaqf/i9yAqEEoWO44QCc5tyUR5B1fQJCFBSKeJwtiMEJwCAQBOdUSELAT3pJIdeBDzkE8SHYfy7gPmZnF0i8CH/Ene2Bw1dE0uXPyb09kHm0DdNqq5eJ0hiYd3UuOoX5Ac+cCWwAAHicY2BiwA+YgfguIxNLcWlBLgAMMAKvAA==) format('woff');unicode-range:U+2218,U+207B}
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Ring,Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Ring,Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Ring,Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Ring,Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.tt{fill:var(--card);stroke:var(--ink);stroke-width:3}.th{fill:#ffe8a3}.tl{stroke:var(--line);stroke-width:2}.tv{font:700 26px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tv.t{fill:#0c9b74}.tv.f{fill:#e5383b}.thd{font:700 24px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.cvH{fill:none;stroke:#7048e8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;animation:dr2 2s ease-out .2s both}@keyframes dr2{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sgn{font:700 30px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}.sgn.p{fill:#0c9b74}.sgn.m{fill:#e5383b}
+@media(prefers-reduced-motion:reduce){.cvH{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์ ม.4</a>
+      <h1>หน่วยที่ 6 ความสัมพันธ์และฟังก์ชัน</h1>
+      <p class="lead"><span class="tk a">เพิ่มเติม</span> 4 บทเรียนเรื่องความสัมพันธ์ โดเมนและเรนจ์ กราฟของฟังก์ชัน การดำเนินการและฟังก์ชันประกอบ และฟังก์ชันผกผัน ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-relations.html">เริ่มบทที่ 6.1: ความสัมพันธ์ โดเมน และเรนจ์</a>
+      <div class="facts">
+        <div><b>4</b>บทเรียน</div>
+        <div><b>16</b>ภาพเคลื่อนไหว</div>
+        <div><b>32</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="เครื่องจักร f คูณ 2 ต่อกับเครื่องจักร g บวก 3 ใส่ 4 ได้ 8 แล้วได้ 11 ดังนั้น (g∘f)(4) = 11"><path d="M88 125l-22 -14v78l22 -14zM248 125l22 -14v78l-22 -14z" style="fill:var(--card);stroke:#2f6fdf;stroke-width:5;stroke-linejoin:round"/><rect x="88" y="80" width="160" height="140" rx="20" style="fill:var(--card);stroke:#2f6fdf;stroke-width:5"/><text class="sgn" style="fill:#2f6fdf" x="168" y="116">f</text><text class="sgn" style="font-size:26px;fill:var(--ink)" x="168" y="172">2x</text><path d="M372 125l-22 -14v78l22 -14zM532 125l22 -14v78l-22 -14z" style="fill:var(--card);stroke:#e8590c;stroke-width:5;stroke-linejoin:round"/><rect x="372" y="80" width="160" height="140" rx="20" style="fill:var(--card);stroke:#e8590c;stroke-width:5"/><text class="sgn" style="fill:#e8590c" x="452" y="116">g</text><text class="sgn" style="font-size:26px;fill:var(--ink)" x="452" y="172">x + 3</text><g class="pop" style="animation-delay:0.3s"><circle cx="34" cy="150" r="27" style="fill:#2a2013;stroke:#fff;stroke-width:3"/><text class="el" style="font-size:22px" x="34" y="151">4</text></g><g class="pop" style="animation-delay:1.1s"><circle cx="310" cy="150" r="27" style="fill:#2f6fdf;stroke:#fff;stroke-width:3"/><text class="el" style="font-size:22px" x="310" y="151">8</text></g><g class="pop" style="animation-delay:1.9s"><circle cx="586" cy="150" r="27" style="fill:#e8590c;stroke:#fff;stroke-width:3"/><text class="el" style="font-size:22px" x="586" y="151">11</text></g><rect x="90" y="290" width="440" height="60" rx="16" style="fill:var(--card);stroke:var(--line);stroke-width:3"/><text class="sgn pop" style="animation-delay:2.5s;fill:#7048e8;font-size:26px" x="310" y="320">(g∘f)(4) = g(8) = 11</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>หน่วยนี้เป็นรายวิชาเพิ่มเติมทั้งหน่วย อยู่ในเส้นทางสายวิทย์ (เพิ่มเติม จำนวนและพีชคณิต ข้อ 2.1–2.2) เรียนตามลำดับ 6.1 → 6.2 → 6.3 → 6.4 เพราะการดำเนินการของฟังก์ชันใช้โดเมน และฟังก์ชันผกผันใช้ทั้งฟังก์ชันหนึ่งต่อหนึ่งและฟังก์ชันประกอบ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 6.1 · เพิ่มเติม 2.2</small>ความสัมพันธ์ โดเมน และเรนจ์</h3>
+        <p>ผลคูณคาร์ทีเซียน A × B · ความสัมพันธ์เป็นสับเซต · โดเมนและเรนจ์จากคู่อันดับ กราฟ และสูตร · ฟังก์ชันคือความสัมพันธ์ที่ x แต่ละตัวได้ y ตัวเดียว · ค่าของฟังก์ชัน f(x)</p>
+        <p class="an">ภาพเคลื่อนไหว: เงาของกราฟทอดลงบนแกน X และแกน Y เส้นแนวดิ่งกวาดผ่านกราฟ และค่าวิ่งผ่านเครื่องจักรฟังก์ชัน</p>
+        <div class="st"><a href="01-relations.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 6.2 · เพิ่มเติม 2.2</small>กราฟของฟังก์ชัน</h3>
+        <p>ฟังก์ชันเชิงเส้น กำลังสอง ค่าสัมบูรณ์ และขั้นบันได · หนึ่งต่อหนึ่ง ทั่วถึง เพิ่ม ลด · กราฟ y = a f(x − h) + k · ค่าโดยสาร ค่าจอดรถ และการล้อมรั้วให้ได้พื้นที่มากที่สุด</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบเลื่อน a, h, k ทำให้กราฟเลื่อน ยืด และพลิก รูปรั้วเปลี่ยนความกว้างพร้อมจุดบนกราฟพื้นที่</p>
+        <div class="st"><a href="02-function-graphs.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 6.3 · เพิ่มเติม 2.1</small>การดำเนินการและฟังก์ชันประกอบ</h3>
+        <p>f + g, f − g, fg, f/g และโดเมนของผลลัพธ์ · ฟังก์ชันประกอบ (g∘f)(x) = g(f(x)) · g∘f กับ f∘g ไม่เท่ากัน · หาสูตร หาโดเมน และย้อนหา g</p>
+        <p class="an">ภาพเคลื่อนไหว: แท่งความสูงของสองกราฟต่อกันเป็นกราฟผลบวก และค่าวิ่งผ่านเครื่องจักรสองเครื่องทีละเครื่อง</p>
+        <div class="st"><a href="03-function-operations.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 6.4 · เพิ่มเติม 2.1</small>ฟังก์ชันผกผัน</h3>
+        <p>ตัวผกผันเป็นฟังก์ชันเมื่อ f เป็นหนึ่งต่อหนึ่ง · กราฟสมมาตรกับเส้น y = x · หา f⁻¹ โดยสลับ x กับ y · (f⁻¹∘f)(x) = x · °C กับองศาฟาเรนไฮต์ · (g∘f)⁻¹ = f⁻¹∘g⁻¹</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกศรกลับทิศ กราฟพับข้ามเส้น y = x และค่าที่ผ่าน f แล้ว f⁻¹ กลับมาเป็นค่าเดิม</p>
+        <div class="st"><a href="04-inverse-functions.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนช่วงและค่าสัมบูรณ์</h3><p>ช่วง [a, b) (a, ∞) จาก<a href="../03-real-numbers/01-real-number-system.html" style="color:inherit;font-weight:700">บทที่ 3.1</a> ใช้เขียนโดเมนและเรนจ์ กราฟรูปตัว V จาก<a href="../03-real-numbers/05-absolute-value.html" style="color:inherit;font-weight:700">บทที่ 3.5</a></p></div>
+      <div><h3>อ่านสัญลักษณ์ให้คล่อง</h3><p>f(x) ค่าของ f ที่ x · D<sub>f</sub> โดเมน · R<sub>f</sub> เรนจ์ · (g∘f)(x) = g(f(x)) · f⁻¹ ฟังก์ชันผกผัน ไม่ใช่ 1/f</p></div>
+      <div><h3>ใช้ต่อในหน่วยถัดไป</h3><p>หน่วยที่ 7 (กำลังทำ) ลอการิทึมเป็นฟังก์ชันผกผันของเอกซ์โพเนนเชียล พับกราฟข้ามเส้น y = x แบบเดียวกับบทที่ 6.4</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 6 ของชุดคณิตศาสตร์ ม.4 · <a href="../05-probability.html" style="color:inherit;font-weight:700">หน่วยที่ 5 ความน่าจะเป็น</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
