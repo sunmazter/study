@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 3 ฟังก์ชันตรีโกณมิติ · คณิตศาสตร์ ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 3 ฟังก์ชันตรีโกณมิติ คณิตศาสตร์ ม.5 มี 7 บทเรียน วงกลมหนึ่งหน่วย เรเดียน sin cos tan กราฟ คาบ แอมพลิจูด ผลบวกและผลต่าง มุมสองเท่า ฟังก์ชันตรีโกณมิติผกผัน arcsin เอกลักษณ์ สมการตรีโกณมิติ กฎของโคไซน์ กฎของไซน์ รายวิชาเพิ่มเติม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Ring;font-weight:400 700;src:url(data:font/woff;base64,d09GRgABAAAAAANgAAoAAAAAA8AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC8AAABgRjE0UmNtYXAAAAGwAAAAPwAAAFRCtwLhZ2x5ZgAAAgAAAADtAAABIhs1Wi9oZWFkAAAA9AAAADYAAAA2MBaXvGhoZWEAAAEsAAAAIAAAACQF6wFIaG10eAAAAZQAAAAcAAAAHArEAONsb2NhAAAB8AAAABAAAAAQATIBVW1heHAAAAFMAAAAFwAAACAACgAybmFtZQAAAvAAAABKAAAAV1M/cG5wb3N0AAADPAAAACQAAAA64zPpDwABAAAAAQAAbHOL6F8PPPUAAwPoAAAAAOdNqdkAAAAA502p2f/4/9gCbANSAAAAAwACAAAAAAAAeJxjYGRgYG75d4WBgans/4//35hyGIAiKIAdALKxBzV4nGNgZGBgYGcwYGBiAAEIiQQABfwAPQB4nGNgZuxinMDAysDCQBgwCjAwOMI49kAApDweMDC3gPjMLYw6aOoVGBgA3dgE+gABzAAAAcwAQQEnADcCYgAoAPoAAAAy//gCdgBLeJxjYGBgYmBgYAZiESDJCKZZGByANA8DB1COhcFDoVpJQknqAcP//0BRJN7/fffb7768+1KBFawPDgDYcw/TAAAAAAAASgBWAG4AbgB6AJF4nGNgYnBkaGfsZrzIIM6gz8DAKMLOxs6mrKSupq5mamJuZm5mbCQuJi7GbgISUVYCyYqKgESMjUCyjN1iYupqOjpq6mJAoKYOYTnz8oqLS0mJi/PyIliMMFUo6tEUgVgMjAzmTOKMnEyxDMwMDMKmxqLml5jE3dyA4hr/bzDlMAcxcAHFzc2FhY1FlZmVmTWUo2q3TEvZ51bL6GWj/O8m0wWbP4cYcxkY//9gFmOwAqoHmsMMNIfDiVnMxgZojjcDA5M20x4GbgYGY0FjQUUgVgaS3imMEikp/14w7fl3k1H9rwuj9b+jAEU+MrUAAAB4nC2IwQnAIBAE51RIQsBPekkh14EPOQTxIdh/LuA+ZmcXSLwIf8Sd7YHDV0TS5c/JvT2QebQN02qrl4nSGJh3dS46hfkBz5wJbAAAeJxjYGLAD9iB+C4jEyMzAzNDPIM2S3FpQS5LUX5+CQAsyAUM) format('woff');unicode-range:U+2218,U+207B,U+221A,U+E000,U+48}
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Ring,Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Ring,Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Ring,Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Ring,Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.tt{fill:var(--card);stroke:var(--ink);stroke-width:3}.th{fill:#ffe8a3}.tl{stroke:var(--line);stroke-width:2}.tv{font:700 26px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tv.t{fill:#0c9b74}.tv.f{fill:#e5383b}.thd{font:700 24px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.cvH{fill:none;stroke:#7048e8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;animation:dr2 2s ease-out .2s both}@keyframes dr2{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sgn{font:700 30px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}.sgn.p{fill:#0c9b74}.sgn.m{fill:#e5383b}
+@media(prefers-reduced-motion:reduce){.cvH{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์ ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 3 ฟังก์ชันตรีโกณมิติ</h1>
+      <p class="lead"><span class="tk a">เพิ่มเติม</span> 7 บทเรียน เริ่มจากวงกลมหนึ่งหน่วยและเรเดียน ไปถึงกราฟ สูตรผลบวกและผลต่าง ฟังก์ชันผกผัน สมการ และกฎของโคไซน์กับกฎของไซน์ ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-unit-circle-radians.html">เริ่มบทที่ 3.1: วงกลมหนึ่งหน่วยและเรเดียน</a>
+      <div class="facts">
+        <div><b>7</b>บทเรียน</div>
+        <div><b>28</b>ภาพเคลื่อนไหว</div>
+        <div><b>56</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="วงกลมหนึ่งหน่วยที่มีจุดหมุน เส้นความสูงสีแดง และกราฟ y = sin x ที่คลี่ออกทางขวา พร้อมสามเหลี่ยมที่มีมุม A"><path d="M16 170H224M120 274V66" style="stroke:var(--ink);stroke-width:2.5;fill:none"/><circle class="ln" cx="120" cy="170" r="90" style="stroke:#1c7ed6;animation-delay:.2s"/><path class="ln" style="stroke:var(--ink);stroke-width:3;animation-delay:.6s" d="M120 170L177.9 101.1"/><path class="ln" style="stroke:#e03131;stroke-width:5;animation-delay:.8s" d="M177.9 170V101.1"/><circle class="pop" cx="177.9" cy="101.1" r="8" style="fill:#2f9e44;animation-delay:.9s"/><path d="M250 170H582.8M250 270V70" style="stroke:var(--ink);stroke-width:2.5;fill:none"/><path class="ln" style="stroke:#e03131;animation-delay:1.1s" d="M250.0 170.0 L254.1 162.9 L258.2 155.9 L262.3 149.0 L266.3 142.2 L270.4 135.6 L274.5 129.1 L278.6 123.0 L282.7 117.1 L286.8 111.5 L290.8 106.4 L294.9 101.6 L299.0 97.2 L303.1 93.3 L307.2 89.8 L311.3 86.9 L315.3 84.4 L319.4 82.5 L323.5 81.1 L327.6 80.3 L331.7 80.0 L335.8 80.3 L339.8 81.1 L343.9 82.5 L348.0 84.4 L352.1 86.9 L356.2 89.8 L360.3 93.3 L364.4 97.2 L368.4 101.6 L372.5 106.4 L376.6 111.5 L380.7 117.1 L384.8 123.0 L388.9 129.1 L392.9 135.6 L397.0 142.2 L401.1 149.0 L405.2 155.9 L409.3 162.9 L413.4 170.0 L417.4 177.1 L421.5 184.1 L425.6 191.0 L429.7 197.8 L433.8 204.4 L437.9 210.9 L442.0 217.0 L446.0 222.9 L450.1 228.5 L454.2 233.6 L458.3 238.4 L462.4 242.8 L466.5 246.7 L470.5 250.2 L474.6 253.1 L478.7 255.6 L482.8 257.5 L486.9 258.9 L491.0 259.7 L495.0 260.0 L499.1 259.7 L503.2 258.9 L507.3 257.5 L511.4 255.6 L515.5 253.1 L519.5 250.2 L523.6 246.7 L527.7 242.8 L531.8 238.4 L535.9 233.6 L540.0 228.5 L544.1 222.9 L548.1 217.0 L552.2 210.9 L556.3 204.4 L560.4 197.8 L564.5 191.0 L568.6 184.1 L572.6 177.1 L576.7 170.0"/><path class="ln" style="stroke:var(--soft);stroke-width:2;stroke-dasharray:5 5;animation-delay:1s" d="M177.9 101.1H295.4"/><circle class="pop" cx="295.4" cy="101.1" r="7" style="fill:#e03131;animation-delay:1.3s"/><text class="sgn" style="fill:#e03131;font-size:20px" x="494.4" y="88">y = sin x</text><path class="ln" style="stroke:#7048e8;stroke-width:3;animation-delay:1.5s" d="M60 350L250 350L190 290Z"/><text class="sgn" style="fill:#7048e8;font-size:18px" x="420" y="340">a² = b² + c² − 2bc cos A</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>หน่วยนี้เป็นรายวิชาเพิ่มเติม (แผนการเรียนวิทยาศาสตร์) ผลการเรียนรู้เพิ่มเติม 2.1 (ฟังก์ชันตรีโกณมิติและกราฟ) 3.1 (สมการตรีโกณมิติ) และ 3.2 (กฎของโคไซน์และกฎของไซน์) เรียนตามลำดับ 3.1 → 3.7 เพราะแต่ละบทใช้วงกลมหนึ่งหน่วยและสูตรจากบทก่อนหน้า</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.1 · เพิ่มเติม 2.1</small>วงกลมหนึ่งหน่วยและเรเดียน</h3>
+        <p>พันเส้นจำนวนรอบวงกลมหนึ่งหน่วย · จุดปลาย P(θ) มุมบวก มุมลบ และมุมเกินหนึ่งรอบ · เรเดียน 1 เรเดียน และ π = 180° · แปลงองศากับเรเดียน · ความยาวส่วนโค้ง s = rθ และพื้นที่เซกเตอร์ · มุมในแต่ละจตุภาค</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นจำนวนพันรอบวงกลม รัศมีที่โค้งไปวางบนขอบวงกลม และจุดปลายที่ลากได้</p>
+        <div class="st"><a href="01-unit-circle-radians.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.2 · เพิ่มเติม 2.1</small>ฟังก์ชันตรีโกณมิติ</h3>
+        <p>cos θ และ sin θ คือพิกัดของจุดปลาย · ค่าอยู่ใน [−1, 1] · มุมพิเศษ π/6 π/4 π/3 จากสามเหลี่ยม · มุมอ้างอิงและเครื่องหมายในแต่ละจตุภาค · sin(−θ) cos(−θ) · tan cot sec cosec · sin²θ + cos²θ = 1</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดปลายที่ลากได้พร้อมเส้น cos และ sin สามเหลี่ยมด้านเท่าในวงกลม และเส้นสัมผัสที่ให้ความสูง tan θ</p>
+        <div class="st"><a href="02-trig-functions.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.3 · เพิ่มเติม 2.1</small>กราฟของฟังก์ชันตรีโกณมิติ</h3>
+        <p>คลี่วงกลมเป็นกราฟ y = sin x และ y = cos x · ฟังก์ชันเป็นคาบ คาบ 2π · y = tan x เส้นกำกับและคาบ π · แอมพลิจูด |a| และคาบ 2π/|b| ของ y = a sin bx · ชิงช้าสวรรค์และน้ำขึ้นน้ำลง</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดหมุนรอบวงกลมแล้วความสูงคลี่เป็นกราฟ แถบเลื่อน a และ b และกระเช้าที่หมุนพร้อมกราฟความสูง</p>
+        <div class="st"><a href="03-trig-graphs.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.4 · เพิ่มเติม 3.1</small>ฟังก์ชันตรีโกณมิติของผลบวกและผลต่าง</h3>
+        <p>cos(A − B) จากระยะทางบนวงกลม · sin(A ± B) และ tan(A ± B) · หาค่า sin 15° cos 75° tan 15° · มุมสองเท่าและมุมครึ่ง · สูตรผลคูณกับผลบวก</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดสองจุดหมุนไปพร้อมกันโดยระยะไม่เปลี่ยน สามเหลี่ยมมุมฉากสองรูปซ้อนกัน และกราฟสองข้างของสูตรที่ทับกัน</p>
+        <div class="st"><a href="04-sum-difference.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.5 · เพิ่มเติม 2.1</small>ฟังก์ชันตรีโกณมิติผกผัน</h3>
+        <p>ตัดกราฟให้เป็นหนึ่งต่อหนึ่ง · พับข้ามเส้น y = x ได้ arcsin arccos arctan · โดเมนและเรนจ์ · หาค่าบนวงกลมหนึ่งหน่วย · sin(arccos x) จากสามเหลี่ยม · arcsin(sin x) · arctan 1/2 + arctan 1/3 = π/4</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟที่ถูกตัดแล้วพับข้ามเส้น y = x และครึ่งวงกลมที่เป็นเรนจ์</p>
+        <div class="st"><a href="05-inverse-trig.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.6 · เพิ่มเติม 3.1</small>เอกลักษณ์และสมการตรีโกณมิติ</h3>
+        <p>พิสูจน์เอกลักษณ์ทีละบรรทัด และตรวจด้วยกราฟ · sin x = k และคำตอบทั่วไป · tan x = k และ sin 2x = k ในช่วง [0, 2π) · แยกตัวประกอบ ใช้เอกลักษณ์ และดึงตัวร่วม</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นแนวนอนตัดกราฟหลายจุด จุดคำตอบที่ซ้ำทุกคาบ และกราฟที่ตัดแกน X ตรงคำตอบ</p>
+        <div class="st"><a href="06-trig-equations.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 3.7 · เพิ่มเติม 3.2</small>กฎของโคไซน์และกฎของไซน์</h3>
+        <p>a² = b² + c² − 2bc cos A และพีทาโกรัส · หาด้านและมุม · พื้นที่ ½bc sin A · กฎของไซน์จากวงกลมล้อมรอบ · ความกว้างของแม่น้ำ ความสูงของตึก มุมเงย มุมก้ม และระยะระหว่างเรือ</p>
+        <p class="an">ภาพเคลื่อนไหว: สามเหลี่ยมที่ลากจุดยอดได้ จุด A ที่เลื่อนบนวงกลมล้อมรอบ และแม่น้ำ ตึก เรือ</p>
+        <div class="st"><a href="07-laws-of-sines-cosines.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>อัตราส่วนตรีโกณมิติของสามเหลี่ยมมุมฉากจาก ม.3 ทฤษฎีบทพีทาโกรัส และสูตรระยะทางระหว่างจุดจาก ม.4 บทที่ 8.1</p></div>
+      <div><h3>ภาพเดียวที่ใช้ทั้งหน่วย</h3><p>วงกลมหนึ่งหน่วย จุดปลาย P(θ) อยู่ที่ (cos θ, sin θ) ทุกสูตรในหน่วยนี้อ่านได้จากภาพนี้</p></div>
+      <div><h3>ใช้ต่อในหน่วยถัดไป</h3><p>เวกเตอร์ในหน่วยที่ 5 ใช้ cos θ หามุมระหว่างเวกเตอร์ และจำนวนเชิงซ้อนในหน่วยที่ 8 ใช้รูปเชิงขั้ว r(cos θ + i sin θ)</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 3 ของชุดคณิตศาสตร์ ม.5 · <a href="../02-functions/" style="color:inherit;font-weight:700">← หน่วยที่ 2 ฟังก์ชัน</a> · <a href="../04-matrices/" style="color:inherit;font-weight:700">หน่วยที่ 4 เมทริกซ์ →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
