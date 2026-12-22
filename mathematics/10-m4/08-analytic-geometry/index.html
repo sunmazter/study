@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 8 เรขาคณิตวิเคราะห์ · คณิตศาสตร์ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 8 เรขาคณิตวิเคราะห์ คณิตศาสตร์ ม.4 มี 6 บทเรียน ระยะทางระหว่างจุด จุดกึ่งกลาง ความชัน สมการเส้นตรง เส้นขนาน เส้นตั้งฉาก ระยะจากจุดถึงเส้นตรง วงกลม พาราโบลา วงรี ไฮเพอร์โบลา ภาคตัดกรวย สมการรูปทั่วไป การเลื่อนแกน รายวิชาเพิ่มเติม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Ring;font-weight:400 700;src:url(data:font/woff;base64,d09GRgABAAAAAANgAAoAAAAAA8AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC8AAABgRjE0UmNtYXAAAAGwAAAAPwAAAFRCtwLhZ2x5ZgAAAgAAAADtAAABIhs1Wi9oZWFkAAAA9AAAADYAAAA2MBaXvGhoZWEAAAEsAAAAIAAAACQF6wFIaG10eAAAAZQAAAAcAAAAHArEAONsb2NhAAAB8AAAABAAAAAQATIBVW1heHAAAAFMAAAAFwAAACAACgAybmFtZQAAAvAAAABKAAAAV1M/cG5wb3N0AAADPAAAACQAAAA64zPpDwABAAAAAQAAbHOL6F8PPPUAAwPoAAAAAOdNqdkAAAAA502p2f/4/9gCbANSAAAAAwACAAAAAAAAeJxjYGRgYG75d4WBgans/4//35hyGIAiKIAdALKxBzV4nGNgZGBgYGcwYGBiAAEIiQQABfwAPQB4nGNgZuxinMDAysDCQBgwCjAwOMI49kAApDweMDC3gPjMLYw6aOoVGBgA3dgE+gABzAAAAcwAQQEnADcCYgAoAPoAAAAy//gCdgBLeJxjYGBgYmBgYAZiESDJCKZZGByANA8DB1COhcFDoVpJQknqAcP//0BRJN7/fffb7768+1KBFawPDgDYcw/TAAAAAAAASgBWAG4AbgB6AJF4nGNgYnBkaGfsZrzIIM6gz8DAKMLOxs6mrKSupq5mamJuZm5mbCQuJi7GbgISUVYCyYqKgESMjUCyjN1iYupqOjpq6mJAoKYOYTnz8oqLS0mJi/PyIliMMFUo6tEUgVgMjAzmTOKMnEyxDMwMDMKmxqLml5jE3dyA4hr/bzDlMAcxcAHFzc2FhY1FlZmVmTWUo2q3TEvZ51bL6GWj/O8m0wWbP4cYcxkY//9gFmOwAqoHmsMMNIfDiVnMxgZojjcDA5M20x4GbgYGY0FjQUUgVgaS3imMEikp/14w7fl3k1H9rwuj9b+jAEU+MrUAAAB4nC2IwQnAIBAE51RIQsBPekkh14EPOQTxIdh/LuA+ZmcXSLwIf8Sd7YHDV0TS5c/JvT2QebQN02qrl4nSGJh3dS46hfkBz5wJbAAAeJxjYGLAD9iB+C4jEyMzAzNDPIM2S3FpQS5LUX5+CQAsyAUM) format('woff');unicode-range:U+2218,U+207B,U+221A,U+E000,U+48}
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Ring,Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Ring,Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Ring,Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Ring,Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.tt{fill:var(--card);stroke:var(--ink);stroke-width:3}.th{fill:#ffe8a3}.tl{stroke:var(--line);stroke-width:2}.tv{font:700 26px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tv.t{fill:#0c9b74}.tv.f{fill:#e5383b}.thd{font:700 24px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.cvH{fill:none;stroke:#7048e8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;animation:dr2 2s ease-out .2s both}@keyframes dr2{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sgn{font:700 30px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}.sgn.p{fill:#0c9b74}.sgn.m{fill:#e5383b}
+@media(prefers-reduced-motion:reduce){.cvH{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์ ม.4</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 8 เรขาคณิตวิเคราะห์</h1>
+      <p class="lead"><span class="tk a">เพิ่มเติม</span> 6 บทเรียนเรื่องจุดและเส้นตรง วงกลม พาราโบลา วงรี ไฮเพอร์โบลา และภาคตัดกรวย ใช้พิกัดและสมการอธิบายรูปเรขาคณิต ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-points-lines.html">เริ่มบทที่ 8.1: จุดและเส้นตรง</a>
+      <div class="facts">
+        <div><b>6</b>บทเรียน</div>
+        <div><b>24</b>ภาพเคลื่อนไหว</div>
+        <div><b>48</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="วงรีและไฮเพอร์โบลาที่มีโฟกัสชุดเดียวกันที่ (−4, 0) และ (4, 0) จุดบนวงรีมีผลบวกของระยะถึงโฟกัสเท่ากับ 10 จุดบนไฮเพอร์โบลามีผลต่างเท่ากับ 4"><path d="M30 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M60 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M90 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M120 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M150 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M180 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M210 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M240 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M270 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M300 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M330 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M360 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M390 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M420 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M450 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M480 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M510 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M540 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M570 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M600 376V16" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 376H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 346H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 316H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 286H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 256H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 226H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 196H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 166H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 136H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 106H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 76H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 46H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 16H600" style="stroke:var(--line);stroke-width:1.5"/><path d="M30 196H600M300 376V16" style="stroke:var(--ink);stroke-width:3.5"/><path d="M450.0 196.0L449.8 191.3L449.2 186.6L448.2 181.9L446.7 177.3L444.9 172.7L442.7 168.2L440.0 163.7L437.0 159.4L433.7 155.1L429.9 151.0L425.8 147.0L421.4 143.1L416.6 139.4L411.5 135.8L406.1 132.4L400.4 129.1L394.4 126.1L388.2 123.2L381.7 120.5L375.0 118.1L368.1 115.8L361.0 113.8L353.8 112.0L346.4 110.4L338.8 109.1L331.2 108.0L323.5 107.1L315.7 106.5L307.9 106.1L300.0 106.0L292.1 106.1L284.3 106.5L276.5 107.1L268.8 108.0L261.2 109.1L253.6 110.4L246.2 112.0L239.0 113.8L231.9 115.8L225.0 118.1L218.3 120.5L211.8 123.2L205.6 126.1L199.6 129.1L193.9 132.4L188.5 135.8L183.4 139.4L178.6 143.1L174.2 147.0L170.1 151.0L166.3 155.1L163.0 159.4L160.0 163.7L157.3 168.2L155.1 172.7L153.3 177.3L151.8 181.9L150.8 186.6L150.2 191.3L150.0 196.0L150.2 200.7L150.8 205.4L151.8 210.1L153.3 214.7L155.1 219.3L157.3 223.8L160.0 228.3L163.0 232.6L166.3 236.9L170.1 241.0L174.2 245.0L178.6 248.9L183.4 252.6L188.5 256.2L193.9 259.6L199.6 262.9L205.6 265.9L211.8 268.8L218.3 271.5L225.0 273.9L231.9 276.2L239.0 278.2L246.2 280.0L253.6 281.6L261.2 282.9L268.8 284.0L276.5 284.9L284.3 285.5L292.1 285.9L300.0 286.0L307.9 285.9L315.7 285.5L323.5 284.9L331.2 284.0L338.8 282.9L346.4 281.6L353.8 280.0L361.0 278.2L368.1 276.2L375.0 273.9L381.7 271.5L388.2 268.8L394.4 265.9L400.4 262.9L406.1 259.6L411.5 256.2L416.6 252.6L421.4 248.9L425.8 245.0L429.9 241.0L433.7 236.9L437.0 232.6L440.0 228.3L442.7 223.8L444.9 219.3L446.7 214.7L448.2 210.1L449.2 205.4L449.8 200.7L450.0 196.0" style="fill:none;stroke:#2f6fdf;stroke-width:6"/><path d="M420.0 376.0L416.6 369.3L413.4 362.7L410.3 356.3L407.3 350.1L404.4 344.1L401.7 338.2L399.0 332.5L396.5 326.9L394.1 321.5L391.7 316.2L389.5 311.0L387.4 306.0L385.3 301.0L383.4 296.2L381.5 291.5L379.7 286.9L378.0 282.4L376.4 278.0L374.9 273.7L373.5 269.5L372.1 265.3L370.8 261.3L369.6 257.3L368.5 253.3L367.5 249.4L366.5 245.6L365.6 241.9L364.7 238.1L364.0 234.5L363.3 230.8L362.7 227.2L362.1 223.7L361.6 220.2L361.2 216.7L360.8 213.2L360.5 209.7L360.3 206.3L360.1 202.8L360.0 199.4L360.0 196.0L360.0 192.6L360.1 189.2L360.3 185.7L360.5 182.3L360.8 178.8L361.2 175.3L361.6 171.8L362.1 168.3L362.7 164.8L363.3 161.2L364.0 157.5L364.7 153.9L365.6 150.1L366.5 146.4L367.5 142.6L368.5 138.7L369.6 134.7L370.8 130.7L372.1 126.7L373.5 122.5L374.9 118.3L376.4 114.0L378.0 109.6L379.7 105.1L381.5 100.5L383.4 95.8L385.3 91.0L387.4 86.0L389.5 81.0L391.7 75.8L394.1 70.5L396.5 65.1L399.0 59.5L401.7 53.8L404.4 47.9L407.3 41.9L410.3 35.7L413.4 29.3L416.6 22.7L420.0 16.0M180.0 376.0L183.4 369.3L186.6 362.7L189.7 356.3L192.7 350.1L195.6 344.1L198.3 338.2L201.0 332.5L203.5 326.9L205.9 321.5L208.3 316.2L210.5 311.0L212.6 306.0L214.7 301.0L216.6 296.2L218.5 291.5L220.3 286.9L222.0 282.4L223.6 278.0L225.1 273.7L226.5 269.5L227.9 265.3L229.2 261.3L230.4 257.3L231.5 253.3L232.5 249.4L233.5 245.6L234.4 241.9L235.3 238.1L236.0 234.5L236.7 230.8L237.3 227.2L237.9 223.7L238.4 220.2L238.8 216.7L239.2 213.2L239.5 209.7L239.7 206.3L239.9 202.8L240.0 199.4L240.0 196.0L240.0 192.6L239.9 189.2L239.7 185.7L239.5 182.3L239.2 178.8L238.8 175.3L238.4 171.8L237.9 168.3L237.3 164.8L236.7 161.2L236.0 157.5L235.3 153.9L234.4 150.1L233.5 146.4L232.5 142.6L231.5 138.7L230.4 134.7L229.2 130.7L227.9 126.7L226.5 122.5L225.1 118.3L223.6 114.0L222.0 109.6L220.3 105.1L218.5 100.5L216.6 95.8L214.7 91.0L212.6 86.0L210.5 81.0L208.3 75.8L205.9 70.5L203.5 65.1L201.0 59.5L198.3 53.8L195.6 47.9L192.7 41.9L189.7 35.7L186.6 29.3L183.4 22.7L180.0 16.0" style="fill:none;stroke:#e8590c;stroke-width:6;stroke-linecap:round"/><path d="M390.0 124.0L180.0 196.0" style="stroke:#2f6fdf;stroke-width:3;stroke-dasharray:7 6"/><path d="M390.0 124.0L420.0 196.0" style="stroke:#2f6fdf;stroke-width:3;stroke-dasharray:7 6"/><path d="M220.6 286.0L180.0 196.0" style="stroke:#e8590c;stroke-width:3;stroke-dasharray:7 6"/><path d="M220.6 286.0L420.0 196.0" style="stroke:#e8590c;stroke-width:3;stroke-dasharray:7 6"/><g class="pop" style="animation-delay:0.3s"><circle cx="180.0" cy="196.0" r="10" style="fill:#d6336c;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:0.5s"><circle cx="420.0" cy="196.0" r="10" style="fill:#d6336c;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:0.9s"><circle cx="390.0" cy="124.0" r="9" style="fill:#2f6fdf;stroke:#fff;stroke-width:3"/></g><g class="pop" style="animation-delay:1.2s"><circle cx="220.6" cy="286.0" r="9" style="fill:#e8590c;stroke:#fff;stroke-width:3"/></g><text class="sgn" style="fill:#2f6fdf;font-size:23px;text-anchor:start" x="42.0" y="49.0">PF₁ + PF₂ = 10</text><text class="sgn" style="fill:#e8590c;font-size:21px;text-anchor:start" x="432.0" y="358.0">|PF₁ − PF₂| = 4</text><text class="sgn" style="fill:#d6336c;font-size:19px" x="420" y="223.0" text-anchor="middle">F₂</text><text class="sgn" style="fill:#d6336c;font-size:19px" x="180" y="223.0" text-anchor="middle">F₁</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>หน่วยนี้เป็นรายวิชาเพิ่มเติมทั้งหน่วย อยู่ในเส้นทางสายวิทย์ (เพิ่มเติม การวัดและเรขาคณิต ข้อ 1.1) เรียนตามลำดับ 8.1 → 8.2 → 8.3 → 8.4 → 8.5 → 8.6 บทที่ 8.2 เปิดด้วยระนาบตัดกรวย ส่วนบทที่ 8.6 รวมทุกภาคตัดกรวยเข้าด้วยกัน</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 8.1 · เพิ่มเติม เรขาคณิต 1.1</small>จุดและเส้นตรง</h3>
+        <p>ระยะทางระหว่างจุดและจุดกึ่งกลาง · ความชัน · สมการเส้นตรงรูปจุดกับความชัน สองจุด และรูปทั่วไป · เส้นขนาน เส้นตั้งฉาก m<sub>1</sub>m<sub>2</sub> = −1 · ระยะจากจุดถึงเส้นตรง</p>
+        <p class="an">ภาพเคลื่อนไหว: สามเหลี่ยมมุมฉากที่ให้ระยะทาง ขั้นบันไดของความชัน และเส้นตรงที่หมุน 90° ได้เส้นตั้งฉาก</p>
+        <div class="st"><a href="01-points-lines.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 8.2 · เพิ่มเติม เรขาคณิต 1.1</small>วงกลม</h3>
+        <p>ระนาบตัดกรวยคู่ได้ภาคตัดกรวยสี่แบบ · วงกลมคือเซตของจุดที่ห่างจากจุดศูนย์กลางเท่ากัน · (x − h)² + (y − k)² = r² · จุดภายใน บน ภายนอก · ทำกำลังสองสมบูรณ์จากรูปทั่วไป</p>
+        <p class="an">ภาพเคลื่อนไหว: ระนาบเอียงตัดกรวยคู่ เชือกยาว r วาดวงกลม และจุดที่ลากได้พร้อมระยะถึงจุดศูนย์กลาง</p>
+        <div class="st"><a href="02-circles.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 8.3 · เพิ่มเติม เรขาคณิต 1.1</small>พาราโบลา</h3>
+        <p>ระยะถึงโฟกัสเท่ากับระยะถึงไดเรกตริกซ์ · y² = 4cx และ x² = 4cy · เลตัสเรกตัม · จุดยอด (h, k) · จานดาวเทียม ไฟหน้ารถ สะพานแขวน</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดที่ลากบนพาราโบลาพร้อมสองเส้นที่ยาวเท่ากันเสมอ และคลื่นที่สะท้อนเข้าโฟกัส</p>
+        <div class="st"><a href="03-parabolas.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 8.4 · เพิ่มเติม เรขาคณิต 1.1</small>วงรี</h3>
+        <p>ผลบวกของระยะถึงโฟกัสเท่ากับ 2a · a² = b² + c² · แกนเอกแนวนอนและแนวตั้ง · จุดศูนย์กลาง (h, k) · วงโคจรของโลก ห้องกระซิบ อุโมงค์</p>
+        <p class="an">ภาพเคลื่อนไหว: เชือกผูกหมุดสองตัววาดวงรี และโลกที่โคจรเร็วขึ้นเมื่อใกล้ดวงอาทิตย์</p>
+        <div class="st"><a href="04-ellipses.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 8.5 · เพิ่มเติม เรขาคณิต 1.1</small>ไฮเพอร์โบลา</h3>
+        <p>ผลต่างของระยะถึงโฟกัสเท่ากับ 2a · สองกิ่ง · กรอบสี่เหลี่ยมและเส้นกำกับ · c² = a² + b² · จุดศูนย์กลาง (h, k) · หาตำแหน่งจากเวลาที่ได้ยินเสียง หอระบายความร้อน</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดที่ลากบนสองกิ่ง กิ่งที่เข้าใกล้เส้นกำกับ และสามสถานีที่หาตำแหน่งฟ้าผ่า</p>
+        <div class="st"><a href="05-hyperbolas.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 8.6 · เพิ่มเติม เรขาคณิต 1.1</small>ภาคตัดกรวยและสมการรูปทั่วไป</h3>
+        <p>มุมเอียงของระนาบบอกชนิดของภาคตัดกรวย · ภาคตัดกรวยลดรูป · บอกชนิดจาก Ax² + Cy² + Dx + Ey + F = 0 · การเลื่อนแกน · จุดตัดของเส้นตรงกับวงกลม เส้นสัมผัส</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบเลื่อนมุมเอียงของระนาบ แกนที่เลื่อนไปทับจุดศูนย์กลาง และเส้นตรงที่เลื่อนจนสัมผัสวงกลม</p>
+        <div class="st"><a href="06-conic-sections.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ทฤษฎีบทพีทาโกรัสใช้หาระยะทาง การทำกำลังสองสมบูรณ์ใช้จัดรูปสมการ และการเลื่อนกราฟ y = a(x − h)² + k ใน<a href="../06-functions/02-function-graphs.html" style="color:inherit;font-weight:700">บทที่ 6.2</a> ใช้กับจุดศูนย์กลาง (h, k)</p></div>
+      <div><h3>ค่าประมาณที่ใช้ทั้งหน่วย</h3><p>√2 ≈ 1.414 · √3 ≈ 1.732 ตัวเลขในโจทย์ประยุกต์ เช่น วงโคจรของโลกและอัตราเร็วเสียง เป็นค่าประมาณ โจทย์บอกค่าไว้ทุกครั้ง</p></div>
+      <div><h3>ใช้ต่อในวิชาอื่น</h3><p>วงโคจรของดาวเคราะห์และดาวหาง กระจกโค้งและจานรับสัญญาณ เส้นทางของวัตถุที่ถูกโยน และการหาตำแหน่งจากเวลาที่สัญญาณมาถึง</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 8 ของชุดคณิตศาสตร์ ม.4 · <a href="../07-exp-log/" style="color:inherit;font-weight:700">หน่วยที่ 7 เอกซ์โพเนนเชียลและลอการิทึม</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
