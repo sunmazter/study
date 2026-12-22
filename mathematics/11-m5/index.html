@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์ ม.5</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนคณิตศาสตร์มัธยมศึกษาปีที่ 5 จำนวน 10 หน่วย 35 บทเรียน ทั้งรายวิชาพื้นฐานและรายวิชาเพิ่มเติม (สายวิทย์) รากที่ n เลขยกกำลังตรรกยะ ฟังก์ชันเชิงเส้น ฟังก์ชันกำลังสอง ฟังก์ชันขั้นบันได ฟังก์ชันเอกซ์โพเนนเชียล ฟังก์ชันตรีโกณมิติ วงกลมหนึ่งหน่วย เรเดียน กฎของไซน์และโคไซน์ เมทริกซ์ ดีเทอร์มิแนนต์ เมทริกซ์ผกผัน เวกเตอร์ในสามมิติ ผลคูณเชิงสเกลาร์ ผลคูณเชิงเวกเตอร์ ลำดับและอนุกรม ดอกเบี้ยและมูลค่าของเงิน ค่ารายงวด จำนวนเชิงซ้อน รูปเชิงขั้ว ทฤษฎีบทของเดอมัวร์ การเรียงสับเปลี่ยนเชิงวงกลม ทฤษฎีบททวินาม ความน่าจะเป็น">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์</a>
+      <h1>คณิตศาสตร์ ม.5</h1>
+      <p class="lead">10 หน่วย 35 บทเรียนสำหรับมัธยมศึกษาปีที่ 5 ทั้งรายวิชาพื้นฐานและรายวิชาเพิ่มเติม เลขยกกำลัง ฟังก์ชัน ลำดับและอนุกรม ดอกเบี้ย ฟังก์ชันตรีโกณมิติ เมทริกซ์ เวกเตอร์ จำนวนเชิงซ้อน หลักการนับ และความน่าจะเป็น ทุกบทมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <span class="go">กำลังเตรียมหน่วยที่ 1…</span>
+      <div class="facts">
+        <div><b>10</b>หน่วย</div>
+        <div><b>35</b>บทเรียน</div>
+        <div><b>2</b>เส้นทาง</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="วงกลมหนึ่งหน่วย จุดบนวงกลมที่มุม θ มีความสูงเท่ากับ sin θ เมื่อคลี่มุมออกไปทางขวาได้กราฟ y = sin x"><path class="ax" d="M22 200H608M150 72V328M290 80V320"/><circle cx="150" cy="200" r="110" style="fill:none;stroke:#2f6fdf;stroke-width:5"/><path d="M184.0 200.0A34 34 0 0 0 167.0 170.6" style="fill:none;stroke:#e8590c;stroke-width:4"/><path d="M150 200L205.0 104.7" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/><path d="M205.0 104.7V200" style="stroke:#e5383b;stroke-width:5;stroke-linecap:round"/><path d="M205.0 104.7H341.7" style="stroke:var(--soft);stroke-width:3;stroke-dasharray:8 7"/><path class="ln" d="M290.0 200.0L292.6 194.2L295.2 188.5L297.8 182.8L300.3 177.1L302.9 171.5L305.5 166.0L308.1 160.6L310.7 155.3L313.2 150.1L315.8 145.0L318.4 140.1L321.0 135.3L323.6 130.8L326.2 126.4L328.8 122.2L331.3 118.3L333.9 114.5L336.5 111.0L339.1 107.7L341.7 104.7L344.2 102.0L346.8 99.5L349.4 97.3L352.0 95.4L354.6 93.7L357.2 92.4L359.8 91.4L362.3 90.6L364.9 90.2L367.5 90.0L370.1 90.2L372.7 90.6L375.2 91.4L377.8 92.4L380.4 93.7L383.0 95.4L385.6 97.3L388.2 99.5L390.8 102.0L393.3 104.7L395.9 107.7L398.5 111.0L401.1 114.5L403.7 118.3L406.2 122.2L408.8 126.4L411.4 130.8L414.0 135.3L416.6 140.1L419.2 145.0L421.8 150.1L424.3 155.3L426.9 160.6L429.5 166.0L432.1 171.5L434.7 177.1L437.2 182.8L439.8 188.5L442.4 194.2L445.0 200.0L447.6 205.8L450.2 211.5L452.8 217.2L455.3 222.9L457.9 228.5L460.5 234.0L463.1 239.4L465.7 244.7L468.2 249.9L470.8 255.0L473.4 259.9L476.0 264.7L478.6 269.2L481.2 273.6L483.8 277.8L486.3 281.7L488.9 285.5L491.5 289.0L494.1 292.3L496.7 295.3L499.2 298.0L501.8 300.5L504.4 302.7L507.0 304.6L509.6 306.3L512.2 307.6L514.8 308.6L517.3 309.4L519.9 309.8L522.5 310.0L525.1 309.8L527.7 309.4L530.2 308.6L532.8 307.6L535.4 306.3L538.0 304.6L540.6 302.7L543.2 300.5L545.8 298.0L548.3 295.3L550.9 292.3L553.5 289.0L556.1 285.5L558.7 281.7L561.2 277.8L563.8 273.6L566.4 269.2L569.0 264.7L571.6 259.9L574.2 255.0L576.8 249.9L579.3 244.7L581.9 239.4L584.5 234.0L587.1 228.5L589.7 222.9L592.2 217.2L594.8 211.5L597.4 205.8L600.0 200.0" style="stroke:#7048e8"/><path d="M341.7 104.7V200" style="stroke:#e5383b;stroke-width:5;stroke-linecap:round"/><g class="pop" style="animation-delay:.4s"><circle class="dt" cx="205.0" cy="104.7" r="10"/></g><g class="pop" style="animation-delay:1.4s"><circle cx="341.7" cy="104.7" r="10" style="fill:#7048e8;stroke:#fff;stroke-width:3"/></g><text class="lbl" x="200" y="188" style="fill:#e8590c;font-size:20px">θ</text><text class="lbs" x="251.0" y="160.4" style="fill:#e5383b">sin θ</text><text class="lbl" x="522.5" y="88" style="fill:#7048e8">y = sin x</text><text class="lbs" x="429.0" y="226">π</text><text class="lbs" x="580.0" y="188">2π</text><text class="lbs" x="150" y="354">วงกลมหนึ่งหน่วย</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 10 หน่วย 35 บทเรียน</h2>
+    <p>เรียงตามตัวชี้วัดรายวิชาพื้นฐานและผลการเรียนรู้รายวิชาเพิ่มเติมของหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560) ต่อยอดจาก<a href="../10-m4/" style="color:inherit;font-weight:700">ชุด ม.4</a> ทุกหน่วยมีหลายบทเรียน ชุดนี้กำลังทำ บทที่เสร็จแล้วจะมีปุ่ม “เข้าเรียน”</p>
+    <div class="paths">
+      <div><h3><span class="tk b">พื้นฐาน</span> ผู้เรียนทั่วไป</h3><p>หน่วยที่ 1, 2, 6, 7 รวม 9 บทเรียน</p></div>
+      <div><h3><span class="tk a">เพิ่มเติม</span> แผนการเรียนวิทยาศาสตร์</h3><p>หน่วยที่ 3, 4, 5, 8, 9, 10 รวม 26 บทเรียน (เลขยกกำลังและฟังก์ชันเรียนแล้วใน ม.4 แบบลึกกว่า ลำดับและอนุกรมเรียนใน ม.6 แต่เปิดหน่วยที่ 6–7 ก่อนได้)</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 1 · ค 1.1 ม.5/1</small>เลขยกกำลัง</h3>
+        <p>รากที่ n จำนวนจริงในรูปกรณฑ์ เลขยกกำลังที่มีเลขชี้กำลังเป็นจำนวนตรรกยะ และการเปรียบเทียบขนาด</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกบาศก์ที่รู้ปริมาตรหาความยาวด้าน และก้าวคูณที่แบ่งเป็นก้าวย่อย</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t">รากที่ n และจำนวนจริงในรูปกรณฑ์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">1.2</span><span class="t">เลขยกกำลังที่มีเลขชี้กำลังเป็นจำนวนตรรกยะ</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k dat">ฟังก์ชัน</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 2 · ค 1.2 ม.5/1</small>ฟังก์ชัน</h3>
+        <p>ฟังก์ชันเชิงเส้น กำลังสอง ขั้นบันได และเอกซ์โพเนนเชียล ใช้กราฟอธิบายสถานการณ์จริง</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบเลื่อนค่าในสูตรแล้วกราฟเปลี่ยนทันที และค่าส่งพัสดุเป็นขั้นบันได</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t">ฟังก์ชันและฟังก์ชันเชิงเส้น</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">2.2</span><span class="t">ฟังก์ชันกำลังสอง</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">2.3</span><span class="t">ฟังก์ชันขั้นบันไดและฟังก์ชันเอกซ์โพเนนเชียล</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">ตรีโกณมิติ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 3 · เพิ่มเติม 2.1 · 3.1 · 3.2</small>ฟังก์ชันตรีโกณมิติ</h3>
+        <p>วงกลมหนึ่งหน่วย เรเดียน กราฟ สูตรผลบวกและผลต่าง ฟังก์ชันผกผัน สมการ และกฎของไซน์และโคไซน์</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดหมุนรอบวงกลมแล้วความสูงคลี่ออกเป็นกราฟ y = sin x</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t">วงกลมหนึ่งหน่วยและเรเดียน</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.2</span><span class="t">ฟังก์ชันตรีโกณมิติ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.3</span><span class="t">กราฟของฟังก์ชันตรีโกณมิติ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.4</span><span class="t">ฟังก์ชันตรีโกณมิติของผลบวกและผลต่าง</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.5</span><span class="t">ฟังก์ชันตรีโกณมิติผกผัน</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.6</span><span class="t">เอกลักษณ์และสมการตรีโกณมิติ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.7</span><span class="t">กฎของโคไซน์และกฎของไซน์</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 4 · เพิ่มเติม 3.3 · 3.4 · 3.5</small>เมทริกซ์</h3>
+        <p>การบวกและการคูณเมทริกซ์ เมทริกซ์สลับเปลี่ยน ดีเทอร์มิแนนต์ เมทริกซ์ผกผัน และการแก้ระบบสมการ</p>
+        <p class="an">ภาพเคลื่อนไหว: แถวเลื่อนมาทาบหลักแล้วรวมลงช่องเดียว และดีเทอร์มิแนนต์เป็นพื้นที่</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t">เมทริกซ์ การบวก และเมทริกซ์สลับเปลี่ยน</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">4.2</span><span class="t">การคูณเมทริกซ์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">4.3</span><span class="t">ดีเทอร์มิแนนต์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">4.4</span><span class="t">เมทริกซ์ผกผันและระบบสมการ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">4.5</span><span class="t">การดำเนินการตามแถว</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k geo">เรขาคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 5 · เพิ่มเติม เรขาคณิต 2.1 · 2.2</small>เวกเตอร์ในสามมิติ</h3>
+        <p>ระบบพิกัดสามมิติ การบวกและการคูณเวกเตอร์ด้วยสเกลาร์ ผลคูณเชิงสเกลาร์ และผลคูณเชิงเวกเตอร์</p>
+        <p class="an">ภาพเคลื่อนไหว: กล่องสามมิติที่หมุนมุมมองได้ ลูกศรต่อหัวต่อหาง และกฎมือขวา</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t">ระบบพิกัดฉากสามมิติ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">5.2</span><span class="t">เวกเตอร์ การบวก การลบ และการคูณด้วยสเกลาร์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">5.3</span><span class="t">ผลคูณเชิงสเกลาร์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">5.4</span><span class="t">ผลคูณเชิงเวกเตอร์</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units" start="6">
+      <li>
+        <div class="top"><span class="k pat">แบบรูป</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 6 · ค 1.2 ม.5/2</small>ลำดับและอนุกรม</h3>
+        <p>ลำดับเลขคณิต ลำดับเรขาคณิต และผลบวกของอนุกรมทั้งสองแบบ</p>
+        <p class="an">ภาพเคลื่อนไหว: แท่งบันไดสองชุดกลับหัวต่อกันเป็นสี่เหลี่ยม</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t">ลำดับเลขคณิตและลำดับเรขาคณิต</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">6.2</span><span class="t">อนุกรมเลขคณิตและอนุกรมเรขาคณิต</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">การเงิน</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 7 · ค 1.3 ม.5/1</small>ดอกเบี้ยและมูลค่าของเงิน</h3>
+        <p>ดอกเบี้ยคงต้นและทบต้น มูลค่าปัจจุบันและมูลค่าอนาคต และค่ารายงวด</p>
+        <p class="an">ภาพเคลื่อนไหว: เงินแต่ละงวดเลื่อนไปตามเส้นเวลาและโตขึ้นด้วยดอกเบี้ย</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t">ดอกเบี้ยและมูลค่าของเงิน</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">7.2</span><span class="t">ค่ารายงวด</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k num">จำนวน</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 8 · เพิ่มเติม 1.1 · 1.2 · 3.6</small>จำนวนเชิงซ้อน</h3>
+        <p>จำนวนเชิงซ้อนและการดำเนินการ ระนาบเชิงซ้อน รูปเชิงขั้ว รากที่ n และสมการพหุนาม</p>
+        <p class="an">ภาพเคลื่อนไหว: การคูณคือการหมุนและยืดลูกศร และรากที่ n เรียงเป็นรูปหลายเหลี่ยม</p>
+        <ol class="ls">
+          <li><span class="n">8.1</span><span class="t">จำนวนเชิงซ้อนและการดำเนินการ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.2</span><span class="t">ระนาบเชิงซ้อนและค่าสัมบูรณ์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.3</span><span class="t">รูปเชิงขั้วและทฤษฎีบทของเดอมัวร์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.4</span><span class="t">รากที่ n ของจำนวนเชิงซ้อน</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.5</span><span class="t">สมการพหุนาม</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k prb">การนับ</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 9 · เพิ่มเติม ความน่าจะเป็น 1.1</small>หลักการนับเบื้องต้น</h3>
+        <p>การเรียงสับเปลี่ยนที่มีสิ่งของซ้ำ การเรียงสับเปลี่ยนเชิงวงกลม และทฤษฎีบททวินาม</p>
+        <p class="an">ภาพเคลื่อนไหว: หมุนโต๊ะกลมแล้วแบบที่เหมือนกันรวมเป็นแบบเดียว</p>
+        <ol class="ls">
+          <li><span class="n">9.1</span><span class="t">การเรียงสับเปลี่ยนเชิงเส้นที่มีสิ่งของซ้ำ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">9.2</span><span class="t">การเรียงสับเปลี่ยนเชิงวงกลม</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">9.3</span><span class="t">ทฤษฎีบททวินาม</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k prb">ความน่าจะเป็น</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 10 · เพิ่มเติม ความน่าจะเป็น 1.2</small>ความน่าจะเป็น</h3>
+        <p>หาความน่าจะเป็นด้วยหลักการนับ และกฎของความน่าจะเป็น</p>
+        <p class="an">ภาพเคลื่อนไหว: สุ่มพันครั้งเทียบกับค่าที่คำนวณ และระบายเหตุการณ์บนแผนภาพเวนน์</p>
+        <ol class="ls">
+          <li><span class="n">10.1</span><span class="t">ความน่าจะเป็นที่ใช้การนับ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">10.2</span><span class="t">กฎของความน่าจะเป็น</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านวิธีทำทีละบรรทัด จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ดูป้ายก่อนเรียน</h3><p>ป้าย “พื้นฐาน” คือเนื้อหาของผู้เรียนทุกคน ป้าย “เพิ่มเติม” คือเนื้อหาของแผนการเรียนวิทยาศาสตร์ ส่วนที่เกินพื้นฐานในบทพื้นฐานจะมีป้ายบอกที่หัวส่วน</p></div>
+      <div><h3>ใช้คู่กับหนังสือเรียน</h3><p>ลำดับบทใกล้เคียงกับหนังสือเรียนรายวิชาพื้นฐานและรายวิชาเพิ่มเติม สสวท. ใช้ทบทวนหลังเรียนในห้อง หรือเปิดให้ดูบนจอหน้าชั้น</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามตัวชี้วัดคณิตศาสตร์พื้นฐาน ม.5 และผลการเรียนรู้คณิตศาสตร์เพิ่มเติม ม.5 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../10-m4/" style="color:inherit;font-weight:700">ดูชุด ม.4</a></div></footer>
+</body>
+</html>
