@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 พอลิเมอร์ · เคมี ม.6</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 4 พอลิเมอร์ เคมี ม.6 มี 6 บทเรียน มอนอเมอร์และปฏิกิริยาการเกิดพอลิเมอร์แบบเติม ปฏิกิริยาการเกิดพอลิเมอร์แบบควบแน่น โครงสร้างกับสมบัติของพอลิเมอร์ พลาสติกและผลิตภัณฑ์ยาง การปรับปรุงสมบัติของพอลิเมอร์ ผลกระทบของพอลิเมอร์และแนวทางแก้ไข">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี ม.6</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 4 <span style="white-space:nowrap">พอลิเมอร์</span></h1>
+      <p class="lead">6 บทเรียน โมเลกุลเล็กต่อกันเป็นสายยาวได้อย่างไร และรูปร่างของสายทำให้วัสดุต่างกันแค่ไหน ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-addition-polymers.html">เริ่มบทที่ 4.1: มอนอเมอร์และปฏิกิริยาการเกิดพอลิเมอร์แบบเติม</a>
+      <div class="facts">
+        <div><b>6</b>บทเรียน</div>
+        <div><b>24</b>ภาพเคลื่อนไหว</div>
+        <div><b>48</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="มอนอเมอร์สามโมเลกุลเปิดพันธะคู่แล้วต่อกันเป็นสายพอลิเมอร์"><path d="M84 82L156 82" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><path d="M84 98L156 98" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="84.0" cy="90.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="84" y="98.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">C</text><circle class="pop" cx="156.0" cy="90.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="156" y="98.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">C</text><path d="M274 82L346 82" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><path d="M274 98L346 98" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="274.0" cy="90.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.10s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="274" y="98.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.10s">C</text><circle class="pop" cx="346.0" cy="90.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.10s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="346" y="98.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.10s">C</text><path d="M464 82L536 82" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><path d="M464 98L536 98" style="fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="464.0" cy="90.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="464" y="98.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">C</text><circle class="pop" cx="536.0" cy="90.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="536" y="98.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">C</text><path d="M310 140L310 196M316 185L310 196L304 185" style="fill:none;stroke:#e8590c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M20 270L60 250L160 290L260 250L360 290L460 250L560 290L600 250" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="60.0" cy="250.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.30s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="60" y="258.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.30s">C</text><circle class="pop" cx="160.0" cy="290.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.38s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="160" y="298.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.38s">C</text><circle class="pop" cx="260.0" cy="250.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.46s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="260" y="258.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.46s">C</text><circle class="pop" cx="360.0" cy="290.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.54s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="360" y="298.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.54s">C</text><circle class="pop" cx="460.0" cy="250.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.62s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="460" y="258.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.62s">C</text><circle class="pop" cx="560.0" cy="290.0" r="26" style="fill:#4a4f57;fill-opacity:1;animation-delay:0.70s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="560" y="298.32" style="fill:#fff;font:700 23px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">C</text><text class="pop" x="310" y="40" style="fill:#2f6fdf;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">มอนอเมอร์มีพันธะคู่</text><text class="pop" x="310" y="362" style="fill:#e5383b;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.80s">พอลิเมอร์: ต่อกันเป็นสายยาว</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนบทที่ 4.1–4.3 ตามลำดับก่อน บทที่ 4.4–4.6 สลับกันได้</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k pat">พอลิเมอร์</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.1</small>มอนอเมอร์และปฏิกิริยาการเกิด<span style="white-space:nowrap">พอลิเมอร์</span>แบบเติม</h3>
+        <p>มอนอเมอร์ · พันธะคู่เปิด · หน่วยซ้ำ · มวลต่อโมล</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกปัดมอนอเมอร์ต่อกันเป็นสาย</p>
+        <div class="st"><a href="01-addition-polymers.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">พอลิเมอร์</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.2</small>ปฏิกิริยาการเกิด<span style="white-space:nowrap">พอลิเมอร์</span>แบบควบแน่น</h3>
+        <p>สองปลาย · PET ไนลอน PLA · นับน้ำ · แยกประเภท</p>
+        <p class="an">ภาพเคลื่อนไหว: มอนอเมอร์สองชนิดต่อกันแล้วปล่อยน้ำ</p>
+        <div class="st"><a href="02-condensation-polymers.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">พอลิเมอร์</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.3</small>โครงสร้างกับสมบัติของ<span style="white-space:nowrap">พอลิเมอร์</span></h3>
+        <p>เส้น กิ่ง ร่างแห · HDPE LDPE · แรงระหว่างสาย · การใช้งาน</p>
+        <p class="an">ภาพเคลื่อนไหว: สายแบบเส้น แบบกิ่ง และแบบร่างแห</p>
+        <div class="st"><a href="03-structure-properties.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">พอลิเมอร์</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.4</small>พลาสติกและผลิตภัณฑ์ยาง</h3>
+        <p>ให้ความร้อน · ลอยจม · หมายเลข 1–7 · ยาง</p>
+        <p class="an">ภาพเคลื่อนไหว: ให้ความร้อนแล้วดูว่าสายเลื่อนได้หรือไม่</p>
+        <div class="st"><a href="04-plastics-rubber.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">พอลิเมอร์</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.5</small>การปรับปรุงสมบัติของ<span style="white-space:nowrap">พอลิเมอร์</span></h3>
+        <p>วัลคาไนเซชัน · โคพอลิเมอร์ · สารเติมแต่ง · พอลิเมอร์เฉพาะงาน</p>
+        <p class="an">ภาพเคลื่อนไหว: เชื่อมสายยางด้วยสะพานกำมะถัน</p>
+        <div class="st"><a href="05-improving-polymers.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">พอลิเมอร์</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.6</small>ผลกระทบของ<span style="white-space:nowrap">พอลิเมอร์</span>และแนวทางแก้ไข</h3>
+        <p>ปลายทาง · ไมโครพลาสติก · แนวทางจัดการ · คำนวณการลด</p>
+        <p class="an">ภาพเคลื่อนไหว: แผนภาพวงกลมแสดงปลายทางของขยะพลาสติกทั่วโลก</p>
+        <div class="st"><a href="06-polymer-waste.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ปฏิกิริยาการเติม เอสเทอริฟิเคชัน และการสังเคราะห์เอไมด์จากหน่วยที่ 3</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>สายพอลิเมอร์แบบเส้น แบบกิ่ง และแบบร่างแห สั้นกว่าของจริงมาก</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ความรู้เรื่องวัสดุใช้ต่อในโครงงานหน่วยที่ 5</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 4 ของชุดเคมี ม.6 · <a href="../03-properties-reactions/" style="color:inherit;font-weight:700">← หน่วยที่ 3 สมบัติและปฏิกิริยาของสารประกอบอินทรีย์</a> · <a href="../05-chemistry-problem-solving/" style="color:inherit;font-weight:700">หน่วยที่ 5 เคมีกับการแก้ปัญหา →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.6</a></div></footer>
+</body>
+</html>
