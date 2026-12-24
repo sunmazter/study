@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 1 การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย · ฟิสิกส์ ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 1 การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย ฟิสิกส์ ม.5 มี 4 บทเรียน ลักษณะของการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย การกระจัด ความเร็ว และความเร่ง มวลติดปลายสปริงและลูกตุ้มอย่างง่าย ความถี่ธรรมชาติและการสั่นพ้อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์ ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 1 การเคลื่อนที่แบบ<span style="white-space:nowrap">ฮาร์มอนิก</span>อย่างง่าย</h1>
+      <p class="lead">4 บทเรียน การแกว่งกลับไปกลับมาที่อธิบายได้ด้วยฟังก์ชันไซน์ ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-shm-basics.html">เริ่มบทที่ 1.1: ลักษณะของการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย</a>
+      <div class="facts">
+        <div><b>4</b>บทเรียน</div>
+        <div><b>16</b>ภาพเคลื่อนไหว</div>
+        <div><b>32</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="จุดที่หมุนเป็นวงกลมให้กราฟรูปไซน์"><circle cx="130" cy="190" r="90" style="fill:none;stroke:var(--soft);stroke-width:3;stroke-opacity:1"/><path d="M130 190L186 120" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="185.9" cy="119.5" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:3"/><path d="M200 120H270" style="fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 7"/><path d="M270 190L600 190M589 184L600 190L589 196" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M270.0 119.5L273.4 115.6L276.7 112.1L280.1 109.0L283.5 106.3L286.9 104.1L290.2 102.4L293.6 101.1L297.0 100.3L300.4 100.0L303.7 100.2L307.1 100.8L310.5 102.0L313.9 103.6L317.2 105.6L320.6 108.2L324.0 111.1L327.3 114.5L330.7 118.3L334.1 122.5L337.5 127.0L340.8 131.9L344.2 137.1L347.6 142.6L351.0 148.3L354.3 154.3L357.7 160.4L361.1 166.7L364.5 173.2L367.8 179.7L371.2 186.3L374.6 192.9L377.9 199.4L381.3 206.0L384.7 212.4L388.1 218.7L391.4 224.9L394.8 230.9L398.2 236.7L401.6 242.2L404.9 247.4L408.3 252.3L411.7 256.9L415.1 261.2L418.4 265.0L421.8 268.4L425.2 271.5L428.5 274.0L431.9 276.2L435.3 277.8L438.7 279.0L442.0 279.8L445.4 280.0L448.8 279.8L452.2 279.0L455.5 277.8L458.9 276.1L462.3 274.0L465.7 271.4L469.0 268.4L472.4 264.9L475.8 261.0L479.1 256.8L482.5 252.2L485.9 247.3L489.3 242.0L492.6 236.5L496.0 230.7L499.4 224.8L502.8 218.6L506.1 212.3L509.5 205.8L512.9 199.3L516.3 192.7L519.6 186.1L523.0 179.5L526.4 173.0L529.7 166.6L533.1 160.3L536.5 154.1L539.9 148.2L543.2 142.4L546.6 137.0L550.0 131.8L553.4 126.9L556.7 122.4L560.1 118.2L563.5 114.4L566.9 111.0L570.2 108.1L573.6 105.6" style="fill:none;stroke:#2f6fdf;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="270.0" cy="119.5" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.30s;stroke:#fff;stroke-width:3"/><text class="pop" x="130" y="322" style="fill:var(--ink);font:700 22px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">วงกลม</text><text class="pop" x="430" y="322" style="fill:#2f6fdf;font:700 22px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">กราฟรูปไซน์</text><text class="pop" x="310" y="368" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">เงาของการหมุนคือการสั่น</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ เงาของวงกลมในบทที่ 1.1 เป็นที่มาของสมการในบทที่ 1.2</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">SHM</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.1</small>ลักษณะของการเคลื่อนที่แบบ<span style="white-space:nowrap">ฮาร์มอนิก</span>อย่างง่าย</h3>
+        <p>ตำแหน่งสมดุล · T f A · เงาของวงกลม · เฟส</p>
+        <p class="an">ภาพเคลื่อนไหว: มวลติดสปริงแกว่งบนพื้นลื่น</p>
+        <div class="st"><a href="01-shm-basics.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">SHM</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.2</small>การกระจัด ความเร็ว และความเร่ง</h3>
+        <p>สมการ · กราฟสามเส้น · ค่าสูงสุด · ใช้ x หา v</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟการกระจัดกับเวลาเมื่อเปลี่ยนเฟสเริ่มต้น</p>
+        <div class="st"><a href="02-shm-graphs.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">SHM</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.3</small>มวลติดปลายสปริงและลูกตุ้มอย่างง่าย</h3>
+        <p>F = −kx · สปริง · ลูกตุ้ม · หา g</p>
+        <p class="an">ภาพเคลื่อนไหว: สปริงที่ถูกยืดและอัดกับลูกศรแรงดึงกลับ</p>
+        <div class="st"><a href="03-spring-pendulum.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">SHM</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.4</small>ความถี่ธรรมชาติและการสั่นพ้อง</h3>
+        <p>ผลักถูกจังหวะ · กราฟสั่นพ้อง · ลูกตุ้มคู่ · ประโยชน์และอันตราย</p>
+        <p class="an">ภาพเคลื่อนไหว: แอมพลิจูดของชิงช้าเมื่อผลักตรงจังหวะและไม่ตรงจังหวะ</p>
+        <div class="st"><a href="04-resonance.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>การเคลื่อนที่แบบวงกลม ม.4 หน่วยที่ 8 และพลังงานศักย์ยืดหยุ่น</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>ลูกตุ้มและสปริงที่แกว่งพร้อมกราฟ</p></div>
+      <div><h3>ใช้ต่อ</h3><p>คาบ ความถี่ และเฟสใช้กับคลื่นทุกชนิดต่อจากนี้</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 1 ของชุดฟิสิกส์ ม.5 · <a href="../02-waves/" style="color:inherit;font-weight:700">หน่วยที่ 2 คลื่น →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
