@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฟิสิกส์ ม.4</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนฟิสิกส์เพิ่มเติมมัธยมศึกษาปีที่ 4 จำนวน 8 หน่วย 35 บทเรียน กลศาสตร์ การวัด เวกเตอร์ ความเร่ง กฎของนิวตัน แรงเสียดทาน แรงโน้มถ่วง สมดุล โมเมนต์ งาน พลังงาน โมเมนตัม การชน โพรเจกไทล์ การเคลื่อนที่แบบวงกลม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์</a>
+      <h1>ฟิสิกส์ ม.4</h1>
+      <p class="lead">8 หน่วย 35 บทเรียนของรายวิชาเพิ่มเติมฟิสิกส์ มัธยมศึกษาปีที่ 4 จากการวัดและการเคลื่อนที่แนวตรง ไปถึงแรง สมดุล พลังงาน โมเมนตัม และการเคลื่อนที่แนวโค้ง ทุกบทมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-nature-measurement/01-physics-development.html">เริ่มบทที่ 1.1: ฟิสิกส์คืออะไรและพัฒนามาอย่างไร</a>
+      <div class="facts">
+        <div><b>8</b>หน่วย</div>
+        <div><b>35</b>บทเรียน</div>
+        <div><b>2</b>ภาคเรียน</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="วิถีโค้งของลูกบอล ลูกศรความเร็วแนวราบเท่าเดิม แนวดิ่งเปลี่ยน"><path d="M30 322H600" style="fill:none;stroke:#868e96;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60.0 320.0L65.3 308.6L70.7 297.4L76.0 286.5L81.3 275.8L86.7 265.4L92.0 255.3L97.3 245.4L102.7 235.8L108.0 226.4L113.3 217.3L118.7 208.4L124.0 199.8L129.3 191.5L134.7 183.4L140.0 175.6L145.3 168.0L150.7 160.7L156.0 153.6L161.3 146.8L166.7 140.2L172.0 134.0L177.3 127.9L182.7 122.1L188.0 116.6L193.3 111.4L198.7 106.4L204.0 101.6L209.3 97.1L214.7 92.9L220.0 88.9L225.3 85.2L230.7 81.7L236.0 78.5L241.3 75.5L246.7 72.8L252.0 70.4L257.3 68.2L262.7 66.3L268.0 64.6L273.3 63.2L278.7 62.1L284.0 61.2L289.3 60.5L294.7 60.1L300.0 60.0L305.3 60.1L310.7 60.5L316.0 61.2L321.3 62.1L326.7 63.2L332.0 64.6L337.3 66.3L342.7 68.2L348.0 70.4L353.3 72.8L358.7 75.5L364.0 78.5L369.3 81.7L374.7 85.2L380.0 88.9L385.3 92.9L390.7 97.1L396.0 101.6L401.3 106.4L406.7 111.4L412.0 116.6L417.3 122.1L422.7 127.9L428.0 134.0L433.3 140.2L438.7 146.8L444.0 153.6L449.3 160.7L454.7 168.0L460.0 175.6L465.3 183.4L470.7 191.5L476.0 199.8L481.3 208.4L486.7 217.3L492.0 226.4L497.3 235.8L502.7 245.4L508.0 255.3L513.3 265.4L518.7 275.8L524.0 286.5L529.3 297.4L534.7 308.6L540.0 320.0" style="fill:none;stroke:var(--soft);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 10"/><path d="M118 210L176 210M165 204L176 210L165 216" style="fill:none;stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M118 210L118 131M112 142L118 131L124 142" style="fill:none;stroke:#e5383b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="117.6" cy="210.2" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:3"/><path d="M209 98L267 98M256 92L267 98L256 104" style="fill:none;stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M209 98L209 58M203 69L209 58L215 69" style="fill:none;stroke:#e5383b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="208.8" cy="97.5" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.15s;stroke:#fff;stroke-width:3"/><path d="M300 60L358 60M347 54L358 60L347 66" style="fill:none;stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="300.0" cy="60.0" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.30s;stroke:#fff;stroke-width:3"/><path d="M391 98L449 98M438 92L449 98L438 104" style="fill:none;stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M391 98L391 137M397 126L391 137L385 126" style="fill:none;stroke:#e5383b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="391.2" cy="97.5" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.45s;stroke:#fff;stroke-width:3"/><path d="M482 210L540 210M529 204L540 210L529 216" style="fill:none;stroke:#2f6fdf;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M482 210L482 289M488 278L482 289L476 278" style="fill:none;stroke:#e5383b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="482.4" cy="210.2" r="13" style="fill:#e8590c;fill-opacity:1;animation-delay:0.60s;stroke:#fff;stroke-width:3"/><text class="pop" x="200" y="366" style="fill:#2f6fdf;font:700 21px Mali,sans-serif;text-anchor:middle;animation-delay:0.80s">แนวราบคงตัว</text><text class="pop" x="430" y="366" style="fill:#e5383b;font:700 21px Mali,sans-serif;text-anchor:middle;animation-delay:0.90s">แนวดิ่งเปลี่ยน</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 8 หน่วย 35 บทเรียน</h2>
+    <p>เรียงตามหนังสือเรียนฟิสิกส์ ม.4 ของ สสวท. ทั้งสองเล่ม และครอบคลุมผลการเรียนรู้ฟิสิกส์ ม.4 ครบ 17 ข้อ</p>
+    <div class="paths">
+      <div><h3>ตรงกับหนังสือเล่ม 1</h3><p>หน่วยที่ 1–4 การวัด การเคลื่อนที่ และแรง รวม 18 บทเรียน</p></div>
+      <div><h3>ตรงกับหนังสือเล่ม 2</h3><p>หน่วยที่ 5–8 สมดุล พลังงาน โมเมนตัม และการเคลื่อนที่แนวโค้ง รวม 17 บทเรียน</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">การวัด</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 1 · สาระฟิสิกส์ 1 ข้อ 1–2</small>ธรรมชาติและพัฒนาการทางฟิสิกส์</h3>
+        <p>วิธีหาความรู้ทางฟิสิกส์ หน่วยเอสไอ เลขนัยสำคัญ ความคลาดเคลื่อน และการวิเคราะห์กราฟ</p>
+        <p class="an">ภาพเคลื่อนไหว: เวอร์เนียร์แคลิเปอร์ที่เลื่อนอ่านค่าได้ และกราฟที่ลากเส้นแนวโน้มผ่านจุดข้อมูล</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t"><a href="01-nature-measurement/01-physics-development.html">ฟิสิกส์คืออะไรและพัฒนามาอย่างไร</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.2</span><span class="t"><a href="01-nature-measurement/02-si-scientific-notation.html">หน่วยเอสไอและสัญกรณ์วิทยาศาสตร์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.3</span><span class="t"><a href="01-nature-measurement/03-measurement-uncertainty.html">การวัด เลขนัยสำคัญ และความไม่แน่นอน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.4</span><span class="t"><a href="01-nature-measurement/04-graph-analysis.html">วิเคราะห์ผลการทดลองด้วยกราฟ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="01-nature-measurement/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">การเคลื่อนที่</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 2 · สาระฟิสิกส์ 1 ข้อ 3</small>การเคลื่อนที่แนวตรง</h3>
+        <p>ตำแหน่ง การกระจัด ความเร็ว ความเร่ง กราฟการเคลื่อนที่ สมการความเร่งคงตัว และการตกแบบเสรี</p>
+        <p class="an">ภาพเคลื่อนไหว: รถที่วิ่งไปพร้อมกับกราฟสามเส้น</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t"><a href="02-linear-motion/01-position-velocity.html">ตำแหน่ง การกระจัด และความเร็ว</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.2</span><span class="t"><a href="02-linear-motion/02-acceleration.html">ความเร่ง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.3</span><span class="t"><a href="02-linear-motion/03-motion-graphs.html">กราฟของการเคลื่อนที่</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.4</span><span class="t"><a href="02-linear-motion/04-constant-acceleration.html">สมการการเคลื่อนที่ด้วยความเร่งคงตัว</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.5</span><span class="t"><a href="02-linear-motion/05-free-fall.html">การตกแบบเสรี</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="02-linear-motion/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">แรง</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 3 · สาระฟิสิกส์ 1 ข้อ 4–5</small>แรงและกฎการเคลื่อนที่<span style="white-space:nowrap">ของนิวตัน</span></h3>
+        <p>รวมแรง แยกแรง แผนภาพวัตถุอิสระ และกฎการเคลื่อนที่ของนิวตันทั้งสามข้อ</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกศรแรงที่ต่อหางกับหัว และรถทดลองที่เร่งตามแรงลัพธ์</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t"><a href="03-forces-newton/01-force-vectors.html">แรงและแรงลัพธ์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.2</span><span class="t"><a href="03-forces-newton/02-force-components.html">แยกแรงและคำนวณแรงลัพธ์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.3</span><span class="t"><a href="03-forces-newton/03-free-body-diagrams.html">แผนภาพวัตถุอิสระ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.4</span><span class="t"><a href="03-forces-newton/04-inertia-third-law.html">ความเฉื่อย กฎข้อที่หนึ่งและข้อที่สาม</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.5</span><span class="t"><a href="03-forces-newton/05-second-law.html">กฎข้อที่สองของนิวตัน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="03-forces-newton/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">แรง</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 4 · สาระฟิสิกส์ 1 ข้อ 5–7</small><span style="white-space:nowrap">แรงเสียดทาน</span> <span style="white-space:nowrap">แรงโน้มถ่วง</span> และการใช้กฎ<span style="white-space:nowrap">ของนิวตัน</span></h3>
+        <p>แรงเสียดทาน แรงโน้มถ่วง พื้นเอียง และวัตถุหลายก้อนที่ผูกกัน</p>
+        <p class="an">ภาพเคลื่อนไหว: กล่องบนพื้นเอียงที่เริ่มไถลเมื่อเพิ่มมุม</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t"><a href="04-friction-gravity/01-friction.html">แรงเสียดทาน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.2</span><span class="t"><a href="04-friction-gravity/02-gravitation.html">กฎความโน้มถ่วงสากลและน้ำหนัก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.3</span><span class="t"><a href="04-friction-gravity/03-inclined-plane.html">การเคลื่อนที่บนพื้นเอียง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.4</span><span class="t"><a href="04-friction-gravity/04-connected-objects.html">วัตถุหลายก้อนที่ผูกหรือดันกัน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="04-friction-gravity/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">สมดุล</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 5 · สาระฟิสิกส์ 1 ข้อ 8–9</small>สมดุลกล</h3>
+        <p>สมดุลต่อการเลื่อนที่ โมเมนต์ แรงคู่ควบ สมดุลต่อการหมุน ศูนย์ถ่วง และเสถียรภาพ</p>
+        <p class="an">ภาพเคลื่อนไหว: คานที่เอียงหรือสมดุลตามโมเมนต์จริง</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t"><a href="05-equilibrium/01-translational.html">สมดุลต่อการเลื่อนที่</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.2</span><span class="t"><a href="05-equilibrium/02-moment.html">โมเมนต์ของแรงและแรงคู่ควบ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.3</span><span class="t"><a href="05-equilibrium/03-rotational.html">สมดุลต่อการหมุน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.4</span><span class="t"><a href="05-equilibrium/04-centre-of-mass.html">ศูนย์กลางมวล ศูนย์ถ่วง และเสถียรภาพ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="05-equilibrium/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 6 · สาระฟิสิกส์ 1 ข้อ 10–13</small>งานและพลังงาน</h3>
+        <p>งาน กำลัง พลังงานจลน์ พลังงานศักย์ การอนุรักษ์พลังงานกล และเครื่องกลอย่างง่าย</p>
+        <p class="an">ภาพเคลื่อนไหว: รถไฟเหาะกับแท่งพลังงานที่เปลี่ยนไปพร้อมกัน</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t"><a href="06-work-energy/01-work-power.html">งานและกำลัง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.2</span><span class="t"><a href="06-work-energy/02-kinetic-energy.html">พลังงานจลน์และทฤษฎีบทงาน–พลังงานจลน์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.3</span><span class="t"><a href="06-work-energy/03-potential-energy.html">พลังงานศักย์และแรงอนุรักษ์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.4</span><span class="t"><a href="06-work-energy/04-energy-conservation.html">การอนุรักษ์พลังงานกล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.5</span><span class="t"><a href="06-work-energy/05-simple-machines.html">เครื่องกลอย่างง่าย</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="06-work-energy/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">โมเมนตัม</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 7 · สาระฟิสิกส์ 1 ข้อ 14–15</small>โมเมนตัมและการชน</h3>
+        <p>โมเมนตัม การดล การอนุรักษ์โมเมนตัม การดีดตัวแยกจากกัน และการชนในหนึ่งมิติ</p>
+        <p class="an">ภาพเคลื่อนไหว: รถทดลองสองคันชนกันแบบต่าง ๆ</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t"><a href="07-momentum/01-momentum-impulse.html">โมเมนตัมและการดล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.2</span><span class="t"><a href="07-momentum/02-conservation.html">การอนุรักษ์โมเมนตัมและการดีดตัวแยกจากกัน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.3</span><span class="t"><a href="07-momentum/03-collisions.html">การชนในหนึ่งมิติ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="07-momentum/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">วิถีโค้ง</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 8 · สาระฟิสิกส์ 1 ข้อ 16–17</small>การเคลื่อนที่แนวโค้ง</h3>
+        <p>โพรเจกไทล์ การเคลื่อนที่แบบวงกลม แรงสู่ศูนย์กลาง และการโคจรของดาวเทียม</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกบอลที่ขว้างพร้อมลูกบอลที่ปล่อย และดาวเทียมที่โคจรรอบโลก</p>
+        <ol class="ls">
+          <li><span class="n">8.1</span><span class="t"><a href="08-curved-motion/01-projectile-basics.html">การเคลื่อนที่แบบโพรเจกไทล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.2</span><span class="t"><a href="08-curved-motion/02-projectile-problems.html">คำนวณโพรเจกไทล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.3</span><span class="t"><a href="08-curved-motion/03-circular-motion.html">การเคลื่อนที่แบบวงกลม</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.4</span><span class="t"><a href="08-curved-motion/04-centripetal-force.html">แรงสู่ศูนย์กลาง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.5</span><span class="t"><a href="08-curved-motion/05-satellites.html">การโคจรของดาวเทียม</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="08-curved-motion/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านคำอธิบายทีละขั้น จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ภาพคำนวณจากสมการ</h3><p>การเคลื่อนที่และลูกศรในภาพได้จากค่าที่ตั้ง ภาพที่ย่อ ขยาย หรือช้าลงจะบอกไว้ในบท ข้อมูลการทดลองที่สุ่มขึ้นบอกไว้ว่าเป็นข้อมูลจำลอง</p></div>
+      <div><h3>ไม่ใช้แทนการทดลองจริง</h3><p>ทดลองจริงกับครูเมื่อทำได้ ห้ามมองดวงอาทิตย์หรือส่องเลเซอร์เข้าตา และห้ามทดลองกับไฟบ้าน</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามผลการเรียนรู้รายวิชาเพิ่มเติมฟิสิกส์ ม.4 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../01-m5/" style="color:inherit;font-weight:700">ดูชุด ม.5</a> · <a href="../02-m6/" style="color:inherit;font-weight:700">ดูชุด ม.6</a> · <a href="../" style="color:inherit;font-weight:700">ดูวิชาฟิสิกส์</a></div></footer>
+</body>
+</html>

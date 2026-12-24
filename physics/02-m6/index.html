@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฟิสิกส์ ม.6</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนฟิสิกส์เพิ่มเติมมัธยมศึกษาปีที่ 6 จำนวน 7 หน่วย 35 บทเรียน แม่เหล็ก มอเตอร์ เหนี่ยวนำ ไฟฟ้ากระแสสลับ หม้อแปลง ความร้อน แก๊ส อุณหพลศาสตร์ ของไหล แบร์นูลลี คลื่นแม่เหล็กไฟฟ้า โฟโตอิเล็กทริก โบร์ กัมมันตภาพรังสี ครึ่งชีวิต ฟิชชัน ฟิวชัน แบบจำลองมาตรฐาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์</a>
+      <h1>ฟิสิกส์ ม.6</h1>
+      <p class="lead">7 หน่วย 35 บทเรียนของรายวิชาเพิ่มเติมฟิสิกส์ มัธยมศึกษาปีที่ 6 จากแม่เหล็กไฟฟ้า ความร้อน แก๊ส และของไหล ไปถึงคลื่นแม่เหล็กไฟฟ้า อะตอม นิวเคลียส และควาร์ก ทุกบทมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-magnetism/01-magnetic-field.html">เริ่มบทที่ 1.1: สนามแม่เหล็กและฟลักซ์แม่เหล็ก</a>
+      <div class="facts">
+        <div><b>7</b>หน่วย</div>
+        <div><b>35</b>บทเรียน</div>
+        <div><b>2</b>ภาคเรียน</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="ระดับพลังงานของไฮโดรเจน อิเล็กตรอนลดลงมา n เท่ากับ 2 ปล่อยแสงสามสี"><path d="M110 330H440" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="90" y="337" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:end;animation-delay:0.00s">n = 1</text><path d="M110 240H440" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="90" y="247" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:end;animation-delay:0.00s">n = 2</text><path d="M110 160H440" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="90" y="167" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:end;animation-delay:0.00s">n = 3</text><path d="M110 106H440" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="90" y="113" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:end;animation-delay:0.00s">n = 4</text><path d="M110 70H440" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="90" y="77" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:end;animation-delay:0.00s">n = 5</text><path d="M170 160L170 238M176 227L170 238L164 227" style="fill:none;stroke:#e03131;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M182.0 196.0L183.1 197.9L184.2 199.7L185.4 201.1L186.5 202.2L187.6 202.9L188.8 203.0L189.9 202.6L191.0 201.7L192.1 200.3L193.2 198.7L194.4 196.8L195.5 194.9L196.6 193.1L197.8 191.4L198.9 190.2L200.0 189.3L201.1 189.0L202.2 189.2L203.4 189.9L204.5 191.1L205.6 192.6L206.8 194.4L207.9 196.3L209.0 198.2L210.1 199.9L211.2 201.3L212.4 202.4L213.5 202.9L214.6 202.9L215.8 202.5L216.9 201.5L218.0 200.1L219.1 198.4L220.2 196.5L221.4 194.6L222.5 192.8L223.6 191.2L224.8 190.0L225.9 189.3L227.0 189.0L228.1 189.3L229.2 190.0L230.4 191.3L231.5 192.9L232.6 194.7L233.8 196.6L234.9 198.5L236.0 200.1L237.1 201.5L238.2 202.5L239.4 203.0L240.5 202.9L241.6 202.3L242.8 201.3L243.9 199.9L245.0 198.1L246.1 196.2L247.2 194.3L248.4 192.5L249.5 191.0L250.6 189.9L251.8 189.2L252.9 189.0L254.0 189.4L255.1 190.2L256.2 191.5L257.4 193.1L258.5 195.0L259.6 196.9L260.8 198.7L261.9 200.4L263.0 201.7L264.1 202.6L265.2 203.0L266.4 202.9L267.5 202.2L268.6 201.1L269.8 199.6L270.9 197.8L272.0 195.9" style="fill:none;stroke:#e03131;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M266 106L266 238M272 227L266 238L260 227" style="fill:none;stroke:#0ca5b8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M278.0 196.0L279.1 197.9L280.2 199.7L281.4 201.1L282.5 202.2L283.6 202.9L284.8 203.0L285.9 202.6L287.0 201.7L288.1 200.3L289.2 198.7L290.4 196.8L291.5 194.9L292.6 193.1L293.8 191.4L294.9 190.2L296.0 189.3L297.1 189.0L298.2 189.2L299.4 189.9L300.5 191.1L301.6 192.6L302.8 194.4L303.9 196.3L305.0 198.2L306.1 199.9L307.2 201.3L308.4 202.4L309.5 202.9L310.6 202.9L311.8 202.5L312.9 201.5L314.0 200.1L315.1 198.4L316.2 196.5L317.4 194.6L318.5 192.8L319.6 191.2L320.8 190.0L321.9 189.3L323.0 189.0L324.1 189.3L325.2 190.0L326.4 191.3L327.5 192.9L328.6 194.7L329.8 196.6L330.9 198.5L332.0 200.1L333.1 201.5L334.2 202.5L335.4 203.0L336.5 202.9L337.6 202.3L338.8 201.3L339.9 199.9L341.0 198.1L342.1 196.2L343.2 194.3L344.4 192.5L345.5 191.0L346.6 189.9L347.8 189.2L348.9 189.0L350.0 189.4L351.1 190.2L352.2 191.5L353.4 193.1L354.5 195.0L355.6 196.9L356.8 198.7L357.9 200.4L359.0 201.7L360.1 202.6L361.2 203.0L362.4 202.9L363.5 202.2L364.6 201.1L365.8 199.6L366.9 197.8L368.0 195.9" style="fill:none;stroke:#0ca5b8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M362 70L362 238M368 227L362 238L356 227" style="fill:none;stroke:#4c3be0;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M374.0 196.0L375.1 197.9L376.2 199.7L377.4 201.1L378.5 202.2L379.6 202.9L380.8 203.0L381.9 202.6L383.0 201.7L384.1 200.3L385.2 198.7L386.4 196.8L387.5 194.9L388.6 193.1L389.8 191.4L390.9 190.2L392.0 189.3L393.1 189.0L394.2 189.2L395.4 189.9L396.5 191.1L397.6 192.6L398.8 194.4L399.9 196.3L401.0 198.2L402.1 199.9L403.2 201.3L404.4 202.4L405.5 202.9L406.6 202.9L407.8 202.5L408.9 201.5L410.0 200.1L411.1 198.4L412.2 196.5L413.4 194.6L414.5 192.8L415.6 191.2L416.8 190.0L417.9 189.3L419.0 189.0L420.1 189.3L421.2 190.0L422.4 191.3L423.5 192.9L424.6 194.7L425.8 196.6L426.9 198.5L428.0 200.1L429.1 201.5L430.2 202.5L431.4 203.0L432.5 202.9L433.6 202.3L434.8 201.3L435.9 199.9L437.0 198.1L438.1 196.2L439.2 194.3L440.4 192.5L441.5 191.0L442.6 189.9L443.8 189.2L444.9 189.0L446.0 189.4L447.1 190.2L448.2 191.5L449.4 193.1L450.5 195.0L451.6 196.9L452.8 198.7L453.9 200.4L455.0 201.7L456.1 202.6L457.2 203.0L458.4 202.9L459.5 202.2L460.6 201.1L461.8 199.6L462.9 197.8L464.0 195.9" style="fill:none;stroke:#4c3be0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="530" y="140" style="fill:#e03131;font:700 21px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">656 nm</text><text class="pop" x="530" y="176" style="fill:#0ca5b8;font:700 21px Mali,sans-serif;text-anchor:middle;animation-delay:0.50s">486 nm</text><text class="pop" x="530" y="212" style="fill:#4c3be0;font:700 21px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">434 nm</text><text class="pop" x="310" y="384" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">ลดระดับพลังงานแล้วปล่อยโฟตอนสีเฉพาะตัว</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 7 หน่วย 35 บทเรียน</h2>
+    <p>เรียงตามหนังสือเรียนฟิสิกส์ ม.6 ของ สสวท. ทั้งสองเล่ม และครอบคลุมผลการเรียนรู้ฟิสิกส์ ม.6 ครบ 26 ข้อ</p>
+    <div class="paths">
+      <div><h3>ตรงกับหนังสือเล่ม 5</h3><p>หน่วยที่ 1–4 แม่เหล็กไฟฟ้า ความร้อน ของแข็ง และของไหล รวม 20 บทเรียน</p></div>
+      <div><h3>ตรงกับหนังสือเล่ม 6</h3><p>หน่วยที่ 5–7 คลื่นแม่เหล็กไฟฟ้า อะตอม นิวเคลียส และอนุภาค รวม 15 บทเรียน</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k mea">แม่เหล็ก</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 1 · สาระฟิสิกส์ 3 ข้อ 1–3</small>แม่เหล็กและแรงแม่เหล็ก</h3>
+        <p>สนามแม่เหล็ก สนามจากกระแสไฟฟ้า แรงต่อประจุและลวด และมอเตอร์กระแสตรง</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นสนามแม่เหล็กรอบแท่งแม่เหล็กกับเข็มทิศ</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t"><a href="01-magnetism/01-magnetic-field.html">สนามแม่เหล็กและฟลักซ์แม่เหล็ก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.2</span><span class="t"><a href="01-magnetism/02-field-from-current.html">สนามแม่เหล็กจากกระแสไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.3</span><span class="t"><a href="01-magnetism/03-force-on-charge.html">แรงแม่เหล็กต่ออนุภาคที่มีประจุ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.4</span><span class="t"><a href="01-magnetism/04-force-on-wire.html">แรงแม่เหล็กต่อลวดที่มีกระแส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.5</span><span class="t"><a href="01-magnetism/05-torque-motor.html">แกลแวนอมิเตอร์และมอเตอร์กระแสตรง</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="01-magnetism/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ไฟฟ้ากระแสสลับ</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 2 · สาระฟิสิกส์ 3 ข้อ 4–6</small>การเหนี่ยวนำ<span style="white-space:nowrap">แม่เหล็กไฟฟ้า</span>และ<span style="white-space:nowrap">ไฟฟ้ากระแสสลับ</span></h3>
+        <p>อีเอ็มเอฟเหนี่ยวนำ เครื่องกำเนิดไฟฟ้า ค่าอาร์เอ็มเอส หม้อแปลง และการส่งไฟฟ้า</p>
+        <p class="an">ภาพเคลื่อนไหว: ขดลวดหมุนในสนามแม่เหล็กที่ให้กราฟรูปไซน์</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t"><a href="02-induction-ac/01-faraday-lenz.html">อีเอ็มเอฟเหนี่ยวนำ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.2</span><span class="t"><a href="02-induction-ac/02-induction-uses.html">เครื่องกำเนิดไฟฟ้าและการใช้การเหนี่ยวนำ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.3</span><span class="t"><a href="02-induction-ac/03-ac-rms.html">ค่าอาร์เอ็มเอสของไฟฟ้ากระแสสลับ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.4</span><span class="t"><a href="02-induction-ac/04-three-phase-transformer.html">ไฟฟ้าสามเฟส หม้อแปลง และการส่งไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="02-induction-ac/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ความร้อนและแก๊ส</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 3 · สาระฟิสิกส์ 4 ข้อ 1, 7–9</small>ความร้อนและแก๊ส</h3>
+        <p>ความร้อนจำเพาะ ความร้อนแฝง แก๊สอุดมคติ ทฤษฎีจลน์ และกฎข้อที่หนึ่งของอุณหพลศาสตร์</p>
+        <p class="an">ภาพเคลื่อนไหว: กล่องแก๊สที่มีลูกสูบกับโมเลกุลชนผนัง</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t"><a href="03-heat-gases/01-heat-capacity.html">อุณหภูมิและความร้อนจำเพาะ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.2</span><span class="t"><a href="03-heat-gases/02-latent-equilibrium.html">ความร้อนแฝงและสมดุลความร้อน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.3</span><span class="t"><a href="03-heat-gases/03-ideal-gas.html">กฎของแก๊สอุดมคติ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.4</span><span class="t"><a href="03-heat-gases/04-kinetic-theory.html">ทฤษฎีจลน์ของแก๊ส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.5</span><span class="t"><a href="03-heat-gases/05-first-law.html">พลังงานภายใน งาน และกฎข้อที่หนึ่ง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.6</span><span class="t"><a href="03-heat-gases/06-heat-engines.html">เครื่องยนต์ความร้อน ตู้เย็น และเครื่องปรับอากาศ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="03-heat-gases/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">ของแข็งและของไหล</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 4 · สาระฟิสิกส์ 4 ข้อ 2–6</small>ของแข็งและของไหล</h3>
+        <p>สภาพยืดหยุ่น ความตึงผิว ความหนืด ความดัน แรงพยุง และสมการแบร์นูลลี</p>
+        <p class="an">ภาพเคลื่อนไหว: ของไหลไหลผ่านท่อที่แคบลงกับแท่งพลังงาน</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t"><a href="04-solids-fluids/01-elasticity.html">สภาพยืดหยุ่นและมอดุลัสของยัง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.2</span><span class="t"><a href="04-solids-fluids/02-surface-tension-viscosity.html">ความตึงผิวและความหนืด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.3</span><span class="t"><a href="04-solids-fluids/03-pressure.html">ความดันในของเหลวและเครื่องวัดความดัน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.4</span><span class="t"><a href="04-solids-fluids/04-buoyancy.html">แรงพยุง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.5</span><span class="t"><a href="04-solids-fluids/05-ideal-fluid.html">ของไหลอุดมคติและสมการแบร์นูลลี</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="04-solids-fluids/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">คลื่นแม่เหล็กไฟฟ้า</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 5 · สาระฟิสิกส์ 3 ข้อ 7–8</small>คลื่น<span style="white-space:nowrap">แม่เหล็กไฟฟ้า</span></h3>
+        <p>สเปกตรัม โพลาไรเซชัน อุปกรณ์ที่ใช้คลื่นแม่เหล็กไฟฟ้า และการสื่อสาร</p>
+        <p class="an">ภาพเคลื่อนไหว: คลื่น E กับ B ที่ตั้งฉากกันเดินไปด้วยกัน</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t"><a href="05-em-waves/01-em-spectrum.html">การเกิดและสเปกตรัมของคลื่นแม่เหล็กไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.2</span><span class="t"><a href="05-em-waves/02-polarisation.html">โพลาไรเซชัน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.3</span><span class="t"><a href="05-em-waves/03-em-devices.html">อุปกรณ์ที่ใช้คลื่นแม่เหล็กไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.4</span><span class="t"><a href="05-em-waves/04-communication.html">การสื่อสาร แอนะล็อกและดิจิทัล</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="05-em-waves/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ฟิสิกส์อะตอม</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 6 · สาระฟิสิกส์ 4 ข้อ 10–12</small>ฟิสิกส์อะตอม</h3>
+        <p>พลังงานเป็นขั้น อะตอมของโบร์ สเปกตรัมไฮโดรเจน โฟโตอิเล็กทริก และทวิภาวะ</p>
+        <p class="an">ภาพเคลื่อนไหว: ระดับพลังงานของไฮโดรเจนที่ปล่อยโฟตอนสีต่าง ๆ</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t"><a href="06-atomic-physics/01-planck.html">การแผ่รังสีของวัตถุดำและสมมติฐานของพลังค์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.2</span><span class="t"><a href="06-atomic-physics/02-bohr-atom.html">ทฤษฎีอะตอมของโบร์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.3</span><span class="t"><a href="06-atomic-physics/03-hydrogen-spectrum.html">สเปกตรัมของไฮโดรเจน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.4</span><span class="t"><a href="06-atomic-physics/04-photoelectric.html">ปรากฏการณ์โฟโตอิเล็กทริก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.5</span><span class="t"><a href="06-atomic-physics/05-wave-particle.html">ทวิภาวะของคลื่นและอนุภาค</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="06-atomic-physics/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 7 · สาระฟิสิกส์ 4 ข้อ 13–18</small>ฟิสิกส์<span style="white-space:nowrap">นิวเคลียร์</span>และฟิสิกส์อนุภาค</h3>
+        <p>กัมมันตภาพ ครึ่งชีวิต พลังงานยึดเหนี่ยว ฟิชชัน ฟิวชัน การป้องกันรังสี และแบบจำลองมาตรฐาน</p>
+        <p class="an">ภาพเคลื่อนไหว: นิวเคลียสที่สลายแบบสุ่มกับเส้นโค้งครึ่งชีวิต</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t"><a href="07-nuclear-particle/01-radioactivity.html">กัมมันตภาพรังสี</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.2</span><span class="t"><a href="07-nuclear-particle/02-decay-half-life.html">กัมมันตภาพและครึ่งชีวิต</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.3</span><span class="t"><a href="07-nuclear-particle/03-binding-energy.html">แรงนิวเคลียร์และพลังงานยึดเหนี่ยว</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.4</span><span class="t"><a href="07-nuclear-particle/04-fission-fusion.html">ฟิชชันและฟิวชัน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.5</span><span class="t"><a href="07-nuclear-particle/05-radiation-uses-safety.html">ประโยชน์และการป้องกันรังสี</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.6</span><span class="t"><a href="07-nuclear-particle/06-particle-physics.html">ฟิสิกส์อนุภาคและแบบจำลองมาตรฐาน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="07-nuclear-particle/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านคำอธิบายทีละขั้น จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ภาพคำนวณจากสมการ</h3><p>การเคลื่อนที่และลูกศรในภาพได้จากค่าที่ตั้ง ภาพที่ย่อ ขยาย หรือช้าลงจะบอกไว้ในบท ข้อมูลการทดลองที่สุ่มขึ้นบอกไว้ว่าเป็นข้อมูลจำลอง</p></div>
+      <div><h3>ไม่ใช้แทนการทดลองจริง</h3><p>ทดลองจริงกับครูเมื่อทำได้ ห้ามมองดวงอาทิตย์หรือส่องเลเซอร์เข้าตา และห้ามทดลองกับไฟบ้าน</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามผลการเรียนรู้รายวิชาเพิ่มเติมฟิสิกส์ ม.6 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../00-m4/" style="color:inherit;font-weight:700">ดูชุด ม.4</a> · <a href="../01-m5/" style="color:inherit;font-weight:700">ดูชุด ม.5</a> · <a href="../" style="color:inherit;font-weight:700">ดูวิชาฟิสิกส์</a></div></footer>
+</body>
+</html>

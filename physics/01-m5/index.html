@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฟิสิกส์ ม.5</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนฟิสิกส์เพิ่มเติมมัธยมศึกษาปีที่ 5 จำนวน 8 หน่วย 40 บทเรียน การสั่น ฮาร์มอนิกอย่างง่าย คลื่น แทรกสอด เลี้ยวเบน เลนส์ กระจก สี เสียง เดซิเบล ดอปเพลอร์ ไฟฟ้าสถิต คูลอมบ์ ตัวเก็บประจุ กฎของโอห์ม วงจรไฟฟ้า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์</a>
+      <h1>ฟิสิกส์ ม.5</h1>
+      <p class="lead">8 หน่วย 40 บทเรียนของรายวิชาเพิ่มเติมฟิสิกส์ มัธยมศึกษาปีที่ 5 จากการสั่นและคลื่น ไปถึงแสง สี เสียง ไฟฟ้าสถิต และวงจรไฟฟ้า ทุกบทมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-simple-harmonic/01-shm-basics.html">เริ่มบทที่ 1.1: ลักษณะของการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย</a>
+      <div class="facts">
+        <div><b>8</b>หน่วย</div>
+        <div><b>40</b>บทเรียน</div>
+        <div><b>2</b>ภาคเรียน</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="คลื่นวงกลมจากสองแหล่งกำเนิดซ้อนทับกัน"><clipPath id="q"><rect x="20" y="20" width="580" height="330" rx="16"/></clipPath><g clip-path="url(#q)"><circle cx="230" cy="200" r="30" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.88"/><circle cx="230" cy="200" r="60" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.77"/><circle cx="230" cy="200" r="90" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.65"/><circle cx="230" cy="200" r="120" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.54"/><circle cx="230" cy="200" r="150" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.42"/><circle cx="230" cy="200" r="180" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.31"/><circle cx="230" cy="200" r="210" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.19"/><circle class="pop" cx="230.0" cy="200.0" r="10" style="fill:#e8590c;fill-opacity:1;animation-delay:0.10s;"/><circle cx="390" cy="200" r="30" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.88"/><circle cx="390" cy="200" r="60" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.77"/><circle cx="390" cy="200" r="90" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.65"/><circle cx="390" cy="200" r="120" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.54"/><circle cx="390" cy="200" r="150" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.42"/><circle cx="390" cy="200" r="180" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.31"/><circle cx="390" cy="200" r="210" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-opacity:0.19"/><circle class="pop" cx="390.0" cy="200.0" r="10" style="fill:#e8590c;fill-opacity:1;animation-delay:0.10s;"/><path d="M310 20V350" style="fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:12 9"/></g><text class="pop" x="310" y="382" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">คลื่นจากสองแหล่งซ้อนกันเป็นแนวเสริมและแนวหักล้าง</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 8 หน่วย 40 บทเรียน</h2>
+    <p>เรียงตามหนังสือเรียนฟิสิกส์ ม.5 ของ สสวท. ทั้งสองเล่ม และครอบคลุมผลการเรียนรู้ฟิสิกส์ ม.5 ครบ 24 ข้อ</p>
+    <div class="paths">
+      <div><h3>ตรงกับหนังสือเล่ม 3</h3><p>หน่วยที่ 1–5 การสั่น คลื่น แสง และสี รวม 21 บทเรียน</p></div>
+      <div><h3>ตรงกับหนังสือเล่ม 4</h3><p>หน่วยที่ 6–8 เสียงและไฟฟ้า รวม 19 บทเรียน</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">SHM</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 1 · สาระฟิสิกส์ 2 ข้อ 1–2</small>การเคลื่อนที่แบบ<span style="white-space:nowrap">ฮาร์มอนิก</span>อย่างง่าย</h3>
+        <p>การแกว่งกลับไปกลับมา กราฟของการกระจัด ความเร็ว ความเร่ง สปริง ลูกตุ้ม และการสั่นพ้อง</p>
+        <p class="an">ภาพเคลื่อนไหว: เงาของวงกลมที่กลายเป็นคลื่นรูปไซน์</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t"><a href="01-simple-harmonic/01-shm-basics.html">ลักษณะของการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.2</span><span class="t"><a href="01-simple-harmonic/02-shm-graphs.html">การกระจัด ความเร็ว และความเร่ง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.3</span><span class="t"><a href="01-simple-harmonic/03-spring-pendulum.html">มวลติดปลายสปริงและลูกตุ้มอย่างง่าย</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.4</span><span class="t"><a href="01-simple-harmonic/04-resonance.html">ความถี่ธรรมชาติและการสั่นพ้อง</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="01-simple-harmonic/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">คลื่น</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 2 · สาระฟิสิกส์ 2 ข้อ 3–4</small>คลื่น</h3>
+        <p>ชนิดของคลื่น การซ้อนทับ การสะท้อน การหักเห การแทรกสอด และการเลี้ยวเบน</p>
+        <p class="an">ภาพเคลื่อนไหว: หน้าคลื่นในถาดคลื่นที่เบนเมื่อเข้าเขตน้ำตื้น</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t"><a href="02-waves/01-wave-basics.html">ชนิดและส่วนประกอบของคลื่น</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.2</span><span class="t"><a href="02-waves/02-huygens-superposition.html">หลักการของฮอยเกนส์และการซ้อนทับ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.3</span><span class="t"><a href="02-waves/03-reflection.html">การสะท้อนของคลื่น</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.4</span><span class="t"><a href="02-waves/04-refraction.html">การหักเหของคลื่น</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.5</span><span class="t"><a href="02-waves/05-interference-diffraction.html">การแทรกสอดและการเลี้ยวเบนของคลื่น</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="02-waves/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">แสงเชิงคลื่น</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 3 · สาระฟิสิกส์ 2 ข้อ 8</small>แสงเชิงคลื่น</h3>
+        <p>ริ้วการแทรกสอดจากสลิตคู่ สลิตเดี่ยว และเกรตติง</p>
+        <p class="an">ภาพเคลื่อนไหว: ฉากรับแสงที่ริ้วเปลี่ยนตามระยะช่องและความยาวคลื่น</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t"><a href="03-wave-optics/01-double-slit.html">การแทรกสอดผ่านสลิตคู่</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.2</span><span class="t"><a href="03-wave-optics/02-single-slit.html">การเลี้ยวเบนผ่านสลิตเดี่ยว</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.3</span><span class="t"><a href="03-wave-optics/03-grating.html">เกรตติง</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="03-wave-optics/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">แสงเชิงรังสี</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 4 · สาระฟิสิกส์ 2 ข้อ 9–11</small>แสงเชิงรังสี: กระจก การหักเห และเลนส์</h3>
+        <p>กระจก การหักเห การสะท้อนกลับหมด และภาพจากเลนส์บาง</p>
+        <p class="an">ภาพเคลื่อนไหว: รังสีที่ลากหาภาพเมื่อเลื่อนวัตถุ</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t"><a href="04-ray-optics/01-plane-mirror.html">การสะท้อนและกระจกเงาราบ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.2</span><span class="t"><a href="04-ray-optics/02-spherical-mirrors.html">กระจกเงาทรงกลม</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.3</span><span class="t"><a href="04-ray-optics/03-refraction-snell.html">การหักเหของแสง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.4</span><span class="t"><a href="04-ray-optics/04-total-reflection.html">ความลึกปรากฏและการสะท้อนกลับหมด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.5</span><span class="t"><a href="04-ray-optics/05-thin-lens-rays.html">ภาพจากเลนส์บาง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.6</span><span class="t"><a href="04-ray-optics/06-thin-lens-equation.html">คำนวณเลนส์บางและการใช้ประโยชน์</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="04-ray-optics/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สี</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 5 · สาระฟิสิกส์ 2 ข้อ 12–13</small>สีและปรากฏการณ์ของแสง</h3>
+        <p>การมองเห็นสี การผสมแสงสีและสารสี รุ้ง มิราจ และสีท้องฟ้า</p>
+        <p class="an">ภาพเคลื่อนไหว: วงแสงสามสีที่ปรับความสว่างได้</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t"><a href="05-colour-sky/01-light-colours.html">การมองเห็นสีและการผสมแสงสี</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.2</span><span class="t"><a href="05-colour-sky/02-pigments-filters.html">สีของวัตถุ สารสี และแผ่นกรองแสง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.3</span><span class="t"><a href="05-colour-sky/03-sky-phenomena.html">รุ้ง การทรงกลด มิราจ และสีท้องฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="05-colour-sky/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">เสียง</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 6 · สาระฟิสิกส์ 2 ข้อ 5–7</small>เสียง</h3>
+        <p>การเคลื่อนที่ของเสียง ความเข้ม ระดับเสียง การสั่นพ้องในท่อ บีต และดอปเพลอร์</p>
+        <p class="an">ภาพเคลื่อนไหว: หน้าคลื่นเสียงจากแหล่งกำเนิดที่เคลื่อนที่</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t"><a href="06-sound/01-sound-waves.html">การเกิดและการเคลื่อนที่ของเสียง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.2</span><span class="t"><a href="06-sound/02-sound-behaviour.html">พฤติกรรมของเสียง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.3</span><span class="t"><a href="06-sound/03-intensity-level.html">ความเข้มเสียงและระดับเสียง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.4</span><span class="t"><a href="06-sound/04-hearing-quality.html">การได้ยิน คุณภาพเสียง และมลพิษทางเสียง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.5</span><span class="t"><a href="06-sound/05-air-column.html">คลื่นนิ่งและการสั่นพ้องในท่อ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.6</span><span class="t"><a href="06-sound/06-beats-doppler.html">บีต ดอปเพลอร์ และคลื่นกระแทก</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="06-sound/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">7 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 7 · สาระฟิสิกส์ 3 ข้อ 1–6</small><span style="white-space:nowrap">ไฟฟ้าสถิต</span></h3>
+        <p>ประจุ แรงระหว่างประจุ สนามไฟฟ้า ศักย์ไฟฟ้า และตัวเก็บประจุ</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นสนามไฟฟ้ารอบประจุที่เลื่อนได้</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t"><a href="07-electrostatics/01-charge-induction.html">ประจุไฟฟ้าและการเหนี่ยวนำ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.2</span><span class="t"><a href="07-electrostatics/02-coulomb-law.html">กฎของคูลอมบ์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.3</span><span class="t"><a href="07-electrostatics/03-electric-field.html">สนามไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.4</span><span class="t"><a href="07-electrostatics/04-field-lines-motion.html">เส้นสนาม ตัวนำ และแผ่นคู่ขนาน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.5</span><span class="t"><a href="07-electrostatics/05-electric-potential.html">พลังงานศักย์ไฟฟ้าและศักย์ไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.6</span><span class="t"><a href="07-electrostatics/06-capacitors.html">ตัวเก็บประจุ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.7</span><span class="t"><a href="07-electrostatics/07-static-uses.html">ไฟฟ้าสถิตในชีวิตประจำวัน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="07-electrostatics/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ไฟฟ้ากระแส</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 8 · สาระฟิสิกส์ 3 ข้อ 7–11</small>ไฟฟ้ากระแส</h3>
+        <p>กระแส ความต้านทาน การต่อวงจร อีเอ็มเอฟ กำลังไฟฟ้า และเทคโนโลยีพลังงาน</p>
+        <p class="an">ภาพเคลื่อนไหว: วงจรที่ประจุเดินตามกระแสที่คำนวณจริง</p>
+        <ol class="ls">
+          <li><span class="n">8.1</span><span class="t"><a href="08-electric-current/01-current-drift.html">กระแสไฟฟ้าในลวดตัวนำ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.2</span><span class="t"><a href="08-electric-current/02-ohm-resistivity.html">กฎของโอห์มและสภาพต้านทาน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.3</span><span class="t"><a href="08-electric-current/03-resistor-networks.html">การต่อตัวต้านทาน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.4</span><span class="t"><a href="08-electric-current/04-emf-energy-power.html">อีเอ็มเอฟ พลังงาน และกำลังไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.5</span><span class="t"><a href="08-electric-current/05-batteries-circuits.html">การต่อแบตเตอรี่และวงจรกระแสตรง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.6</span><span class="t"><a href="08-electric-current/06-energy-technology.html">พลังงานทดแทนและเทคโนโลยีด้านพลังงาน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="08-electric-current/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านคำอธิบายทีละขั้น จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ภาพคำนวณจากสมการ</h3><p>การเคลื่อนที่และลูกศรในภาพได้จากค่าที่ตั้ง ภาพที่ย่อ ขยาย หรือช้าลงจะบอกไว้ในบท ข้อมูลการทดลองที่สุ่มขึ้นบอกไว้ว่าเป็นข้อมูลจำลอง</p></div>
+      <div><h3>ไม่ใช้แทนการทดลองจริง</h3><p>ทดลองจริงกับครูเมื่อทำได้ ห้ามมองดวงอาทิตย์หรือส่องเลเซอร์เข้าตา และห้ามทดลองกับไฟบ้าน</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามผลการเรียนรู้รายวิชาเพิ่มเติมฟิสิกส์ ม.5 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../00-m4/" style="color:inherit;font-weight:700">ดูชุด ม.4</a> · <a href="../02-m6/" style="color:inherit;font-weight:700">ดูชุด ม.6</a> · <a href="../" style="color:inherit;font-weight:700">ดูวิชาฟิสิกส์</a></div></footer>
+</body>
+</html>
