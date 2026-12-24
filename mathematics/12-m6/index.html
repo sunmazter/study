@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์ ม.6</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนคณิตศาสตร์มัธยมศึกษาปีที่ 6 จำนวน 8 หน่วย 31 บทเรียน ทั้งรายวิชาพื้นฐานและรายวิชาเพิ่มเติม (สายวิทย์) ลำดับและอนุกรม ลิมิตของลำดับ อนุกรมอนันต์ แคลคูลัสเบื้องต้น ลิมิตและความต่อเนื่อง อนุพันธ์ กฎลูกโซ่ ค่าสูงสุดและค่าต่ำสุด ปริพันธ์ พื้นที่ใต้เส้นโค้ง สถิติ ข้อมูลเชิงคุณภาพ ข้อมูลเชิงปริมาณ ค่ากลาง ควอร์ไทล์ เปอร์เซ็นไทล์ ส่วนเบี่ยงเบนมาตรฐาน แผนภาพกล่อง ตัวแปรสุ่ม การแจกแจงเอกรูป การแจกแจงทวินาม การแจกแจงปกติ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์</a>
+      <h1>คณิตศาสตร์ ม.6</h1>
+      <p class="lead">8 หน่วย 31 บทเรียนสำหรับมัธยมศึกษาปีที่ 6 ทั้งรายวิชาพื้นฐานและรายวิชาเพิ่มเติม ลำดับและอนุกรม แคลคูลัสเบื้องต้น สถิติ และการแจกแจงความน่าจะเป็น ทุกบทมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <span class="go">กำลังเตรียมหน่วยที่ 1…</span>
+      <div class="facts">
+        <div><b>8</b>หน่วย</div>
+        <div><b>31</b>บทเรียน</div>
+        <div><b>2</b>เส้นทาง</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="กราฟ y = f(x) มีเส้นสัมผัสที่จุด x = a ความชันเท่ากับ f′(a) และพื้นที่ใต้กราฟที่ระบายสีคือปริพันธ์จำกัดเขต"><path class="cell" style="animation-duration:1s;animation-delay:1.2s;fill:#0c9b74;fill-opacity:.28" d="M145.0 183.8L148.4 182.4L151.8 181.2L155.2 180.2L158.6 179.2L162.0 178.3L165.4 177.6L168.8 177.0L172.2 176.5L175.6 176.1L179.0 175.7L182.4 175.5L185.8 175.4L189.2 175.4L192.6 175.5L196.0 175.6L199.4 175.8L202.8 176.2L206.2 176.6L209.6 177.0L213.0 177.6L216.4 178.2L219.8 178.9L223.2 179.6L226.6 180.4L230.0 181.3L233.4 182.2L236.8 183.2L240.2 184.2L243.6 185.3L247.0 186.4L250.4 187.5L253.8 188.7L257.2 190.0L260.6 191.2L264.0 192.5L267.4 193.8L270.8 195.2L274.2 196.5L277.6 197.9L281.0 199.3L284.4 200.7L287.8 202.1L291.2 203.6L294.6 205.0L298.0 206.4L301.4 207.9L304.8 209.3L308.2 210.7L311.6 212.1L315.0 213.5L318.4 214.9L321.8 216.3L325.2 217.6L328.6 218.9L332.0 220.2L335.4 221.5L338.8 222.7L342.2 223.9L345.6 225.0L349.0 226.1L349.0 340L145.0 340Z"/><path class="ax" d="M36 340H604M60 40V362"/><path class="ln" d="M60.0 265.6L65.7 256.7L71.4 248.4L77.1 240.6L82.9 233.3L88.6 226.5L94.3 220.2L100.0 214.4L105.7 209.0L111.4 204.1L117.1 199.7L122.9 195.6L128.6 192.0L134.3 188.8L140.0 185.9L145.7 183.5L151.4 181.4L157.1 179.6L162.8 178.1L168.6 177.0L174.3 176.2L180.0 175.7L185.7 175.4L191.4 175.4L197.1 175.7L202.8 176.2L208.6 176.9L214.3 177.8L220.0 178.9L225.7 180.2L231.4 181.7L237.1 183.3L242.8 185.0L248.6 186.9L254.3 188.9L260.0 191.0L265.7 193.2L271.4 195.4L277.1 197.7L282.8 200.1L288.6 202.5L294.3 204.9L300.0 207.3L305.7 209.7L311.4 212.0L317.1 214.4L322.8 216.7L328.6 218.9L334.3 221.0L340.0 223.1L345.7 225.1L351.4 226.9L357.1 228.6L362.8 230.2L368.6 231.6L374.3 232.8L380.0 233.8L385.7 234.7L391.4 235.3L397.1 235.7L402.8 235.9L408.5 235.8L414.3 235.5L420.0 234.8L425.7 233.9L431.4 232.7L437.1 231.1L442.8 229.2L448.5 227.0L454.3 224.4L460.0 221.4L465.7 218.0L471.4 214.3L477.1 210.1L482.8 205.5L488.5 200.4L494.3 194.9L500.0 188.9L505.7 182.5L511.4 175.5L517.1 168.0L522.8 160.0L528.5 151.5L534.3 142.4L540.0 132.7L545.7 122.5L551.4 111.7L557.1 100.2L562.8 88.2L568.5 75.5L574.2 62.2" style="stroke:#7048e8;stroke-dasharray:900;animation-name:dr9"/><path class="cell" style="animation-duration:.8s;animation-delay:1.8s;stroke:#e5383b;stroke-width:4;stroke-linecap:round" d="M400.0 300.8L587.0 91.5"/><path d="M502.0 186.7V340" style="stroke:var(--soft);stroke-width:3;stroke-dasharray:8 7"/><g class="pop" style="animation-delay:1.6s"><circle class="dt" cx="502.0" cy="186.7" r="10"/></g><text class="lbl" x="247" y="280" style="fill:#0c9b74">∫ f(x) dx</text><text class="lbs" x="247" y="308">พื้นที่ใต้กราฟ</text><text class="lbl" x="379" y="120" style="fill:#e5383b">ความชัน f′(a)</text><text class="lbl" x="188" y="146" style="fill:#7048e8">y = f(x)</text><text class="lbs" x="502" y="366">a</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 8 หน่วย 31 บทเรียน</h2>
+    <p>เรียงตามตัวชี้วัดรายวิชาพื้นฐานและผลการเรียนรู้รายวิชาเพิ่มเติมของหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560) ต่อยอดจาก<a href="../11-m5/" style="color:inherit;font-weight:700">ชุด ม.5</a> ชุดนี้กำลังทำ บทที่เสร็จแล้วจะมีปุ่ม “เข้าเรียน”</p>
+    <div class="paths">
+      <div><h3><span class="tk b">พื้นฐาน</span> ผู้เรียนทั่วไป</h3><p>หน่วยที่ 5, 6, 7 เรื่องสถิติ รวม 9 บทเรียน เรียนตลอดทั้งปี</p></div>
+      <div><h3><span class="tk a">เพิ่มเติม</span> แผนการเรียนวิทยาศาสตร์</h3><p>ทุกหน่วย รวม 31 บทเรียน ลำดับและอนุกรมกับแคลคูลัสในภาคเรียนที่ 1 สถิติ (พื้นฐาน) กับการแจกแจงความน่าจะเป็นในภาคเรียนที่ 2</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1 สายวิทย์</h3>
+    <ol class="units">
+      <li>
+        <div class="top"><span class="k pat">พีชคณิต</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 1 · เพิ่มเติม 1.1–1.4</small>ลำดับและอนุกรม</h3>
+        <p>ลำดับอนันต์ ลิมิตของลำดับ ผลบวกย่อย ผลบวกของอนุกรมอนันต์ มูลค่าของเงินและค่ารายงวด</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดของลำดับวิ่งเข้าหาเส้นลิมิต และจัตุรัสที่ระบายทีละครึ่งจนเกือบเต็ม</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t">ลำดับจำกัดและลำดับอนันต์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">1.2</span><span class="t">ลิมิตของลำดับอนันต์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">1.3</span><span class="t">อนุกรมจำกัดและสัญลักษณ์แทนการบวก</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">1.4</span><span class="t">อนุกรมอนันต์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">1.5</span><span class="t">มูลค่าของเงิน ค่ารายงวด และการประยุกต์</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">แคลคูลัส</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 2 · เพิ่มเติม แคลคูลัส 1.1</small>ลิมิตและความต่อเนื่องของฟังก์ชัน</h3>
+        <p>ลิมิตจากกราฟและตาราง ลิมิตซ้ายและขวา การคำนวณลิมิต และความต่อเนื่อง</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดสองจุดเดินเข้าหากันบนกราฟจากซ้ายและขวา ถึงรูโหว่แล้วยังบอกความสูงได้</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t">ลิมิตของฟังก์ชัน</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">2.2</span><span class="t">การหาค่าลิมิต</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">2.3</span><span class="t">ความต่อเนื่องของฟังก์ชัน</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">แคลคูลัส</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 3 · เพิ่มเติม แคลคูลัส 1.2</small>อนุพันธ์ของฟังก์ชัน</h3>
+        <p>อัตราการเปลี่ยนแปลง อนุพันธ์ สูตรและกฎลูกโซ่ เส้นสัมผัส ค่าสุดขีด และโจทย์ค่าสูงสุดต่ำสุด</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นตัดกราฟสองจุดหมุนจนกลายเป็นเส้นสัมผัส เมื่อจุดที่สองเลื่อนเข้ามาชิด</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t">อัตราการเปลี่ยนแปลงและนิยามของอนุพันธ์</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.2</span><span class="t">การหาอนุพันธ์ด้วยสูตร</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.3</span><span class="t">กฎลูกโซ่และอนุพันธ์อันดับสูง</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.4</span><span class="t">เส้นสัมผัสเส้นโค้งและการเคลื่อนที่</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.5</span><span class="t">ฟังก์ชันเพิ่ม ฟังก์ชันลด และค่าสุดขีด</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">3.6</span><span class="t">โจทย์ค่าสูงสุดและค่าต่ำสุด</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k mea">แคลคูลัส</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 4 · เพิ่มเติม แคลคูลัส 1.3</small>ปริพันธ์ของฟังก์ชัน</h3>
+        <p>ปฏิยานุพันธ์ ปริพันธ์ไม่จำกัดเขต ปริพันธ์จำกัดเขต และพื้นที่ที่ปิดล้อมด้วยเส้นโค้ง</p>
+        <p class="an">ภาพเคลื่อนไหว: แท่งสี่เหลี่ยมใต้กราฟแบ่งให้แคบลงเรื่อย ๆ จนผลรวมเข้าใกล้พื้นที่จริง</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t">ปฏิยานุพันธ์และปริพันธ์ไม่จำกัดเขต</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">4.2</span><span class="t">ปริพันธ์จำกัดเขต</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">4.3</span><span class="t">พื้นที่ที่ปิดล้อมด้วยเส้นโค้ง</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2 สายวิทย์ · หน่วยที่ 5–7 ผู้เรียนทั่วไปเรียนทั้งสองภาค</h3>
+    <ol class="units">
+      <li>
+        <div class="top"><span class="k dat">สถิติ</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 5 · ค 3.1 ม.6/1</small>สถิติศาสตร์และข้อมูล</h3>
+        <p>ประชากรและตัวอย่าง พารามิเตอร์และค่าสถิติ ชนิดของข้อมูล สถิติเชิงพรรณนาและเชิงอนุมาน</p>
+        <p class="an">ภาพเคลื่อนไหว: สุ่มตัวอย่างจากประชากรซ้ำหลายครั้ง ค่าสถิติขยับไปมารอบพารามิเตอร์</p>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k dat">สถิติ</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 6 · ค 3.1 ม.6/1</small>การวิเคราะห์และนำเสนอข้อมูลเชิงคุณภาพ</h3>
+        <p>ตารางความถี่ ความถี่สัมพัทธ์ ฐานนิยม ตารางความถี่จำแนกสองทาง และแผนภูมิ</p>
+        <p class="an">ภาพเคลื่อนไหว: คำตอบแบบสอบถามวิ่งลงช่องตาราง แล้วช่องตารางโตเป็นแผนภูมิ</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t">ตารางความถี่และฐานนิยม</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">6.2</span><span class="t">การนำเสนอข้อมูลเชิงคุณภาพด้วยแผนภาพ</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k dat">สถิติ</span><span class="tk b">พื้นฐาน</span></div>
+        <h3><small>หน่วยที่ 7 · ค 3.1 ม.6/1</small>การวิเคราะห์และนำเสนอข้อมูลเชิงปริมาณ</h3>
+        <p>ฮิสโทแกรม ค่ากลาง ตำแหน่งที่ของข้อมูล การกระจาย แผนภาพกล่อง และการแปลความหมายเพื่อตัดสินใจ</p>
+        <p class="an">ภาพเคลื่อนไหว: ระยะจากค่าเฉลี่ยกลายเป็นจัตุรัส เฉลี่ยพื้นที่แล้วถอดรากเป็นส่วนเบี่ยงเบนมาตรฐาน</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t">ตารางความถี่และแผนภาพของข้อมูลเชิงปริมาณ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">7.2</span><span class="t">ค่ากลางของข้อมูล</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">7.3</span><span class="t">ตำแหน่งที่ของข้อมูล</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">7.4</span><span class="t">การกระจายของข้อมูล</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">7.5</span><span class="t">แผนภาพกล่องและแผนภาพการกระจาย</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">7.6</span><span class="t">การแปลความหมายค่าสถิติเพื่อตัดสินใจ</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+      <li>
+        <div class="top"><span class="k prb">ความน่าจะเป็น</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>หน่วยที่ 8 · เพิ่มเติม ความน่าจะเป็น 1.1</small>การแจกแจงความน่าจะเป็นเบื้องต้น</h3>
+        <p>ตัวแปรสุ่ม ค่าคาดหมาย การแจกแจงเอกรูป การแจกแจงทวินาม และการแจกแจงปกติ</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกบอลตกผ่านหมุดเป็นกอง รูปร่างเข้าใกล้เส้นโค้งระฆัง</p>
+        <ol class="ls">
+          <li><span class="n">8.1</span><span class="t">ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.2</span><span class="t">การแจกแจงเอกรูป</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.3</span><span class="t">การแจกแจงทวินาม</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.4</span><span class="t">การแจกแจงปกติ</span><span class="s">กำลังทำ</span></li>
+          <li><span class="n">8.5</span><span class="t">การแจกแจงปกติมาตรฐานและการประยุกต์</span><span class="s">กำลังทำ</span></li>
+        </ol>
+        <div class="st"><span>กำลังทำ</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านวิธีทำทีละบรรทัด จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ดูป้ายก่อนเรียน</h3><p>ป้าย “พื้นฐาน” คือเนื้อหาของผู้เรียนทุกคน ป้าย “เพิ่มเติม” คือเนื้อหาของแผนการเรียนวิทยาศาสตร์ ส่วนที่เกินพื้นฐานในบทพื้นฐานจะมีป้ายบอกที่หัวส่วน</p></div>
+      <div><h3>ใช้คู่กับหนังสือเรียน</h3><p>ลำดับบทใกล้เคียงกับหนังสือเรียนรายวิชาพื้นฐานและรายวิชาเพิ่มเติม สสวท. ใช้ทบทวนหลังเรียนในห้อง หรือเปิดให้ดูบนจอหน้าชั้น</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามตัวชี้วัดคณิตศาสตร์พื้นฐาน ม.6 และผลการเรียนรู้คณิตศาสตร์เพิ่มเติม ม.6 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../11-m5/" style="color:inherit;font-weight:700">ดูชุด ม.5</a></div></footer>
+</body>
+</html>
