@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เคมี ม.5</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนเคมีเพิ่มเติมมัธยมศึกษาปีที่ 5 จำนวน 7 หน่วย 33 บทเรียน กฎของแก๊ส ความดันย่อย การแพร่ อัตราการเกิดปฏิกิริยา ทฤษฎีการชน สมดุลเคมี ค่าคงที่สมดุล เลอชาเตอลิเอ กรด–เบส pH ไทเทรต บัฟเฟอร์ เกลือ รีดอกซ์ เลขออกซิเดชัน เซลล์กัลวานิก ศักย์ไฟฟ้า แบตเตอรี่ อิเล็กโทรลิติก การกัดกร่อน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี</a>
+      <h1>เคมี ม.5</h1>
+      <p class="lead">7 หน่วย 33 บทเรียนของรายวิชาเพิ่มเติมเคมี มัธยมศึกษาปีที่ 5 จากแก๊ส อัตราการเกิดปฏิกิริยา และสมดุล ไปถึงกรด–เบส รีดอกซ์ และเคมีไฟฟ้า ทุกบทมีภาพเคลื่อนไหวที่ลองเปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-gases/01-boyle.html">เริ่มบทที่ 1.1: ทฤษฎีจลน์และกฎของบอยล์</a>
+      <div class="facts">
+        <div><b>7</b>หน่วย</div>
+        <div><b>33</b>บทเรียน</div>
+        <div><b>2</b>ภาคเรียน</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="เซลล์กัลวานิกสังกะสีกับทองแดง อิเล็กตรอนวิ่งจากแอโนดไปแคโทด อ่านได้ 1.10 โวลต์"><rect class="blk" x="64.0" y="200.0" width="192.0" height="126.0" rx="6" style="fill:#fff;fill-opacity:1;animation-delay:0.00s"/><rect class="blk" x="364.0" y="200.0" width="192.0" height="126.0" rx="6" style="fill:#fff;fill-opacity:1;animation-delay:0.00s"/><rect class="blk" x="64.0" y="200.4" width="192.0" height="125.6" rx="6" style="fill:#c9d6e6;fill-opacity:0.8;animation-delay:0.00s"/><path d="M52 150H60V318Q60 330 72 330H248Q260 330 260 318V150H268" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><rect class="blk" x="364.0" y="200.4" width="192.0" height="125.6" rx="6" style="fill:#2f8fdf;fill-opacity:0.5;animation-delay:0.00s"/><path d="M352 150H360V318Q360 330 372 330H548Q560 330 560 318V150H568" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M125 120V50H495V120" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M205 255V128Q205 112 221 112H399Q415 112 415 128V255" style="fill:none;stroke:#e3b85c;stroke-width:20;stroke-linecap:round;stroke-linejoin:round;"/><rect x="108" y="110" width="34" height="180" rx="4" style="fill:#7c8794;stroke:var(--ink);stroke-width:3"/><rect x="478" y="110" width="34" height="180" rx="4" style="fill:#c46a2b;stroke:var(--ink);stroke-width:3"/><circle class="pop" cx="170.0" cy="50.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><text class="pop" x="170" y="55" style="fill:#fff;font:700 14px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">e⁻</text><circle class="pop" cx="225.0" cy="50.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><text class="pop" x="225" y="55" style="fill:#fff;font:700 14px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">e⁻</text><circle class="pop" cx="395.0" cy="50.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><text class="pop" x="395" y="55" style="fill:#fff;font:700 14px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">e⁻</text><circle class="pop" cx="450.0" cy="50.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><text class="pop" x="450" y="55" style="fill:#fff;font:700 14px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">e⁻</text><circle cx="310" cy="50" r="37" style="fill:var(--card);stroke:var(--ink);stroke-width:4"/><text class="pop" x="310" y="58" style="fill:#e5383b;font:700 21px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">1.10 V</text><text class="pop" x="88" y="142" style="fill:var(--ink);font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">Zn</text><text class="pop" x="536" y="142" style="fill:var(--ink);font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">Cu</text><text class="pop" x="160" y="364" style="fill:#2f6fdf;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">แอโนด</text><text class="pop" x="460" y="364" style="fill:#e5383b;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.50s">แคโทด</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 7 หน่วย 33 บทเรียน</h2>
+    <p>เรียงตามหนังสือเรียนเคมี ม.5 ของ สสวท. ทั้งสองเล่ม และครอบคลุมผลการเรียนรู้เคมี ม.5 ครบ 38 ข้อ</p>
+    <div class="paths">
+      <div><h3>ตรงกับหนังสือเล่ม 3</h3><p>หน่วยที่ 1–3 รวม 15 บทเรียน แก๊ส อัตราการเกิดปฏิกิริยา และสมดุลเคมี</p></div>
+      <div><h3>ตรงกับหนังสือเล่ม 4</h3><p>หน่วยที่ 4–7 รวม 18 บทเรียน กรด–เบส รีดอกซ์ และเคมีไฟฟ้า</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">แก๊ส</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 1 · สาระเคมี 1 ข้อ 1–6</small>แก๊สและสมบัติของแก๊ส</h3>
+        <p>ทฤษฎีจลน์ กฎของบอยล์ ชาร์ล เกย์–ลูสแซก กฎรวมแก๊ส กฎแก๊สอุดมคติ ความดันย่อย และการแพร่</p>
+        <p class="an">ภาพเคลื่อนไหว: กดลูกสูบลง อนุภาคชนผนังถี่ขึ้น ความดันจึงสูงขึ้น</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t"><a href="01-gases/01-boyle.html">ทฤษฎีจลน์และกฎของบอยล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.2</span><span class="t"><a href="01-gases/02-charles-gay-lussac.html">กฎของชาร์ลและกฎของเกย์–ลูสแซก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.3</span><span class="t"><a href="01-gases/03-combined-ideal.html">กฎรวมแก๊ส กฎของอาโวกาโดร และกฎแก๊สอุดมคติ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.4</span><span class="t"><a href="01-gases/04-partial-pressure.html">ความดันย่อยของแก๊ส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.5</span><span class="t"><a href="01-gases/05-diffusion-uses.html">การแพร่ของแก๊สและการประยุกต์</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="01-gases/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">อัตรา</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 2 · สาระเคมี 2 ข้อ 1–6</small>อัตราการเกิดปฏิกิริยาเคมี</h3>
+        <p>ความหมายและการคำนวณอัตรา ทฤษฎีการชน พลังงานก่อกัมมันต์ และปัจจัยที่มีผล</p>
+        <p class="an">ภาพเคลื่อนไหว: เพิ่มอุณหภูมิแล้วอนุภาคที่มีพลังงานพอมีมากขึ้น ปฏิกิริยาจึงเร็วขึ้น</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t"><a href="02-reaction-rates/01-measuring-rate.html">ความหมายและการวัดอัตราการเกิดปฏิกิริยา</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.2</span><span class="t"><a href="02-reaction-rates/02-rate-coefficients.html">อัตราของสารแต่ละชนิดกับสัมประสิทธิ์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.3</span><span class="t"><a href="02-reaction-rates/03-collision-energy.html">ทฤษฎีการชนและพลังงาน<span style="white-space:nowrap">ก่อกัมมันต์</span></a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.4</span><span class="t"><a href="02-reaction-rates/04-factors.html">ปัจจัยที่มีผลต่ออัตราการเกิดปฏิกิริยา</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="02-reaction-rates/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 3 · สาระเคมี 2 ข้อ 7–13</small>สมดุลเคมี</h3>
+        <p>ปฏิกิริยาผันกลับได้ ค่าคงที่สมดุล การคำนวณ หลักของเลอชาเตอลิเอ และสมดุลรอบตัว</p>
+        <p class="an">ภาพเคลื่อนไหว: อัตราไปข้างหน้ากับย้อนกลับวิ่งเข้าหากันจนเท่ากัน</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t"><a href="03-equilibrium/01-reversible.html">ปฏิกิริยาผันกลับได้และภาวะสมดุล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.2</span><span class="t"><a href="03-equilibrium/02-equilibrium-constant.html">ค่าคงที่สมดุล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.3</span><span class="t"><a href="03-equilibrium/03-equilibrium-concentration.html">การคำนวณความเข้มข้นที่ภาวะสมดุล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.4</span><span class="t"><a href="03-equilibrium/04-multistep-k.html">ค่าคงที่สมดุลของปฏิกิริยาหลายขั้นตอน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.5</span><span class="t"><a href="03-equilibrium/05-le-chatelier.html">ปัจจัยที่มีผลต่อสมดุลและหลักของเลอชาเตอลิเอ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.6</span><span class="t"><a href="03-equilibrium/06-equilibrium-around-us.html">สมดุลเคมีในสิ่งมีชีวิต ธรรมชาติ และอุตสาหกรรม</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="03-equilibrium/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 4 · สาระเคมี 2 ข้อ 14–17</small>กรด–เบส</h3>
+        <p>ทฤษฎีกรด–เบสสามแบบ คู่กรด–เบส ความแรงของกรดและเบส การแตกตัวของน้ำ และ pH</p>
+        <p class="an">ภาพเคลื่อนไหว: โปรตอนย้ายจากกรดไปเบส เกิดคู่กรด–เบส</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t"><a href="04-acids-bases/01-acid-base-theories.html">สมบัติและทฤษฎีกรด–เบส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.2</span><span class="t"><a href="04-acids-bases/02-conjugate-pairs.html">คู่กรด–เบส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.3</span><span class="t"><a href="04-acids-bases/03-acid-base-strength.html">การแตกตัวและความแรงของกรดและเบส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.4</span><span class="t"><a href="04-acids-bases/04-water-kw.html">การแตกตัวของน้ำและความสัมพันธ์ของ Ka Kb Kw</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.5</span><span class="t"><a href="04-acids-bases/05-ph.html">pH และ pOH ของสารละลาย</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="04-acids-bases/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 5 · สาระเคมี 2 ข้อ 18–23</small>ปฏิกิริยากรด–เบส ไทเทรต และบัฟเฟอร์</h3>
+        <p>ปฏิกิริยาสะเทิน เกลือและไฮโดรลิซิส การไทเทรต การเลือกอินดิเคเตอร์ และสารละลายบัฟเฟอร์</p>
+        <p class="an">ภาพเคลื่อนไหว: หยดเบสทีละน้อย pH พุ่งขึ้นใกล้จุดสมมูล</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t"><a href="05-acid-base-reactions/01-neutralization-salts.html">ปฏิกิริยาสะเทินและไฮโดรลิซิสของเกลือ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.2</span><span class="t"><a href="05-acid-base-reactions/02-titration.html">การไทเทรตกรด–เบส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.3</span><span class="t"><a href="05-acid-base-reactions/03-titration-curves.html">กราฟการไทเทรตและการเลือกอินดิเคเตอร์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.4</span><span class="t"><a href="05-acid-base-reactions/04-buffers-uses.html">สารละลายบัฟเฟอร์และการใช้ความรู้กรด–เบส</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="05-acid-base-reactions/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k dat">รีดอกซ์</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 6 · สาระเคมี 2 ข้อ 24–27</small>ปฏิกิริยา<span style="white-space:nowrap">รีดอกซ์</span></h3>
+        <p>เลขออกซิเดชัน ตัวรีดิวซ์และตัวออกซิไดส์ การเปรียบเทียบความสามารถ และการดุลสมการสองวิธี</p>
+        <p class="an">ภาพเคลื่อนไหว: อิเล็กตรอนย้ายจากสังกะสีไปคอปเปอร์(II)ไอออน</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t"><a href="06-redox/01-oxidation-numbers.html"><span style="white-space:nowrap">เลขออกซิเดชัน</span>และปฏิกิริยา<span style="white-space:nowrap">รีดอกซ์</span></a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.2</span><span class="t"><a href="06-redox/02-reducing-oxidizing.html">ตัวรีดิวซ์ ตัวออกซิไดส์ และความสามารถ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.3</span><span class="t"><a href="06-redox/03-balance-oxidation-number.html">ดุลสมการ<span style="white-space:nowrap">รีดอกซ์</span>ด้วย<span style="white-space:nowrap">เลขออกซิเดชัน</span></a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.4</span><span class="t"><a href="06-redox/04-balance-half-reactions.html">ดุลสมการ<span style="white-space:nowrap">รีดอกซ์</span>ด้วยครึ่งปฏิกิริยา</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="06-redox/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k prb">ไฟฟ้าเคมี</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 7 · สาระเคมี 2 ข้อ 28–32</small>เคมีไฟฟ้า</h3>
+        <p>เซลล์กัลวานิก แผนภาพเซลล์ ศักย์ไฟฟ้ามาตรฐาน แบตเตอรี่ การแยกสลายด้วยไฟฟ้า และการกัดกร่อน</p>
+        <p class="an">ภาพเคลื่อนไหว: อิเล็กตรอนวิ่งผ่านสายไฟจากแอโนดไปแคโทด</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t"><a href="07-electrochemistry/01-galvanic-cells.html">เซลล์กัลวานิกและแผนภาพเซลล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.2</span><span class="t"><a href="07-electrochemistry/02-cell-potential.html">ศักย์ไฟฟ้ามาตรฐานของเซลล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.3</span><span class="t"><a href="07-electrochemistry/03-batteries.html">แบตเตอรี่และเซลล์เชื้อเพลิง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.4</span><span class="t"><a href="07-electrochemistry/04-electrolysis.html">การแยกสลายด้วยไฟฟ้า การชุบ และการทำโลหะให้บริสุทธิ์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.5</span><span class="t"><a href="07-electrochemistry/05-corrosion-technology.html">การกัดกร่อนของโลหะและเทคโนโลยีเคมีไฟฟ้า</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="07-electrochemistry/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านคำอธิบายทีละขั้น จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ภาพเป็นแบบจำลอง</h3><p>อะตอมและโมเลกุลในภาพขยายใหญ่กว่าของจริงมาก สีและขนาดเลือกให้เห็นง่าย แต่ละบทจะบอกว่าภาพตรงไหนต่างจากของจริง</p></div>
+      <div><h3>ไม่ใช้แทนการทดลองจริง</h3><p>การทดลองในบทเป็นแบบจำลองบนจอ การใช้สารเคมีจริงต้องทำในห้องปฏิบัติการ และมีครูดูแลทุกครั้ง</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามผลการเรียนรู้รายวิชาเพิ่มเติมเคมี ม.5 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../02-m6/" style="color:inherit;font-weight:700">ดูชุด ม.6</a> · <a href="../00-m4/" style="color:inherit;font-weight:700">ดูชุด ม.4</a> · <a href="../" style="color:inherit;font-weight:700">ดูวิชาเคมี</a></div></footer>
+</body>
+</html>
