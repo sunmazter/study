@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 7 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค · ฟิสิกส์ ม.6</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 7 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค ฟิสิกส์ ม.6 มี 6 บทเรียน กัมมันตภาพรังสี กัมมันตภาพและครึ่งชีวิต แรงนิวเคลียร์และพลังงานยึดเหนี่ยว ฟิชชันและฟิวชัน ประโยชน์และการป้องกันรังสี ฟิสิกส์อนุภาคและแบบจำลองมาตรฐาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์ ม.6</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 7 ฟิสิกส์<span style="white-space:nowrap">นิวเคลียร์</span>และฟิสิกส์อนุภาค</h1>
+      <p class="lead">6 บทเรียน ภายในนิวเคลียสและลึกลงไปถึงควาร์ก พร้อมการใช้รังสีอย่างปลอดภัย ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-radioactivity.html">เริ่มบทที่ 7.1: กัมมันตภาพรังสี</a>
+      <div class="facts">
+        <div><b>6</b>บทเรียน</div>
+        <div><b>24</b>ภาพเคลื่อนไหว</div>
+        <div><b>48</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="นิวเคลียสและเส้นโค้งการสลายที่ลดลงครึ่งหนึ่งทุกครึ่งชีวิต"><circle class="pop" cx="194.7" cy="240.4" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.37s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="140.5" cy="99.6" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.36s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="86.1" cy="238.1" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.35s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="217.9" cy="173.6" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.34s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="79.2" cy="132.8" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.33s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="152.8" cy="254.7" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.32s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="180.4" cy="117.3" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.31s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="69.0" cy="198.6" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.30s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="203.8" cy="213.6" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.29s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="116.1" cy="113.3" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.28s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="113.1" cy="244.2" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.27s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="202.1" cy="151.4" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.26s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="76.2" cy="159.6" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.25s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="172.6" cy="237.0" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.24s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="154.2" cy="117.3" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.23s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="88.4" cy="215.9" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.22s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="200.9" cy="188.2" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.21s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="101.6" cy="134.0" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="137.3" cy="238.3" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.19s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="180.3" cy="139.9" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.18s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="84.8" cy="182.2" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.17s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="181.0" cy="214.6" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.16s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="133.4" cy="128.5" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.15s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="111.1" cy="221.0" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.14s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="187.2" cy="169.6" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.13s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="99.8" cy="156.7" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.12s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="153.3" cy="222.4" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.11s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="158.0" cy="141.6" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.10s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="102.8" cy="195.3" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.09s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="175.6" cy="193.0" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.08s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="123.7" cy="148.5" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.07s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="131.5" cy="211.7" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.06s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="165.3" cy="163.9" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.05s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="113.6" cy="175.3" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.04s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="154.1" cy="198.4" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.03s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="141.7" cy="161.1" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.02s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="130.1" cy="189.1" r="12" style="fill:#868e96;fill-opacity:1;animation-delay:0.01s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="140.0" cy="180.0" r="12" style="fill:#e5383b;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:2"/><path d="M290 310L580 310M569 304L580 310L569 316" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M290 310L290 60M284 71L290 60L296 71" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M290.0 90.0L292.9 97.0L295.8 103.8L298.7 110.3L301.6 116.7L304.5 122.9L307.4 128.8L310.3 134.6L313.1 140.2L316.0 145.6L318.9 150.8L321.8 155.9L324.7 160.8L327.6 165.5L330.5 170.1L333.4 174.6L336.3 178.9L339.2 183.1L342.1 187.1L345.0 191.0L347.9 194.8L350.8 198.5L353.7 202.0L356.5 205.5L359.4 208.8L362.3 212.0L365.2 215.1L368.1 218.1L371.0 221.1L373.9 223.9L376.8 226.6L379.7 229.3L382.6 231.9L385.5 234.3L388.4 236.8L391.3 239.1L394.2 241.3L397.1 243.5L399.9 245.6L402.8 247.7L405.7 249.7L408.6 251.6L411.5 253.5L414.4 255.3L417.3 257.0L420.2 258.7L423.1 260.3L426.0 261.9L428.9 263.4L431.8 264.9L434.7 266.3L437.6 267.7L440.5 269.1L443.3 270.4L446.2 271.6L449.1 272.9L452.0 274.0L454.9 275.2L457.8 276.3L460.7 277.4L463.6 278.4L466.5 279.4L469.4 280.4L472.3 281.3L475.2 282.2L478.1 283.1L481.0 284.0L483.9 284.8L486.7 285.6L489.6 286.4L492.5 287.1L495.4 287.9L498.3 288.6L501.2 289.3L504.1 289.9L507.0 290.6L509.9 291.2L512.8 291.8L515.7 292.4L518.6 292.9L521.5 293.5L524.4 294.0L527.3 294.5L530.1 295.0L533.0 295.5L535.9 295.9L538.8 296.4L541.7 296.8L544.6 297.2L547.5 297.6L550.4 298.0" style="fill:none;stroke:#e8590c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="290.0" cy="90.0" r="9" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.00s;"/><circle class="pop" cx="352.0" cy="200.0" r="9" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.15s;"/><circle class="pop" cx="414.0" cy="255.0" r="9" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.30s;"/><circle class="pop" cx="476.0" cy="282.5" r="9" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.45s;"/><text class="pop" x="470" y="140" style="fill:#e8590c;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">เหลือครึ่งทุกครึ่งชีวิต</text><text class="pop" x="310" y="366" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">ทำนายทีละตัวไม่ได้ แต่ทำนายทั้งกลุ่มได้</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนบทที่ 7.1–7.4 ตามลำดับ บทที่ 7.5–7.6 สลับกันได้</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.1</small><span style="white-space:nowrap">กัมมันตภาพรังสี</span></h3>
+        <p>สัญลักษณ์ · สนามแม่เหล็ก · ทะลุผ่าน · สมการ</p>
+        <p class="an">ภาพเคลื่อนไหว: นิวเคลียสที่ประกอบด้วยโปรตอนและนิวตรอน</p>
+        <div class="st"><a href="01-radioactivity.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.2</small>กัมมันตภาพและครึ่งชีวิต</h3>
+        <p>ลูกเต๋า · A = λN · เส้นโค้ง · หาอายุ</p>
+        <p class="an">ภาพเคลื่อนไหว: ลูกเต๋า 100 ลูก ลูกที่ออกหน้า 1 ถูกคัดออก</p>
+        <div class="st"><a href="02-decay-half-life.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.3</small>แรง<span style="white-space:nowrap">นิวเคลียร์</span>และพลังงานยึดเหนี่ยว</h3>
+        <p>แรงนิวเคลียร์ · มวลหาย · ต่อนิวคลีออน · กราฟเสถียรภาพ</p>
+        <p class="an">ภาพเคลื่อนไหว: แรงระหว่างโปรตอนสองตัวเมื่อระยะห่างเปลี่ยน</p>
+        <div class="st"><a href="03-binding-energy.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.4</small>ฟิชชันและฟิวชัน</h3>
+        <p>ลูกโซ่ · แท่งควบคุม · ฟิวชัน · มวลเป็นพลังงาน</p>
+        <p class="an">ภาพเคลื่อนไหว: นิวตรอนทำให้ยูเรเนียม-235 แตกตัวต่อเนื่อง</p>
+        <div class="st"><a href="04-fission-fusion.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.5</small>ประโยชน์และการป้องกันรังสี</h3>
+        <p>ใช้งาน · ธรรมชาติ · ป้องกัน · ชั่งน้ำหนัก</p>
+        <p class="an">ภาพเคลื่อนไหว: จับคู่งานกับชนิดของรังสีและต้นกำเนิด</p>
+        <div class="st"><a href="05-radiation-uses-safety.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">นิวเคลียร์และอนุภาค</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.6</small>ฟิสิกส์อนุภาคและแบบจำลองมาตรฐาน</h3>
+        <p>ควาร์ก · อนุภาคสื่อ · ตาราง · การแพทย์</p>
+        <p class="an">ภาพเคลื่อนไหว: ควาร์กในโปรตอนและนิวตรอน</p>
+        <div class="st"><a href="06-particle-physics.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>กัมมันตภาพรังสีจาก <a href="../../../chemistry/00-m4/04-radioactivity/" style="color:inherit;font-weight:700">เคมี ม.4 หน่วยที่ 4</a> และสนามแม่เหล็ก หน่วยที่ 1</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>นิวเคลียสที่สลายแบบสุ่ม ผลจึงไม่เหมือนกันทุกครั้ง</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ปิดท้ายชุดฟิสิกส์ ม.ปลาย</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 7 ของชุดฟิสิกส์ ม.6 · <a href="../06-atomic-physics/" style="color:inherit;font-weight:700">← หน่วยที่ 6 ฟิสิกส์อะตอม</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.6</a></div></footer>
+</body>
+</html>
