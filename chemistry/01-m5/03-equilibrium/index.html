@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 3 สมดุลเคมี · เคมี ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 3 สมดุลเคมี เคมี ม.5 มี 6 บทเรียน ปฏิกิริยาผันกลับได้และภาวะสมดุล ค่าคงที่สมดุล การคำนวณความเข้มข้นที่ภาวะสมดุล ค่าคงที่สมดุลของปฏิกิริยาหลายขั้นตอน ปัจจัยที่มีผลต่อสมดุลและหลักของเลอชาเตอลิเอ สมดุลเคมีในสิ่งมีชีวิต ธรรมชาติ และอุตสาหกรรม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 3 สมดุลเคมี</h1>
+      <p class="lead">6 บทเรียน ปฏิกิริยาที่เกิดได้สองทางหยุดนิ่งตรงไหน และเราเลื่อนมันได้อย่างไร ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-reversible.html">เริ่มบทที่ 3.1: ปฏิกิริยาผันกลับได้และภาวะสมดุล</a>
+      <div class="facts">
+        <div><b>6</b>บทเรียน</div>
+        <div><b>24</b>ภาพเคลื่อนไหว</div>
+        <div><b>48</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="กราฟอัตราไปข้างหน้าลดลงและอัตราย้อนกลับเพิ่มขึ้นจนเท่ากันที่ภาวะสมดุล"><path d="M70 40V330H600" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M70 80L80 88L90 96L100 103L110 110L120 116L130 121L140 126L150 131L160 135L170 139L180 143L190 146L200 149L210 152L220 155L230 157L240 160L250 162L260 163L270 165L280 167L290 168L300 170L310 171L320 172L330 173L340 174L350 175L360 176L370 176L380 177L390 178L400 178L410 179L420 179L430 180L440 180L450 181L460 181L470 181L480 182L490 182L500 182L510 182L520 183L530 183L540 183L550 183L560 183L570 183" style="fill:none;stroke:#2f6fdf;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><path d="M70 290L80 282L90 274L100 267L110 260L120 254L130 249L140 244L150 239L160 235L170 231L180 227L190 224L200 221L210 218L220 215L230 213L240 210L250 208L260 207L270 205L280 203L290 202L300 200L310 199L320 198L330 197L340 196L350 195L360 194L370 194L380 193L390 192L400 192L410 191L420 191L430 190L440 190L450 189L460 189L470 189L480 188L490 188L500 188L510 188L520 187L530 187L540 187L550 187L560 187L570 187" style="fill:none;stroke:#e5383b;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="235" y="120" style="fill:#2f6fdf;font:700 22px Mali,sans-serif;text-anchor:middle;animation-delay:0.20s">อัตราไปข้างหน้า</text><text class="pop" x="240" y="284" style="fill:#e5383b;font:700 22px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">อัตราย้อนกลับ</text><text class="pop" x="500" y="160" style="fill:#0c9b74;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">เท่ากัน: สมดุล</text><text class="pop" x="330" y="366" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">เวลา</text><text class="pop" x="90" y="28" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">อัตรา</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ บทที่ 3.3 ต้องใช้สมการกำลังสอง</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 3.1</small>ปฏิกิริยาผันกลับได้และภาวะสมดุล</h3>
+        <p>ระบบเปิดและปิด · ปฏิกิริยาผันกลับได้ · ความเข้มข้นกับเวลา · อัตรากับเวลา</p>
+        <p class="an">ภาพเคลื่อนไหว: น้ำในขวดเปิดและขวดปิด</p>
+        <div class="st"><a href="01-reversible.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 3.2</small>ค่าคงที่สมดุล</h3>
+        <p>อัตราส่วนที่คงที่ · เขียนค่า K · คำนวณ K · ความหมายของ K</p>
+        <p class="an">ภาพเคลื่อนไหว: ตารางการทดลองสามครั้งของ N2O4 กับ NO2</p>
+        <div class="st"><a href="02-equilibrium-constant.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 3.3</small>การคำนวณความเข้มข้นที่ภาวะสมดุล</h3>
+        <p>ตารางสามบรรทัด · ถอดราก · สมการกำลังสอง · ค่าประมาณ</p>
+        <p class="an">ภาพเคลื่อนไหว: ตารางสามบรรทัดของปฏิกิริยา</p>
+        <div class="st"><a href="03-equilibrium-concentration.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 3.4</small>ค่าคงที่สมดุลของปฏิกิริยาหลายขั้นตอน</h3>
+        <p>กลับสมการ · คูณสมการ · รวมสมการ · หา K ที่ไม่ได้วัด</p>
+        <p class="an">ภาพเคลื่อนไหว: สมการกลับข้างและค่า K กลับเศษเป็นส่วน</p>
+        <div class="st"><a href="04-multistep-k.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 3.5</small>ปัจจัยที่มีผลต่อสมดุลและหลักของเลอชาเตอลิเอ</h3>
+        <p>ความเข้มข้น · ความดันและปริมาตร · อุณหภูมิ · ตัวเร่งและสรุป</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟความเข้มข้นหลังเติมหรือดึงสารออก</p>
+        <div class="st"><a href="05-le-chatelier.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">สมดุล</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 3.6</small>สมดุลเคมีในสิ่งมีชีวิต ธรรมชาติ และอุตสาหกรรม</h3>
+        <p>เลือดกับออกซิเจน · ถ้ำและทะเล · ฮาเบอร์ · กระบวนการสัมผัส</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟการจับออกซิเจนของฮีโมโกลบิน</p>
+        <div class="st"><a href="06-equilibrium-around-us.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>อัตราการเกิดปฏิกิริยา บทที่ 2.1 และโมลาริตีจาก ม.4</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>ตารางเริ่มต้น เปลี่ยนไป สมดุล ใช้ซ้ำทุกบท</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ใช้ต่อกับ K<sub>a</sub> K<sub>b</sub> และ K<sub>w</sub> ในหน่วยที่ 4</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 3 ของชุดเคมี ม.5 · <a href="../02-reaction-rates/" style="color:inherit;font-weight:700">← หน่วยที่ 2 อัตราการเกิดปฏิกิริยาเคมี</a> · <a href="../04-acids-bases/" style="color:inherit;font-weight:700">หน่วยที่ 4 กรด–เบส →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
