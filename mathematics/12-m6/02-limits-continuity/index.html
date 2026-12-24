@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 2 ลิมิตและความต่อเนื่องของฟังก์ชัน · คณิตศาสตร์ ม.6</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 2 ลิมิตและความต่อเนื่องของฟังก์ชัน คณิตศาสตร์ ม.6 มี 3 บทเรียน ลิมิตของฟังก์ชัน การหาค่าลิมิต ความต่อเนื่องของฟังก์ชัน รายวิชาเพิ่มเติม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Ring;font-weight:400 700;src:url(data:font/woff;base64,d09GRgABAAAAAANgAAoAAAAAA8AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC8AAABgRjE0UmNtYXAAAAGwAAAAPwAAAFRCtwLhZ2x5ZgAAAgAAAADtAAABIhs1Wi9oZWFkAAAA9AAAADYAAAA2MBaXvGhoZWEAAAEsAAAAIAAAACQF6wFIaG10eAAAAZQAAAAcAAAAHArEAONsb2NhAAAB8AAAABAAAAAQATIBVW1heHAAAAFMAAAAFwAAACAACgAybmFtZQAAAvAAAABKAAAAV1M/cG5wb3N0AAADPAAAACQAAAA64zPpDwABAAAAAQAAbHOL6F8PPPUAAwPoAAAAAOdNqdkAAAAA502p2f/4/9gCbANSAAAAAwACAAAAAAAAeJxjYGRgYG75d4WBgans/4//35hyGIAiKIAdALKxBzV4nGNgZGBgYGcwYGBiAAEIiQQABfwAPQB4nGNgZuxinMDAysDCQBgwCjAwOMI49kAApDweMDC3gPjMLYw6aOoVGBgA3dgE+gABzAAAAcwAQQEnADcCYgAoAPoAAAAy//gCdgBLeJxjYGBgYmBgYAZiESDJCKZZGByANA8DB1COhcFDoVpJQknqAcP//0BRJN7/fffb7768+1KBFawPDgDYcw/TAAAAAAAASgBWAG4AbgB6AJF4nGNgYnBkaGfsZrzIIM6gz8DAKMLOxs6mrKSupq5mamJuZm5mbCQuJi7GbgISUVYCyYqKgESMjUCyjN1iYupqOjpq6mJAoKYOYTnz8oqLS0mJi/PyIliMMFUo6tEUgVgMjAzmTOKMnEyxDMwMDMKmxqLml5jE3dyA4hr/bzDlMAcxcAHFzc2FhY1FlZmVmTWUo2q3TEvZ51bL6GWj/O8m0wWbP4cYcxkY//9gFmOwAqoHmsMMNIfDiVnMxgZojjcDA5M20x4GbgYGY0FjQUUgVgaS3imMEikp/14w7fl3k1H9rwuj9b+jAEU+MrUAAAB4nC2IwQnAIBAE51RIQsBPekkh14EPOQTxIdh/LuA+ZmcXSLwIf8Sd7YHDV0TS5c/JvT2QebQN02qrl4nSGJh3dS46hfkBz5wJbAAAeJxjYGLAD9iB+C4jEyMzAzNDPIM2S3FpQS5LUX5+CQAsyAUM) format('woff');unicode-range:U+2218,U+207B,U+221A,U+E000,U+48}
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Ring,Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Ring,Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Ring,Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Ring,Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.tt{fill:var(--card);stroke:var(--ink);stroke-width:3}.th{fill:#ffe8a3}.tl{stroke:var(--line);stroke-width:2}.tv{font:700 26px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tv.t{fill:#0c9b74}.tv.f{fill:#e5383b}.thd{font:700 24px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a2013}
+.cvH{fill:none;stroke:#7048e8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;animation:dr2 2s ease-out .2s both}@keyframes dr2{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sgn{font:700 30px Ring,Mali,sans-serif;text-anchor:middle;dominant-baseline:central}.sgn.p{fill:#0c9b74}.sgn.m{fill:#e5383b}
+@media(prefers-reduced-motion:reduce){.cvH{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← คณิตศาสตร์ ม.6</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 2 ลิมิตและความต่อเนื่องของฟังก์ชัน</h1>
+      <p class="lead"><span class="tk a">เพิ่มเติม</span> 3 บทเรียน ดูว่าค่าของฟังก์ชันเข้าใกล้ค่าใดเมื่อ x เข้าใกล้จุดหนึ่ง หาลิมิตด้วยการคำนวณ แล้วใช้ลิมิตบอกว่ากราฟขาดหรือต่อเนื่อง ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-limits.html">เริ่มบทที่ 2.1: ลิมิตของฟังก์ชัน</a>
+      <div class="facts">
+        <div><b>3</b>บทเรียน</div>
+        <div><b>12</b>ภาพเคลื่อนไหว</div>
+        <div><b>24</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="จุดสองจุดเดินเข้าหา x = a จากซ้ายและขวา กราฟมีรูโหว่ที่ความสูง L"><path class="ax" d="M50 330H590M70 350V40" style="fill:none"/><path class="ln" style="" d="M80.0 240.5L85.6 242.4L91.2 244.1L96.9 245.7L102.5 247.1L108.1 248.5L113.8 249.7L119.4 250.8L125.0 251.8L130.6 252.7L136.2 253.5L141.9 254.1L147.5 254.7L153.1 255.1L158.8 255.4L164.4 255.5L170.0 255.6L175.6 255.5L181.2 255.4L186.9 255.1L192.5 254.7L198.1 254.1L203.8 253.5L209.4 252.7L215.0 251.8L220.6 250.8L226.2 249.7L231.9 248.5L237.5 247.1L243.1 245.7L248.8 244.1L254.4 242.4L260.0 240.5L265.6 238.6L271.2 236.5L276.9 234.4L282.5 232.1L288.1 229.6L293.8 227.1L299.4 224.5L305.0 221.7L310.6 218.8L316.2 215.8L321.9 212.7L327.5 209.5L333.1 206.1L338.8 202.6L344.4 199.0L350.0 195.3L355.6 191.5L361.2 187.6L366.9 183.5L372.5 179.3L378.1 175.0L383.8 170.6L389.4 166.1L395.0 161.4L400.6 156.7L406.2 151.8L411.9 146.8L417.5 141.7L423.1 136.4L428.8 131.1L434.4 125.6L440.0 120.0L445.6 114.3L451.2 108.5L456.9 102.5L462.5 96.5L468.1 90.3L473.7 84.0L479.4 77.6L485.0 71.0L490.6 64.4L496.2 57.6L501.9 50.7L507.5 43.7L513.1 36.6L518.8 29.4L524.4 22.0L530.0 14.5"/><circle class="pop" cx="350.0" cy="195.3" r="11" style="fill:var(--sun);stroke:#2f6fdf;stroke-width:4;animation-delay:0.60s"/><circle class="pop" cx="230.0" cy="248.9" r="8" style="fill:#e8590c;stroke:#fff;stroke-width:2.5;animation-delay:0.90s"/><circle class="pop" cx="460.0" cy="99.2" r="8" style="fill:#0c9b74;stroke:#fff;stroke-width:2.5;animation-delay:1.10s"/><text class="pop" x="350.0" y="360" style="fill:#2f6fdf;font-size:22px;font-weight:700;text-anchor:middle;animation-delay:0s">a</text><text class="pop" x="230.0" y="228.904" style="fill:#e8590c;font-size:30px;font-weight:700;text-anchor:middle;animation-delay:0s">→</text><text class="pop" x="422.0" y="91.174" style="fill:#0c9b74;font-size:30px;font-weight:700;text-anchor:middle;animation-delay:0s">←</text><path d="M70 195.336H338.0M350.0 207.336V330" style="fill:none;stroke:#2f6fdf;stroke-width:3;stroke-dasharray:8 7"/><text class="pop" x="48" y="202.336" style="fill:#2f6fdf;font-size:22px;font-weight:700;text-anchor:middle;animation-delay:0s">L</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>หน่วยนี้เป็นรายวิชาเพิ่มเติม ผลการเรียนรู้แคลคูลัส 1.1 เรียนตามลำดับ 2.1 → 2.3 แล้วต่อด้วยอนุพันธ์ในหน่วยที่ 3</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k mea">แคลคูลัส</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 2.1 · เพิ่มเติม แคลคูลัส 1.1</small>ลิมิตของฟังก์ชัน</h3>
+        <p>ความหมายของลิมิตจากกราฟและตาราง · ลิมิตซ้ายและลิมิตขวา · ลิมิตไม่ขึ้นกับ f(a) · กรณีไม่มีลิมิต</p>
+        <p class="an">ภาพเคลื่อนไหว: จุดสองจุดเดินเข้าหากันจากซ้ายและขวา ถึงรูโหว่แล้วยังบอกความสูงได้</p>
+        <div class="st"><a href="01-limits.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">แคลคูลัส</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 2.2 · เพิ่มเติม แคลคูลัส 1.1</small>การหาค่าลิมิต</h3>
+        <p>ทฤษฎีบทลิมิตและการแทนค่า · รูป 0/0 แยกตัวประกอบ · คูณด้วยสังยุค · ฟังก์ชันที่นิยามเป็นช่วงและค่าสัมบูรณ์</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟที่มีรูโหว่ซ้อนกับกราฟเต็ม และสองท่อนที่มาพบกันหรือไม่พบกัน</p>
+        <div class="st"><a href="02-computing-limits.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">แคลคูลัส</span><span class="tk a">เพิ่มเติม</span></div>
+        <h3><small>บทที่ 2.3 · เพิ่มเติม แคลคูลัส 1.1</small>ความต่อเนื่องของฟังก์ชัน</h3>
+        <p>กราฟที่ขาดแบบต่าง ๆ · ตรวจความต่อเนื่องสามข้อ · หาค่า k · ต่อเนื่องบนช่วงเปิดและช่วงปิด</p>
+        <p class="an">ภาพเคลื่อนไหว: ดินสอลากตามกราฟแล้วต้องยกเมื่อกราฟขาด และท่อนกราฟเลื่อนตาม k จนต่อกันสนิท</p>
+        <div class="st"><a href="03-continuity.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ฟังก์ชันและกราฟ การแยกตัวประกอบพหุนาม และค่าสัมบูรณ์จาก ม.4</p></div>
+      <div><h3>ภาพเดียวที่ใช้ทั้งหน่วย</h3><p>จุดสองจุดเดินเข้าหา x = a จากซ้ายและขวา ถ้าทั้งคู่มุ่งไปที่ความสูงเดียวกัน ความสูงนั้นคือลิมิต</p></div>
+      <div><h3>ใช้ต่อ</h3><p>อนุพันธ์ในหน่วยที่ 3 คือลิมิตของความชันเส้นตัดกราฟ</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 2 ของชุดคณิตศาสตร์ ม.6 · <a href="../01-sequences-series/" style="color:inherit;font-weight:700">← หน่วยที่ 1 ลำดับและอนุกรม</a> · <a href="../03-derivatives/" style="color:inherit;font-weight:700">หน่วยที่ 3 อนุพันธ์ของฟังก์ชัน →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.6</a></div></footer>
+</body>
+</html>
