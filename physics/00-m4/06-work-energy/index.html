@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 งานและพลังงาน · ฟิสิกส์ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 6 งานและพลังงาน ฟิสิกส์ ม.4 มี 5 บทเรียน งานและกำลัง พลังงานจลน์และทฤษฎีบทงาน–พลังงานจลน์ พลังงานศักย์และแรงอนุรักษ์ การอนุรักษ์พลังงานกล เครื่องกลอย่างง่าย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์ ม.4</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 6 งานและพลังงาน</h1>
+      <p class="lead">5 บทเรียน มองการเคลื่อนที่ผ่านพลังงาน ที่เปลี่ยนรูปได้แต่ผลรวมไม่หายไป ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-work-power.html">เริ่มบทที่ 6.1: งานและกำลัง</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="รถไฟเหาะที่ตำแหน่งต่าง ๆ พร้อมแท่งพลังงานศักย์และพลังงานจลน์"><path d="M60.0 90.0L65.6 91.1L71.1 93.3L76.7 96.6L82.2 100.9L87.8 106.3L93.3 112.6L98.9 119.8L104.4 127.7L110.0 136.4L115.6 145.6L121.1 155.3L126.7 165.4L132.2 175.8L137.8 186.3L143.3 196.8L148.9 207.3L154.4 217.7L160.0 227.7L165.6 237.3L171.1 246.5L176.7 255.1L182.2 263.0L187.8 270.2L193.3 276.6L198.9 282.1L204.4 286.6L210.0 290.3L215.6 292.9L221.1 294.5L226.7 295.2L232.2 294.8L237.8 293.4L243.3 291.0L248.9 287.7L254.4 283.6L260.0 278.6L265.6 272.8L271.1 266.3L276.7 259.2L282.2 251.5L287.8 243.4L293.3 234.9L298.9 226.1L304.4 217.2L310.0 208.1L315.6 199.1L321.1 190.2L326.7 181.5L332.2 173.1L337.8 165.0L343.3 157.5L348.9 150.4L354.4 144.0L360.0 138.2L365.6 133.2L371.1 128.9L376.7 125.4L382.2 122.7L387.8 120.9L393.3 119.9L398.9 119.8L404.4 120.6L410.0 122.1L415.6 124.5L421.1 127.7L426.7 131.5L432.2 136.1L437.8 141.2L443.3 146.9L448.9 153.1L454.4 159.7L460.0 166.7L465.6 173.9L471.1 181.3L476.7 188.8L482.2 196.3L487.8 203.7L493.3 211.0L498.9 218.1L504.4 224.9L510.0 231.4L515.6 237.4L521.1 243.0L526.7 248.0L532.2 252.4L537.8 256.3L543.3 259.4L548.9 261.9L554.4 263.8L560.0 264.9" style="fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="60.0" cy="72.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:3"/><rect class="blk" x="82.0" y="10.0" width="14.0" height="60.0" rx="3" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.00s"/><circle class="pop" cx="145.0" cy="182.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.15s;stroke:#fff;stroke-width:3"/><rect class="blk" x="167.0" y="150.0" width="14.0" height="30.0" rx="3" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.20s"/><rect class="blk" x="185.0" y="150.0" width="14.0" height="30.0" rx="3" style="fill:#e5383b;fill-opacity:1;animation-delay:0.20s"/><circle class="pop" cx="230.0" cy="277.0" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.30s;stroke:#fff;stroke-width:3"/><rect class="blk" x="270.0" y="215.0" width="14.0" height="60.0" rx="3" style="fill:#e5383b;fill-opacity:1;animation-delay:0.40s"/><circle class="pop" cx="400.0" cy="101.9" r="15" style="fill:#e8590c;fill-opacity:1;animation-delay:0.45s;stroke:#fff;stroke-width:3"/><rect class="blk" x="422.0" y="45.9" width="14.0" height="54.0" rx="3" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.60s"/><rect class="blk" x="440.0" y="93.9" width="14.0" height="6.0" rx="3" style="fill:#e5383b;fill-opacity:1;animation-delay:0.60s"/><text class="pop" x="200" y="360" style="fill:#2f6fdf;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">น้ำเงิน: พลังงานศักย์</text><text class="pop" x="446" y="360" style="fill:#e5383b;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.80s">แดง: พลังงานจลน์</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ บทที่ 6.4 รวมงาน พลังงานจลน์ และพลังงานศักย์เข้าด้วยกัน</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 6.1</small>งานและกำลัง</h3>
+        <p>W = Fs cos θ · เครื่องหมาย · พื้นที่ · กำลัง</p>
+        <p class="an">ภาพเคลื่อนไหว: กล่องถูกลากด้วยแรงเอียง</p>
+        <div class="st"><a href="01-work-power.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 6.2</small>พลังงานจลน์และทฤษฎีบทงาน–พลังงานจลน์</h3>
+        <p>½mv² · ทดลอง · งาน = ΔE<sub>k</sub> · ระยะเบรก</p>
+        <p class="an">ภาพเคลื่อนไหว: แท่งพลังงานจลน์เมื่อเปลี่ยนความเร็ว</p>
+        <div class="st"><a href="02-kinetic-energy.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 6.3</small>พลังงานศักย์และแรงอนุรักษ์</h3>
+        <p>mgh · F = kx · ½kx² · แรงอนุรักษ์</p>
+        <p class="an">ภาพเคลื่อนไหว: กล่องบนชั้นสูงกับระดับอ้างอิงที่เลื่อนได้</p>
+        <div class="st"><a href="03-potential-energy.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 6.4</small>การอนุรักษ์พลังงานกล</h3>
+        <p>รถไฟเหาะ · ลูกตุ้ม · สปริง · ความร้อน</p>
+        <p class="an">ภาพเคลื่อนไหว: รถไฟเหาะบนรางพร้อมแท่งพลังงานสามแท่ง</p>
+        <div class="st"><a href="04-energy-conservation.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 6.5</small>เครื่องกลอย่างง่าย</h3>
+        <p>รอก · คาน · พื้นเอียง · ประสิทธิภาพ</p>
+        <p class="an">ภาพเคลื่อนไหว: รอกที่มีเชือกรับน้ำหนักหลายเส้น</p>
+        <div class="st"><a href="05-simple-machines.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>แรงและระยะทาง หน่วยที่ 2–4</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>แท่งพลังงานที่เปลี่ยนพร้อมกับการเคลื่อนที่</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ใช้กับการชนในหน่วยที่ 7 การสั่น ม.5 และความร้อน ม.6</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 6 ของชุดฟิสิกส์ ม.4 · <a href="../05-equilibrium/" style="color:inherit;font-weight:700">← หน่วยที่ 5 สมดุลกล</a> · <a href="../07-momentum/" style="color:inherit;font-weight:700">หน่วยที่ 7 โมเมนตัมและการชน →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
