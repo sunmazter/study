@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 7 ไฟฟ้าสถิต · ฟิสิกส์ ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 7 ไฟฟ้าสถิต ฟิสิกส์ ม.5 มี 7 บทเรียน ประจุไฟฟ้าและการเหนี่ยวนำ กฎของคูลอมบ์ สนามไฟฟ้า เส้นสนาม ตัวนำ และแผ่นคู่ขนาน พลังงานศักย์ไฟฟ้าและศักย์ไฟฟ้า ตัวเก็บประจุ ไฟฟ้าสถิตในชีวิตประจำวัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ฟิสิกส์ ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 7 <span style="white-space:nowrap">ไฟฟ้าสถิต</span></h1>
+      <p class="lead">7 บทเรียน ประจุที่อยู่นิ่งออกแรงต่อกันผ่านสนาม และเก็บพลังงานไว้ใช้ได้ ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-charge-induction.html">เริ่มบทที่ 7.1: ประจุไฟฟ้าและการเหนี่ยวนำ</a>
+      <div class="facts">
+        <div><b>7</b>บทเรียน</div>
+        <div><b>28</b>ภาพเคลื่อนไหว</div>
+        <div><b>56</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="เส้นสนามไฟฟ้าระหว่างประจุบวกและลบ"><path d="M214 190L230 190L246 190L262 190L278 190L294 190L310 190L326 190L342 190L358 190L374 190L390 190L406 190" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M211 178L225 170L239 163L253 156L268 150L284 146L299 143L315 142L331 144L347 147L362 153L377 159L391 166L405 174" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M202 169L210 156L219 142L228 129L239 117L250 106L263 96L277 88L292 83L308 81L324 81L339 85L354 92L367 101L379 111L390 123L399 136L408 149L416 163" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M190 166L190 150L191 134L192 118L195 102L198 87L202 71L207 56L214 42L222 28L232 15" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M178 169L170 155L163 141L155 127L149 112L142 98L136 83L131 68L126 52L122 37L119 21" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M169 178L155 170L142 162L128 153L115 145L101 136L88 127L75 118L62 109L49 99L36 90L23 80L11 70" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M166 190L150 190L134 190L118 190L102 190L86 190L70 190L54 190L38 190L22 190" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M169 202L155 210L142 218L128 227L115 235L101 244L88 253L75 262L62 271L49 281L36 290L23 300L11 310" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M178 211L170 225L163 239L155 253L149 268L142 282L136 297L131 312L126 328L122 343" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M190 214L190 230L191 246L192 262L195 278L198 293L202 309L207 324L214 338" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M202 211L210 224L219 238L228 251L239 263L250 274L263 284L277 292L292 297L308 299L324 299L339 295L354 288L367 279L379 269L390 257L399 244L408 231L416 217" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><path d="M211 202L225 210L239 217L253 224L268 230L284 234L299 237L315 238L331 236L347 233L362 227L377 221L391 214L405 206" style="fill:none;stroke:#7048e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="190.0" cy="190.0" r="30" style="fill:#e5383b;fill-opacity:1;animation-delay:0.00s;"/><circle class="pop" cx="430.0" cy="190.0" r="30" style="fill:#2f6fdf;fill-opacity:1;animation-delay:0.00s;"/><text class="pop" x="190" y="202" style="fill:#fff;font:700 38px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">+</text><text class="pop" x="430" y="202" style="fill:#fff;font:700 38px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">−</text><text class="pop" x="310" y="382" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">เส้นสนามออกจากบวก เข้าหาลบ</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ แรง สนาม แล้วจึงศักย์</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.1</small>ประจุไฟฟ้าและการเหนี่ยวนำ</h3>
+        <p>ขัดสี · อนุรักษ์ประจุ · เหนี่ยวนำ · สายดิน</p>
+        <p class="an">ภาพเคลื่อนไหว: อิเล็กตรอนย้ายระหว่างแท่งกับผ้า</p>
+        <div class="st"><a href="01-charge-induction.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.2</small>กฎของคูลอมบ์</h3>
+        <p>แรงคู่ · กำลังสองผกผัน · แนวเดียว · เวกเตอร์</p>
+        <p class="an">ภาพเคลื่อนไหว: ประจุสองตัวกับแรงคู่กิริยา</p>
+        <div class="st"><a href="02-coulomb-law.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.3</small>สนามไฟฟ้า</h3>
+        <p>E = F/q · จุดประจุ · รวมสนาม · สนามศูนย์</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟแรงบนประจุทดสอบกับขนาดประจุทดสอบ</p>
+        <div class="st"><a href="03-electric-field.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.4</small>เส้นสนาม ตัวนำ และแผ่นคู่ขนาน</h3>
+        <p>เส้นสนาม · ตัวนำ · แผ่นคู่ขนาน · พาราโบลา</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นสนามของประจุหนึ่งและสองตัว</p>
+        <div class="st"><a href="04-field-lines-motion.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.5</small>พลังงานศักย์ไฟฟ้าและศักย์ไฟฟ้า</h3>
+        <p>เทียบโน้มถ่วง · kQ/r · qΔV · V = Ed</p>
+        <p class="an">ภาพเคลื่อนไหว: ยกกล่องต้านแรงโน้มถ่วงเทียบกับดันประจุต้านแรงไฟฟ้า</p>
+        <div class="st"><a href="05-electric-potential.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.6</small>ตัวเก็บประจุ</h3>
+        <p>อัดและคาย · C = Q/V · ½QV · อนุกรม ขนาน</p>
+        <p class="an">ภาพเคลื่อนไหว: ตัวเก็บประจุต่อกับแบตเตอรี่และหลอดไฟ</p>
+        <div class="st"><a href="06-capacitors.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ไฟฟ้าสถิต</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 7.7</small><span style="white-space:nowrap">ไฟฟ้าสถิต</span>ในชีวิตประจำวัน</h3>
+        <p>กำจัดฝุ่น · พ่นสี · ถ่ายเอกสาร · ฟ้าผ่า</p>
+        <p class="an">ภาพเคลื่อนไหว: ฝุ่นในปล่องควันเคลื่อนผ่านเส้นลวดและแผ่นโลหะ</p>
+        <div class="st"><a href="07-static-uses.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>การรวมแรง ม.4 หน่วยที่ 3 และพลังงานศักย์ ม.4 หน่วยที่ 6</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>ลูกศรแรงและเส้นสนามที่คำนวณจากประจุที่วาง</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ความต่างศักย์ใช้กับวงจรในหน่วยที่ 8</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 7 ของชุดฟิสิกส์ ม.5 · <a href="../06-sound/" style="color:inherit;font-weight:700">← หน่วยที่ 6 เสียง</a> · <a href="../08-electric-current/" style="color:inherit;font-weight:700">หน่วยที่ 8 ไฟฟ้ากระแส →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
