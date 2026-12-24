@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 1 แก๊สและสมบัติของแก๊ส · เคมี ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 1 แก๊สและสมบัติของแก๊ส เคมี ม.5 มี 5 บทเรียน ทฤษฎีจลน์และกฎของบอยล์ กฎของชาร์ลและกฎของเกย์–ลูสแซก กฎรวมแก๊ส กฎของอาโวกาโดร และกฎแก๊สอุดมคติ ความดันย่อยของแก๊ส การแพร่ของแก๊สและการประยุกต์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 1 แก๊สและสมบัติของแก๊ส</h1>
+      <p class="lead">5 บทเรียน ดูว่าความดัน ปริมาตร อุณหภูมิ และจำนวนโมลของแก๊สผูกกันอย่างไร ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-boyle.html">เริ่มบทที่ 1.1: ทฤษฎีจลน์และกฎของบอยล์</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="แก๊สในกระบอกสูบ ปริมาตรลดลงครึ่งหนึ่งแล้วความดันเพิ่มเป็นสองเท่า"><rect class="blk" x="74.0" y="136.0" width="192.0" height="184.0" rx="3" style="fill:#fff;fill-opacity:0.75;animation-delay:0.00s"/><path d="M70 60V322H270V60" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><rect x="73" y="120" width="194" height="18" rx="4" style="fill:#8a94a3;stroke:var(--ink);stroke-width:3"/><path d="M170 120V36" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="106.0" cy="197.6" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="204.9" cy="260.6" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.04s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="143.8" cy="171.5" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.08s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="242.6" cy="234.5" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.12s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="181.5" cy="297.4" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.16s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="120.4" cy="208.4" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="219.3" cy="271.4" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.24s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="158.2" cy="182.3" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.28s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="97.0" cy="245.3" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.32s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="195.9" cy="156.2" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.36s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="134.8" cy="219.2" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.40s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="233.7" cy="282.1" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.44s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="172.6" cy="193.1" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.48s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="111.4" cy="256.1" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.52s;stroke:#fff;stroke-width:2"/><text class="pop" x="170" y="354" style="fill:#e5383b;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.30s">1 atm</text><rect class="blk" x="354.0" y="228.0" width="192.0" height="92.0" rx="3" style="fill:#fff;fill-opacity:0.75;animation-delay:0.00s"/><path d="M350 60V322H550V60" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><rect x="353" y="212" width="194" height="18" rx="4" style="fill:#8a94a3;stroke:var(--ink);stroke-width:3"/><path d="M450 212V74" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="386.0" cy="262.0" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="484.9" cy="286.9" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.04s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="423.8" cy="251.7" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.08s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="522.6" cy="276.6" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.12s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="461.5" cy="301.4" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.16s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="400.4" cy="266.3" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="499.3" cy="291.1" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.24s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="438.2" cy="256.0" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.28s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="377.0" cy="280.8" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.32s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="475.9" cy="245.7" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.36s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="414.8" cy="270.5" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.40s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="513.7" cy="295.4" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.44s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="452.6" cy="260.2" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.48s;stroke:#fff;stroke-width:2"/><circle class="pop" cx="391.4" cy="285.1" r="8" style="fill:#e8590c;fill-opacity:1;animation-delay:0.52s;stroke:#fff;stroke-width:2"/><text class="pop" x="450" y="354" style="fill:#e5383b;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.30s">2 atm</text><path d="M450 26L450 66M456 55L450 66L444 55" style="fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="310" y="390" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.50s">ปริมาตรเหลือครึ่งหนึ่ง ความดันเป็นสองเท่า</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ บทที่ 1.3 รวมกฎทั้งหมดเป็น PV = nRT ซึ่งใช้ในบทที่ 1.4</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">แก๊ส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.1</small>ทฤษฎีจลน์และกฎของบอยล์</h3>
+        <p>อนุภาคแก๊สและความดัน · หน่วยและแมนอมิเตอร์ · กฎของบอยล์ · คำนวณ P₁V₁ = P₂V₂</p>
+        <p class="an">ภาพเคลื่อนไหว: อนุภาคแก๊สเคลื่อนที่และชนผนังกระบอก</p>
+        <div class="st"><a href="01-boyle.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">แก๊ส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.2</small>กฎของชาร์ลและกฎของเกย์–ลูสแซก</h3>
+        <p>กฎของชาร์ล · อุณหภูมิเคลวิน · กฎของเกย์–ลูสแซก · คำนวณ</p>
+        <p class="an">ภาพเคลื่อนไหว: แก๊สร้อนขึ้นแล้วดันลูกสูบสูงขึ้น</p>
+        <div class="st"><a href="02-charles-gay-lussac.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">แก๊ส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.3</small>กฎรวมแก๊ส กฎของอาโวกาโดร และกฎแก๊สอุดมคติ</h3>
+        <p>กฎรวมแก๊ส · กฎของอาโวกาโดร · PV = nRT · มวลต่อโมลของแก๊ส</p>
+        <p class="an">ภาพเคลื่อนไหว: แก๊สเปลี่ยนความดัน อุณหภูมิ และปริมาตรพร้อมกัน</p>
+        <div class="st"><a href="03-combined-ideal.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">แก๊ส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.4</small>ความดันย่อยของแก๊ส</h3>
+        <p>กฎของดอลตัน · เศษส่วนโมล · เปิดวาล์วผสมแก๊ส · เก็บแก๊สเหนือน้ำ</p>
+        <p class="an">ภาพเคลื่อนไหว: รวมแก๊สสองถังไว้ในถังเดียว</p>
+        <div class="st"><a href="04-partial-pressure.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">แก๊ส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 1.5</small>การแพร่ของแก๊สและการประยุกต์</h3>
+        <p>การแพร่และการแพร่ผ่าน · แก๊สเบาเร็วกว่า · กฎของเกรแฮม · การประยุกต์</p>
+        <p class="an">ภาพเคลื่อนไหว: อนุภาคแก๊สกระจายตัวและลอดรูเล็ก</p>
+        <div class="st"><a href="05-diffusion-uses.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>โมลและมวลต่อโมลจาก ม.4 หน่วยที่ 8</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>กล่องที่มีอนุภาคแก๊สวิ่งชนผนัง จำนวนอนุภาคน้อยกว่าของจริงมาก</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ความดันย่อยใช้ต่อในค่าคงที่สมดุล หน่วยที่ 3</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 1 ของชุดเคมี ม.5 · <a href="../02-reaction-rates/" style="color:inherit;font-weight:700">หน่วยที่ 2 อัตราการเกิดปฏิกิริยาเคมี →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
