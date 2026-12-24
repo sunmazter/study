@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 กรด–เบส · เคมี ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 4 กรด–เบส เคมี ม.5 มี 5 บทเรียน สมบัติและทฤษฎีกรด–เบส คู่กรด–เบส การแตกตัวและความแรงของกรดและเบส การแตกตัวของน้ำและความสัมพันธ์ของ Ka Kb Kw pH และ pOH ของสารละลาย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 4 กรด–เบส</h1>
+      <p class="lead">5 บทเรียน กรดและเบสคืออะไร แรงหรืออ่อนต่างกันอย่างไร และ pH บอกอะไร ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-acid-base-theories.html">เริ่มบทที่ 4.1: สมบัติและทฤษฎีกรด–เบส</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="แถบ pH ตั้งแต่ 0 ถึง 14 พร้อมตัวอย่างน้ำมะนาว น้ำบริสุทธิ์ เบกกิงโซดา และน้ำยาฟอกขาว"><rect class="blk" x="25.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#c1121f;fill-opacity:1;animation-delay:0.00s"/><text class="pop" x="44" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.10s">0</text><rect class="blk" x="63.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#d62828;fill-opacity:1;animation-delay:0.03s"/><text class="pop" x="82" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.13s">1</text><rect class="blk" x="101.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#e85d04;fill-opacity:1;animation-delay:0.06s"/><text class="pop" x="120" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.16s">2</text><rect class="blk" x="139.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#f48c06;fill-opacity:1;animation-delay:0.09s"/><text class="pop" x="158" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.19s">3</text><rect class="blk" x="177.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#f9b208;fill-opacity:1;animation-delay:0.12s"/><text class="pop" x="196" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.22s">4</text><rect class="blk" x="215.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#c9c60a;fill-opacity:1;animation-delay:0.15s"/><text class="pop" x="234" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.25s">5</text><rect class="blk" x="253.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#8fbf21;fill-opacity:1;animation-delay:0.18s"/><text class="pop" x="272" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.28s">6</text><rect class="blk" x="291.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#3fa34d;fill-opacity:1;animation-delay:0.21s"/><text class="pop" x="310" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.31s">7</text><rect class="blk" x="329.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#1f9d74;fill-opacity:1;animation-delay:0.24s"/><text class="pop" x="348" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.34s">8</text><rect class="blk" x="367.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#168aad;fill-opacity:1;animation-delay:0.27s"/><text class="pop" x="386" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.37s">9</text><rect class="blk" x="405.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#1e6fd9;fill-opacity:1;animation-delay:0.30s"/><text class="pop" x="424" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">10</text><rect class="blk" x="443.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#3a57d6;fill-opacity:1;animation-delay:0.33s"/><text class="pop" x="462" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.43s">11</text><rect class="blk" x="481.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#5440c9;fill-opacity:1;animation-delay:0.36s"/><text class="pop" x="500" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.46s">12</text><rect class="blk" x="519.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#6a3fb5;fill-opacity:1;animation-delay:0.39s"/><text class="pop" x="538" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.49s">13</text><rect class="blk" x="557.0" y="180.0" width="38.0" height="62.0" rx="0" style="fill:#6a2c91;fill-opacity:1;animation-delay:0.42s"/><text class="pop" x="576" y="219" style="fill:#fff;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.52s">14</text><path d="M135 156V174" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="135.2" y="142" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">น้ำมะนาว</text><path d="M310 262V276" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="310" y="296" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">น้ำบริสุทธิ์</text><path d="M359 156V174" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="359.40000000000003" y="142" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">เบกกิงโซดา</text><path d="M519 262V276" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="519.0" y="296" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.40s">น้ำยาฟอกขาว</text><text class="pop" x="130" y="88" style="fill:#e5383b;font:700 28px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">← กรด</text><text class="pop" x="490" y="88" style="fill:#7048e8;font:700 28px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">เบส →</text><text class="pop" x="310" y="366" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">pH ต่างกัน 1 หน่วย [H₃O⁺] ต่างกัน 10 เท่า</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ บทที่ 4.3 และ 4.5 มีการคำนวณ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.1</small>สมบัติและทฤษฎีกรด–เบส</h3>
+        <p>ลิตมัส · อาร์เรเนียส · เบรินสเตด–ลาวรี · ลิวอิส</p>
+        <p class="an">ภาพเคลื่อนไหว: กระดาษลิตมัสสองสีจุ่มในสารละลาย</p>
+        <div class="st"><a href="01-acid-base-theories.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.2</small>คู่กรด–เบส</h3>
+        <p>ต่างกันหนึ่งโปรตอน · จับคู่ในสมการ · เป็นได้ทั้งสองอย่าง · บันไดความแรง</p>
+        <p class="an">ภาพเคลื่อนไหว: สูตรกรดเอา H+ ออกได้คู่เบส</p>
+        <div class="st"><a href="02-conjugate-pairs.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.3</small>การแตกตัวและความแรงของกรดและเบส</h3>
+        <p>แก่กับอ่อน · ค่า Ka และ Kb · ร้อยละการแตกตัว · เจือจาง</p>
+        <p class="an">ภาพเคลื่อนไหว: โมเลกุลกรดในน้ำแตกตัวหมดหรือบางส่วน</p>
+        <div class="st"><a href="03-acid-base-strength.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.4</small>การแตกตัวของน้ำและความสัมพันธ์ของ Ka Kb Kw</h3>
+        <p>น้ำแตกตัวเอง · ค่า Kw · อุณหภูมิ · Ka × Kb</p>
+        <p class="an">ภาพเคลื่อนไหว: โมเลกุลน้ำสองโมเลกุลส่งโปรตอนให้กัน</p>
+        <div class="st"><a href="04-water-kw.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.5</small>pH และ pOH ของสารละลาย</h3>
+        <p>ลอการิทึม · กรดแก่เบสแก่ · กรดอ่อนเบสอ่อน · อินดิเคเตอร์</p>
+        <p class="an">ภาพเคลื่อนไหว: มาตราส่วน pH กับความเข้มข้นของไฮโดรเนียมไอออน</p>
+        <div class="st"><a href="05-ph.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ค่าคงที่สมดุล หน่วยที่ 3 และลอการิทึมจากคณิตศาสตร์</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>โมเลกุลที่ส่งโปรตอนให้กัน และแถบ pH</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ใช้ต่อในการไทเทรตและบัฟเฟอร์ หน่วยที่ 5</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 4 ของชุดเคมี ม.5 · <a href="../03-equilibrium/" style="color:inherit;font-weight:700">← หน่วยที่ 3 สมดุลเคมี</a> · <a href="../05-acid-base-reactions/" style="color:inherit;font-weight:700">หน่วยที่ 5 ปฏิกิริยากรด–เบส ไทเทรต และบัฟเฟอร์ →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
