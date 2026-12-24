@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 ธาตุกัมมันตรังสี · เคมี ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 4 ธาตุกัมมันตรังสี เคมี ม.4 มี 2 บทเรียน กัมมันตภาพรังสีและการสลายตัว ครึ่งชีวิต ปฏิกิริยานิวเคลียร์ และการใช้ประโยชน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี ม.4</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 4 ธาตุกัมมันตรังสี</h1>
+      <p class="lead">2 บทเรียน ธาตุที่นิวเคลียสไม่เสถียร รังสีที่แผ่ออกมา และการใช้ประโยชน์อย่างปลอดภัย ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-radioactive-decay.html">เริ่มบทที่ 4.1: กัมมันตภาพรังสีและการสลายตัว</a>
+      <div class="facts">
+        <div><b>2</b>บทเรียน</div>
+        <div><b>8</b>ภาพเคลื่อนไหว</div>
+        <div><b>16</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="กราฟครึ่งชีวิต ปริมาณสารลดลงครึ่งหนึ่งทุกช่วงเวลาเท่ากัน"><path d="M80 40V330H590" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M80.0 60.0L86.0 69.2L92.0 78.1L98.0 86.7L104.0 95.0L110.0 103.0L116.0 110.7L122.0 118.2L128.0 125.4L134.0 132.3L140.0 139.1L146.0 145.6L152.0 151.9L158.0 157.9L164.0 163.8L170.0 169.5L176.0 174.9L182.0 180.2L188.0 185.3L194.0 190.2L200.0 195.0L206.0 199.6L212.0 204.0L218.0 208.3L224.0 212.5L230.0 216.5L236.0 220.3L242.0 224.1L248.0 227.7L254.0 231.2L260.0 234.5L266.0 237.8L272.0 240.9L278.0 244.0L284.0 246.9L290.0 249.7L296.0 252.5L302.0 255.1L308.0 257.7L314.0 260.1L320.0 262.5L326.0 264.8L332.0 267.0L338.0 269.2L344.0 271.2L350.0 273.2L356.0 275.2L362.0 277.0L368.0 278.8L374.0 280.6L380.0 282.3L386.0 283.9L392.0 285.5L398.0 287.0L404.0 288.4L410.0 289.9L416.0 291.2L422.0 292.6L428.0 293.8L434.0 295.1L440.0 296.2L446.0 297.4L452.0 298.5L458.0 299.6L464.0 300.6L470.0 301.6L476.0 302.6L482.0 303.5L488.0 304.4L494.0 305.3L500.0 306.1L506.0 306.9L512.0 307.7L518.0 308.5L524.0 309.2L530.0 309.9L536.0 310.6L542.0 311.3L548.0 311.9L554.0 312.5L560.0 313.1L566.0 313.7L572.0 314.3" style="fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="80.0" cy="60.0" r="9" style="fill:#e8590c;fill-opacity:1;animation-delay:0.00s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="94" y="48.0" style="fill:var(--ink);font:700 18px Mali,sans-serif;text-anchor:start;animation-delay:0.00s">100%</text><circle class="pop" cx="200.0" cy="195.0" r="9" style="fill:#e8590c;fill-opacity:1;animation-delay:0.20s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="214" y="183.0" style="fill:var(--ink);font:700 18px Mali,sans-serif;text-anchor:start;animation-delay:0.20s">50%</text><circle class="pop" cx="320.0" cy="262.5" r="9" style="fill:#e8590c;fill-opacity:1;animation-delay:0.40s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="334" y="250.5" style="fill:var(--ink);font:700 18px Mali,sans-serif;text-anchor:start;animation-delay:0.40s">25%</text><circle class="pop" cx="440.0" cy="296.2" r="9" style="fill:#e8590c;fill-opacity:1;animation-delay:0.60s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="454" y="284.25" style="fill:var(--ink);font:700 18px Mali,sans-serif;text-anchor:start;animation-delay:0.60s">12.5%</text><circle class="pop" cx="560.0" cy="313.1" r="9" style="fill:#e8590c;fill-opacity:1;animation-delay:0.80s;stroke:#fff;stroke-width:2.5"/><text class="pop" x="556" y="301.125" style="fill:var(--ink);font:700 18px Mali,sans-serif;text-anchor:middle;animation-delay:0.80s">6.25%</text><text class="pop" x="330" y="372" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">จำนวนครึ่งชีวิต</text><text class="pop" x="200" y="352" style="fill:var(--soft);font:700 17px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">1</text><text class="pop" x="320" y="352" style="fill:var(--soft);font:700 17px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">2</text><text class="pop" x="440" y="352" style="fill:var(--soft);font:700 17px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">3</text><text class="pop" x="560" y="352" style="fill:var(--soft);font:700 17px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">4</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนชนิดของรังสีและสมการนิวเคลียร์ก่อน แล้วจึงเรียนครึ่งชีวิต</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">อะตอมและธาตุ</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.1</small>กัมมันตภาพรังสีและการสลายตัว</h3>
+        <p>นิวเคลียสไม่เสถียร · รังสีสามชนิด · สมการนิวเคลียร์ · การสลายหลายขั้น</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟจำนวนนิวตรอนกับโปรตอนของนิวเคลียสที่เสถียร</p>
+        <div class="st"><a href="01-radioactive-decay.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">อะตอมและธาตุ</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.2</small>ครึ่งชีวิต ปฏิกิริยานิวเคลียร์ และการใช้ประโยชน์</h3>
+        <p>การสลายแบบสุ่ม · คำนวณครึ่งชีวิต · ฟิชชันและฟิวชัน · ประโยชน์และการป้องกัน</p>
+        <p class="an">ภาพเคลื่อนไหว: นิวเคลียสหลายร้อยตัวสลายแบบสุ่ม และกราฟจำนวนที่เหลือ</p>
+        <div class="st"><a href="02-half-life-uses.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>เลขมวล เลขอะตอม และไอโซโทป บทที่ 2.3</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>กราฟที่ลดลงครึ่งหนึ่งทุกช่วงเวลาเท่ากัน</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ใช้ประกอบเรื่องการหาอายุในวิชาโลกและอวกาศ</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 4 ของชุดเคมี ม.4 · <a href="../03-periodic-table/" style="color:inherit;font-weight:700">← หน่วยที่ 3 ตารางธาตุและสมบัติของธาตุ</a> · <a href="../05-ionic-bonds/" style="color:inherit;font-weight:700">หน่วยที่ 5 พันธะไอออนิก →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
