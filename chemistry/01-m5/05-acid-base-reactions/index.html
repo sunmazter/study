@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 5 ปฏิกิริยากรด–เบส ไทเทรต และบัฟเฟอร์ · เคมี ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 5 ปฏิกิริยากรด–เบส ไทเทรต และบัฟเฟอร์ เคมี ม.5 มี 4 บทเรียน ปฏิกิริยาสะเทินและไฮโดรลิซิสของเกลือ การไทเทรตกรด–เบส กราฟการไทเทรตและการเลือกอินดิเคเตอร์ สารละลายบัฟเฟอร์และการใช้ความรู้กรด–เบส">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← เคมี ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 5 ปฏิกิริยากรด–เบส ไทเทรต และบัฟเฟอร์</h1>
+      <p class="lead">4 บทเรียน กรดกับเบสทำปฏิกิริยากัน ใช้หาความเข้มข้น และใช้คุม pH ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-neutralization-salts.html">เริ่มบทที่ 5.1: ปฏิกิริยาสะเทินและไฮโดรลิซิสของเกลือ</a>
+      <div class="facts">
+        <div><b>4</b>บทเรียน</div>
+        <div><b>16</b>ภาพเคลื่อนไหว</div>
+        <div><b>32</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="กราฟการไทเทรตกรดอ่อนด้วยเบสแก่ ช่วงเปลี่ยนสีของฟีนอล์ฟทาลีนคร่อมจุดสมมูล"><path d="M70 30V335H600" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><rect class="blk" x="70.0" y="125.0" width="530.0" height="35.7" rx="0" style="fill:#f783ac;fill-opacity:0.35;animation-delay:0.00s"/><path d="M70.0 274.6L72.6 271.2L75.2 268.2L77.8 265.6L80.4 263.4L83.0 261.6L85.6 260.0L88.2 258.6L90.8 257.4L93.4 256.2L96.0 255.2L98.6 254.3L101.2 253.4L103.8 252.6L106.4 251.8L109.0 251.1L111.6 250.4L114.2 249.8L116.8 249.1L119.4 248.5L122.0 248.0L124.6 247.4L127.2 246.9L129.8 246.3L132.4 245.8L135.0 245.3L137.6 244.9L140.2 244.4L142.8 243.9L145.4 243.5L148.0 243.1L150.6 242.6L153.2 242.2L155.8 241.8L158.4 241.4L161.0 241.0L163.6 240.6L166.2 240.2L168.8 239.8L171.4 239.4L174.0 239.0L176.6 238.7L179.2 238.3L181.8 237.9L184.4 237.5L187.0 237.2L189.6 236.8L192.2 236.4L194.8 236.1L197.4 235.7L200.0 235.4L202.6 235.0L205.2 234.6L207.8 234.3L210.4 233.9L213.0 233.5L215.6 233.2L218.2 232.8L220.8 232.4L223.4 232.0L226.0 231.7L228.6 231.3L231.2 230.9L233.8 230.5L236.4 230.1L239.0 229.7L241.6 229.3L244.2 228.9L246.8 228.5L249.4 228.1L252.0 227.6L254.6 227.2L257.2 226.7L259.8 226.3L262.4 225.8L265.0 225.3L267.6 224.8L270.2 224.3L272.8 223.8L275.4 223.3L278.0 222.7L280.6 222.1L283.2 221.5L285.8 220.9L288.4 220.2L291.0 219.5L293.6 218.8L296.2 218.0L298.8 217.2L301.4 216.3L304.0 215.3L306.6 214.3L309.2 213.1L311.8 211.8L314.4 210.3L317.0 208.5L319.6 206.4L322.2 203.7L324.8 199.9L327.4 193.5L330.0 151.8L332.6 110.4L335.2 104.1L337.8 100.4L340.4 97.9L343.0 95.9L345.6 94.3L348.2 92.9L350.8 91.7L353.4 90.7L356.0 89.8L358.6 88.9L361.2 88.2L363.8 87.5L366.4 86.9L369.0 86.3L371.6 85.7L374.2 85.2L376.8 84.7L379.4 84.3L382.0 83.9L384.6 83.5L387.2 83.1L389.8 82.7L392.4 82.4L395.0 82.0L397.6 81.7L400.2 81.4L402.8 81.1L405.4 80.8L408.0 80.6L410.6 80.3L413.2 80.1L415.8 79.8L418.4 79.6L421.0 79.4L423.6 79.1L426.2 78.9L428.8 78.7L431.4 78.5L434.0 78.3L436.6 78.2L439.2 78.0L441.8 77.8L444.4 77.6L447.0 77.5L449.6 77.3L452.2 77.1L454.8 77.0L457.4 76.8L460.0 76.7L462.6 76.5L465.2 76.4L467.8 76.3L470.4 76.1L473.0 76.0L475.6 75.9L478.2 75.7L480.8 75.6L483.4 75.5L486.0 75.4L488.6 75.3L491.2 75.1L493.8 75.0L496.4 74.9L499.0 74.8L501.6 74.7L504.2 74.6L506.8 74.5L509.4 74.4L512.0 74.3L514.6 74.2L517.2 74.1L519.8 74.0L522.4 73.9L525.0 73.8L527.6 73.8L530.2 73.7L532.8 73.6L535.4 73.5L538.0 73.4L540.6 73.3L543.2 73.3L545.8 73.2L548.4 73.1L551.0 73.0L553.6 73.0L556.2 72.9L558.8 72.8L561.4 72.7L564.0 72.7L566.6 72.6L569.2 72.5L571.8 72.5L574.4 72.4L577.0 72.3L579.6 72.3L582.2 72.2L584.8 72.1L587.4 72.1L590.0 72.0" style="fill:none;stroke:#2f6fdf;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><circle class="pop" cx="330.0" cy="151.9" r="11" style="fill:#0c9b74;fill-opacity:1;animation-delay:0.40s;stroke:#fff;stroke-width:3"/><text class="pop" x="354.0" y="204.79999999999998" style="fill:#0c9b74;font:700 23px Mali,sans-serif;text-anchor:start;animation-delay:0.50s">จุดสมมูล</text><text class="pop" x="185" y="151.25" style="fill:#b0245f;font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.50s">ช่วงฟีนอล์ฟทาลีน</text><text class="pop" x="335" y="372" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">ปริมาตรเบสที่หยด</text><text class="pop" x="60" y="20" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">pH</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนบทที่ 5.1 ก่อน เพราะไฮโดรลิซิสอธิบายจุดสมมูลในบทที่ 5.3</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 5.1</small>ปฏิกิริยาสะเทินและไฮโดรลิซิสของเกลือ</h3>
+        <p>สะเทิน · เขียนสมการ · ไฮโดรลิซิส · ทำนายเกลือ</p>
+        <p class="an">ภาพเคลื่อนไหว: ไฮโดรเนียมไอออนส่งโปรตอนให้ไฮดรอกไซด์ไอออน</p>
+        <div class="st"><a href="01-neutralization-salts.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 5.2</small>การไทเทรตกรด–เบส</h3>
+        <p>อุปกรณ์ · อ่านค่าและทำซ้ำ · คำนวณ · อัตราส่วนโมล</p>
+        <p class="an">ภาพเคลื่อนไหว: หยดเบสจากบิวเรตต์ลงในขวดรูปกรวยจนเปลี่ยนสี</p>
+        <div class="st"><a href="02-titration.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 5.3</small>กราฟการไทเทรตและการเลือกอินดิเคเตอร์</h3>
+        <p>กรดแก่–เบสแก่ · กรดอ่อน–เบสแก่ · เบสอ่อน–กรดแก่ · เลือกอินดิเคเตอร์</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟ pH เมื่อหยดเบสแก่ลงในกรดแก่</p>
+        <div class="st"><a href="03-titration-curves.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k pat">กรด–เบส</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 5.4</small>สารละลายบัฟเฟอร์และการใช้ความรู้กรด–เบส</h3>
+        <p>น้ำกับบัฟเฟอร์ · รับกรดรับเบส · เตรียมและหา pH · ในชีวิตจริง</p>
+        <p class="an">ภาพเคลื่อนไหว: เข็ม pH ของน้ำและบัฟเฟอร์ขยับต่างกัน</p>
+        <div class="st"><a href="04-buffers-uses.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>คู่กรด–เบสและ pH จากหน่วยที่ 4 และการคำนวณโมลจากโมลาริตี</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>บิวเรตต์ กราฟการไทเทรต และเข็มบนแถบ pH</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ใช้ต่อในชีววิทยาและเคมีสิ่งแวดล้อม</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 5 ของชุดเคมี ม.5 · <a href="../04-acids-bases/" style="color:inherit;font-weight:700">← หน่วยที่ 4 กรด–เบส</a> · <a href="../06-redox/" style="color:inherit;font-weight:700">หน่วยที่ 6 ปฏิกิริยารีดอกซ์ →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
