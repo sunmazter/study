@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 10 ระบบขับถ่าย · ชีววิทยา ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 10 ระบบขับถ่าย ชีววิทยา ม.5 มี 3 บทเรียน การขับถ่ายของสัตว์ ไตและหน่วยไต ดุลยภาพของน้ำและความผิดปกติของไต">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ชีววิทยา ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 10 ระบบขับถ่าย</h1>
+      <p class="lead">3 บทเรียน กำจัดของเสียและรักษาน้ำกับเกลือให้พอดี ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-animal-excretion.html">เริ่มบทที่ 10.1: การขับถ่ายของสัตว์</a>
+      <div class="facts">
+        <div><b>3</b>บทเรียน</div>
+        <div><b>12</b>ภาพเคลื่อนไหว</div>
+        <div><b>24</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="ไตสองข้าง ท่อไต และกระเพาะปัสสาวะ"><path d="M350 120Q460 60 470 170Q460 280 360 230Q400 190 350 120Z" style="fill:#a8483c;stroke:#5a1f16;stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/><path d="M270 120Q160 60 150 170Q160 280 260 230Q220 190 270 120Z" style="fill:#a8483c;stroke:#5a1f16;stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/><path d="M270 180Q292 240 292 306M350 180Q328 240 328 306" style="fill:none;stroke:#f0b04a;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;"/><ellipse class="pop" cx="310" cy="330" rx="62" ry="40" style="fill:#f0d480;stroke:#8a6a1a;stroke-width:5;animation-delay:0.00s"/><text class="pop" x="90" y="60" style="fill:#a8483c;font:700 30px Mali,sans-serif;text-anchor:middle;animation-delay:0.00s">ไต</text><text class="pop" x="470" y="340" style="fill:#8a6a1a;font:700 22px Mali,sans-serif;text-anchor:middle;animation-delay:0.50s">กระเพาะปัสสาวะ</text><path d="M310 20V160" style="fill:none;stroke:#e5383b;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;"/></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">ขับถ่าย</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 10.1</small>การขับถ่ายของสัตว์</h3>
+        <p>ของเสียไนโตรเจน · เฟลมเซลล์ · เนฟริเดียมและท่อมัลพิเกียน · เปรียบเทียบ</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟแท่งน้ำที่ต้องใช้ขับไนโตรเจน 1 กรัม</p>
+        <div class="st"><a href="01-animal-excretion.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ขับถ่าย</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 10.2</small>ไตและหน่วยไต</h3>
+        <p>ระบบขับถ่าย · หน่วยไต · กรอง–ดูดกลับ–หลั่ง · ปริมาณต่อวัน</p>
+        <p class="an">ภาพเคลื่อนไหว: ไต ท่อไต กระเพาะปัสสาวะ และท่อปัสสาวะ</p>
+        <div class="st"><a href="02-kidney-nephron.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ขับถ่าย</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 10.3</small>ดุลยภาพของน้ำและความผิดปกติของไต</h3>
+        <p>วงจร ADH · ดื่มน้ำมากน้อย · ไตเทียม · โรคไต</p>
+        <p class="an">ภาพเคลื่อนไหว: วงจรควบคุมน้ำในเลือดเมื่อร่างกายขาดน้ำ</p>
+        <div class="st"><a href="03-water-balance-disorders.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ออสโมซิส ม.4 หน่วยที่ 3 และหลอดเลือด หน่วยที่ 8</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>หน่วยไตหนึ่งหน่วยที่ยืดออก</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ADH และแอลโดสเตอโรนใช้ใน ม.6 หน่วยที่ 3</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 10 ของชุดชีววิทยา ม.5 · <a href="../09-immunity/" style="color:inherit;font-weight:700">← หน่วยที่ 9 ระบบภูมิคุ้มกัน</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
