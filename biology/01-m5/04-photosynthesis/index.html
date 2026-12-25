@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 การสังเคราะห์ด้วยแสง · ชีววิทยา ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 4 การสังเคราะห์ด้วยแสง ชีววิทยา ม.5 มี 5 บทเรียน การค้นพบ คลอโรพลาสต์ และสารสี ปฏิกิริยาแสง การตรึงคาร์บอน พืช C₄ และพืช CAM ปัจจัยที่มีผลต่อการสังเคราะห์ด้วยแสง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ชีววิทยา ม.5</a>
+      <h1 style="font-size:clamp(27px,3.7vw,40px);margin:10px 0 12px">หน่วยที่ 4 การ<span style="white-space:nowrap">สังเคราะห์ด้วยแสง</span></h1>
+      <p class="lead">5 บทเรียน แสงเปลี่ยนเป็นพลังงานเคมีในคลอโรพลาสต์ ทุกบทมีสี่ส่วนที่มีภาพเคลื่อนไหวและเกมฝึกคิด 8 ข้อ</p>
+      <a class="go" href="01-discovery-pigments.html">เริ่มบทที่ 4.1: การค้นพบ คลอโรพลาสต์ และสารสี</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="ใบไม้รับแสง คาร์บอนไดออกไซด์ และน้ำ แล้วให้ออกซิเจนกับน้ำตาล"><circle class="pop" cx="100.0" cy="80.0" r="42" style="fill:#ffd43b;fill-opacity:1;animation-delay:0.00s;"/><path d="M156 80L180 80" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M140 120L157 137" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M100 136L100 160" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60 120L43 137" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M44 80L20 80" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60 40L43 23" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M100 24L100 0" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M140 40L157 23" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M180 270Q250 120 520 140Q500 330 260 320Q210 310 180 270Z" style="fill:#8fcf6a;stroke:#2f7a2a;stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/><path d="M190 272Q330 230 508 148" style="fill:none;stroke:#2f7a2a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M150 130L250 200M244 188L250 200L237 199" style="fill:none;stroke:#f08c00;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="120" y="350" style="fill:#2f6fdf;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.30s">CO₂ + H₂O</text><path d="M200 342L262 306M249 306L262 306L255 317" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="500" y="80" style="fill:#0c9b74;font:700 30px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">O₂</text><path d="M440 160L480 96M469 102L480 96L479 109" style="fill:none;stroke:#0c9b74;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="380" y="260" style="fill:#fff;font:700 26px Mali,sans-serif;text-anchor:middle;animation-delay:0.80s">น้ำตาล</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.1</small>การค้นพบ คลอโรพลาสต์ และสารสี</h3>
+        <p>เส้นเวลาการค้นพบ · ออกซิเจนจากน้ำ · คลอโรพลาสต์ · สารสี</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นเวลาของการทดลองสำคัญ</p>
+        <div class="st"><a href="01-discovery-pigments.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.2</small>ปฏิกิริยาแสง</h3>
+        <p>ระบบแสง · แบบไม่เป็นวัฏจักร · แบบเป็นวัฏจักร · สร้าง ATP</p>
+        <p class="an">ภาพเคลื่อนไหว: พลังงานส่งต่อกันในกลุ่มสารสีจนถึงศูนย์กลาง</p>
+        <div class="st"><a href="02-light-reactions.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.3</small>การตรึงคาร์บอน</h3>
+        <p>สามระยะ · นับคาร์บอน · ต้นทุน ATP และ NADPH · โฟโตเรสไพเรชัน</p>
+        <p class="an">ภาพเคลื่อนไหว: วงจรคาร์บอกซิเลชัน รีดักชัน และรีเจเนอเรชัน</p>
+        <div class="st"><a href="03-calvin-cycle.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.4</small>พืช C₄ และพืช CAM</h3>
+        <p>ใบ C₃ และ C₄ · เส้นทาง C₄ · CAM กลางคืนและกลางวัน · ตารางเปรียบเทียบ</p>
+        <p class="an">ภาพเคลื่อนไหว: ภาพตัดขวางรอบมัดท่อลำเลียง</p>
+        <div class="st"><a href="04-c4-cam.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 ส่วน · เกม 8 ข้อ</span></div>
+        <h3><small>บทที่ 4.5</small>ปัจจัยที่มีผลต่อการ<span style="white-space:nowrap">สังเคราะห์ด้วยแสง</span></h3>
+        <p>แสง · CO₂ · อุณหภูมิ · ปัจจัยจำกัด</p>
+        <p class="an">ภาพเคลื่อนไหว: กราฟ CO₂ สุทธิเทียบกับความเข้มแสง</p>
+        <div class="st"><a href="05-limiting-factors.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ATP และการหายใจ ม.4 หน่วยที่ 4</p></div>
+      <div><h3>ภาพที่ใช้ในหน่วยนี้</h3><p>อิเล็กตรอนและโมเลกุลแบบย่อ</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ใช้กับการไหลของพลังงานในระบบนิเวศ ม.6</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 4 ของชุดชีววิทยา ม.5 · <a href="../03-plant-transport/" style="color:inherit;font-weight:700">← หน่วยที่ 3 การลำเลียงของพืช</a> · <a href="../05-plant-control/" style="color:inherit;font-weight:700">หน่วยที่ 5 การควบคุมการเติบโตและการตอบสนองของพืช →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
