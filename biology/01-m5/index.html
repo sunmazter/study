@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชีววิทยา ม.5</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนชีววิทยาเพิ่มเติมมัธยมศึกษาปีที่ 5 จำนวน 10 หน่วย 38 บทเรียน ดอก การปฏิสนธิซ้อน ราก ลำต้น ใบ คายน้ำ ไซเล็ม โฟลเอ็ม สังเคราะห์ด้วยแสง C4 CAM ฮอร์โมนพืช ย่อยอาหาร หายใจ หัวใจ เลือด หมู่เลือด น้ำเหลือง ภูมิคุ้มกัน วัคซีน ไต">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ชีววิทยา</a>
+      <h1>ชีววิทยา ม.5</h1>
+      <p class="lead">10 หน่วย 38 บทเรียนของรายวิชาเพิ่มเติมชีววิทยา มัธยมศึกษาปีที่ 5 จากโครงสร้างและการทำงานของพืช ไปถึงระบบต่าง ๆ ในร่างกายสัตว์และมนุษย์ ทุกบทมีภาพเคลื่อนไหวที่เลื่อนดูและควบคุมได้เอง</p>
+      <a class="go" href="01-plant-reproduction/01-flowers-alternation.html">เริ่มบทที่ 1.1: ดอกและวัฏจักรชีวิตแบบสลับ</a>
+      <div class="facts">
+        <div><b>10</b>หน่วย</div>
+        <div><b>38</b>บทเรียน</div>
+        <div><b>2</b>ภาคเรียน</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="ใบไม้รับแสง คาร์บอนไดออกไซด์ และน้ำ แล้วให้ออกซิเจนกับน้ำตาล"><circle class="pop" cx="100.0" cy="80.0" r="42" style="fill:#ffd43b;fill-opacity:1;animation-delay:0.00s;"/><path d="M156 80L180 80" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M140 120L157 137" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M100 136L100 160" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60 120L43 137" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M44 80L20 80" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60 40L43 23" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M100 24L100 0" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M140 40L157 23" style="fill:none;stroke:#f08c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><path d="M180 270Q250 120 520 140Q500 330 260 320Q210 310 180 270Z" style="fill:#8fcf6a;stroke:#2f7a2a;stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/><path d="M190 272Q330 230 508 148" style="fill:none;stroke:#2f7a2a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M150 130L250 200M244 188L250 200L237 199" style="fill:none;stroke:#f08c00;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="120" y="350" style="fill:#2f6fdf;font:700 24px Mali,sans-serif;text-anchor:middle;animation-delay:0.30s">CO₂ + H₂O</text><path d="M200 342L262 306M249 306L262 306L255 317" style="fill:none;stroke:#2f6fdf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="500" y="80" style="fill:#0c9b74;font:700 30px Mali,sans-serif;text-anchor:middle;animation-delay:0.60s">O₂</text><path d="M440 160L480 96M469 102L480 96L479 109" style="fill:none;stroke:#0c9b74;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="380" y="260" style="fill:#fff;font:700 26px Mali,sans-serif;text-anchor:middle;animation-delay:0.80s">น้ำตาล</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 10 หน่วย 38 บทเรียน</h2>
+    <p>เรียงตามหนังสือเรียนชีววิทยา ม.5 ของ สสวท. ทั้งสองเล่ม และครอบคลุมผลการเรียนรู้ชีววิทยา ม.5 ครบ 39 ข้อ</p>
+    <div class="paths">
+      <div><h3>ตรงกับหนังสือเล่ม 3</h3><p>หน่วยที่ 1–5 พืชดอก รวม 19 บทเรียน</p></div>
+      <div><h3>ตรงกับหนังสือเล่ม 4</h3><p>หน่วยที่ 6–10 ระบบย่อย หายใจ เลือด ภูมิคุ้มกัน และขับถ่าย รวม 19 บทเรียน</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">พืช</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 1 · สาระชีววิทยา 3 ข้อ 13–15</small>การสืบพันธุ์ของพืชดอก</h3>
+        <p>โครงสร้างดอก การปฏิสนธิซ้อน ผล เมล็ด และการงอก</p>
+        <p class="an">ภาพเคลื่อนไหว: หลอดเรณูงอกลงไปหาออวุล</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t"><a href="01-plant-reproduction/01-flowers-alternation.html">ดอกและวัฏจักรชีวิตแบบสลับ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.2</span><span class="t"><a href="01-plant-reproduction/02-gametes-fertilization.html">การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.3</span><span class="t"><a href="01-plant-reproduction/03-fruits-seeds.html">ผลและเมล็ด</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="01-plant-reproduction/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">โครงสร้าง</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 2 · สาระชีววิทยา 3 ข้อ 1–4</small>โครงสร้างของพืชดอก</h3>
+        <p>เนื้อเยื่อพืช ราก ลำต้น และใบ ทั้งแบบผ่าและแบบตัดขวาง</p>
+        <p class="an">ภาพเคลื่อนไหว: ภาพตัดขวางที่แตะดูทีละส่วน</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t"><a href="02-plant-structure/01-plant-tissues.html">เนื้อเยื่อพืช</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.2</span><span class="t"><a href="02-plant-structure/02-roots.html">ราก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.3</span><span class="t"><a href="02-plant-structure/03-stems.html">ลำต้น</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.4</span><span class="t"><a href="02-plant-structure/04-leaves.html">ใบ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="02-plant-structure/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ลำเลียง</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 3 · สาระชีววิทยา 3 ข้อ 5–8</small>การลำเลียงของพืช</h3>
+        <p>การแลกเปลี่ยนแก๊ส การคายน้ำ การลำเลียงน้ำ ธาตุอาหาร และอาหาร</p>
+        <p class="an">ภาพเคลื่อนไหว: ปากใบเปิดปิดตามสภาพแวดล้อม</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t"><a href="03-plant-transport/01-gas-exchange-transpiration.html">การแลกเปลี่ยนแก๊สและการคายน้ำ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.2</span><span class="t"><a href="03-plant-transport/02-water-transport.html">การลำเลียงน้ำ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.3</span><span class="t"><a href="03-plant-transport/03-mineral-nutrients.html">ธาตุอาหารของพืช</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.4</span><span class="t"><a href="03-plant-transport/04-food-transport.html">การลำเลียงอาหาร</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="03-plant-transport/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 4 · สาระชีววิทยา 3 ข้อ 9–12</small>การ<span style="white-space:nowrap">สังเคราะห์ด้วยแสง</span></h3>
+        <p>การค้นพบ ปฏิกิริยาแสง การตรึงคาร์บอน พืช C₃ C₄ CAM และปัจจัย</p>
+        <p class="an">ภาพเคลื่อนไหว: อิเล็กตรอนถูกถ่ายทอดในเยื่อไทลาคอยด์</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t"><a href="04-photosynthesis/01-discovery-pigments.html">การค้นพบ คลอโรพลาสต์ และสารสี</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.2</span><span class="t"><a href="04-photosynthesis/02-light-reactions.html">ปฏิกิริยาแสง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.3</span><span class="t"><a href="04-photosynthesis/03-calvin-cycle.html">การตรึงคาร์บอน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.4</span><span class="t"><a href="04-photosynthesis/04-c4-cam.html">พืช C₄ และพืช CAM</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.5</span><span class="t"><a href="04-photosynthesis/05-limiting-factors.html">ปัจจัยที่มีผลต่อการสังเคราะห์ด้วยแสง</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="04-photosynthesis/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ตอบสนอง</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 5 · สาระชีววิทยา 3 ข้อ 16–18</small>การควบคุมการเติบโตและการตอบสนองของพืช</h3>
+        <p>ฮอร์โมนพืช ปัจจัยต่อการงอก และการเคลื่อนไหวตอบสนองต่อสิ่งแวดล้อม</p>
+        <p class="an">ภาพเคลื่อนไหว: ต้นอ่อนโค้งเข้าหาแสง</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t"><a href="05-plant-control/01-plant-hormones.html">ฮอร์โมนพืช</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.2</span><span class="t"><a href="05-plant-control/02-seed-germination.html">การงอกและการพักตัวของเมล็ด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.3</span><span class="t"><a href="05-plant-control/03-plant-responses.html">การตอบสนองต่อสิ่งเร้า</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="05-plant-control/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">ย่อยอาหาร</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 6 · สาระชีววิทยา 4 ข้อ 1–3</small>ระบบย่อยอาหาร</h3>
+        <p>การย่อยของสัตว์ ทางเดินอาหารของมนุษย์ และการดูดซึม</p>
+        <p class="an">ภาพเคลื่อนไหว: อาหารเคลื่อนไปตามทางเดินอาหาร</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t"><a href="06-digestion/01-animal-digestion.html">การย่อยอาหารของสัตว์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.2</span><span class="t"><a href="06-digestion/02-mouth-stomach.html">จากปากถึงกระเพาะอาหาร</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.3</span><span class="t"><a href="06-digestion/03-intestine-absorption.html">ลำไส้เล็ก การดูดซึม และลำไส้ใหญ่</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="06-digestion/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">หายใจ</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 7 · สาระชีววิทยา 4 ข้อ 4–7</small>ระบบหายใจ</h3>
+        <p>โครงสร้างแลกเปลี่ยนแก๊ส การหายใจของมนุษย์ และการควบคุม</p>
+        <p class="an">ภาพเคลื่อนไหว: ปอดขยายเมื่อกะบังลมหดตัว</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t"><a href="07-respiratory-system/01-animal-gas-exchange.html">การแลกเปลี่ยนแก๊สของสัตว์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.2</span><span class="t"><a href="07-respiratory-system/02-human-gas-exchange.html">ปอดและการแลกเปลี่ยนแก๊สของมนุษย์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.3</span><span class="t"><a href="07-respiratory-system/03-breathing.html">กลไกและปริมาตรของการหายใจ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="07-respiratory-system/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">เลือด</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 8 · สาระชีววิทยา 4 ข้อ 8–14</small>ระบบหมุนเวียนเลือดและระบบ<span style="white-space:nowrap">น้ำเหลือง</span></h3>
+        <p>ระบบเปิดและปิด หัวใจ หลอดเลือด เลือด หมู่เลือด และน้ำเหลือง</p>
+        <p class="an">ภาพเคลื่อนไหว: หัวใจสี่ห้องบีบตัวตามจังหวะ</p>
+        <ol class="ls">
+          <li><span class="n">8.1</span><span class="t"><a href="08-circulation/01-open-closed.html">ระบบเปิดและระบบปิด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.2</span><span class="t"><a href="08-circulation/02-heart.html">หัวใจและการหมุนเวียนเลือด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.3</span><span class="t"><a href="08-circulation/03-vessels-pressure.html">หลอดเลือด ความเร็ว และความดันเลือด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.4</span><span class="t"><a href="08-circulation/04-blood.html">ส่วนประกอบของเลือดและการแข็งตัว</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.5</span><span class="t"><a href="08-circulation/05-blood-groups.html">หมู่เลือดกับการให้และรับเลือด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.6</span><span class="t"><a href="08-circulation/06-lymphatic.html">ระบบน้ำเหลือง</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="08-circulation/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">ภูมิคุ้มกัน</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 9 · สาระชีววิทยา 4 ข้อ 15–17</small>ระบบ<span style="white-space:nowrap">ภูมิคุ้มกัน</span></h3>
+        <p>ด่านป้องกัน เซลล์ B เซลล์ T วัคซีน และความผิดปกติ</p>
+        <p class="an">ภาพเคลื่อนไหว: แอนติบอดีจับกับแอนติเจนที่เข้าคู่กัน</p>
+        <ol class="ls">
+          <li><span class="n">9.1</span><span class="t"><a href="09-immunity/01-nonspecific.html">กลไกแบบไม่จำเพาะ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">9.2</span><span class="t"><a href="09-immunity/02-specific.html">กลไกแบบจำเพาะ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">9.3</span><span class="t"><a href="09-immunity/03-vaccines-serum.html">ภูมิคุ้มกันก่อเองและภูมิคุ้มกันรับมา</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">9.4</span><span class="t"><a href="09-immunity/04-immune-disorders.html">ความผิดปกติของระบบภูมิคุ้มกัน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="09-immunity/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ขับถ่าย</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 10 · สาระชีววิทยา 4 ข้อ 18–21</small>ระบบขับถ่าย</h3>
+        <p>การขับถ่ายของสัตว์ ไตของมนุษย์ และการรักษาดุลยภาพของน้ำ</p>
+        <p class="an">ภาพเคลื่อนไหว: สารเคลื่อนเข้าออกหน่วยไต</p>
+        <ol class="ls">
+          <li><span class="n">10.1</span><span class="t"><a href="10-excretion/01-animal-excretion.html">การขับถ่ายของสัตว์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">10.2</span><span class="t"><a href="10-excretion/02-kidney-nephron.html">ไตและหน่วยไต</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">10.3</span><span class="t"><a href="10-excretion/03-water-balance-disorders.html">ดุลยภาพของน้ำและความผิดปกติของไต</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="10-excretion/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านคำอธิบายทีละขั้น จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ภาพเป็นแบบจำลอง</h3><p>เซลล์ อวัยวะ และสัตว์ในภาพเป็นแผนผัง ขนาด สี และความเร็วต่างจากของจริง แต่ละบทบอกไว้ว่าต่างตรงไหน ข้อมูลที่สมมติขึ้นบอกไว้ว่าสมมติ</p></div>
+      <div><h3>ไม่ใช้แทนการสังเกตจริง</h3><p>ดูของจริงและใช้กล้องจุลทรรศน์กับครูเมื่อทำได้ งานที่ใช้สารเคมีหรือเพาะเชื้อทำในห้องปฏิบัติการ เรื่องสุขภาพให้ปรึกษาบุคลากรทางการแพทย์</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามผลการเรียนรู้รายวิชาเพิ่มเติมชีววิทยา ม.5 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../00-m4/" style="color:inherit;font-weight:700">ดูชุด ม.4</a> · <a href="../02-m6/" style="color:inherit;font-weight:700">ดูชุด ม.6</a> · <a href="../" style="color:inherit;font-weight:700">ดูวิชาชีววิทยา</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชีววิทยา ม.4</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนชีววิทยาเพิ่มเติมมัธยมศึกษาปีที่ 4 จำนวน 8 หน่วย 35 บทเรียน วิธีการทางวิทยาศาสตร์ ชีวโมเลกุล เอนไซม์ เซลล์ ออสโมซิส ไมโทซิส ไมโอซิส การหายใจระดับเซลล์ ดีเอ็นเอ การสร้างโปรตีน มิวเทชัน เมนเดล พันธุประวัติ พันธุวิศวกรรม PCR วิวัฒนาการ ฮาร์ดี–ไวน์เบิร์ก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.ec{fill:#2f6fdf;opacity:.55;animation:ec 4s linear infinite}@keyframes ec{0%,100%{opacity:.75}50%{opacity:.08}}
+.hl{font:700 20px Mali,sans-serif;fill:var(--ink);text-anchor:middle}.hs{font:600 16px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.at{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mol{transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.mol,.ec{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← ชีววิทยา</a>
+      <h1>ชีววิทยา ม.4</h1>
+      <p class="lead">8 หน่วย 35 บทเรียนของรายวิชาเพิ่มเติมชีววิทยา มัธยมศึกษาปีที่ 4 จากโมเลกุลและเซลล์ ไปถึงดีเอ็นเอ พันธุกรรม และวิวัฒนาการ ทุกบทมีภาพเคลื่อนไหวที่เลื่อนดูและควบคุมได้เอง</p>
+      <a class="go" href="01-study-of-life/01-living-things.html">เริ่มบทที่ 1.1: สมบัติของสิ่งมีชีวิตและการจัดระบบ</a>
+      <div class="facts">
+        <div><b>8</b>หน่วย</div>
+        <div><b>35</b>บทเรียน</div>
+        <div><b>2</b>ภาคเรียน</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 400" role="img" aria-label="เกลียวคู่ดีเอ็นเอที่มีคู่เบสเชื่อมสองสาย"><path d="M68 172V190" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M68 190V208" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M93 129V190" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M93 190V251" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M118 122V190" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M118 190V258" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M143 155V190" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M143 190V225" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M168 208V190" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M168 190V172" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M193 251V190" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M193 190V129" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M218 258V190" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M218 190V122" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M243 225V190" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M243 190V155" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M268 172V190" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M268 190V208" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M293 129V190" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M293 190V251" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M318 122V190" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M318 190V258" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M343 155V190" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M343 190V225" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M368 208V190" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M368 190V172" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M393 251V190" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M393 190V129" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M418 258V190" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M418 190V122" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M443 225V190" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M443 190V155" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M468 172V190" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M468 190V208" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M493 129V190" style="fill:none;stroke:#e5383b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M493 190V251" style="fill:none;stroke:#2f6fdf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M518 122V190" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M518 190V258" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M543 155V190" style="fill:none;stroke:#0c9b74;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M543 190V225" style="fill:none;stroke:#ffd43b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60 190L68 208L77 225L85 239L93 251L102 258L110 260L118 258L127 251L135 239L143 225L152 208L160 190L168 172L177 155L185 141L193 129L202 122L210 120L218 122L227 129L235 141L243 155L252 172L260 190L268 208L277 225L285 239L293 251L302 258L310 260L318 258L327 251L335 239L343 225L352 208L360 190L368 172L377 155L385 141L393 129L402 122L410 120L418 122L427 129L435 141L443 155L452 172L460 190L468 208L477 225L485 239L493 251L502 258L510 260L518 258L527 251L535 239L543 225L552 208L560 190" style="fill:none;stroke:#7048e8;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;"/><path d="M60 190L68 172L77 155L85 141L93 129L102 122L110 120L118 122L127 129L135 141L143 155L152 172L160 190L168 208L177 225L185 239L193 251L202 258L210 260L218 258L227 251L235 239L243 225L252 208L260 190L268 172L277 155L285 141L293 129L302 122L310 120L318 122L327 129L335 141L343 155L352 172L360 190L368 208L377 225L385 239L393 251L402 258L410 260L418 258L427 251L435 239L443 225L452 208L460 190L468 172L477 155L485 141L493 129L502 122L510 120L518 122L527 129L535 141L543 155L552 172L560 190" style="fill:none;stroke:#e8590c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;"/><text class="pop" x="310" y="340" style="fill:var(--ink);font:700 20px Mali,sans-serif;text-anchor:middle;animation-delay:0.70s">ดีเอ็นเอสายคู่ A คู่ T และ G คู่ C</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 8 หน่วย 35 บทเรียน</h2>
+    <p>เรียงตามหนังสือเรียนชีววิทยา ม.4 ของ สสวท. ทั้งสองเล่ม และครอบคลุมผลการเรียนรู้ชีววิทยา ม.4 ครบ 32 ข้อ</p>
+    <div class="paths">
+      <div><h3>ตรงกับหนังสือเล่ม 1</h3><p>หน่วยที่ 1–4 เคมีของชีวิต เซลล์ และพลังงาน รวม 16 บทเรียน</p></div>
+      <div><h3>ตรงกับหนังสือเล่ม 2</h3><p>หน่วยที่ 5–8 พันธุศาสตร์ เทคโนโลยี และวิวัฒนาการ รวม 19 บทเรียน</p></div>
+    </div>
+
+    <h3 class="term">ภาคเรียนที่ 1</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k mea">วิธีคิด</span><span class="lv">2 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 1 · สาระชีววิทยา 1 ข้อ 1–2</small>การศึกษาชีววิทยา</h3>
+        <p>ลักษณะของสิ่งมีชีวิต การตั้งสมมติฐาน การออกแบบการทดลอง และชีวจริยธรรม</p>
+        <p class="an">ภาพเคลื่อนไหว: เปลี่ยนตัวแปรในการทดลองจำลองแล้วดูผล</p>
+        <ol class="ls">
+          <li><span class="n">1.1</span><span class="t"><a href="01-study-of-life/01-living-things.html">สมบัติของสิ่งมีชีวิตและการจัดระบบ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">1.2</span><span class="t"><a href="01-study-of-life/02-scientific-method.html">วิธีการทางวิทยาศาสตร์ในการศึกษาชีววิทยา</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="01-study-of-life/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">ชีวโมเลกุล</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 2 · สาระชีววิทยา 1 ข้อ 3–9</small>เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต</h3>
+        <p>น้ำ คาร์โบไฮเดรต โปรตีน ลิพิด กรดนิวคลิอิก และการทำงานของเอนไซม์</p>
+        <p class="an">ภาพเคลื่อนไหว: โมเลกุลต่อกันเป็นสาย และเอนไซม์จับกับสารตั้งต้น</p>
+        <ol class="ls">
+          <li><span class="n">2.1</span><span class="t"><a href="02-chemistry-of-life/01-water-elements.html">น้ำและธาตุในสิ่งมีชีวิต</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.2</span><span class="t"><a href="02-chemistry-of-life/02-carbohydrates-lipids.html">คาร์โบไฮเดรตและลิพิด</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.3</span><span class="t"><a href="02-chemistry-of-life/03-proteins-nucleic-acids.html">โปรตีนและกรดนิวคลิอิก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.4</span><span class="t"><a href="02-chemistry-of-life/04-reactions-energy.html">ปฏิกิริยาเคมีในเซลล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">2.5</span><span class="t"><a href="02-chemistry-of-life/05-enzymes.html">เอนไซม์</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="02-chemistry-of-life/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">เซลล์</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 3 · สาระชีววิทยา 1 ข้อ 10–15</small>เซลล์และการลำเลียงสาร</h3>
+        <p>กล้องจุลทรรศน์ โครงสร้างเซลล์ นิวเคลียส ออร์แกเนลล์ และการลำเลียงสารผ่านเยื่อหุ้มเซลล์</p>
+        <p class="an">ภาพเคลื่อนไหว: สารเคลื่อนผ่านเยื่อหุ้มเซลล์ตามความเข้มข้น</p>
+        <ol class="ls">
+          <li><span class="n">3.1</span><span class="t"><a href="03-cells/01-microscope.html">กล้องจุลทรรศน์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.2</span><span class="t"><a href="03-cells/02-cell-boundary-nucleus.html">ส่วนที่ห่อหุ้มเซลล์และนิวเคลียส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.3</span><span class="t"><a href="03-cells/03-organelles.html">ออร์แกเนลล์</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.4</span><span class="t"><a href="03-cells/04-diffusion-osmosis.html">การแพร่และออสโมซิส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">3.5</span><span class="t"><a href="03-cells/05-active-bulk-transport.html">แอกทีฟทรานสปอร์ตและการลำเลียงสารโมเลกุลใหญ่</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="03-cells/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พลังงาน</span><span class="lv">4 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 4 · สาระชีววิทยา 1 ข้อ 16–17</small>การแบ่งเซลล์และการหายใจ<span style="white-space:nowrap">ระดับเซลล์</span></h3>
+        <p>ไมโทซิส ไมโอซิส และการสลายกลูโคสให้ได้ ATP</p>
+        <p class="an">ภาพเคลื่อนไหว: โครโมโซมแยกจากกันในแต่ละระยะ</p>
+        <ol class="ls">
+          <li><span class="n">4.1</span><span class="t"><a href="04-division-respiration/01-mitosis.html">วัฏจักรเซลล์และไมโทซิส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.2</span><span class="t"><a href="04-division-respiration/02-meiosis.html">ไมโอซิส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.3</span><span class="t"><a href="04-division-respiration/03-aerobic-respiration.html">การหายใจระดับเซลล์แบบใช้ออกซิเจน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">4.4</span><span class="t"><a href="04-division-respiration/04-anaerobic-respiration.html">เมื่อออกซิเจนไม่พอ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="04-division-respiration/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+
+    <h3 class="term">ภาคเรียนที่ 2</h3>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k geo">ดีเอ็นเอ</span><span class="lv">6 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 5 · สาระชีววิทยา 2 ข้อ 6–9</small>โครโมโซมและ<span style="white-space:nowrap">สารพันธุกรรม</span></h3>
+        <p>โครโมโซม โครงสร้างและการจำลองดีเอ็นเอ การสร้างโปรตีน และมิวเทชัน</p>
+        <p class="an">ภาพเคลื่อนไหว: ไรโบโซมอ่านรหัสแล้วต่อกรดอะมิโน</p>
+        <ol class="ls">
+          <li><span class="n">5.1</span><span class="t"><a href="05-chromosomes-dna/01-chromosomes-discovery.html">โครโมโซมและการค้นพบสารพันธุกรรม</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.2</span><span class="t"><a href="05-chromosomes-dna/02-dna-structure.html">โครงสร้างของดีเอ็นเอ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.3</span><span class="t"><a href="05-chromosomes-dna/03-dna-replication.html">การจำลองดีเอ็นเอ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.4</span><span class="t"><a href="05-chromosomes-dna/04-protein-synthesis.html">การสังเคราะห์โปรตีน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.5</span><span class="t"><a href="05-chromosomes-dna/05-gene-to-trait.html">จากยีนสู่ลักษณะ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">5.6</span><span class="t"><a href="05-chromosomes-dna/06-mutation.html">มิวเทชัน</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="05-chromosomes-dna/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k num">พันธุกรรม</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 6 · สาระชีววิทยา 2 ข้อ 1–5</small>การถ่ายทอดลักษณะทางพันธุกรรม</h3>
+        <p>กฎของเมนเดล ลักษณะที่ต่างจากกฎ ยีนบนโครโมโซมเพศ และพันธุประวัติ</p>
+        <p class="an">ภาพเคลื่อนไหว: ตารางพันเนตต์ที่เติมเองทีละช่อง</p>
+        <ol class="ls">
+          <li><span class="n">6.1</span><span class="t"><a href="06-inheritance/01-mendel-segregation.html">การทดลองของเมนเดลและกฎการแยก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.2</span><span class="t"><a href="06-inheritance/02-independent-assortment.html">กฎการรวมกลุ่มอย่างอิสระ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.3</span><span class="t"><a href="06-inheritance/03-beyond-mendel.html">ส่วนขยายของพันธุศาสตร์เมนเดล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.4</span><span class="t"><a href="06-inheritance/04-continuous-variation.html">การแปรผันต่อเนื่องและไม่ต่อเนื่อง</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">6.5</span><span class="t"><a href="06-inheritance/05-genes-on-chromosomes.html">ยีนบนออโตโซมและโครโมโซมเพศ</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="06-inheritance/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k mea">เทคโนโลยี</span><span class="lv">3 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 7 · สาระชีววิทยา 2 ข้อ 10–11</small>เทคโนโลยีทาง<span style="white-space:nowrap">ดีเอ็นเอ</span></h3>
+        <p>ตัดต่อยีน เพิ่มและตรวจดีเอ็นเอ การประยุกต์ใช้ และข้อควรคิด</p>
+        <p class="an">ภาพเคลื่อนไหว: แถบดีเอ็นเอเคลื่อนในเจลตามขนาด</p>
+        <ol class="ls">
+          <li><span class="n">7.1</span><span class="t"><a href="07-dna-technology/01-gene-cloning.html">พันธุวิศวกรรมและการโคลนยีน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.2</span><span class="t"><a href="07-dna-technology/02-pcr-gel-sequencing.html">พีซีอาร์ เจล และการหาลำดับเบส</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">7.3</span><span class="t"><a href="07-dna-technology/03-uses-bioethics.html">การประยุกต์ใช้และชีวจริยธรรม</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="07-dna-technology/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k geo">วิวัฒนาการ</span><span class="lv">5 บทเรียน</span></div>
+        <h3><small>หน่วยที่ 8 · สาระชีววิทยา 2 ข้อ 12–15</small>วิวัฒนาการ</h3>
+        <p>หลักฐาน แนวคิดของนักวิทยาศาสตร์ พันธุศาสตร์ประชากร และการเกิดสปีชีส์ใหม่</p>
+        <p class="an">ภาพเคลื่อนไหว: ความถี่ของแอลลีลที่เปลี่ยนไปในแต่ละรุ่น</p>
+        <ol class="ls">
+          <li><span class="n">8.1</span><span class="t"><a href="08-evolution/01-evidence.html">หลักฐานของวิวัฒนาการ</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.2</span><span class="t"><a href="08-evolution/02-lamarck-darwin.html">แนวคิดของลามาร์กและดาร์วิน</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.3</span><span class="t"><a href="08-evolution/03-hardy-weinberg.html">สมดุลของฮาร์ดี–ไวน์เบิร์ก</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.4</span><span class="t"><a href="08-evolution/04-changing-allele-frequency.html">ปัจจัยที่เปลี่ยนความถี่ของแอลลีล</a></span><span class="s">พร้อมเรียน</span></li>
+          <li><span class="n">8.5</span><span class="t"><a href="08-evolution/05-speciation.html">การเกิดสปีชีส์ใหม่</a></span><span class="s">พร้อมเรียน</span></li>
+        </ol>
+        <div class="st"><a href="08-evolution/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ครั้งละ 30–40 นาที</h3><p>หนึ่งบทเรียนมีสี่ส่วน ลองเปลี่ยนค่าและดูภาพเคลื่อนไหวก่อน แล้วอ่านคำอธิบายทีละขั้น จบด้วยเกมท้ายบท ตอบผิดแล้วดูเฉลยว่าผิดตรงไหน</p></div>
+      <div><h3>ภาพเป็นแบบจำลอง</h3><p>เซลล์ อวัยวะ และสัตว์ในภาพเป็นแผนผัง ขนาด สี และความเร็วต่างจากของจริง แต่ละบทบอกไว้ว่าต่างตรงไหน ข้อมูลที่สมมติขึ้นบอกไว้ว่าสมมติ</p></div>
+      <div><h3>ไม่ใช้แทนการสังเกตจริง</h3><p>ดูของจริงและใช้กล้องจุลทรรศน์กับครูเมื่อทำได้ งานที่ใช้สารเคมีหรือเพาะเชื้อทำในห้องปฏิบัติการ เรื่องสุขภาพให้ปรึกษาบุคลากรทางการแพทย์</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">จัดหน่วยตามผลการเรียนรู้รายวิชาเพิ่มเติมชีววิทยา ม.4 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) · <a href="../01-m5/" style="color:inherit;font-weight:700">ดูชุด ม.5</a> · <a href="../02-m6/" style="color:inherit;font-weight:700">ดูชุด ม.6</a> · <a href="../" style="color:inherit;font-weight:700">ดูวิชาชีววิทยา</a></div></footer>
+</body>
+</html>
