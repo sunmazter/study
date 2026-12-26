@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 7 ปิโตรเลียมและถ่านหิน · วิทยาศาสตร์โลกและอวกาศ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 7 ปิโตรเลียมและถ่านหิน วิทยาศาสตร์โลกและอวกาศ ม.4 มี 3 บทเรียน ระบบปิโตรเลียม การสำรวจ ถ่านหินและการใช้ประโยชน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ม.4</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 7 ปิโตรเลียมและถ่านหิน</h1>
+      <p class="lead">ปิโตรเลียมต้องมีครบทั้งหินต้นกำเนิด หินกักเก็บ หินปิดกั้น และกับดัก</p>
+      <a class="go" href="01-petroleum-system.html">เริ่มบทที่ 7.1: ระบบปิโตรเลียม</a>
+      <div class="facts">
+        <div><b>3</b>บทเรียน</div>
+        <div><b>12</b>ภาพเคลื่อนไหว</div>
+        <div><b>24</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 410" role="img" aria-label="กับดักปิโตรเลียมรูปประทุน มีแก๊ส น้ำมัน และน้ำ"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="410" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="410" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="410.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><defs><clipPath id="cgr3v9co"><path d="M0 0h680v410h-680Z" fill="#000"></path></clipPath></defs><g clip-path="url(#cgr3v9co)"><rect x="0.0" y="0.0" width="680.0" height="410.0" fill="#8f9ba5"></rect><g><path d="M0.0 -164.2L13.6 -164.3L27.2 -164.5L40.8 -164.8L54.4 -165.3L68.0 -166.0L81.6 -166.9L95.2 -168.2L108.8 -169.9L122.4 -172.2L136.0 -175.2L149.6 -179.0L163.2 -183.7L176.8 -189.3L190.4 -195.8L204.0 -203.2L217.6 -211.4L231.2 -220.2L244.8 -229.3L258.4 -238.4L272.0 -247.0L285.6 -254.8L299.2 -261.4L312.8 -266.4L326.4 -269.5L340.0 -270.6L353.6 -269.5L367.2 -266.4L380.8 -261.4L394.4 -254.8L408.0 -247.0L421.6 -238.4L435.2 -229.3L448.8 -220.2L462.4 -211.4L476.0 -203.2L489.6 -195.8L503.2 -189.3L516.8 -183.7L530.4 -179.0L544.0 -175.2L557.6 -172.2L571.2 -169.9L584.8 -168.2L598.4 -166.9L612.0 -166.0L625.6 -165.3L639.2 -164.8L652.8 -164.5L666.4 -164.3L680.0 -164.2L680.0 73.6L666.4 73.5L652.8 73.3L639.2 73.0L625.6 72.5L612.0 71.8L598.4 70.9L584.8 69.6L571.2 67.9L557.6 65.6L544.0 62.6L530.4 58.8L516.8 54.1L503.2 48.5L489.6 42.0L476.0 34.6L462.4 26.4L448.8 17.6L435.2 8.5L421.6 -0.6L408.0 -9.2L394.4 -17.0L380.8 -23.6L367.2 -28.6L353.6 -31.7L340.0 -32.8L326.4 -31.7L312.8 -28.6L299.2 -23.6L285.6 -17.0L272.0 -9.2L258.4 -0.6L244.8 8.5L231.2 17.6L217.6 26.4L204.0 34.6L190.4 42.0L176.8 48.5L163.2 54.1L149.6 58.8L136.0 62.6L122.4 65.6L108.8 67.9L95.2 69.6L81.6 70.9L68.0 71.8L54.4 72.5L40.8 73.0L27.2 73.3L13.6 73.5L0.0 73.6Z" fill="#a58b73" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0.0 -164.2L13.6 -164.3L27.2 -164.5L40.8 -164.8L54.4 -165.3L68.0 -166.0L81.6 -166.9L95.2 -168.2L108.8 -169.9L122.4 -172.2L136.0 -175.2L149.6 -179.0L163.2 -183.7L176.8 -189.3L190.4 -195.8L204.0 -203.2L217.6 -211.4L231.2 -220.2L244.8 -229.3L258.4 -238.4L272.0 -247.0L285.6 -254.8L299.2 -261.4L312.8 -266.4L326.4 -269.5L340.0 -270.6L353.6 -269.5L367.2 -266.4L380.8 -261.4L394.4 -254.8L408.0 -247.0L421.6 -238.4L435.2 -229.3L448.8 -220.2L462.4 -211.4L476.0 -203.2L489.6 -195.8L503.2 -189.3L516.8 -183.7L530.4 -179.0L544.0 -175.2L557.6 -172.2L571.2 -169.9L584.8 -168.2L598.4 -166.9L612.0 -166.0L625.6 -165.3L639.2 -164.8L652.8 -164.5L666.4 -164.3L680.0 -164.2L680.0 73.6L666.4 73.5L652.8 73.3L639.2 73.0L625.6 72.5L612.0 71.8L598.4 70.9L584.8 69.6L571.2 67.9L557.6 65.6L544.0 62.6L530.4 58.8L516.8 54.1L503.2 48.5L489.6 42.0L476.0 34.6L462.4 26.4L448.8 17.6L435.2 8.5L421.6 -0.6L408.0 -9.2L394.4 -17.0L380.8 -23.6L367.2 -28.6L353.6 -31.7L340.0 -32.8L326.4 -31.7L312.8 -28.6L299.2 -23.6L285.6 -17.0L272.0 -9.2L258.4 -0.6L244.8 8.5L231.2 17.6L217.6 26.4L204.0 34.6L190.4 42.0L176.8 48.5L163.2 54.1L149.6 58.8L136.0 62.6L122.4 65.6L108.8 67.9L95.2 69.6L81.6 70.9L68.0 71.8L54.4 72.5L40.8 73.0L27.2 73.3L13.6 73.5L0.0 73.6Z" fill="url(#li1mud)" stroke="none"></path></g><g><path d="M0.0 73.6L13.6 73.5L27.2 73.3L40.8 73.0L54.4 72.5L68.0 71.8L81.6 70.9L95.2 69.6L108.8 67.9L122.4 65.6L136.0 62.6L149.6 58.8L163.2 54.1L176.8 48.5L190.4 42.0L204.0 34.6L217.6 26.4L231.2 17.6L244.8 8.5L258.4 -0.6L272.0 -9.2L285.6 -17.0L299.2 -23.6L312.8 -28.6L326.4 -31.7L340.0 -32.8L353.6 -31.7L367.2 -28.6L380.8 -23.6L394.4 -17.0L408.0 -9.2L421.6 -0.6L435.2 8.5L448.8 17.6L462.4 26.4L476.0 34.6L489.6 42.0L503.2 48.5L516.8 54.1L530.4 58.8L544.0 62.6L557.6 65.6L571.2 67.9L584.8 69.6L598.4 70.9L612.0 71.8L625.6 72.5L639.2 73.0L652.8 73.3L666.4 73.5L680.0 73.6L680.0 147.4L666.4 147.3L652.8 147.1L639.2 146.8L625.6 146.3L612.0 145.6L598.4 144.7L584.8 143.4L571.2 141.7L557.6 139.4L544.0 136.4L530.4 132.6L516.8 127.9L503.2 122.3L489.6 115.8L476.0 108.4L462.4 100.2L448.8 91.4L435.2 82.3L421.6 73.2L408.0 64.6L394.4 56.8L380.8 50.2L367.2 45.2L353.6 42.1L340.0 41.0L326.4 42.1L312.8 45.2L299.2 50.2L285.6 56.8L272.0 64.6L258.4 73.2L244.8 82.3L231.2 91.4L217.6 100.2L204.0 108.4L190.4 115.8L176.8 122.3L163.2 127.9L149.6 132.6L136.0 136.4L122.4 139.4L108.8 141.7L95.2 143.4L81.6 144.7L68.0 145.6L54.4 146.3L40.8 146.8L27.2 147.1L13.6 147.3L0.0 147.4Z" fill="#8f9ba5" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0.0 73.6L13.6 73.5L27.2 73.3L40.8 73.0L54.4 72.5L68.0 71.8L81.6 70.9L95.2 69.6L108.8 67.9L122.4 65.6L136.0 62.6L149.6 58.8L163.2 54.1L176.8 48.5L190.4 42.0L204.0 34.6L217.6 26.4L231.2 17.6L244.8 8.5L258.4 -0.6L272.0 -9.2L285.6 -17.0L299.2 -23.6L312.8 -28.6L326.4 -31.7L340.0 -32.8L353.6 -31.7L367.2 -28.6L380.8 -23.6L394.4 -17.0L408.0 -9.2L421.6 -0.6L435.2 8.5L448.8 17.6L462.4 26.4L476.0 34.6L489.6 42.0L503.2 48.5L516.8 54.1L530.4 58.8L544.0 62.6L557.6 65.6L571.2 67.9L584.8 69.6L598.4 70.9L612.0 71.8L625.6 72.5L639.2 73.0L652.8 73.3L666.4 73.5L680.0 73.6L680.0 147.4L666.4 147.3L652.8 147.1L639.2 146.8L625.6 146.3L612.0 145.6L598.4 144.7L584.8 143.4L571.2 141.7L557.6 139.4L544.0 136.4L530.4 132.6L516.8 127.9L503.2 122.3L489.6 115.8L476.0 108.4L462.4 100.2L448.8 91.4L435.2 82.3L421.6 73.2L408.0 64.6L394.4 56.8L380.8 50.2L367.2 45.2L353.6 42.1L340.0 41.0L326.4 42.1L312.8 45.2L299.2 50.2L285.6 56.8L272.0 64.6L258.4 73.2L244.8 82.3L231.2 91.4L217.6 100.2L204.0 108.4L190.4 115.8L176.8 122.3L163.2 127.9L149.6 132.6L136.0 136.4L122.4 139.4L108.8 141.7L95.2 143.4L81.6 144.7L68.0 145.6L54.4 146.3L40.8 146.8L27.2 147.1L13.6 147.3L0.0 147.4Z" fill="url(#li1shale)" stroke="none"></path></g><g><path d="M0.0 147.4L13.6 147.3L27.2 147.1L40.8 146.8L54.4 146.3L68.0 145.6L81.6 144.7L95.2 143.4L108.8 141.7L122.4 139.4L136.0 136.4L149.6 132.6L163.2 127.9L176.8 122.3L190.4 115.8L204.0 108.4L217.6 100.2L231.2 91.4L244.8 82.3L258.4 73.2L272.0 64.6L285.6 56.8L299.2 50.2L312.8 45.2L326.4 42.1L340.0 41.0L353.6 42.1L367.2 45.2L380.8 50.2L394.4 56.8L408.0 64.6L421.6 73.2L435.2 82.3L448.8 91.4L462.4 100.2L476.0 108.4L489.6 115.8L503.2 122.3L516.8 127.9L530.4 132.6L544.0 136.4L557.6 139.4L571.2 141.7L584.8 143.4L598.4 144.7L612.0 145.6L625.6 146.3L639.2 146.8L652.8 147.1L666.4 147.3L680.0 147.4L680.0 254.0L666.4 253.9L652.8 253.7L639.2 253.4L625.6 252.9L612.0 252.2L598.4 251.3L584.8 250.0L571.2 248.3L557.6 246.0L544.0 243.0L530.4 239.2L516.8 234.5L503.2 228.9L489.6 222.4L476.0 215.0L462.4 206.8L448.8 198.0L435.2 188.9L421.6 179.8L408.0 171.2L394.4 163.4L380.8 156.8L367.2 151.8L353.6 148.7L340.0 147.6L326.4 148.7L312.8 151.8L299.2 156.8L285.6 163.4L272.0 171.2L258.4 179.8L244.8 188.9L231.2 198.0L217.6 206.8L204.0 215.0L190.4 222.4L176.8 228.9L163.2 234.5L149.6 239.2L136.0 243.0L122.4 246.0L108.8 248.3L95.2 250.0L81.6 251.3L68.0 252.2L54.4 252.9L40.8 253.4L27.2 253.7L13.6 253.9L0.0 254.0Z" fill="#e9c46a" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0.0 147.4L13.6 147.3L27.2 147.1L40.8 146.8L54.4 146.3L68.0 145.6L81.6 144.7L95.2 143.4L108.8 141.7L122.4 139.4L136.0 136.4L149.6 132.6L163.2 127.9L176.8 122.3L190.4 115.8L204.0 108.4L217.6 100.2L231.2 91.4L244.8 82.3L258.4 73.2L272.0 64.6L285.6 56.8L299.2 50.2L312.8 45.2L326.4 42.1L340.0 41.0L353.6 42.1L367.2 45.2L380.8 50.2L394.4 56.8L408.0 64.6L421.6 73.2L435.2 82.3L448.8 91.4L462.4 100.2L476.0 108.4L489.6 115.8L503.2 122.3L516.8 127.9L530.4 132.6L544.0 136.4L557.6 139.4L571.2 141.7L584.8 143.4L598.4 144.7L612.0 145.6L625.6 146.3L639.2 146.8L652.8 147.1L666.4 147.3L680.0 147.4L680.0 254.0L666.4 253.9L652.8 253.7L639.2 253.4L625.6 252.9L612.0 252.2L598.4 251.3L584.8 250.0L571.2 248.3L557.6 246.0L544.0 243.0L530.4 239.2L516.8 234.5L503.2 228.9L489.6 222.4L476.0 215.0L462.4 206.8L448.8 198.0L435.2 188.9L421.6 179.8L408.0 171.2L394.4 163.4L380.8 156.8L367.2 151.8L353.6 148.7L340.0 147.6L326.4 148.7L312.8 151.8L299.2 156.8L285.6 163.4L272.0 171.2L258.4 179.8L244.8 188.9L231.2 198.0L217.6 206.8L204.0 215.0L190.4 222.4L176.8 228.9L163.2 234.5L149.6 239.2L136.0 243.0L122.4 246.0L108.8 248.3L95.2 250.0L81.6 251.3L68.0 252.2L54.4 252.9L40.8 253.4L27.2 253.7L13.6 253.9L0.0 254.0Z" fill="url(#li1sand)" stroke="none"></path></g><g><path d="M0.0 254.0L13.6 253.9L27.2 253.7L40.8 253.4L54.4 252.9L68.0 252.2L81.6 251.3L95.2 250.0L108.8 248.3L122.4 246.0L136.0 243.0L149.6 239.2L163.2 234.5L176.8 228.9L190.4 222.4L204.0 215.0L217.6 206.8L231.2 198.0L244.8 188.9L258.4 179.8L272.0 171.2L285.6 163.4L299.2 156.8L312.8 151.8L326.4 148.7L340.0 147.6L353.6 148.7L367.2 151.8L380.8 156.8L394.4 163.4L408.0 171.2L421.6 179.8L435.2 188.9L448.8 198.0L462.4 206.8L476.0 215.0L489.6 222.4L503.2 228.9L516.8 234.5L530.4 239.2L544.0 243.0L557.6 246.0L571.2 248.3L584.8 250.0L598.4 251.3L612.0 252.2L625.6 252.9L639.2 253.4L652.8 253.7L666.4 253.9L680.0 254.0L680.0 655.8L666.4 655.7L652.8 655.5L639.2 655.2L625.6 654.7L612.0 654.0L598.4 653.1L584.8 651.8L571.2 650.1L557.6 647.8L544.0 644.8L530.4 641.0L516.8 636.3L503.2 630.7L489.6 624.2L476.0 616.8L462.4 608.6L448.8 599.8L435.2 590.7L421.6 581.6L408.0 573.0L394.4 565.2L380.8 558.6L367.2 553.6L353.6 550.5L340.0 549.4L326.4 550.5L312.8 553.6L299.2 558.6L285.6 565.2L272.0 573.0L258.4 581.6L244.8 590.7L231.2 599.8L217.6 608.6L204.0 616.8L190.4 624.2L176.8 630.7L163.2 636.3L149.6 641.0L136.0 644.8L122.4 647.8L108.8 650.1L95.2 651.8L81.6 653.1L68.0 654.0L54.4 654.7L40.8 655.2L27.2 655.5L13.6 655.7L0.0 655.8Z" fill="#8f9ba5" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0.0 254.0L13.6 253.9L27.2 253.7L40.8 253.4L54.4 252.9L68.0 252.2L81.6 251.3L95.2 250.0L108.8 248.3L122.4 246.0L136.0 243.0L149.6 239.2L163.2 234.5L176.8 228.9L190.4 222.4L204.0 215.0L217.6 206.8L231.2 198.0L244.8 188.9L258.4 179.8L272.0 171.2L285.6 163.4L299.2 156.8L312.8 151.8L326.4 148.7L340.0 147.6L353.6 148.7L367.2 151.8L380.8 156.8L394.4 163.4L408.0 171.2L421.6 179.8L435.2 188.9L448.8 198.0L462.4 206.8L476.0 215.0L489.6 222.4L503.2 228.9L516.8 234.5L530.4 239.2L544.0 243.0L557.6 246.0L571.2 248.3L584.8 250.0L598.4 251.3L612.0 252.2L625.6 252.9L639.2 253.4L652.8 253.7L666.4 253.9L680.0 254.0L680.0 655.8L666.4 655.7L652.8 655.5L639.2 655.2L625.6 654.7L612.0 654.0L598.4 653.1L584.8 651.8L571.2 650.1L557.6 647.8L544.0 644.8L530.4 641.0L516.8 636.3L503.2 630.7L489.6 624.2L476.0 616.8L462.4 608.6L448.8 599.8L435.2 590.7L421.6 581.6L408.0 573.0L394.4 565.2L380.8 558.6L367.2 553.6L353.6 550.5L340.0 549.4L326.4 550.5L312.8 553.6L299.2 558.6L285.6 565.2L272.0 573.0L258.4 581.6L244.8 590.7L231.2 599.8L217.6 608.6L204.0 616.8L190.4 624.2L176.8 630.7L163.2 636.3L149.6 641.0L136.0 644.8L122.4 647.8L108.8 650.1L95.2 651.8L81.6 653.1L68.0 654.0L54.4 654.7L40.8 655.2L27.2 655.5L13.6 655.7L0.0 655.8Z" fill="url(#li1shale)" stroke="none"></path></g><g><path d="M0.0 352.4L13.6 352.3L27.2 352.1L40.8 351.8L54.4 351.3L68.0 350.6L81.6 349.7L95.2 348.4L108.8 346.7L122.4 344.4L136.0 341.4L149.6 337.6L163.2 332.9L176.8 327.3L190.4 320.8L204.0 313.4L217.6 305.2L231.2 296.4L244.8 287.3L258.4 278.2L272.0 269.6L285.6 261.8L299.2 255.2L312.8 250.2L326.4 247.1L340.0 246.0L353.6 247.1L367.2 250.2L380.8 255.2L394.4 261.8L408.0 269.6L421.6 278.2L435.2 287.3L448.8 296.4L462.4 305.2L476.0 313.4L489.6 320.8L503.2 327.3L516.8 332.9L530.4 337.6L544.0 341.4L557.6 344.4L571.2 346.7L584.8 348.4L598.4 349.7L612.0 350.6L625.6 351.3L639.2 351.8L652.8 352.1L666.4 352.3L680.0 352.4L680.0 696.8L666.4 696.7L652.8 696.5L639.2 696.2L625.6 695.7L612.0 695.0L598.4 694.1L584.8 692.8L571.2 691.1L557.6 688.8L544.0 685.8L530.4 682.0L516.8 677.3L503.2 671.7L489.6 665.2L476.0 657.8L462.4 649.6L448.8 640.8L435.2 631.7L421.6 622.6L408.0 614.0L394.4 606.2L380.8 599.6L367.2 594.6L353.6 591.5L340.0 590.4L326.4 591.5L312.8 594.6L299.2 599.6L285.6 606.2L272.0 614.0L258.4 622.6L244.8 631.7L231.2 640.8L217.6 649.6L204.0 657.8L190.4 665.2L176.8 671.7L163.2 677.3L149.6 682.0L136.0 685.8L122.4 688.8L108.8 691.1L95.2 692.8L81.6 694.1L68.0 695.0L54.4 695.7L40.8 696.2L27.2 696.5L13.6 696.7L0.0 696.8Z" fill="#a9cfe4" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0.0 352.4L13.6 352.3L27.2 352.1L40.8 351.8L54.4 351.3L68.0 350.6L81.6 349.7L95.2 348.4L108.8 346.7L122.4 344.4L136.0 341.4L149.6 337.6L163.2 332.9L176.8 327.3L190.4 320.8L204.0 313.4L217.6 305.2L231.2 296.4L244.8 287.3L258.4 278.2L272.0 269.6L285.6 261.8L299.2 255.2L312.8 250.2L326.4 247.1L340.0 246.0L353.6 247.1L367.2 250.2L380.8 255.2L394.4 261.8L408.0 269.6L421.6 278.2L435.2 287.3L448.8 296.4L462.4 305.2L476.0 313.4L489.6 320.8L503.2 327.3L516.8 332.9L530.4 337.6L544.0 341.4L557.6 344.4L571.2 346.7L584.8 348.4L598.4 349.7L612.0 350.6L625.6 351.3L639.2 351.8L652.8 352.1L666.4 352.3L680.0 352.4L680.0 696.8L666.4 696.7L652.8 696.5L639.2 696.2L625.6 695.7L612.0 695.0L598.4 694.1L584.8 692.8L571.2 691.1L557.6 688.8L544.0 685.8L530.4 682.0L516.8 677.3L503.2 671.7L489.6 665.2L476.0 657.8L462.4 649.6L448.8 640.8L435.2 631.7L421.6 622.6L408.0 614.0L394.4 606.2L380.8 599.6L367.2 594.6L353.6 591.5L340.0 590.4L326.4 591.5L312.8 594.6L299.2 599.6L285.6 606.2L272.0 614.0L258.4 622.6L244.8 631.7L231.2 640.8L217.6 649.6L204.0 657.8L190.4 665.2L176.8 671.7L163.2 677.3L149.6 682.0L136.0 685.8L122.4 688.8L108.8 691.1L95.2 692.8L81.6 694.1L68.0 695.0L54.4 695.7L40.8 696.2L27.2 696.5L13.6 696.7L0.0 696.8Z" fill="url(#li1lime)" stroke="none"></path></g><defs><clipPath id="cgsxghux"><path d="M0.0 147.4L13.6 147.3L27.2 147.1L40.8 146.8L54.4 146.3L68.0 145.6L81.6 144.7L95.2 143.4L108.8 141.7L122.4 139.4L136.0 136.4L149.6 132.6L163.2 127.9L176.8 122.3L190.4 115.8L204.0 108.4L217.6 100.2L231.2 91.4L244.8 82.3L258.4 73.2L272.0 64.6L285.6 56.8L299.2 50.2L312.8 45.2L326.4 42.1L340.0 41.0L353.6 42.1L367.2 45.2L380.8 50.2L394.4 56.8L408.0 64.6L421.6 73.2L435.2 82.3L448.8 91.4L462.4 100.2L476.0 108.4L489.6 115.8L503.2 122.3L516.8 127.9L530.4 132.6L544.0 136.4L557.6 139.4L571.2 141.7L584.8 143.4L598.4 144.7L612.0 145.6L625.6 146.3L639.2 146.8L652.8 147.1L666.4 147.3L680.0 147.4L680.0 254.0L666.4 253.9L652.8 253.7L639.2 253.4L625.6 252.9L612.0 252.2L598.4 251.3L584.8 250.0L571.2 248.3L557.6 246.0L544.0 243.0L530.4 239.2L516.8 234.5L503.2 228.9L489.6 222.4L476.0 215.0L462.4 206.8L448.8 198.0L435.2 188.9L421.6 179.8L408.0 171.2L394.4 163.4L380.8 156.8L367.2 151.8L353.6 148.7L340.0 147.6L326.4 148.7L312.8 151.8L299.2 156.8L285.6 163.4L272.0 171.2L258.4 179.8L244.8 188.9L231.2 198.0L217.6 206.8L204.0 215.0L190.4 222.4L176.8 228.9L163.2 234.5L149.6 239.2L136.0 243.0L122.4 246.0L108.8 248.3L95.2 250.0L81.6 251.3L68.0 252.2L54.4 252.9L40.8 253.4L27.2 253.7L13.6 253.9L0.0 254.0Z" fill="#000"></path></clipPath></defs><g clip-path="url(#cgsxghux)"><rect x="0.0" y="0.0" width="680.0" height="410.0" fill="#4dabf7" opacity="0.35"></rect><rect x="68.0" y="86.1" width="544.0" height="41.0" fill="#1f7a3a" opacity="0.78"></rect><rect x="68.0" y="32.8" width="544.0" height="53.3" fill="#e03131" opacity="0.78"></rect></g></g><g><rect x="312.95616912841797" y="51.9" width="54.08766174316406" height="27.2" fill="#e03131" rx="13.6"></rect><text x="340.0" y="71.1" class="tx" style="font-size:16px;fill:#fff;text-anchor:middle">แก๊ส</text></g><g><rect x="307.12051010131836" y="93.0" width="65.75897979736328" height="27.2" fill="#1f7a3a" rx="13.6"></rect><text x="340.0" y="112.2" class="tx" style="font-size:16px;fill:#fff;text-anchor:middle">น้ำมัน</text></g><g><rect x="88.17485027313232" y="191.4" width="41.25029945373535" height="27.2" fill="#1864ab" rx="13.6"></rect><text x="108.8" y="210.6" class="tx" style="font-size:16px;fill:#fff;text-anchor:middle">น้ำ</text></g></g><defs><pattern id="li1mud" width="18" height="18" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><path d="M2 5H9M10 13H16"></path></g></pattern></defs><defs><pattern id="li1shale" width="20" height="20" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><path d="M2 5H12M10 14H20"></path></g></pattern></defs><defs><pattern id="li1sand" width="14" height="14" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><circle cx="3" cy="4" r="1.3"></circle><circle cx="10" cy="11" r="1.3"></circle></g></pattern></defs><defs><pattern id="li1lime" width="24" height="24" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><path d="M0 1H24M0 13H24M6 1V13M18 13V25"></path></g></pattern></defs></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 10</span></div>
+        <h3><small>บทที่ 7.1</small>ระบบปิโตรเลียม</h3>
+        <p>ดูช่วงอุณหภูมิที่เกิดน้ำมัน รูพรุนของหิน โครงสร้างกักเก็บ และองค์ประกอบห้าอย่าง</p>
+        <p class="an">ภาพเคลื่อนไหว: อุณหภูมิกับน้ำมันและแก๊ส การเคลื่อนย้ายในรูพรุน โครงสร้างกักเก็บ และแบบจำลองห้าองค์ประกอบ</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="01-petroleum-system.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 10</span></div>
+        <h3><small>บทที่ 7.2</small>การสำรวจ</h3>
+        <p>ลากเครื่องวัด อ่านคลื่นสะท้อน เลือกจุดเจาะ และแปลข้อมูลหลุมเจาะ</p>
+        <p class="an">ภาพเคลื่อนไหว: แรงโน้มถ่วงและแม่เหล็ก คลื่นสะท้อน เกมเลือกจุดเจาะ และข้อมูลหลุมเจาะ</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="02-exploration.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 10, สาระ 1 ข้อ 11</span></div>
+        <h3><small>บทที่ 7.3</small>ถ่านหินและการใช้ประโยชน์</h3>
+        <p>ดูการเกิดถ่านหิน เทียบสี่ชั้น สำรวจหอกลั่น และจัดสัดส่วนพลังงาน</p>
+        <p class="an">ภาพเคลื่อนไหว: หนองบึงเป็นถ่านหิน ลำดับชั้นถ่านหิน หอกลั่นน้ำมัน และแบบจำลองผลิตไฟฟ้า</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="03-coal-products.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>หินตะกอนและรอยคดโค้ง จากหน่วยที่ 2 และ 6</p></div>
+      <div><h3>ความปลอดภัย</h3><p>ไม่ทดลองกับเชื้อเพลิงจริง ใช้แบบจำลองบนจอ</p></div>
+      <div><h3>ใช้ต่อ</h3><p>แผนที่ธรณีวิทยา ในหน่วยที่ 8</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 7 ของชุดวิทยาศาสตร์โลกและอวกาศ ม.4 · <a href="../08-maps/" style="color:inherit;font-weight:700">หน่วยที่ 8 แผนที่ภูมิประเทศและแผนที่ธรณีวิทยา →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
