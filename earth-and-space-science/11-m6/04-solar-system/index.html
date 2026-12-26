@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 ระบบสุริยะ · วิทยาศาสตร์โลกและอวกาศ ม.6</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 4 ระบบสุริยะ วิทยาศาสตร์โลกและอวกาศ ม.6 มี 5 บทเรียน กำเนิดและการแบ่งเขตบริวาร ดาวเคราะห์ที่เอื้อต่อชีวิต กฎเคพเลอร์และกฎความโน้มถ่วง โครงสร้างของดวงอาทิตย์ ลมสุริยะ พายุสุริยะ และโลก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ม.6</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 4 ระบบสุริยะ</h1>
+      <p class="lead">จากเมฆฝุ่นเป็นดาวเคราะห์ กฎการโคจร และดวงอาทิตย์ที่ส่งผลถึงโลก</p>
+      <a class="go" href="01-formation-zones.html">เริ่มบทที่ 4.1: กำเนิดและการแบ่งเขตบริวาร</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 410" role="img" aria-label="ลมสุริยะปะทะสนามแม่เหล็กโลก"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="410" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="410" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="410.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><rect x="0.0" y="0.0" width="680.0" height="410.0" fill="#10173a"></rect><circle cx="276.7" cy="52.6" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="536.3" cy="257.0" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="654.0" cy="340.6" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="500.0" cy="21.2" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="372.2" cy="235.1" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="236.9" cy="188.1" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="663.4" cy="349.9" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="320.3" cy="273.3" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="264.9" cy="22.4" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="158.5" cy="52.6" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="107.1" cy="101.9" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="348.6" cy="212.6" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="459.1" cy="121.6" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="579.4" cy="24.8" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="554.7" cy="169.3" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="367.0" cy="300.7" r="0.8" fill="#fff" opacity="0.8"></circle><circle cx="12.2" cy="89.6" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="667.4" cy="236.6" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="664.8" cy="24.1" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="643.8" cy="162.9" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="641.3" cy="152.6" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="387.0" cy="296.7" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="50.4" cy="254.1" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="147.6" cy="96.7" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="461.4" cy="276.7" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="368.3" cy="25.7" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="365.1" cy="51.2" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="392.3" cy="41.5" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="337.1" cy="95.1" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="396.4" cy="114.6" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="381.9" cy="143.3" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="427.2" cy="381.6" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="412.8" cy="252.1" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="425.3" cy="182.1" r="1.5" fill="#fff" opacity="0.8"></circle><circle cx="19.8" cy="71.1" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="514.8" cy="27.3" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="553.3" cy="136.5" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="266.5" cy="184.3" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="585.2" cy="119.0" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="206.3" cy="283.2" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="588.5" cy="39.3" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="348.1" cy="317.3" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="9.5" cy="79.8" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="449.1" cy="17.6" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="666.0" cy="143.0" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="247.7" cy="275.0" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="380.1" cy="321.6" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="274.3" cy="303.9" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="86.1" cy="33.5" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="625.0" cy="222.8" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="666.6" cy="114.9" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="457.1" cy="205.3" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="549.8" cy="51.5" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="618.3" cy="192.4" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="155.9" cy="8.6" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="130.2" cy="336.1" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="70.3" cy="348.0" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="480.3" cy="181.8" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="50.0" cy="193.4" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="131.2" cy="310.9" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="473.1" cy="118.8" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="237.0" cy="11.7" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="195.4" cy="364.5" r="1.5" fill="#fff" opacity="0.8"></circle><circle cx="665.3" cy="386.6" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="342.2" cy="145.5" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="19.4" cy="246.6" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="480.8" cy="24.7" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="84.0" cy="251.5" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="361.1" cy="349.3" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="174.1" cy="209.1" r="1.7" fill="#fff" opacity="0.8"></circle><circle cx="212.1" cy="163.7" r="1.7" fill="#fff" opacity="0.8"></circle><circle cx="426.3" cy="364.5" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="431.7" cy="281.4" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="226.1" cy="367.4" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="180.4" cy="146.1" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="95.9" cy="394.1" r="0.8" fill="#fff" opacity="0.8"></circle><circle cx="54.5" cy="152.2" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="178.2" cy="292.4" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="662.2" cy="92.7" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="427.6" cy="39.0" r="0.9" fill="#fff" opacity="0.8"></circle><path d="M700 27Q288 5 160 185Q288 365 700 343" fill="#1c3a7a" opacity="0.6" stroke="#74c0fc" stroke-width="3"></path><path d="M320 164C236.8 114.6 236.8 255.4 320 206" fill="none" stroke="#91a7ff" stroke-width="2"></path><path d="M320 164C457.28000000000003 121 457.28000000000003 249 320 206" fill="none" stroke="#91a7ff" stroke-width="2"></path><path d="M320 164C184.79999999999998 70.6 184.79999999999998 299.4 320 206" fill="none" stroke="#91a7ff" stroke-width="2"></path><path d="M320 164C543.08 81 543.08 289 320 206" fill="none" stroke="#91a7ff" stroke-width="2"></path><path d="M320 164C136.96 30.120000000000005 136.96 339.88 320 206" fill="none" stroke="#91a7ff" stroke-width="2"></path><path d="M320 164C622.0160000000001 44.19999999999999 622.0160000000001 325.8 320 206" fill="none" stroke="#91a7ff" stroke-width="2"></path><g transform="translate(320.0 185.0) rotate(0.0) scale(1.000)"><g transform="scale(0.5250)"><clipPath id="pcgg2khj"><circle r="40"></circle></clipPath><circle r="40" fill="#3b8fd9"></circle><g clip-path="url(#pcgg2khj)"><path d="M-32 -22Q-10 -40 6 -28Q2 -12 -10 -8Q-14 6 -22 2Q-36 -4 -32 -22ZM10 -4Q28 -12 34 2Q30 22 16 26Q6 14 10 -4ZM-20 16Q-6 12 -6 26Q-14 34 -20 28Z" fill="#5aa85f"></path><path d="M-30 -6q14 -8 28 0M4 -24q14 -6 24 2" stroke="#fff" stroke-width="4" fill="none" opacity=".8"></path></g></g></g><circle cx="24.5" cy="12.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="87.7" cy="12.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="175.0" cy="8.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="288.5" cy="-5.6" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="435.2" cy="-12.7" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="633.6" cy="-13.4" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.4"></circle><circle cx="44.8" cy="64.3" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="120.1" cy="64.3" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="220.9" cy="41.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="350.1" cy="18.6" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="515.7" cy="8.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="-3.6" cy="64.3" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.2"></circle><circle cx="75.3" cy="116.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="157.5" cy="104.7" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="266.8" cy="30.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="411.7" cy="11.9" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="601.1" cy="8.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.6"></circle><circle cx="16.7" cy="116.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.7"></circle><circle cx="107.8" cy="141.2" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="203.4" cy="80.7" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="326.7" cy="21.1" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="483.1" cy="8.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="686.5" cy="8.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.0"></circle><circle cx="37.0" cy="162.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="140.2" cy="240.1" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="249.3" cy="325.3" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="388.3" cy="355.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="568.5" cy="362.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.8"></circle><circle cx="9.0" cy="208.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.5"></circle><circle cx="62.9" cy="213.2" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="185.9" cy="284.6" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="303.2" cy="346.4" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="450.6" cy="362.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="653.9" cy="362.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.2"></circle><circle cx="29.3" cy="254.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="95.4" cy="254.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="231.9" cy="331.6" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="364.8" cy="353.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="536.0" cy="362.0" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="1.3" cy="305.8" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.3"></circle><circle cx="50.5" cy="305.8" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="127.9" cy="305.8" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="279.7" cy="375.1" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="426.4" cy="382.3" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="621.4" cy="383.4" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.5"></circle><circle cx="21.6" cy="357.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="0.9"></circle><circle cx="83.0" cy="357.5" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><circle cx="168.4" cy="361.1" r="2.8" fill="#ffd43b" stroke="#fff" stroke-width="1.2" opacity="1.0"></circle><text x="14.0" y="24.0" class="tx" style="font-size:16px;fill:#ffd43b;text-anchor:start">จากดวงอาทิตย์ →</text><rect x="0.0" y="356.0" width="680.0" height="54.0" fill="rgba(0,0,0,.55)"></rect><text x="340.0" y="390.0" class="tx" style="font-size:21px;fill:#fff;text-anchor:middle">ขอบด้านกลางวันห่าง 10.0 เท่าของรัศมีโลก</text></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 10</span></div>
+        <h3><small>บทที่ 4.1</small>กำเนิดและการแบ่งเขตบริวาร</h3>
+        <p>ดูเนบิวลายุบเป็นจาน หาแนวหิมะ สำรวจห้าเขต และจัดบริวารเข้าเขต</p>
+        <p class="an">ภาพเคลื่อนไหว: จานหมุน แนวหิมะ แผนที่ระบบสุริยะ และการ์ดจัดเขต</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="01-formation-zones.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 10</span></div>
+        <h3><small>บทที่ 4.2</small>ดาวเคราะห์ที่เอื้อต่อชีวิต</h3>
+        <p>เลื่อนดาวเคราะห์หาน้ำของเหลว เทียบเขตเอื้ออาศัย และประเมินดาวเคราะห์นอกระบบจริง</p>
+        <p class="an">ภาพเคลื่อนไหว: สถานะของน้ำ เขตเอื้ออาศัย ดาวเคราะห์สามดวง และกราฟดาวเคราะห์นอกระบบ</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="02-habitable-zone.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 11</span></div>
+        <h3><small>บทที่ 4.3</small>กฎเคพเลอร์และกฎความโน้มถ่วง</h3>
+        <p>ปรับวงรี ดูการกวาดพื้นที่ เข้าใจ T² กับ a³ และคำนวณคาบการโคจร</p>
+        <p class="an">ภาพเคลื่อนไหว: วงรีและโฟกัส การกวาดพื้นที่ กราฟกฎข้อที่สาม และเครื่องคำนวณคาบ</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="03-kepler-newton.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 12</span></div>
+        <h3><small>บทที่ 4.4</small>โครงสร้างของดวงอาทิตย์</h3>
+        <p>ผ่าดวงอาทิตย์ดูชั้นต่าง ๆ ดูบรรยากาศ กราฟจุดมืดจริง และการลุกจ้า</p>
+        <p class="an">ภาพเคลื่อนไหว: โครงสร้างภายใน บรรยากาศ วัฏจักรจุดมืด และการปะทุบนดวงอาทิตย์</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="04-sun-structure.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 12</span></div>
+        <h3><small>บทที่ 4.5</small>ลมสุริยะ พายุสุริยะ และโลก</h3>
+        <p>ปรับลมสุริยะ ดูแสงเหนือ เลือกระดับพายุ และรู้ผลต่อประเทศไทย</p>
+        <p class="an">ภาพเคลื่อนไหว: สนามแม่เหล็กโลก แสงเหนือแสงใต้ ผลต่อเทคโนโลยี และผลต่อประเทศไทย</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="05-solar-wind.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>แรงโน้มถ่วง จาก ม.3</p></div>
+      <div><h3>ความปลอดภัย</h3><p>ห้ามมองหรือส่องกล้องไปที่ดวงอาทิตย์โดยไม่มีแผ่นกรองมาตรฐาน</p></div>
+      <div><h3>ใช้ต่อ</h3><p>เทคโนโลยีอวกาศ ในหน่วยที่ 5</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 4 ของชุดวิทยาศาสตร์โลกและอวกาศ ม.6 · <a href="../05-space-technology/" style="color:inherit;font-weight:700">หน่วยที่ 5 เทคโนโลยีอวกาศและการประยุกต์ →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.6</a></div></footer>
+</body>
+</html>
