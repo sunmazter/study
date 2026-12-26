@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 2 การแปรสัณฐานของแผ่นธรณี · วิทยาศาสตร์โลกและอวกาศ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 2 การแปรสัณฐานของแผ่นธรณี วิทยาศาสตร์โลกและอวกาศ ม.4 มี 5 บทเรียน ทวีปเลื่อน การแผ่ขยายพื้นสมุทร แผ่นธรณีเคลื่อนที่ได้อย่างไร แนวรอยต่อสามแบบ ธรณีโครงสร้าง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ม.4</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 2 การแปรสัณฐานของแผ่นธรณี</h1>
+      <p class="lead">ทวีปเคลื่อน พื้นสมุทรแผ่ขยาย และแผ่นธรณีชน แยก หรือเฉือนกันอยู่ตลอดเวลา</p>
+      <a class="go" href="01-continental-drift.html">เริ่มบทที่ 2.1: ทวีปเลื่อน</a>
+      <div class="facts">
+        <div><b>5</b>บทเรียน</div>
+        <div><b>20</b>ภาพเคลื่อนไหว</div>
+        <div><b>40</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 330" role="img" aria-label="แผ่นสมุทรมุดลงใต้แผ่นทวีปและเกิดภูเขาไฟ"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="330" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="330" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="330.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><g transform="translate(0.0 12.0) rotate(0.0) scale(1.133)"><defs><clipPath id="cg3lc0el"><path d="M0 0H600V270H0Z" fill="#000"></path></clipPath></defs><g clip-path="url(#cg3lc0el)"><rect x="0.0" y="0.0" width="600.0" height="270.0" fill="#e8a27c"></rect><rect x="0.0" y="0.0" width="600.0" height="68.0" fill="#d4ecff"></rect><rect x="0.0" y="36.0" width="600.0" height="70.0" fill="#4a9fe0"></rect><path d="M268 104Q300 86 340 90H600V122H330Q300 118 268 104Z" fill="#74808a" stroke="rgba(0,0,0,.4)" stroke-width="1.5"></path><path d="M0 96H260Q300 96 324 140L410 262L380 274L294 148Q280 124 250 124H0Z" fill="#5c6770" stroke="rgba(0,0,0,.4)" stroke-width="1.5"></path><circle cx="372.0" cy="176.0" r="7.0" fill="#ff6b35"></circle><circle cx="377.0" cy="194.0" r="5.0" fill="#ff6b35"></circle><circle cx="366.0" cy="206.0" r="6.0" fill="#ff6b35"></circle><circle cx="375.0" cy="222.0" r="4.0" fill="#ff6b35"></circle><path d="M362 92L386 20H398L422 92Z" fill="#7a5a44" stroke="rgba(0,0,0,.4)" stroke-width="1.5"></path><path d="M386 20H398L395 29L388 33Z" fill="#ff6b35"></path></g><g><line x1="90.0" y1="164.0" x2="154.0" y2="164.0" stroke="#fff" stroke-width="13" stroke-linecap="round"></line><g><line x1="90.0" y1="164.0" x2="154.6" y2="164.0" stroke="#fff" stroke-width="8" stroke-linecap="round"></line><path d="M170.0 164.0L153.2 173.2L153.2 154.8Z" fill="#fff" style="stroke:#fff;stroke-width:2.5;paint-order:stroke;stroke-linejoin:round"></path></g></g><g><line x1="560.0" y1="150.0" x2="496.0" y2="150.0" stroke="#fff" stroke-width="13" stroke-linecap="round"></line><g><line x1="560.0" y1="150.0" x2="495.4" y2="150.0" stroke="#fff" stroke-width="8" stroke-linecap="round"></line><path d="M480.0 150.0L496.8 140.8L496.8 159.2Z" fill="#fff" style="stroke:#fff;stroke-width:2.5;paint-order:stroke;stroke-linejoin:round"></path></g></g></g><g><rect x="260.3650750478109" y="77.7" width="73.13651657104492" height="27.2" fill="#1b4965" rx="13.6"></rect><text x="296.9" y="96.9" class="tx" style="font-size:16px;fill:#fff;text-anchor:middle">ร่องลึก</text></g><g><rect x="472.17820281982415" y="32.4" width="130.04359436035156" height="27.2" fill="#7a5a44" rx="13.6"></rect><text x="537.2" y="51.6" class="tx" style="font-size:16px;fill:#fff;text-anchor:middle">หมู่เกาะรูปโค้ง</text></g><g><rect x="272.4827944437663" y="265.9" width="112.36774444580078" height="27.2" fill="#343a40" rx="13.6"></rect><text x="328.7" y="285.1" class="tx" style="font-size:16px;fill:#fff;text-anchor:middle">แผ่นที่มุดลง</text></g></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 2</span></div>
+        <h3><small>บทที่ 2.1</small>ทวีปเลื่อน</h3>
+        <p>ต่ออเมริกาใต้กับแอฟริกา ตรวจหลักฐาน และย้อนดูพันเจียจากข้อมูลจริง</p>
+        <p class="an">ภาพเคลื่อนไหว: ต่อขอบทวีป หลักฐานสามอย่าง แผนที่ย้อนเวลา และเส้นทางของแนวคิด</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="01-continental-drift.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 2</span></div>
+        <h3><small>บทที่ 2.2</small>การแผ่ขยายพื้นสมุทร</h3>
+        <p>สำรวจพื้นสมุทร ดูอายุหินและแถบแม่เหล็ก แล้วคำนวณว่าแผ่ขยายเร็วแค่ไหน</p>
+        <p class="an">ภาพเคลื่อนไหว: ภาพตัดขวางพื้นสมุทร พื้นสมุทรแผ่ออก แถบแม่เหล็ก และกราฟอัตราการแผ่ขยาย</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="02-seafloor-spreading.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 3</span></div>
+        <h3><small>บทที่ 2.3</small>แผ่นธรณีเคลื่อนที่ได้อย่างไร</h3>
+        <p>สำรวจแผ่นธรณีจากแผนที่จริง ดูเนื้อโลกพาความร้อน เทียบแรงขับ และวัดการเคลื่อนที่</p>
+        <p class="an">ภาพเคลื่อนไหว: แผนที่แผ่นธรณี การพาความร้อน แรงขับแผ่นธรณี และการวัดด้วยดาวเทียม</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="03-plate-motion.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 3</span></div>
+        <h3><small>บทที่ 2.4</small>แนวรอยต่อสามแบบ</h3>
+        <p>ดูทวีปแยกจนเป็นมหาสมุทร เทียบการชนสามแบบ และจับคู่ภูมิประเทศกับแนวรอยต่อ</p>
+        <p class="an">ภาพเคลื่อนไหว: ทวีปแยกออก การเข้าหากันสามกรณี ถนนขาดบนรอยเลื่อน และเกมจับคู่</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="04-boundaries.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 3</span></div>
+        <h3><small>บทที่ 2.5</small>ธรณีโครงสร้าง</h3>
+        <p>ใช้แรงสามแบบกับหิน บีบชั้นหินจนโค้ง เลื่อนรอยเลื่อน และอ่านหน้าตัดปริศนา</p>
+        <p class="an">ภาพเคลื่อนไหว: แรงสามแบบ รอยคดโค้ง รอยเลื่อนสามแบบ และการอ่านหน้าตัด</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="05-geologic-structures.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>ธรณีภาคและฐานธรณีภาค จากหน่วยที่ 1</p></div>
+      <div><h3>อ่านแบบจำลอง</h3><p>แผ่นธรณีเคลื่อนปีละไม่กี่เซนติเมตร ภาพเร่งเวลาหลายล้านเท่า</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ธรณีพิบัติภัย ในหน่วยที่ 3</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 2 ของชุดวิทยาศาสตร์โลกและอวกาศ ม.4 · <a href="../03-geohazards/" style="color:inherit;font-weight:700">หน่วยที่ 3 ธรณีพิบัติภัย →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>
