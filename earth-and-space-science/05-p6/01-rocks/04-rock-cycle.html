@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วัฏจักรหิน · วิทยาศาสตร์โลกและอวกาศ ป.6</title>
+<meta name="claude:search" content="บทเรียนวิทยาศาสตร์โลกและอวกาศ ป.6 หน่วยที่ 1 วัฏจักรหิน หินอัคนี หินตะกอน และหินแปร เปลี่ยนไปมาระหว่างกันได้ แบบรูปการเปลี่ยนแปลงนี้เรียกว่า วัฏจักรหิน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#2f6fdf,#74a7ff);--ok:light-dark(#2f9e44,#40c057);--no:light-dark(#e5383b,#ff6b6b);
+--stage:light-dark(#fff4e6,#241a10);--ramp:light-dark(#e3b77a,#7a5a30);--floor:light-dark(#f1dcc0,#3a2c1c);
+--paper:light-dark(#fff,#2a2218);--paperb:light-dark(#e8c9a0,#5c4630);--bin:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.fade{animation:fade .5s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+button svg{display:inline-block;vertical-align:middle}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:72px;border-radius:22px;padding:6px 14px}
+.choices svg{width:60px;height:56px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tx{font-family:Mali,"Noto Sans Thai",Thonburi,sans-serif;font-weight:700}
+.tap{cursor:pointer}.tap:focus-visible{outline:4px solid var(--accent);outline-offset:3px;border-radius:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.modes{margin-top:0}
+.rng{display:flex;flex-direction:column;gap:2px;font-weight:700;width:min(100%,520px)}.rng input{width:100%;height:44px;accent-color:var(--accent);margin:0}.rng small{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}.rng i{font-style:normal}
+.rd{min-height:44px;font-size:16px;padding:4px 16px;border-width:2px;margin-bottom:10px}
+.choices button{font-size:20px;min-height:64px}
+.fl{animation:fl .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fl{to{transform:scale(.86,1.12)}}
+:root{--accent:light-dark(#c2410c,#ff9a5c)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← หน่วยที่ 1 หิน แร่ และวัฏจักรหิน</a>
+    <h1>วัฏจักรหิน</h1>
+    <p class="lead">ประถมศึกษาปีที่ 6 · หน่วยที่ 1 · บทที่ 1.4 · หินอัคนี หินตะกอน และหินแปร เปลี่ยนไปมาระหว่างกันได้ แบบรูปการเปลี่ยนแปลงนี้เรียกว่า <b>วัฏจักรหิน</b></p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">หินก้อนเดียวเปลี่ยนได้สามชนิด</h2>
+    <p>กดทีละขั้น แล้วบอกว่าตอนนี้เป็นหินชนิดใด</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="group" aria-label="หินก้อนหนึ่งเปลี่ยนจากหินอัคนีเป็นตะกอน หินตะกอน หินแปร และหินหนืด"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <div class="ctl" id="c1"></div>
+    <div class="row"><button class="snd" id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">เลือกกระบวนการ</h2>
+    <p>หินอยู่ตรงจุดที่มีวงสีแดง เลือกกระบวนการแล้วดูว่าหินกลายเป็นอะไร</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="group" aria-label="แผนภาพวัฏจักรหินที่เลือกกระบวนการได้"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <div class="ctl" id="c2"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">ทางลัดของวัฏจักร</h2>
+    <p>หินต้องเปลี่ยนเรียงเป็นวงกลมเสมอไปหรือไม่ กดดูทางอื่น</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="group" aria-label="แผนภาพวัฏจักรหินที่มีลูกศรหลายทาง"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <div class="ctl" id="c3"></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">เรื่องเล่าของหินก้อนหนึ่ง</h2>
+    <p>อ่านเบาะแสแต่ละตอน แล้วเลือกว่าหินเป็นชนิดใดหลังเหตุการณ์นั้น</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="group" aria-label="เหตุการณ์สี่ตอนของหินก้อนหนึ่ง"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <div class="ctl" id="c4"></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t8">
+  <div class="wrap">
+    <h2 id="t8">ฝึกคิด 8 ข้อ</h2>
+    <p>วัฏจักรหิน</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 210" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ว 3.2 ป.6/1</b> เปรียบเทียบกระบวนการเกิดหินอัคนี หินตะกอน และหินแปร และอธิบายวัฏจักรหินจากแบบจำลอง</li>
+          <li>วัฏจักรหิน<b>ไม่ได้มีเส้นทางเดียว</b> หินทุกชนิดผุพังเป็นตะกอนได้ แปรเปลี่ยนได้ และหลอมเหลวได้</li>
+          <li>ลำดับหินแกรนิต ทราย หินทราย หินควอร์ตไซต์เป็นตัวอย่างหนึ่ง หินจริงแต่ละก้อนมีเส้นทางต่างกัน</li>
+          <li>การเปลี่ยนแต่ละขั้นส่วนใหญ่ใช้เวลาหลายพันถึงหลายล้านปี ภาพเร่งเวลา</li>
+          <li>หินใต้ดินขึ้นมาบนผิวโลกได้เพราะแผ่นดินยกตัวและหินด้านบนกร่อนไป</li>
+          <li>แผนภาพย่อระยะทาง หินหนืดอยู่ลึกกว่านี้มาก</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ถ้าไม่มีฝนและลม วัฏจักรหินจะเปลี่ยนไปอย่างไร</li>
+          <li>หินแปรเปลี่ยนเป็นหินแปรอีกแบบได้หรือไม่</li>
+          <li>วัฏจักรหินเหมือนและต่างจากวัฏจักรน้ำอย่างไร</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้สีเทียนแทนหิน ขูดเป็นเศษ (ตะกอน) กดให้ติดกัน (หินตะกอน) ใช้มืออุ่นแล้วบีบ (หินแปร) ส่วนการหลอมให้ผู้ใหญ่ทำ</li>
+          <li>เขียนการ์ตูนสี่ช่องเล่าชีวิตของหินหนึ่งก้อน</li>
+          <li>ทำลูกเต๋ากระบวนการ ทอยแล้วเดินบนแผนภาพวัฏจักรหิน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="03-sedimentary-metamorphic.html">← บทที่ 1.3 หินตะกอนและหินแปร</a><a href="index.html">หน้ารวมหน่วยที่ 1</a><a href="../index.html">หน้ารวม ป.6</a><a href="05-rock-uses.html">บทที่ 1.5 ประโยชน์ของหินและแร่ →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=matchMedia('(max-width:560px)').matches,W=V?400:680;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a0=>{const a=[...a0];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2,f1=n=>(+n).toFixed(1);
+/* a fixed random sequence, so that a picture looks the same each time it is drawn */
+const seq=s=>()=>{s=(s*16807+11)%2147483647;return(s%10000)/10000};
+/* voice: Thai only, when the device has a Thai voice */
+let voice=null,soundOn=true,spoken=false;
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;document.querySelectorAll('.snd').forEach(b=>b.hidden=false)}}catch(e){}};
+const speak=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>{spoken=true},{once:true,capture:true});
+/* drawing */
+const E=(p,tag,a={},html)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(html!=null)e.innerHTML=html;p&&p.append(e);return e};
+const G=(p,html='',x=0,y=0,s=1,r=0)=>{const g=E(p,'g',{},html);g.m={x,y,s,r};put(g);return g};
+const put=(g,o)=>{Object.assign(g.m,o);const m=g.m;g.setAttribute('transform',`translate(${f1(m.x)} ${f1(m.y)}) rotate(${f1(m.r)}) scale(${(+m.s).toFixed(3)})`)};
+const INK='var(--ink)',SOFT='var(--soft)';
+const FS=V?15:17;
+const T=(p,x,y,s,o={})=>{const t=E(p,'text',{x:f1(x),y:f1(y),class:'tx',style:`font-size:${o.f||FS}px;fill:${o.c||INK};text-anchor:${o.a||'middle'}${o.h?`;paint-order:stroke;stroke:${o.h===1?'var(--stage)':o.h};stroke-width:5px;stroke-linejoin:round`:''}`});t.textContent=s;return t};
+const TL=(p,x,y,a,o={})=>a.map((s,i)=>T(p,x,y+i*(o.lh||(o.f||FS)*1.4),s,o));
+const R=(p,x,y,w,h,c,a={})=>E(p,'rect',{x:f1(x),y:f1(y),width:f1(w),height:f1(h),fill:c,...a});
+const C=(p,x,y,r,c,a={})=>E(p,'circle',{cx:f1(x),cy:f1(y),r:f1(r),fill:c,...a});
+const D=(p,d,c='none',a={})=>E(p,'path',{d,fill:c,...a});
+const LN=(p,a,b,c,d,col,w=3,o={})=>E(p,'line',{x1:f1(a),y1:f1(b),x2:f1(c),y2:f1(d),stroke:col,'stroke-width':w,'stroke-linecap':'round',...o});
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),clamp(t,0,1))).toString(16).padStart(2,'0')).join('');
+const arrow=(p,x1,y1,x2,y2,c,w=6)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.4,g=E(p,'g');LN(g,x1,y1,x2-Math.cos(a)*h*.8,y2-Math.sin(a)*h*.8,c,w);D(g,`M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a-.5))} ${f1(y2-h*Math.sin(a-.5))}L${f1(x2-h*Math.cos(a+.5))} ${f1(y2-h*Math.sin(a+.5))}Z`,c);return g};
+/* the CSS pop would override a transform attribute, so a placed group pops through an inner group */
+const pop=e=>{let t=e;if(e.getAttribute('transform')){if(e.tagName!=='g')return e;t=e.firstElementChild;if(!t||!t.classList.contains('pw')||e.childElementCount>1){t=document.createElementNS('http://www.w3.org/2000/svg','g');t.setAttribute('class','pw');t.append(...e.childNodes);e.append(t)}}t.classList.remove('pop');t.getBoundingClientRect();t.classList.add('pop');return e};
+const chip=(p,x,y,s,c='#2a2013',o={})=>{const f=o.f||FS,g=E(p,'g'),t=T(g,x,y+f*.35,s,{f,c:o.c||'#fff'}),b=t.getComputedTextLength?t.getComputedTextLength():s.length*f*.55;const r=R(g,x-b/2-10,y-f*.85,b+20,f*1.7,c,{rx:f*.85});g.prepend(r);const fit=()=>{const w=t.getComputedTextLength();r.setAttribute('width',w+20);r.setAttribute('x',x-w/2-10)};g.set=s=>{t.textContent=s;fit()};document.fonts&&document.fonts.ready.then(fit);return g};
+const tapable=(e,label,fn)=>{e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',label);e.classList.add('tap');e.addEventListener('click',fn);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn()}});return e};
+const ptIn=(svg,ev)=>{const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+/* drag something by pointer: fn(x,y,phase) */
+const drag=(svg,h,fn)=>{h.classList.add('tap');h.style.touchAction='none';let on=false;h.addEventListener('pointerdown',e=>{on=true;try{h.setPointerCapture(e.pointerId)}catch(x){}fn(...ptIn(svg,e),0);e.preventDefault()});h.addEventListener('pointermove',e=>{if(on)fn(...ptIn(svg,e),1)});for(const k of['pointerup','pointercancel'])h.addEventListener(k,e=>{if(on){on=false;fn(...ptIn(svg,e),2)}})};
+const anim=(al,ms,step)=>new Promise(r=>{if(reduce||!ms){if(al())step(1);r();return}const t0=performance.now(),f=n=>{if(!al())return r();const t=clamp((n-t0)/ms,0,1);step(t);t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+const wait=(al,ms)=>anim(al,ms,()=>{});
+const move=(al,g,x,y,ms=600,lift=0,s)=>{const a={...g.m};return anim(al,ms,t=>{const e=ease(t);put(g,{x:lerp(a.x,x,e),y:lerp(a.y,y,e)-Math.sin(Math.PI*e)*lift,s:s?lerp(a.s,s,e):a.s})})};
+/* keeps running while the section is on screen; still when motion is reduced */
+const loop=(S,fn)=>{let vis=false,t=0,l=0;const k=++S.lk;S.fn=fn;fn(reduce?.9:0,0);if(reduce)return;const f=n=>{if(k!==S.lk||!vis){l=0;return}const d=l?Math.min(50,n-l):16;l=n;t+=d;fn(t/1000,d/1000);requestAnimationFrame(f)};new IntersectionObserver(q=>{const v=q[q.length-1].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(f)}vis=v}).observe(S.svg)};
+/* one section */
+let nsec=0;
+function sec(h,hm,fn){const n=++nsec,svg=$('s'+n),ctl=$('c'+n),S={n,svg,ctl,W,H:V?hm:h,k:0,lk:0,vals:{}},still=()=>{if(reduce&&S.fn)S.fn(.9,0)};
+  svg.setAttribute('viewBox',`0 0 ${W} ${S.H}`);S.clear=()=>{S.fn=null;svg.innerHTML='';R(svg,0,0,W,S.H,'var(--stage)');S.g=E(svg,'g');return S.g};
+  S.say=(t,quiet)=>{$('say'+n).innerHTML=t;if(!quiet)speak(t)};
+  S.run=async f=>{const k=++S.k,al=()=>k===S.k;await f(al)};
+  S.btn=(t,f,main)=>{const b=document.createElement('button');b.innerHTML=t;if(main)b.className='main';b.addEventListener('click',()=>{f(b);still()});ctl.append(b);return b};
+  S.modes=(L,f)=>{const d=document.createElement('div');d.className='row modes';d.setAttribute('role','group');ctl.append(d);const B=L.map(([k,t])=>{const b=document.createElement('button');b.innerHTML=t;b.addEventListener('click',()=>{set(k);still()});d.append(b);return[k,b]});const set=(k,q)=>{S.mode=k;B.forEach(([a,b])=>b.setAttribute('aria-pressed',a===k));S.k++;f(k,q)};S.set=set;return set};
+  S.range=(t,a,b,st,v,f,ends)=>{const d=document.createElement('label');d.className='rng';d.innerHTML=`<span>${t}</span><input type="range" min="${a}" max="${b}" step="${st}" value="${v}">`+(ends?`<small><i>${ends[0]}</i><i>${ends[1]}</i></small>`:'');ctl.append(d);const i=d.querySelector('input');i.addEventListener('input',()=>{S.k++;f(+i.value);still()});return{get v(){return+i.value},set(x,q){i.value=x;if(!q)f(+x)},i}};
+  S.clear();fn(S)}
+/* cards that go one at a time into boxes: boxes [key,name,colour], cards {b:key,t:text,s:svg html,w:why} */
+function sorter(S,boxes,cards,ask){const nb=boxes.length,gap=V?8:16,bw=(W-gap*(nb+1))/nb,bh=V?168:170,by=S.H-bh-10,cy=(by-6)/2+4;let q,cur,ct,busy;
+  const cw=V?230:250,chh=V?92:96;
+  const next=()=>{if(!q.length){S.say('จัดครบแล้ว เก่งมาก ลองเล่นใหม่ได้อีก');cur=null;return}cur=q.shift();ct=G(S.g,'',W/2,cy);card(ct,cur);pop(ct);S.say(ask+' '+cur.t)};
+  const card=(g,c)=>{R(g,-cw/2,-chh/2,cw,chh,'var(--card)',{rx:18,stroke:'var(--line)','stroke-width':3});if(c.s)G(g,c.s,-cw/2+44,0,c.k||1);const L=[].concat(c.l||c.t),x=c.s?34:0;TL(g,x,6-(L.length-1)*(FS*.7),L,{f:FS})};
+  const go=i=>{if(!cur||busy)return;const[k,nm]=boxes[i],c=cur;if(k!==c.b){S.say('ลองคิดอีกที '+(c.h||c.w));const x0=W/2;S.run(al=>anim(al,420,t=>put(ct,{x:x0+Math.sin(t*18)*12*(1-t)})));return}
+    busy=true;const n=cnt[i]++,z=ep;S.say('ใช่แล้ว '+c.w);S.run(async()=>{const al=()=>true;const m=ct,per=V?1:2,L=c.l?c.l.join(''):c.t;await move(al,m,gap+i*(bw+gap)+bw/2,by+60,520,20,.3);if(z!==ep)return;m.remove();const t=T(S.g,gap+i*(bw+gap)+bw/2,by+(V?52:56)+n*(V?21:24),c.n||L,{f:V?(nb>2?12.5:13.5):15});const lim=bw-10,w=t.getComputedTextLength();if(w>lim)t.style.fontSize=Math.max(11,(V?13.5:15)*lim/w)+'px';pop(t);busy=false;setTimeout(()=>z===ep&&next(),reduce?0:1500)})};
+  let cnt,ep=0;const start=()=>{ep++;S.k++;busy=false;S.clear();cnt=boxes.map(()=>0);q=shuffle(cards);boxes.forEach(([k,nm,c],i)=>{const g=E(S.g,'g'),x=gap+i*(bw+gap);R(g,x,by,bw,bh,'var(--card)',{rx:18,stroke:c,'stroke-width':4});R(g,x,by,bw,34,c,{rx:16});R(g,x,by+18,bw,16,c);T(g,x+bw/2,by+23,nm,{f:V?(nb>2?13:15):17,c:'#fff'});tapable(g,'ใส่ในกลุ่ม '+nm,()=>go(i))});next()};
+  S.modesOff=true;boxes.forEach(([k,nm],i)=>S.btn(nm,()=>go(i),true));S.btn('เริ่มใหม่',start);start();S.auto=()=>{while(cur&&!busy)go(boxes.findIndex(b=>b[0]===cur.b))}}
+/* a magnifier the learner drags: big(g) draws the enlarged world, k is the magnification */
+function lens(S,r,k,big,onMove,x0,y0){const id='lz'+S.n,df=E(S.g,'defs'),cp=E(df,'clipPath',{id}),cc=C(cp,0,0,r,'#000');const gl=E(S.g,'g'),h=E(gl,'g');LN(h,r*.7,r*.7,r*1.5,r*1.5,'#8d5524',14);const cl=E(gl,'g',{'clip-path':`url(#${id})`});C(cl,0,0,r,'var(--stage)');const wd=E(cl,'g');big(wd);C(gl,0,0,r,'rgba(255,255,255,.06)',{stroke:'#495057','stroke-width':7});
+  gl.setAttribute('tabindex','0');gl.setAttribute('role','slider');gl.setAttribute('aria-label','แว่นขยาย ลากหรือใช้ปุ่มลูกศร');gl.setAttribute('aria-valuenow','0');let x,y;
+  const at=(a,b,q)=>{x=clamp(a,r*.5,W-r*.5);y=clamp(b,r*.5,S.H-r*.5);gl.setAttribute('transform',`translate(${f1(x)} ${f1(y)})`);wd.setAttribute('transform',`translate(${f1(-x*k)} ${f1(-y*k)}) scale(${k})`);onMove&&onMove(x,y,q)};
+  drag(S.svg,gl,at);gl.addEventListener('keydown',e=>{const d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(d){e.preventDefault();at(x+d[0],y+d[1],2)}});at(x0,y0);return{at,get x(){return x},get y(){return y},go(al,a,b,ms=700){const p=x,q=y;return anim(al,ms,t=>at(lerp(p,a,ease(t)),lerp(q,b,ease(t)),t===1?2:1))}}}
+/* game of eight: each item returns {ask, o:[right, wrong…], pic(g,done), why} */
+function quiz(Q,H=210){const g=$('g');let i=0,sc=0,q,done;g.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const dr=d=>{g.innerHTML='';R(g,0,0,W,H,'var(--stage)');q.pic&&q.pic(E(g,'g'),d)};
+  const ask=()=>{done=false;q=Q[i]();$('ask').textContent=q.ask;$('qn').textContent=i+1;$('score').textContent=sc;$('fb').textContent='';$('next').disabled=true;$('next').textContent=i===7?'ดูคะแนน':'ข้อต่อไป';dr(false);const c=$('choices');c.innerHTML='';shuffle(q.o.map((t,k)=>({t,ok:!k}))).forEach(o=>{const b=document.createElement('button');b.innerHTML=o.t;if(o.ok)b.dataset.ok=1;b.addEventListener('click',()=>{if(done)return;done=true;if(o.ok){sc++;b.classList.add('ok')}else{b.classList.add('no');c.querySelector('[data-ok]').classList.add('ok')}c.querySelectorAll('button').forEach(z=>z.disabled=true);$('score').textContent=sc;const m=(o.ok?'ถูกต้อง ':'ยังไม่ใช่ ')+q.why;$('fb').textContent=m;speak(m);dr(true);$('next').disabled=false});c.append(b)});if(i||sc)speak(q.ask)};
+  $('next').addEventListener('click',()=>{if($('next').dataset.end){delete $('next').dataset.end;i=0;sc=0;ask();return}if(i===7){$('ask').textContent=sc>=7?'ยอดเยี่ยมมาก':sc>=5?'ทำได้ดีมาก':'กลับไปลองเล่นด้านบนอีกครั้ง แล้วมาทำใหม่ได้เสมอ';$('fb').textContent=`ตอบถูก ${sc} จาก 8 ข้อ`;$('choices').innerHTML='';g.innerHTML='';R(g,0,0,W,H,'var(--stage)');for(let k=0;k<8;k++)G(g,star5(k<sc?'#ffcc2e':'#dee2e6'),W/2+(k-3.5)*(V?44:64),H/2,V?.8:1.2);$('next').textContent='เล่นอีกครั้ง';$('next').dataset.end=1;return}i++;ask()});ask()}
+const star5=(c='#ffcc2e')=>{let d='';for(let i=0;i<10;i++){const r=i%2?9:22,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return`<path d="${d}Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/>`};
+const tick=(p,x,y,s=1)=>pop(G(p,'<circle r="17" fill="#2f9e44"/><path d="M-8 0l6 7L9 -7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',x,y,s).firstChild.parentNode);
+const cross=(p,x,y,s=1)=>G(p,'<circle r="17" fill="#e5383b"/><path d="M-7 -7L7 7M7 -7L-7 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',x,y,s);
+const boot=()=>{for(const e of document.querySelectorAll('.rd'))e.addEventListener('click',()=>{const w=soundOn;soundOn=true;speak(e.closest('section').querySelector('p').textContent);soundOn=w});const b=$('say');b&&b.addEventListener('click',()=>{soundOn=!soundOn;b.setAttribute('aria-pressed',soundOn);b.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด');if(!soundOn)speechSynthesis.cancel()});if('speechSynthesis'in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}};
+/* pictures: each returns svg drawn around (0,0) */
+const O='stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const sunA=(r=26,rays=1)=>{let s='';if(rays)for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M${f1((r+7)*Math.cos(a))} ${f1((r+7)*Math.sin(a))}L${f1((r+16)*Math.cos(a))} ${f1((r+16)*Math.sin(a))}" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/>`}return s+`<circle r="${r}" fill="#ffd43b" stroke="#ffa94d" stroke-width="3"/>`};
+/* moon: k = lit share 0..1, side 1 = lit on the right */
+const moonA=(r=22,k=1,side=1,dark='rgba(90,100,130,.55)')=>{const rx=Math.abs(1-2*k)*r,sw=k>.5?(side>0?1:0):(side>0?0:1);return`<circle r="${r}" fill="${dark}"/><path d="M0 ${-r}A${r} ${r} 0 0 ${side>0?1:0} 0 ${r}A${f1(rx)} ${r} 0 0 ${sw} 0 ${-r}Z" fill="#fff3bf"/>`+(k>.9?`<circle cx="${-r*.3}" cy="${-r*.2}" r="${r*.18}" fill="#e9dca0"/><circle cx="${r*.25}" cy="${r*.3}" r="${r*.24}" fill="#e9dca0"/><circle cx="${r*.35}" cy="${-r*.4}" r="${r*.12}" fill="#e9dca0"/>`:'')};
+const cloudA=(c='#fff')=>`<path d="M-42 14a16 16 0 0 1 4-31a24 24 0 0 1 44-7a19 19 0 0 1 30 14a13 13 0 0 1 2 24Z" fill="${c}"/>`;
+const treeA=(c='#40a35a')=>`<rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="${c}" ${O}/><circle cx="-17" cy="-44" r="17" fill="${c}"/><circle cx="17" cy="-44" r="17" fill="${c}"/>`;
+const houseA=(w='#ffe8cc',lit=0)=>`<rect x="-34" y="-44" width="68" height="44" fill="${w}" ${O}/><path d="M-44 -44L0 -78L44 -44Z" fill="#e8590c" ${O}/><rect x="-9" y="-26" width="18" height="26" fill="#8d5524"/><rect x="-28" y="-34" width="14" height="13" fill="${lit?'#ffe066':'#a5d8ff'}" ${O}/><rect x="15" y="-34" width="14" height="13" fill="${lit?'#ffe066':'#a5d8ff'}" ${O}/>`;
+const kidA=(sh='#2f6fdf',hair='#3b2a1a',arms='')=>`<path d="M-7 0V-22M7 0V-22" stroke="#495057" stroke-width="8" stroke-linecap="round"/><path d="${arms||'M-12 -44L-22 -24M12 -44L22 -24'}" stroke="#f1c39b" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="-14" y="-52" width="28" height="34" rx="9" fill="${sh}"/><circle cy="-68" r="17" fill="#f1c39b"/><path d="M-17 -68a17 17 0 0 1 34 0c-8 -9 -26 -9 -34 0Z" fill="${hair}"/><circle cx="-6" cy="-65" r="2" fill="#222"/><circle cx="6" cy="-65" r="2" fill="#222"/><path d="M-5 -58q5 5 10 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const plantA=(h=1,c='#40a35a')=>`<path d="M0 0V${-50*h}" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 ${-22*h}q-22 -4 -26 -20q22 0 26 20M0 ${-32*h}q22 -4 26 -20q-22 0 -26 20M0 ${-50*h}q-12 -10 -4 -24q14 8 4 24" fill="${c}" ${O}/>`;
+const leafA=(c='#a0692e')=>`<path d="M-16 0Q0 -14 16 0Q0 14 -16 0ZM-16 0H16" fill="${c}" stroke="#6b4218" stroke-width="1.6"/>`;
+const wormA=()=>`<path d="M-24 4q8 -14 16 0t16 0t14 -4" fill="none" stroke="#e8908a" stroke-width="9" stroke-linecap="round"/><path d="M-14 -3v6M0 2v6M12 -1v6" stroke="#c9635c" stroke-width="2"/>`;
+const antA=()=>`<g fill="#5c2e1a"><circle cx="-9" r="5"/><circle r="4"/><circle cx="8" r="4.5"/></g><path d="M-3 0l-5 9M0 0v10M3 0l5 9M10 -3l5 -5" stroke="#5c2e1a" stroke-width="1.8"/>`;
+const candleA=(on=1)=>`<rect x="-9" y="-46" width="18" height="46" rx="3" fill="#ffe3e3" ${O}/><path d="M0 -46v-8" stroke="#333" stroke-width="2.5"/>`+(on?'<path class="fl" d="M0 -84q14 20 0 30q-14 -10 0 -30" fill="#ff922b"/><path d="M0 -70q6 10 0 15q-6 -5 0 -15" fill="#ffe066"/>':'');
+const thermA=(t,a=0,b=50,h=110)=>{const y=-18-(h-30)*clamp((t-a)/(b-a),0,1);return`<rect x="-9" y="${-h}" width="18" height="${h-8}" rx="9" fill="#fff" ${O}/><circle r="14" fill="#e5383b" ${O}/><rect x="-4" y="${f1(y)}" width="8" height="${f1(-y)}" fill="#e5383b"/>`};
+/* sky by the clock: h in hours; m = moon hour of rising (null = no moon) */
+const skyC=h=>{h=(h+24)%24;const K=[[0,'#0b1437','#1b2a5e'],[4.8,'#0b1437','#1b2a5e'],[5.8,'#4a5a9e','#ffb48a'],[7,'#7cc4f5','#ffe0b8'],[9,'#4dabf7','#cfeaff'],[15.5,'#4dabf7','#cfeaff'],[17.4,'#6aa9e0','#ffd8a8'],[18.4,'#5a4a8e','#ff9a6b'],[19.4,'#141d4a','#3a3f7a'],[24,'#0b1437','#1b2a5e']];let i=0;while(K[i+1][0]<h)i++;const t=(h-K[i][0])/(K[i+1][0]-K[i][0]);return[mix(K[i][1],K[i+1][1],t),mix(K[i][2],K[i+1][2],t)]};
+const light=h=>{h=(h+24)%24;return clamp(h<12?(h-5)/1.6:(19-h)/1.6,0,1)};
+const STARS=(()=>{const r=seq(77);return Array.from({length:70},()=>[r(),r(),.8+r()*1.8])})();
+function Sky(p,x,y,w,h,o={}){const id='sk'+Math.random().toString(36).slice(2,8),df=E(p,'defs'),lg=E(df,'linearGradient',{id,x1:0,y1:0,x2:0,y2:1}),a=E(lg,'stop',{offset:0}),b=E(lg,'stop',{offset:1});R(p,x,y,w,h,`url(#${id})`,o.rx?{rx:o.rx}:{});const st=E(p,'g'),S=STARS.slice(0,o.n??70).map(([u,v,r])=>C(st,x+8+u*(w-16),y+6+v*(h*.82),r,'#fff'));const k={st,S,col(c,d){a.setAttribute('stop-color',c);b.setAttribute('stop-color',d)},stars(v){st.setAttribute('opacity',v)},time(t){k.col(...skyC(t));k.stars(clamp(1-light(t)*1.8,0,1))}};return k}
+const hills=(p,x,y,w,h,c1='#69b86f',c2='#4f9d58')=>{D(p,`M${x} ${y+h}V${y+h*.35}Q${x+w*.2} ${y-h*.1} ${x+w*.45} ${y+h*.35}T${x+w} ${y+h*.2}V${y+h}Z`,c1);D(p,`M${x} ${y+h}V${y+h*.7}Q${x+w*.3} ${y+h*.35} ${x+w*.6} ${y+h*.65}T${x+w} ${y+h*.55}V${y+h}Z`,c2)};
+const speck=(p,n,box,s=3,sz=[2,6],cols=['#6b4426','#8a5a34','#54351d','#a2734a'])=>{const q=seq(s);let h='';for(let i=0;i<n;i++)h+=`<ellipse cx="${f1(box[0]+q()*box[2])}" cy="${f1(box[1]+q()*box[3])}" rx="${f1(lerp(...sz,q()))}" ry="${f1(lerp(sz[0],sz[1]*.75,q()))}" fill="${cols[i%cols.length]}"/>`;return E(p,'g',{},h)};
+/* a coarse globe: land as [lon,lat] points, seen from the side or from above the north pole */
+const LAND=[[[-17,15],[-10,33],[10,37],[32,31],[43,12],[51,11],[40,-5],[36,-20],[27,-34],[18,-34],[12,-15],[9,4],[-8,5]],[[-9,37],[-9,43],[0,49],[8,55],[6,61],[20,70],[45,67],[75,73],[105,77],[140,73],[179,68],[162,60],[156,52],[140,54],[135,44],[128,37],[121,30],[110,20],[107,10],[104,1],[99,8],[94,17],[88,22],[80,8],[73,20],[62,25],[56,26],[58,20],[44,13],[35,29],[36,36],[27,37],[22,38],[15,40],[8,44]],[[-168,66],[-155,71],[-125,70],[-95,72],[-82,64],[-93,58],[-80,52],[-78,60],[-62,58],[-55,50],[-66,44],[-76,35],[-81,26],[-90,30],[-97,26],[-95,17],[-84,10],[-79,8],[-105,20],[-117,33],[-125,45],[-135,58],[-155,58]],[[-78,8],[-60,10],[-50,0],[-35,-7],[-40,-22],[-55,-35],[-67,-54],[-74,-45],[-71,-18],[-81,-5]],[[114,-22],[130,-12],[137,-15],[142,-11],[153,-27],[147,-38],[131,-32],[115,-34]],[[-55,60],[-22,70],[-20,80],[-60,82],[-70,76]],[[130,32],[141,36],[142,45],[139,42],[136,37]],[[-5,50],[1,52],[-3,58],[-7,57]],[[95,5],[106,-6],[104,-5],[98,2]],[[109,1],[118,6],[117,-3],[110,-3]]].map(P=>P.flatMap((a,i)=>{const b=P[(i+1)%P.length];return Array.from({length:6},(_,k)=>[lerp(a[0],b[0],k/6),lerp(a[1],b[1],k/6)])}));
+const D2=Math.PI/180;
+/* side view, north up; set(lon0) turns it so that lon0 faces us */
+const ptG=(lon,lat,l0,r)=>{const a=(lon-l0)*D2,b=lat*D2;return[r*Math.cos(b)*Math.sin(a),-r*Math.sin(b),Math.cos(b)*Math.cos(a)]};
+function Globe(p,x,y,r){const g=G(p,`<circle r="${r}" fill="#3b8fd9"/>`,x,y),ls=LAND.map(()=>E(g,'path',{fill:'#5aa85f'}));E(g,'path',{d:`M0 ${-r-14}V${-r}M0 ${r}V${r+14}`,stroke:'#868e96','stroke-width':4,'stroke-linecap':'round'});g.set=l0=>{LAND.forEach((P,i)=>{let d='',f=0;P.forEach(([a,b],j)=>{let[u,v,w]=ptG(a,b,l0,r);if(w>0)f=1;else{const m=Math.hypot(u,v)||1;u*=r/m;v*=r/m}d+=(j?'L':'M')+f1(u)+' '+f1(v)});ls[i].setAttribute('d',f?d+'Z':'')})};g.set(100);return g}
+/* from above the north pole: turning is anticlockwise, the sun is on the left */
+function Pole(p,x,y,r){const o=G(p,'',x,y),t=E(o,'g'),pt=(lon,lat)=>{const k=r*Math.cos(Math.max(0,lat)*D2);return[k*Math.cos(lon*D2),-k*Math.sin(lon*D2)]};C(t,0,0,r,'#3b8fd9');LAND.forEach(P=>{if(P.every(q=>q[1]<0))return;D(t,P.map(([a,b],j)=>{const[u,v]=pt(a,b);return(j?'L':'M')+f1(u)+' '+f1(v)}).join('')+'Z','#5aa85f')});C(t,0,0,4,'#fff');const nt=D(o,`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z`,'#0b1437',{opacity:.62});C(o,0,0,r,'none',{stroke:'rgba(0,0,0,.35)','stroke-width':2});o.at=(lon,lat,rot,k=1)=>{const a=(lon+rot)*D2,q=r*Math.cos(lat*D2)*k;return[q*Math.cos(a),-q*Math.sin(a)]};o.turn=f=>t.setAttribute('transform',`rotate(${f1(-f)})`);return o}
+/* clock time on a longitude when the globe has turned by rot; and the turn that gives a time there */
+const hourAt=(lon,rot)=>(((12+(lon+rot-180)/15)%24)+24)%24,rotAt=(lon,h)=>(h-12)*15+180-lon;
+const hm=h=>{h=((h%24)+24)%24;let a=Math.floor(h+1e-6),b=Math.round((h-a)*60);if(b===60){a=(a+1)%24;b=0}return`${String(a).padStart(2,'0')}.${String(b).padStart(2,'0')} น.`};
+/* place of the sun in a scene facing south: east on the left */
+const sunXY=(h,x,y,w,ht)=>{const u=(h-6)/12;return[x+w*(.5-.44*Math.cos(Math.PI*u)),y-Math.sin(Math.PI*u)*ht]};
+/* space: shared by the lessons on the moon, the planets and the stars */
+const TH=101,space=(p,x,y,w,h,o={})=>{R(p,x,y,w,h,'#10173a',o);const q=seq(5);for(let i=0;i<w*h/3500;i++)C(p,x+8+q()*(w-16),y+8+q()*(h-16),.8+q()*1.2,'#fff',{opacity:.8})};
+const rays=(p,x0,x1,y,n,gap)=>{for(let i=0;i<n;i++){const v=y+(i-(n-1)/2)*gap;arrow(p,x0,v,x1,v,'#ffd43b',4)}};
+const pin=(p,c='#e5383b')=>G(p,`<path d="M0 0C-12 -14 -10 -28 0 -28S12 -14 0 0Z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>`);
+const torchA=()=>`<rect x="-66" y="-14" width="70" height="28" rx="8" fill="#e5383b" ${O}/><path d="M4 -14L30 -26V26L4 14Z" fill="#adb5bd" ${O}/>`;
+/* the moon by its age in days: 0 new, about 15 full */
+const SY=29.53,lit=d=>(1-Math.cos(2*Math.PI*d/SY))/2,wax=d=>((d%SY)+SY)%SY<SY/2?1:-1,moonD=(r,d,dk='#3b4263')=>moonA(r,clamp(lit(d),.001,.999),wax(d),dk);
+const ageOf=n=>n*SY/30,khuen=n=>n<=15?`ขึ้น ${n} ค่ำ`:`แรม ${n-15} ค่ำ`;
+const riseOf=d=>6+24*d/SY;
+/* half-lit ball, light from the left */
+const ballA=(r,c='#e9ecef',dk='#343a56')=>`<circle r="${r}" fill="${dk}"/><path d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z" fill="${c}"/>`;
+/* place of the moon seen from above the north pole, sun on the left */
+const moonPt=(d,r)=>{const a=Math.PI+2*Math.PI*d/SY;return[r*Math.cos(a),-r*Math.sin(a)]};
+/* planets: name, colour, diameter km, distance million km, period days, period text */
+const PL=[['ดาวพุธ','#a59b91',4879,57.9,88,'88 วัน'],['ดาวศุกร์','#e3b566',12104,108.2,224.7,'225 วัน'],['โลก','#3b8fd9',12756,149.6,365.2,'365 วัน'],['ดาวอังคาร','#cf5a34',6792,228,687,'687 วัน'],['ดาวพฤหัสบดี','#d8a878',142984,778.5,4331,'12 ปี'],['ดาวเสาร์','#e6cf94',120536,1432,10747,'29 ปี'],['ดาวยูเรนัส','#9fdfe3',51118,2867,30589,'84 ปี'],['ดาวเนปจูน','#4568d8',49528,4515,59800,'164 ปี']];
+const planetA=(i,r,o={})=>{const c=PL[i][1],k=r/40,id='pc'+Math.random().toString(36).slice(2,8);let s='';
+  if(i===0)s=[[-14,-10,7],[12,8,9],[-4,18,5],[16,-16,5],[-24,8,4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#877d74"/>`).join('');
+  if(i===1)s='<path d="M-44 -18Q0 -30 44 -14M-44 4Q0 -8 44 8M-44 22Q0 12 44 26" stroke="#f3d596" stroke-width="7" fill="none"/>';
+  if(i===2)s='<path d="M-32 -22Q-10 -40 6 -28Q2 -12 -10 -8Q-14 6 -22 2Q-36 -4 -32 -22ZM10 -4Q28 -12 34 2Q30 22 16 26Q6 14 10 -4ZM-20 16Q-6 12 -6 26Q-14 34 -20 28Z" fill="#5aa85f"/><path d="M-30 -6q14 -8 28 0M4 -24q14 -6 24 2" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>';
+  if(i===3)s='<path d="M-30 6Q-6 -8 26 8Q6 18 -30 6Z" fill="#a2411f"/><ellipse cy="-37" rx="14" ry="6" fill="#fff"/>';
+  if(i===4)s='<path d="M-44 -22H44M-44 -4H44M-44 24H44" stroke="#b4774a" stroke-width="7"/><path d="M-44 -13H44M-44 10H44" stroke="#f1dcc0" stroke-width="5"/><ellipse cx="14" cy="14" rx="10" ry="6" fill="#c1440e"/>';
+  if(i===5)s='<path d="M-44 -16H44M-44 6H44" stroke="#cdb06c" stroke-width="6"/>';
+  if(i===7)s='<ellipse cx="-8" cy="6" rx="9" ry="5" fill="#2d479f"/><path d="M4 -16h20M-22 20h18" stroke="#dbe4ff" stroke-width="3"/>';
+  const ring=f=>`<path d="M-72 0A72 18 0 0 ${f} 72 0" transform="rotate(-14)" fill="none" stroke="#cbb27a" stroke-width="9"/>`;
+  return`<g transform="scale(${k.toFixed(4)})">${i===5&&!o.nr?ring(1):''}${i===6&&!o.nr?'<ellipse rx="10" ry="56" transform="rotate(8)" fill="none" stroke="#b9d7da" stroke-width="2"/>':''}<clipPath id="${id}"><circle r="40"/></clipPath><circle r="40" fill="${c}"/><g clip-path="url(#${id})">${s}${o.dark?`<rect x="0" y="-40" width="40" height="80" fill="#0b1437" opacity=".55"/>`:''}</g>${i===5&&!o.nr?ring(0):''}</g>`};
+/* a panel with rounded corners that clips what is inside */
+const panel=(S,x,y,w,h,i=0)=>{const id='pn'+S.n+'_'+i+'_'+Math.random().toString(36).slice(2,6);E(E(E(S.g,'defs'),'clipPath',{id}),'rect',{x,y,width:w,height:h,rx:18});return E(S.g,'g',{'clip-path':`url(#${id})`})};
+/* choose one of a few answers with buttons: returns set(labels, right index, fn) */
+const choose=(S,n,fn)=>{const B=Array.from({length:n},(_,i)=>S.btn('',()=>fn(i),true));return L=>L.forEach((t,i)=>B[i].innerHTML=t)};
+/* a lit ball seen from angle a: 0 = from the light's side; the seat goes anticlockwise as drawn */
+const ballSeen=(r,a)=>{const k=clamp((1+Math.cos(a*D2))/2,.001,.999),sd=Math.sin(a*D2)>=0?-1:1;return moonA(r,k,sd,'#343a56').replaceAll('#fff3bf','#e9ecef').replaceAll('#e9dca0','#e9ecef')};
+/* water and weather pictures */
+const dropA=(c='#4dabf7',s=1)=>`<path transform="scale(${s})" d="M0 -14Q11 1 11 6A11 11 0 0 1 -11 6Q-11 1 0 -14Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`;
+/* vapour: faint dots that wander inside a box; they stand for a gas nobody can see */
+const vap=(p,n,b,s=5,c='#7cc0ff')=>{const q=seq(s);return Array.from({length:n},()=>{const e=C(p,0,0,3.2,c,{opacity:.75});return{e,x:q(),y:q(),a:q()*6.3,b}})};
+const drift=(L,t,k=1)=>L.forEach((v,i)=>{const[x,y,w,h]=v.b;v.px=x+w*clamp(v.x+.05*Math.sin(t*k*.7+v.a),0,1);v.py=y+h*clamp(v.y+.06*Math.cos(t*k*.6+v.a*2),0,1);v.e.setAttribute('cx',f1(v.px));v.e.setAttribute('cy',f1(v.py))});
+const fluffA=(c='#fff',o=1)=>`<g fill="${c}" opacity="${o}"><circle cx="-46" cy="6" r="26"/><circle cx="-14" cy="-14" r="34"/><circle cx="24" cy="-8" r="30"/><circle cx="52" cy="8" r="23"/><rect x="-62" y="4" width="128" height="28" rx="14"/></g>`;
+/* rocks: a texture fills a box w x h; blob cuts it to the outline of a stone */
+const TXC={};
+const mosaic=(w,h,n,cols,s,st='rgba(0,0,0,.18)')=>{const q=seq(s),m=Math.max(1,Math.round(n*h/w)),a=w/n,b=h/m,P=[];for(let j=0;j<=m;j++){P[j]=[];for(let i=0;i<=n;i++)P[j][i]=[i*a+(i&&i<n?(q()-.5)*a*.85:0),j*b+(j&&j<m?(q()-.5)*b*.85:0)]}let o='';for(let j=0;j<m;j++)for(let i=0;i<n;i++){const k=Math.floor(q()*cols.length),c=cols[k];o+=`<path data-c="${c}" d="M${[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]].map(p=>p.map(f1).join(' ')).join('L')}Z" fill="${c}" stroke="${st}" stroke-width="1"/>`}return o};
+const grains=(w,h,n,cols,s,bg,sz=[.5,.75],sq=0)=>{const q=seq(s),m=Math.max(1,Math.round(n*h/w)),a=w/n,b=h/m;let o=`<rect width="${w}" height="${h}" fill="${bg}"/>`;for(let j=0;j<m;j++)for(let i=0;i<n;i++)o+=`<ellipse cx="${f1(a*(i+.5+(q()-.5)*.35+(j%2)*.25))}" cy="${f1(b*(j+.5+(q()-.5)*.35))}" rx="${f1(a*lerp(...sz,q()))}" ry="${f1(b*lerp(...sz,q())*(1-sq))}" fill="${cols[Math.floor(q()*cols.length)]}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`;return o};
+const bands=(w,h,n,cols,s,amp,wd=1)=>{let o=`<rect width="${w}" height="${h}" fill="${cols[0]}"/>`;const q=seq(s);for(let i=0;i<n;i++){const y=h*(i+.5)/n;let d='';for(let x=0;x<=w;x+=w/10)d+=(x?'L':'M')+f1(x)+' '+f1(y+Math.sin(x/w*7+i*.35)*amp+(q()-.5)*amp*.3);o+=`<path d="${d}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="${f1(h/n*wd*(.7+q()*.6))}"/>`}return o};
+const RK={granite:['หินแกรนิต',(w,h,k,s)=>mosaic(w,h,Math.round(11/k),['#d9dee2','#c4ccd2','#e8b9a0','#efcdb9','#33363b'],s)],
+basalt:['หินบะซอลต์',(w,h,k,s)=>mosaic(w,h,Math.round(34/k),['#3c4046','#4a4f56','#33373c','#565c63'],s,'rgba(0,0,0,.1)')],
+pumice:['หินพัมมิซ',(w,h,k,s)=>grains(w,h,Math.round(12/k),['#8f887c','#a39b8e','#7c766b'],s,'#d8d1c4',[.22,.46])],
+obsidian:['หินออบซิเดียน',(w,h)=>`<rect width="${w}" height="${h}" fill="#17181c"/><path d="M${w*.1} ${h*.75}Q${w*.35} ${h*.2} ${w*.9} ${h*.3}M${w*.2} ${h*.85}Q${w*.45} ${h*.4} ${w*.95} ${h*.5}" fill="none" stroke="#5b6270" stroke-width="${w*.025}" opacity=".8"/><path d="M${w*.24} ${h*.3}L${w*.42} ${h*.16}L${w*.37} ${h*.34}Z" fill="#aab4c4" opacity=".7"/>`],
+sandstone:['หินทราย',(w,h,k,s)=>grains(w,h,Math.round(17/k),['#d9a066','#e2b47e','#c98d52','#ecc896'],s,'#b07a45')],
+shale:['หินดินดาน',(w,h,k,s)=>bands(w,h,Math.round(20/k),['#6f7378','#7e8388','#63676c'],s,1)],
+limestone:['หินปูน',(w,h,k,s)=>grains(w,h,Math.round(24/k),['#d3cfc2','#dcd8cc','#c7c2b4'],s,'#cdc8ba')+[[.3,.35,0],[.66,.6,40],[.42,.78,-20],[.75,.25,15]].map(([x,y,r])=>`<path transform="translate(${w*x} ${h*y}) rotate(${r}) scale(${w/150/k})" d="M-14 8Q0 -22 14 8ZM-7 6L-2 -8M0 7V-10M7 6L2 -8" fill="#f1eee4" stroke="#968f7c" stroke-width="2"/>`).join('')],
+conglomerate:['หินกรวดมน',(w,h,k,s)=>grains(w,h,Math.round(6/k),['#b98a5e','#8c7a68','#d6c2a4','#a35f45','#77808a'],s,'#c9a778',[.38,.6])],
+marble:['หินอ่อน',(w,h,k,s)=>mosaic(w,h,Math.round(13/k),['#f6f6f4','#ecebe8','#fbfbfa','#e2e2e0'],s,'rgba(0,0,0,.08)')+`<path d="M0 ${h*.3}Q${w*.4} ${h*.2} ${w*.55} ${h*.55}T${w} ${h*.8}" fill="none" stroke="#9aa0a6" stroke-width="${w*.02}" opacity=".7"/>`],
+slate:['หินชนวน',(w,h,k,s)=>bands(w,h,Math.round(13/k),['#39424d','#465260','#2f3740'],s,0,.8)],
+gneiss:['หินไนส์',(w,h,k,s)=>bands(w,h,Math.round(9/k),['#d9d4cd','#3f4247','#e6c3ad','#c9ccd0','#4b4e54'],s,h*.05,1.1)],
+quartzite:['หินควอร์ตไซต์',(w,h,k,s)=>mosaic(w,h,Math.round(15/k),['#efe0cf','#e8d3bd','#f5ebdf','#e2c7ac'],s,'rgba(120,80,40,.25)')],
+salt:['เกลือหิน',(w,h,k,s)=>mosaic(w,h,Math.round(9/k),['#f7fbff','#e6f0f8','#eef6fc'],s,'#a9c0d2')]};
+const tex=(k,w,h,z=1,s=7)=>RK[k][1](w,h,z,s);
+const BLOB=['M-46 24Q-60 -2 -40 -26Q-20 -46 10 -40Q44 -38 54 -10Q60 18 36 32Q-4 44 -46 24Z','M-52 20L-44 -18L-18 -40L24 -36L52 -12L46 24L10 38L-30 36Z'];
+/* a stone about 110 wide, centred on 0,0 */
+const rockA=(k,b=0,s=7)=>{const id='rk'+Math.random().toString(36).slice(2,8);return`<clipPath id="${id}"><path d="${BLOB[b]}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(-62 -48)">${tex(k,124,96,1,s)}</g></g><path d="${BLOB[b]}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="3"/>`};
+/* what a magnifier shows, radius r */
+const magA=(k,r,z=.6,s=7)=>{const id='mg'+Math.random().toString(36).slice(2,8);return`<path d="M${r*.7} ${r*.7}L${r*1.35} ${r*1.35}" stroke="#8d5524" stroke-width="13" stroke-linecap="round"/><clipPath id="${id}"><circle r="${r}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(${-r} ${-r})">${tex(k,2*r,2*r,1/z,s)}</g></g><circle r="${r}" fill="none" stroke="#495057" stroke-width="7"/>`};
+/* fossils and living things */
+const shellA=(c='#f1e2c6')=>`<path d="M-24 14Q-26 -22 0 -24Q26 -22 24 14Q0 24 -24 14ZM-14 15L-7 -18M-4 18L-2 -22M6 18L4 -22M15 15L9 -18" fill="${c}" stroke="#8a6d3b" stroke-width="2.5" stroke-linejoin="round"/>`;
+const ammoA=(c='#d8b98a')=>`<circle r="24" fill="${c}" stroke="#7a5230" stroke-width="2.5"/><path d="M0 0a4 4 0 0 1 8 0a8 8 0 0 1 -16 0a12 12 0 0 1 24 0a16 16 0 0 1 -32 0a20 20 0 0 1 40 0" fill="none" stroke="#7a5230" stroke-width="2.5"/>`;
+const triA=(c='#b0906a')=>`<path d="M0 -30Q22 -28 22 -12Q22 20 0 32Q-22 20 -22 -12Q-22 -28 0 -30Z" fill="${c}" stroke="#4f3a22" stroke-width="2.5"/><path d="M-8 -12V22M8 -12V22M-21 -10H21M-20 0H20M-17 9H17M-12 18H12" stroke="#4f3a22" stroke-width="2" fill="none"/><circle cx="-11" cy="-19" r="3" fill="#4f3a22"/><circle cx="11" cy="-19" r="3" fill="#4f3a22"/>`;
+const fernA=(c='#40a35a')=>{let s='M0 34V-34';for(let i=0;i<8;i++){const y=26-i*8,l=20-i*2;s+=`M0 ${y}L${-l} ${y-10}M0 ${y}L${l} ${y-10}`}return`<path d="${s}" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/>`};
+const dinoA=(c='#6aa35a')=>`<path d="M-70 6Q-40 -14 -14 -16Q10 -22 30 -10Q42 -26 50 -48Q54 -60 68 -56Q78 -52 74 -46L60 -42Q52 -14 40 4Q36 10 36 32H26L22 12Q4 18 -12 12L-16 32H-26L-26 8Q-46 4 -70 6Z" fill="${c}" ${O}/><circle cx="66" cy="-51" r="2" fill="#222"/>`;
+const boneA=(c='#f4ead5')=>`<path d="M-68 4Q-30 -14 40 0L58 -40" fill="none" stroke="#8a6d3b" stroke-width="9" stroke-linecap="round"/><path d="M-68 4Q-30 -14 40 0L58 -40" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>${[-24,-12,0,12,24].map(x=>`<path d="M${x} -6q-7 12 -2 24" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join('')}<path d="M52 -42q4 -14 22 -8l2 6l-20 6Z" fill="${c}" stroke="#8a6d3b" stroke-width="2"/><path d="M-22 6v26M30 2v30" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+const fish2=(c='#ff922b')=>`<path d="M-22 0Q-4 -16 18 0Q-4 16 -22 0Z" fill="${c}" ${O}/><path d="M-20 0L-36 -11V11Z" fill="${c}" ${O}/><circle cx="8" cy="-3" r="2.4" fill="#111"/>`;
+/* arrow with a white edge, for busy pictures */
+const arw=(g,a,b,c,d,col,w=7)=>{const L=Math.hypot(c-a,d-b),k=1-w*2/L,q=E(g,'g');LN(q,a,b,a+(c-a)*k,b+(d-b)*k,'#fff',w+5);arrow(q,a,b,c,d,col,w).lastChild.setAttribute('style','stroke:#fff;stroke-width:2.5;paint-order:stroke;stroke-linejoin:round');return q};
+/* outlines: Natural Earth (public domain), simplified; [longitude, latitude] */
+const THM=[[100.12,20.32],[100.32,20.39],[100.52,20.18],[100.4,19.76],[100.51,19.55],[101.21,19.55],[101.29,18.98],[101.05,18.44],[101.14,18.14],[100.96,17.54],[101.17,17.5],[102.1,18.21],[102.66,17.82],[103.05,18.03],[103.29,18.41],[103.95,18.32],[104.82,17.3],[104.82,16.47],[105.64,15.66],[105.49,15.26],[105.48,14.53],[105.07,14.23],[104.78,14.43],[103.2,14.33],[102.55,13.59],[102.32,13.54],[102.5,12.67],[102.76,12.43],[102.74,12.09],[102.93,11.71],[102.59,12.2],[102.54,12.11],[101.84,12.64],[100.9,12.65],[100.96,13.43],[100.6,13.57],[100.02,13.35],[99.99,12.17],[99.17,10.32],[99.16,9.73],[99.25,9.27],[99.84,9.29],[99.99,8.59],[100.15,8.44],[100.55,7.23],[100.26,7.77],[100.16,7.6],[100.42,7.19],[101.02,6.86],[101.5,6.87],[102.1,6.24],[101.87,5.83],[101.68,5.78],[101.56,5.91],[101.11,5.64],[100.98,5.77],[101.05,6.24],[100.26,6.68],[100.12,6.44],[99.7,6.88],[99.6,7.36],[99.36,7.37],[98.7,8.26],[98.58,8.34],[98.36,8.19],[98.24,8.42],[98.76,10.66],[99.61,11.78],[99.12,13.03],[99.14,13.72],[98.2,14.98],[98.19,15.2],[98.56,15.37],[98.59,16.05],[98.89,16.35],[98.66,16.33],[98.44,16.98],[97.71,17.8],[97.63,18.29],[97.37,18.52],[97.75,18.59],[97.82,19.46],[98.02,19.75],[98.92,19.77],[99.07,20.1],[99.49,20.15],[99.46,20.36],[99.89,20.42]],ASIA=[[[50.1,-13.6],[50.4,-15.7],[49.7,-15.7],[49.8,-16.9],[48.1,-22.0],[43.3,-22.0],[44.4,-20.1],[44.2,-19.0],[44.0,-17.4],[44.4,-16.2],[46.3,-15.8],[47.7,-14.6],[49.2,-12.0]],[[143.6,-13.8],[143.9,-14.5],[144.6,-14.2],[145.4,-15.0],[146.4,-19.0],[148.8,-20.4],[149.6,-22.0],[114.0,-22.0],[116.7,-20.7],[120.9,-19.7],[123.0,-16.4],[123.4,-17.3],[123.9,-17.1],[123.5,-16.6],[123.8,-16.1],[124.3,-16.3],[125.7,-14.2],[127.1,-13.8],[128.4,-14.9],[129.6,-15.0],[129.4,-14.4],[130.6,-12.5],[132.6,-12.1],[131.8,-11.3],[135.3,-12.2],[136.5,-11.9],[137.0,-12.4],[136.0,-13.3],[135.5,-15.0],[140.2,-17.7],[140.9,-17.4],[141.7,-15.0],[142.1,-11.0],[142.5,-10.7],[142.8,-11.2]],[[124.4,-10.1],[123.5,-10.2],[124.0,-9.3],[125.9,-8.4],[127.3,-8.4]],[[108.6,-6.8],[110.5,-6.9],[110.8,-6.5],[115.7,-8.4],[114.6,-8.8],[110.6,-8.1],[105.4,-6.9],[106.1,-5.9]],[[152.0,-5.5],[149.7,-6.3],[148.3,-5.7],[149.8,-5.5],[150.0,-5.0],[150.8,-5.5],[151.6,-4.8],[151.5,-4.2],[152.1,-4.1]],[[153.1,-4.5],[152.8,-4.8],[152.4,-3.8],[150.7,-2.7],[150.9,-2.5]],[[134.1,-1.2],[134.4,-2.8],[135.5,-3.4],[136.3,-2.3],[138.3,-1.7],[144.6,-3.9],[146.0,-5.5],[147.6,-6.1],[147.9,-6.6],[147.0,-6.7],[147.2,-7.4],[148.7,-9.1],[150.8,-10.3],[150.0,-10.7],[147.9,-10.1],[146.0,-8.1],[144.7,-7.6],[143.3,-8.2],[143.4,-9.0],[142.6,-9.3],[139.1,-8.1],[137.6,-8.4],[138.7,-7.3],[137.9,-5.4],[133.7,-3.5],[133.0,-4.1],[132.0,-2.8],[133.7,-2.2],[132.2,-2.2],[130.5,-0.9],[132.4,-0.4]],[[125.2,1.4],[123.7,0.2],[120.2,0.2],[120.0,-0.5],[120.9,-1.4],[123.3,-0.6],[121.5,-1.9],[123.2,-5.3],[122.2,-5.3],[122.7,-4.5],[121.5,-4.6],[121.0,-2.6],[120.3,-2.9],[120.4,-5.5],[119.4,-5.4],[119.5,-3.5],[118.8,-2.8],[120.0,0.6],[120.9,1.3],[122.9,0.9]],[[105.8,-5.9],[104.7,-5.9],[102.6,-4.2],[98.6,1.8],[95.4,5.0],[95.3,5.5],[97.5,5.2],[100.6,2.1],[101.7,2.1],[103.8,0.1],[103.4,-0.7],[106.1,-3.1]],[[117.9,1.8],[119.0,0.9],[117.8,0.8],[117.5,-0.8],[116.6,-1.5],[116.1,-4.0],[116.0,-3.7],[114.9,-4.1],[113.3,-3.1],[112.1,-3.5],[111.7,-3.0],[110.2,-2.9],[109.0,0.4],[109.7,2.0],[110.4,1.7],[111.2,1.9],[111.4,2.7],[113.0,3.1],[116.7,6.9],[119.2,5.4],[117.3,3.2]],[[126.4,8.4],[126.5,7.2],[126.2,6.3],[125.8,7.3],[125.4,6.8],[125.4,5.6],[124.2,6.2],[124.2,7.4],[123.6,7.8],[122.8,7.5],[122.1,6.9],[122.3,8.0],[125.5,9.0],[125.4,9.8],[126.2,9.3]],[[81.2,6.2],[80.3,6.0],[79.9,6.8],[80.1,9.8],[80.8,9.3],[81.8,7.5]],[[118.5,9.3],[117.2,8.4],[119.0,10.4],[119.5,11.4],[119.7,10.6]],[[121.3,18.5],[122.2,18.5],[122.5,17.1],[121.7,15.9],[121.7,14.3],[124.0,13.8],[124.1,12.5],[123.3,13.0],[122.9,13.6],[122.7,13.2],[122.0,13.8],[120.6,13.9],[121.0,14.5],[120.1,15.0],[119.9,16.4],[120.3,16.0],[120.7,18.5]],[[110.3,18.7],[109.5,18.2],[108.7,18.5],[108.6,19.4],[110.2,20.1],[111.0,19.7]],[[121.2,22.8],[120.7,22.0],[120.2,22.8],[120.7,24.5],[121.5,25.3],[122.0,25.0]],[[141.0,37.1],[140.3,35.1],[137.2,34.6],[135.8,33.5],[135.1,33.8],[135.1,34.6],[131.0,33.9],[132.0,33.1],[130.7,31.0],[130.2,31.4],[130.4,32.3],[129.4,33.3],[132.6,35.4],[135.7,35.5],[136.7,37.3],[137.4,36.8],[139.4,38.2],[140.3,41.2],[141.4,41.4],[141.9,40.0]],[[143.9,44.2],[145.3,44.4],[145.5,43.3],[144.1,43.0],[143.2,42.0],[141.6,42.7],[141.1,41.6],[140.0,41.6],[139.8,42.6],[140.3,43.3],[141.4,43.4],[142.0,45.6]],[[143.6,50.7],[144.7,49.0],[143.2,49.3],[142.6,47.9],[143.5,46.8],[143.5,46.1],[142.7,46.7],[142.1,46.0],[142.1,49.6],[141.6,51.9],[141.7,53.3],[142.4,54.0],[142.9,53.7]],[[158.0,54.0],[158.0,51.8],[156.8,51.0],[155.8,54.0],[137.2,54.0],[140.2,54.0],[141.3,53.1],[140.1,48.4],[134.9,43.4],[133.5,42.8],[132.3,43.3],[130.0,41.9],[129.7,40.9],[127.5,39.8],[127.4,39.2],[129.5,36.8],[129.1,35.1],[126.5,34.4],[126.1,36.7],[126.9,36.9],[126.2,37.7],[124.7,38.1],[125.3,39.6],[124.3,39.9],[121.1,38.9],[122.2,40.4],[121.6,40.9],[117.5,38.7],[119.7,37.2],[120.8,37.9],[122.4,37.5],[122.5,36.9],[121.1,36.7],[119.2,34.9],[120.2,34.4],[121.9,31.7],[121.9,30.9],[121.3,30.7],[122.1,29.8],[121.7,28.2],[121.1,28.1],[118.7,24.5],[115.9,22.8],[110.8,21.4],[110.4,20.3],[109.9,20.3],[109.9,21.4],[108.5,21.7],[105.9,19.8],[105.7,19.1],[108.9,15.3],[109.3,13.4],[109.2,11.7],[105.2,8.6],[105.1,9.9],[103.5,10.6],[102.6,12.2],[100.8,12.6],[101.0,13.4],[100.1,13.4],[99.2,9.2],[99.9,9.2],[100.5,7.4],[103.0,5.5],[104.2,1.3],[103.5,1.2],[101.4,2.8],[100.1,6.5],[98.5,8.4],[98.3,7.8],[98.8,11.4],[97.2,16.9],[95.4,15.7],[94.2,16.0],[94.3,18.2],[91.4,22.8],[90.5,22.8],[90.3,21.8],[87.0,21.5],[86.5,20.2],[85.1,19.5],[82.2,16.6],[80.3,15.9],[79.9,10.4],[77.5,8.0],[76.6,8.9],[73.5,16.0],[72.6,21.4],[70.5,20.9],[69.2,22.1],[69.6,22.5],[69.3,22.8],[68.2,23.7],[66.4,25.4],[61.5,25.1],[57.4,25.7],[56.5,27.1],[54.7,26.5],[53.5,26.8],[51.5,27.9],[50.1,30.1],[48.0,30.0],[48.8,27.7],[50.2,26.7],[50.8,24.8],[51.0,26.0],[51.6,25.8],[51.8,24.0],[54.0,24.1],[56.4,26.4],[56.8,24.2],[58.7,23.6],[59.8,22.3],[57.8,20.2],[57.7,18.9],[55.3,17.2],[52.4,16.4],[52.2,15.6],[48.7,14.0],[43.5,12.6],[42.6,15.2],[42.6,16.8],[39.1,21.3],[38.5,23.7],[37.5,24.3],[36.0,26.9],[36.0,22.7],[36.9,22.0],[37.5,18.6],[38.4,18.0],[39.3,15.9],[43.3,12.4],[42.7,11.7],[44.6,10.4],[51.1,11.7],[50.6,9.2],[48.6,5.3],[46.6,2.9],[40.3,-2.6],[39.2,-4.7],[38.8,-6.5],[39.4,-6.8],[39.2,-8.5],[40.5,-10.8],[40.8,-14.7],[39.5,-16.7],[36.0,-18.8],[36.0,41.7],[38.3,40.9],[40.4,41.0],[41.7,42.0],[41.5,42.6],[36.7,45.2],[38.2,46.2],[37.7,46.6],[39.1,47.3],[36.0,46.7],[36.0,45.4],[36.5,45.5],[36.0,45.1],[36.0,54.0]]];
+/* map helpers: P maps [lon,lat] to the picture */
+const mapP=(x,y,s,lo,la)=>([a,b])=>[x+(a-lo)*s,y+(la-b)*s*1.03];
+const mapD=(p,L,P,c,o={})=>D(p,'M'+L.map(q=>P(q).map(f1).join(' ')).join('L')+'Z',c,{'stroke-linejoin':'round',...o});
+const boatA=(c='#e8590c')=>`<path d="M-34 -6H34L24 12H-24Z" fill="${c}" ${O}/><path d="M0 -8V-52" stroke="#8d5524" stroke-width="4"/><path d="M4 -50Q30 -34 4 -14Z" fill="#fff" ${O}/>`;
+const palmA=()=>`<path d="M0 0Q6 -30 -2 -62" stroke="#a9743f" stroke-width="9" fill="none" stroke-linecap="round"/>${[[-34,-50],[-26,-78],[4,-90],[30,-74],[34,-48]].map(([x,y])=>`<path d="M-2 -62Q${x*.5} ${y-12} ${x} ${y}" stroke="#2f9e44" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}`;
+/* two overlapping discs: what an eye sees when a dark disc (r2, offset dx) covers a bright one (r1) */
+const cover=(g,x,y,r1,r2,dx,o={})=>{const id='cv'+Math.random().toString(36).slice(2,8);if(o.halo)C(g,x,y,r1*1.5,o.halo,{opacity:.35});C(g,x,y,r1,o.c||'#ffd43b');E(E(E(g,'defs'),'clipPath',{id}),'circle',{cx:x,cy:y,r:o.all?r1*3:r1+.6});C(E(g,'g',{'clip-path':`url(#${id})`}),x+dx,y,r2,o.d||'#2b3350')};
+const satA=(c='#1c7ed6')=>`<rect x="-62" y="-13" width="42" height="26" fill="${c}" stroke="#dbe4ff" stroke-width="2"/><rect x="20" y="-13" width="42" height="26" fill="${c}" stroke="#dbe4ff" stroke-width="2"/><path d="M-48 -13V13M-34 -13V13M34 -13V13M48 -13V13" stroke="#dbe4ff" stroke-width="1.5"/><path d="M-20 0H20" stroke="#ced4da" stroke-width="5"/><rect x="-15" y="-17" width="30" height="34" rx="4" fill="#ffd43b" stroke="rgba(0,0,0,.4)" stroke-width="2"/><path d="M-9 17Q0 30 9 17Z" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>`;
+
+/* ---------- 1.4 ---------- */
+const magB=r=>`<circle r="${r}" fill="#ff922b" stroke="#c9501c" stroke-width="4"/><path d="M${-r*.6} ${-r*.1}q${r*.3} ${-r*.3} ${r*.6} 0t${r*.6} 0M${-r*.5} ${r*.4}q${r*.25} ${-r*.25} ${r*.5} 0t${r*.5} 0" fill="none" stroke="#ffe066" stroke-width="5" stroke-linecap="round"/>`,sedB=()=>speckB(1),speckB=s=>[[-26,8],[-8,14],[12,10],[28,14],[-16,-2],[4,-4],[20,-3],[-4,-16]].map(([x,y],i)=>`<circle cx="${x*s}" cy="${y*s}" r="${(6+i%3)*s}" fill="${['#e2b47e','#d9a066','#8f7f6c'][i%3]}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>`).join('');
+/* 1 */
+sec(330,430,S=>{let k=0;const ST=[['หินอัคนี','หินแกรนิต','หินหนืดเย็นตัว',()=>rockA('granite'),'หินหนืดเย็นตัวใต้ผิวโลก กลายเป็น<b>หินอัคนี</b>'],['ตะกอน','เม็ดทราย','ผุพังและพัดพา',()=>sedB(),'หินถูกยกขึ้นมา ผุพังและถูกน้ำพัดพา กลายเป็น<b>ตะกอน</b>'],['หินตะกอน','หินทราย','อัดแน่นและเชื่อม',()=>rockA('sandstone'),'ตะกอนทับถมและเชื่อมกัน กลายเป็น<b>หินตะกอน</b>'],['หินแปร','หินควอร์ตไซต์','ความร้อนและความดัน',()=>rockA('quartzite'),'หินจมลึกลง ถูกความร้อนและความดัน กลายเป็น<b>หินแปร</b>'],['หินหนืด','หินหลอมเหลว','หลอมเหลว',()=>magB(44),'ร้อนจนหลอมเหลว กลายเป็น<b>หินหนืด</b> แล้วเริ่มเย็นตัวได้ใหม่']];const go=q=>S.run(async al=>{const n=k,g=S.clear(),[a,b,c,f,t]=ST[n],cy=V?180:140;T(g,W/2,V?46:40,c,{f:20,c:'#c2410c'});if(n||!q)arrow(g,W/2,V?58:50,W/2,V?92:72,'#c2410c',6);const r=G(g,f(),W/2,cy,V?1.7:1.55);T(g,W/2,V?290:238,a,{f:28});T(g,W/2,V?320:266,b,{c:SOFT});ST.forEach((s,i)=>{const x=W*(.1+i*.2),y=V?376:304;if(i<4)LN(g,x+16,y,x+W*.2-16,y,'var(--line)',4);C(g,x,y,V?13:12,i===n?'#e5383b':'var(--line)');T(g,x,y+5,i+1,{f:14,c:i===n?'#fff':INK})});S.say(t,q);await anim(al,600,t=>put(r,{x:W/2,y:cy,s:(V?1.7:1.55)*lerp(.5,1,ease(t))}))});S.btn('ขั้นต่อไป',()=>{k=(k+1)%5;go()},true);go(1)});
+/* the diagram: five nodes */
+const ND={i:['หินอัคนี',.5,.15,()=>rockA('granite')],d:['ตะกอน',.83,.38,()=>sedB()],s:['หินตะกอน',.72,.78,()=>rockA('sandstone')],m:['หินแปร',.28,.78,()=>rockA('gneiss')],g:['หินหนืด',.17,.38,()=>magB(34)]};
+const PR={w:['ผุพังและพัดพา','#2f6fdf'],c:['อัดแน่นและเชื่อม','#8a6100'],h:['ความร้อนและความดัน','#e5383b'],l:['หลอมเหลว','#c2410c'],k:['เย็นตัว','#0b7285']};
+const NX={i:{w:'d',h:'m',l:'g'},d:{c:'s'},s:{h:'m',w:'d',l:'g'},m:{l:'g',w:'d',h:'m'},g:{k:'i'}};
+const XY=(S,k)=>[W*ND[k][1],(S.D||S.H)*ND[k][2]];
+const dia=(S,g,on)=>Object.keys(ND).forEach(k=>{const[x,y]=XY(S,k);if(k===on)C(g,x,y,V?46:52,'none',{stroke:'#e5383b','stroke-width':5});G(g,ND[k][3](),x,y,V?.62:.72);T(g,x,y+(V?62:70),ND[k][0],{f:V?15:18,h:1})});
+const link=(S,g,a,b,p)=>{const[x1,y1]=XY(S,a),[x2,y2]=XY(S,b),L=Math.hypot(x2-x1,y2-y1),c=V?52:62,ux=(x2-x1)/L,uy=(y2-y1)/L;const c1=c+(uy>.6?26:0),c2=c+(uy<-.6?26:0);return arw(g,x1+ux*c1,y1+uy*c1,x2-ux*c2,y2-uy*c2,PR[p][1],V?6:7)};
+/* 2 */
+sec(470,470,S=>{let at='g';const dr=(q,t,a,b,p)=>{const g=S.clear();if(p&&a!==b)link(S,g,a,b,p);dia(S,g,at);S.say(t,q)};Object.keys(PR).forEach(p=>S.btn(PR[p][0],()=>{const n=NX[at][p],a=at;if(!n)return dr(0,`${ND[at][0]}ใช้กระบวนการนี้ไม่ได้ในขั้นนี้ ลองกระบวนการอื่น`);at=n;dr(0,a===n?'หินแปรถูกความร้อนและความดันอีกครั้ง เป็น<b>หินแปรแบบใหม่</b>ได้':`${ND[a][0]} → ${PR[p][0]} → <b>${ND[n][0]}</b>`,a,n,p)}));dr(1,'ตอนนี้เป็นหินหนืด เลือกกระบวนการที่จะเกิดต่อไป')});
+/* 3 */
+const WY={r:['ทางที่คุ้นเคย',[['g','i','k'],['i','d','w'],['d','s','c'],['s','m','h'],['m','g','l']],'หินหนืด หินอัคนี ตะกอน หินตะกอน หินแปร แล้วหลอมเหลว'],i:['จากหินอัคนี',[['i','m','h'],['i','g','l'],['i','d','w']],'หินอัคนีถูกบีบเป็นหินแปรได้เลย หรือหลอมเหลวอีกครั้งก็ได้'],s:['จากหินตะกอน',[['s','d','w'],['s','g','l'],['s','m','h']],'หินตะกอนผุพังเป็นตะกอนใหม่ได้โดยไม่ต้องเป็นหินแปรก่อน'],m:['จากหินแปร',[['m','d','w'],['m','g','l']],'หินแปรที่ถูกยกขึ้นมาบนผิวโลก ผุพังเป็นตะกอนได้']};
+sec(500,560,S=>{S.D=S.H-(V?84:30);const set=S.modes(Object.keys(WY).map(k=>[k,WY[k][0]]),(k,q)=>{const g=S.clear();S.say((k==='r'?'':'<b>มีหลายทาง</b> ')+WY[k][2],q);WY[k][1].forEach(a=>link(S,g,...a));dia(S,g,k==='r'?null:k);const u=[...new Set(WY[k][1].map(a=>a[2]))];let cx=14;u.forEach((p,i)=>{const x=V?20+(i%2)*190:cx,y=V?S.H-54+Math.floor(i/2)*22:S.H-14;R(g,x,y-9,16,8,PR[p][1],{rx:3});cx=x+36+T(g,x+22,y,PR[p][0],{a:'start',f:14}).getComputedTextLength()})});set('r',1)});
+/* 4 */
+const SR=[['ลาวาไหลออกจากปล่องภูเขาไฟแล้วเย็นตัว','i',g=>{D(g,'M-150 90L-24 -60H24L150 90Z','#7a5c45');D(g,'M-6 90V-56H6V90Z','#ff922b');D(g,'M4 -58Q40 0 130 78','none',{stroke:'#ff922b','stroke-width':14,'stroke-linecap':'round'})},'ลาวาเย็นตัวได้หินอัคนี'],['หลายพันปีผ่านไป หินแตกเป็นเม็ดเล็ก ไหลไปกับแม่น้ำ','d',g=>{D(g,'M-150 -40Q-20 -50 20 10T150 80','none',{stroke:'#4dabf7','stroke-width':44,'stroke-linecap':'round'});[[-110,-42],[-60,-36],[-10,-14],[24,16],[60,46],[110,66]].forEach(([x,y],i)=>C(g,x,y,8-i*.7,'#6b5b4a',{stroke:'#fff','stroke-width':1.5}))},'ผุพังและถูกพัดพา จึงเป็นตะกอน'],['เม็ดหินทับถมที่ก้นทะเล ถูกอัดและเชื่อมจนแข็ง','s',g=>{R(g,-150,-70,300,60,'#4d9de0');['#d9a066','#b98a5e','#e2c08e','#8c7a68'].forEach((c,i)=>R(g,-150,-10+i*25,300,25,c))},'ตะกอนที่อัดแน่นและเชื่อมกันคือหินตะกอน'],['แผ่นดินชนกัน หินถูกบีบอย่างแรงและร้อนขึ้น แต่ไม่หลอมเหลว','m',g=>{['#d9a066','#b98a5e','#e2c08e','#8c7a68'].forEach((c,i)=>D(g,`M-96 ${-50+i*28}q24 -40 48 0t48 0t48 0t48 0`,'none',{stroke:c,'stroke-width':26}));arrow(g,-150,0,-104,0,'#e5383b',9);arrow(g,150,0,104,0,'#e5383b',9)},'ความร้อนและความดันทำให้เป็นหินแปร']];
+sec(290,320,S=>{let k=0;const KY=['i','d','s','m'],dr=(ok,q)=>{const g=S.clear();T(g,W/2,34,`ตอนที่ ${k+1} จาก 4`,{f:18});SR[k][2](G(g,'',W/2,V?150:150,V?1.1:1.15));if(ok)chip(g,W/2,S.H-22,ND[SR[k][1]][0],'#2b8a3e');if(!ok)S.say(SR[k][0]+' ตอนนี้เป็นอะไร',q)};const set=choose(S,4,i=>{if(KY[i]===SR[k][1]){dr(1);S.say('ถูกต้อง '+SR[k][3])}else S.say('ยังไม่ใช่ อ่านเบาะแสอีกครั้ง: '+SR[k][0])});set(KY.map(a=>ND[a][0]));S.btn('ตอนต่อไป',()=>{k=(k+1)%4;dr(0)});dr(0,1)});
+const two=(a,b,c)=>g=>{G(g,a,W*.2,105,V?.8:1.1);arrow(g,W*.38,105,W*.62,105,c,8);G(g,b,W*.8,105,V?.8:1.1)};
+quiz([
+ ()=>({ask:'วัฏจักรหินคืออะไร',o:['การที่หินเปลี่ยนจากชนิดหนึ่งเป็นอีกชนิดได้','หินหมุนรอบตัวเอง','หินหายไปเรื่อย ๆ'],pic:g=>{const f=['granite','sandstone','gneiss'];f.forEach((k,i)=>{const a=-Math.PI/2+i*2.094;G(g,rockA(k),W/2+Math.cos(a)*86,112+Math.sin(a)*62,.55)})},why:'หินทั้งสามชนิดเปลี่ยนไปมาระหว่างกันได้'}),
+ ()=>({ask:'หินแกรนิตกลายเป็นทรายได้ด้วยกระบวนการใด',o:['ผุพังและพัดพา','หลอมเหลว','ความร้อนและความดัน'],pic:two(rockA('granite'),sedB(),'#2f6fdf'),why:'หินแตกเป็นเศษเล็กแล้วถูกน้ำพัดพา'}),
+ ()=>({ask:'หินทรายกลายเป็นหินควอร์ตไซต์ด้วยกระบวนการใด',o:['ความร้อนและความดัน','ผุพัง','เย็นตัว'],pic:two(rockA('sandstone'),rockA('quartzite'),'#e5383b'),why:'หินควอร์ตไซต์เป็นหินแปรของหินทราย'}),
+ ()=>({ask:'หินหนืดกลายเป็นหินอัคนีเมื่อใด',o:['เย็นตัวลง','ถูกอัดแน่น','ถูกน้ำพัด'],pic:two(magB(40),rockA('basalt'),'#0b7285'),why:'หินหลอมเหลวเย็นตัวแล้วแข็ง'}),
+ ()=>({ask:'หินอัคนีเปลี่ยนเป็นหินแปรโดยไม่ผ่านหินตะกอนได้หรือไม่',o:['ได้ ถ้าได้รับความร้อนและความดัน','ไม่ได้เลย','ได้เฉพาะในทะเล'],pic:two(rockA('granite'),rockA('gneiss'),'#e5383b'),why:'หินแกรนิตแปรเป็นหินไนส์ได้โดยตรง'}),
+ ()=>({ask:'หินชนิดใดผุพังเป็นตะกอนได้',o:['หินทุกชนิด','หินอัคนีเท่านั้น','หินแปรเท่านั้น'],pic:g=>['granite','sandstone','gneiss'].forEach((k,i)=>G(g,rockA(k),W*(.2+i*.3),105,V?.75:1)),why:'หินที่อยู่บนผิวโลกผุพังได้ทั้งหมด'}),
+ ()=>({ask:'หินแปรหลอมเหลวแล้วกลายเป็นอะไร',o:['หินหนืด','หินตะกอน','ทราย'],pic:g=>{two(rockA('gneiss'),'','#c2410c')(g);T(g,W*.8,122,'?',{f:46})},why:'หลอมเหลวเป็นหินหนืด เมื่อเย็นตัวจึงเป็นหินอัคนี'}),
+ ()=>({ask:'การเปลี่ยนชนิดของหินส่วนใหญ่ใช้เวลานานเท่าใด',o:['หลายพันถึงหลายล้านปี','หนึ่งสัปดาห์','หนึ่งชั่วโมง'],pic:g=>['#b98a5e','#d9a066','#8c7a68','#e2c08e','#a3835f'].forEach((c,i)=>R(g,W*.2,30+i*30,W*.6,30,c)),why:'จึงไม่เห็นหินเปลี่ยนชนิดในชั่วชีวิตคน'})]);
+boot();
+}
+</script>
+</body>
+</html>
