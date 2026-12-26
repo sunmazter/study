@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 1 แหล่งน้ำ · วิทยาศาสตร์โลกและอวกาศ ป.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 1 แหล่งน้ำ วิทยาศาสตร์โลกและอวกาศ ป.5 มี 2 บทเรียน น้ำบนโลกมีเท่าใด ใช้น้ำอย่างประหยัดและอนุรักษ์น้ำ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ป.5</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 1 แหล่งน้ำ</h1>
+      <p class="lead">น้ำบนโลกมีมาก แต่น้ำจืดที่เราใช้ได้สะดวกมีน้อยมาก จึงต้องใช้อย่างรู้คุณค่า</p>
+      <a class="go" href="01-water-on-earth.html">เริ่มบทที่ 1.1: น้ำบนโลกมีเท่าใด</a>
+      <div class="facts">
+        <div><b>2</b>บทเรียน</div>
+        <div><b>8</b>ภาพเคลื่อนไหว</div>
+        <div><b>16</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 360" role="img" aria-label="ภูเขาหิมะ แม่น้ำ บ้าน และเด็กถือหยดน้ำ"><defs><clipPath id="hc"><rect width="620" height="360" rx="26"/></clipPath></defs><g clip-path="url(#hc)"><rect x="0" y="0" width="620" height="360" fill="#a5d8ff" /><rect x="0" y="210" width="620" height="150" fill="#7fb77e" /><g transform="translate(560 54) rotate(0) scale(1)"><path d="M37.0 0.0L46.0 0.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M32.0 18.5L39.8 23.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M18.5 32.0L23.0 39.8" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M0.0 37.0L0.0 46.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-18.5 32.0L-23.0 39.8" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-32.0 18.5L-39.8 23.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-37.0 0.0L-46.0 0.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-32.0 -18.5L-39.8 -23.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-18.5 -32.0L-23.0 -39.8" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-0.0 -37.0L-0.0 -46.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M18.5 -32.0L23.0 -39.8" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M32.0 -18.5L39.8 -23.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><circle r="30" fill="#ffd43b" stroke="#ffa94d" stroke-width="3"/></g><path d="M0 210L110 70L190 150L260 90L370 210Z" fill="#8a7a63"/><path d="M78 110L110 70L146 106L112 124ZM232 114L260 90L292 122L262 130Z" fill="#fff"/><path d="M190 200Q260 240 200 270T300 360H620V300Q420 300 340 262Q280 226 230 200Z" fill="#3f8fd0"/><g transform="translate(430 236) rotate(0) scale(1.3)"><rect x="-34" y="-44" width="68" height="44" fill="#ffe8cc" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-44 -44L0 -78L44 -44Z" fill="#e8590c" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="-9" y="-26" width="18" height="26" fill="#8d5524"/><rect x="-28" y="-34" width="14" height="13" fill="#a5d8ff" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="15" y="-34" width="14" height="13" fill="#a5d8ff" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(520 240) rotate(0) scale(1.2)"><rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-17" cy="-44" r="17" fill="#40a35a"/><circle cx="17" cy="-44" r="17" fill="#40a35a"/></g><g transform="translate(450 330) rotate(0) scale(0.9)"><path d="M-34 -6H34L24 12H-24Z" fill="#e8590c" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -8V-52" stroke="#8d5524" stroke-width="4"/><path d="M4 -50Q30 -34 4 -14Z" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(110 320) rotate(0) scale(1.4)"><path d="M-7 0V-22M7 0V-22" stroke="#495057" stroke-width="8" stroke-linecap="round"/><path d="M-12 -44L-22 -24M12 -44L22 -24" stroke="#f1c39b" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="-14" y="-52" width="28" height="34" rx="9" fill="#2f6fdf"/><circle cy="-68" r="17" fill="#f1c39b"/><path d="M-17 -68a17 17 0 0 1 34 0c-8 -9 -26 -9 -34 0Z" fill="#3b2a1a"/><circle cx="-6" cy="-65" r="2" fill="#222"/><circle cx="6" cy="-65" r="2" fill="#222"/><path d="M-5 -58q5 5 10 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(170 280) rotate(0) scale(2.2)"><path transform="scale(1)" d="M0 -14Q11 1 11 6A11 11 0 0 1 -11 6Q-11 1 0 -14Z" fill="#1c7ed6" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">ว 3.2 ป.5/1</span></div>
+        <h3><small>บทที่ 1.1</small>น้ำบนโลกมีเท่าใด</h3>
+        <p>เปรียบเทียบปริมาณน้ำเค็ม น้ำจืด และน้ำที่นำมาใช้ได้สะดวก จากข้อมูลจริง</p>
+        <p class="an">ภาพเคลื่อนไหว: ตารางร้อยช่องแยกน้ำเค็มกับน้ำจืด แถบที่ขยายทีละชั้น ขวดน้ำหนึ่งลิตรเหลือหนึ่งหยด และแผนภูมิแท่ง</p>
+        <div class="st"><a href="01-water-on-earth.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">ว 3.2 ป.5/2</span></div>
+        <h3><small>บทที่ 1.2</small>ใช้น้ำอย่างประหยัดและอนุรักษ์น้ำ</h3>
+        <p>คำนวณน้ำที่บ้านใช้ในหนึ่งวัน เลือกวิธีลด ดูผลของน้ำเสีย และวางแผนดูแลแหล่งน้ำ</p>
+        <p class="an">ภาพเคลื่อนไหว: ถังน้ำที่ลดลงตามกิจกรรม แถบเทียบก่อนและหลัง คลองที่น้ำเปลี่ยนสี และชุมชนที่ปรับได้</p>
+        <div class="st"><a href="02-saving-water.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>การอ่านร้อยส่วนและแผนภูมิ</p></div>
+      <div><h3>ความปลอดภัย</h3><p>สำรวจแหล่งน้ำต้องไปกับผู้ใหญ่และไม่ลงน้ำ</p></div>
+      <div><h3>ใช้ต่อ</h3><p>วัฏจักรน้ำ ในหน่วยที่ 4</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 1 ของชุดวิทยาศาสตร์โลกและอวกาศ ป.5 · <a href="../02-clouds-dew/" style="color:inherit;font-weight:700">หน่วยที่ 2 เมฆ หมอก น้ำค้าง และน้ำค้างแข็ง →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ป.5</a></div></footer>
+</body>
+</html>
