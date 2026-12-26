@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 กลุ่มดาวและแผนที่ดาว · วิทยาศาสตร์โลกและอวกาศ ป.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 6 กลุ่มดาวและแผนที่ดาว วิทยาศาสตร์โลกและอวกาศ ป.5 มี 3 บทเรียน กลุ่มดาวเป็นรูปร่างได้อย่างไร ใช้แผนที่ดาว กลุ่มดาวในคืนหนึ่งและในรอบปี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ป.5</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 6 กลุ่มดาวและแผนที่ดาว</h1>
+      <p class="lead">กลุ่มดาวช่วยให้จำท้องฟ้าได้ แผนที่ดาวช่วยหาตำแหน่ง และแบบรูปของดาววนซ้ำทุกปี</p>
+      <a class="go" href="01-star-patterns.html">เริ่มบทที่ 6.1: กลุ่มดาวเป็นรูปร่างได้อย่างไร</a>
+      <div class="facts">
+        <div><b>3</b>บทเรียน</div>
+        <div><b>12</b>ภาพเคลื่อนไหว</div>
+        <div><b>24</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 360" role="img" aria-label="กลุ่มดาวนายพรานและกลุ่มดาวหมีใหญ่ เด็กถือแผนที่ดาว"><defs><clipPath id="hc"><rect width="620" height="360" rx="26"/></clipPath></defs><g clip-path="url(#hc)"><rect x="0" y="0" width="620" height="360" fill="#10173a" /><circle cx="257.3" cy="96.1" r="1.4" fill="#fff"/><circle cx="60.8" cy="31.6" r="1.7" fill="#fff"/><circle cx="121.3" cy="108.5" r="1.9" fill="#fff"/><circle cx="502.7" cy="276.5" r="2.4" fill="#fff"/><circle cx="5.5" cy="262.8" r="1.6" fill="#fff"/><circle cx="314.8" cy="248.0" r="2.1" fill="#fff"/><circle cx="488.7" cy="297.2" r="1.8" fill="#fff"/><circle cx="258.5" cy="300.7" r="0.9" fill="#fff"/><circle cx="602.8" cy="312.5" r="1.6" fill="#fff"/><circle cx="54.1" cy="92.1" r="2.3" fill="#fff"/><circle cx="584.2" cy="187.1" r="2.3" fill="#fff"/><circle cx="87.5" cy="219.5" r="0.8" fill="#fff"/><circle cx="196.4" cy="42.9" r="2.4" fill="#fff"/><circle cx="551.6" cy="225.7" r="1.4" fill="#fff"/><circle cx="550.9" cy="325.9" r="1.1" fill="#fff"/><circle cx="174.3" cy="338.8" r="1.0" fill="#fff"/><circle cx="293.8" cy="112.4" r="2.5" fill="#fff"/><circle cx="554.8" cy="238.5" r="2.2" fill="#fff"/><circle cx="196.2" cy="141.4" r="1.3" fill="#fff"/><circle cx="39.2" cy="111.2" r="1.6" fill="#fff"/><circle cx="524.9" cy="167.2" r="1.4" fill="#fff"/><circle cx="592.4" cy="10.1" r="1.0" fill="#fff"/><circle cx="104.7" cy="147.2" r="1.6" fill="#fff"/><circle cx="560.7" cy="90.1" r="2.4" fill="#fff"/><circle cx="347.7" cy="111.9" r="1.0" fill="#fff"/><circle cx="498.2" cy="301.6" r="1.0" fill="#fff"/><circle cx="436.5" cy="31.1" r="2.6" fill="#fff"/><circle cx="603.4" cy="92.7" r="1.1" fill="#fff"/><circle cx="274.0" cy="12.6" r="2.0" fill="#fff"/><circle cx="328.2" cy="28.2" r="2.0" fill="#fff"/><circle cx="72.4" cy="145.9" r="1.9" fill="#fff"/><circle cx="426.4" cy="91.4" r="1.3" fill="#fff"/><circle cx="240.9" cy="279.7" r="1.7" fill="#fff"/><circle cx="201.1" cy="16.8" r="1.6" fill="#fff"/><circle cx="142.7" cy="137.4" r="2.0" fill="#fff"/><circle cx="510.5" cy="270.0" r="2.3" fill="#fff"/><circle cx="297.2" cy="43.9" r="1.5" fill="#fff"/><circle cx="346.4" cy="16.0" r="1.1" fill="#fff"/><circle cx="390.5" cy="137.4" r="1.1" fill="#fff"/><circle cx="434.6" cy="167.3" r="1.8" fill="#fff"/><circle cx="119.9" cy="142.6" r="2.2" fill="#fff"/><circle cx="141.9" cy="41.9" r="1.7" fill="#fff"/><circle cx="506.1" cy="211.4" r="1.1" fill="#fff"/><circle cx="125.6" cy="302.4" r="2.0" fill="#fff"/><circle cx="601.2" cy="146.3" r="2.2" fill="#fff"/><g transform="translate(170 140) rotate(0) scale(1.15)"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-50,-90L42,-80" stroke="#74c0fc" stroke-width="2.5"/><path d="M-50,-90L-16,-4" stroke="#74c0fc" stroke-width="2.5"/><path d="M42,-80L20,-18" stroke="#74c0fc" stroke-width="2.5"/><path d="M-16,-4L2,-10" stroke="#74c0fc" stroke-width="2.5"/><path d="M2,-10L20,-18" stroke="#74c0fc" stroke-width="2.5"/><path d="M-16,-4L-36,78" stroke="#74c0fc" stroke-width="2.5"/><path d="M20,-18L52,68" stroke="#74c0fc" stroke-width="2.5"/><path d="M-36,78L52,68" stroke="#74c0fc" stroke-width="2.5"/><circle cx="-50" cy="-90" r="5" fill="#fff"/><circle cx="42" cy="-80" r="5" fill="#fff"/><circle cx="-16" cy="-4" r="5" fill="#fff"/><circle cx="2" cy="-10" r="5" fill="#fff"/><circle cx="20" cy="-18" r="5" fill="#fff"/><circle cx="-36" cy="78" r="5" fill="#fff"/><circle cx="52" cy="68" r="5" fill="#fff"/></g></g><g transform="translate(350 90) rotate(0) scale(1.15)"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M0,0L44,-14" stroke="#74c0fc" stroke-width="2.5"/><path d="M44,-14L84,0" stroke="#74c0fc" stroke-width="2.5"/><path d="M84,0L122,14" stroke="#74c0fc" stroke-width="2.5"/><path d="M122,14L126,58" stroke="#74c0fc" stroke-width="2.5"/><path d="M126,58L184,62" stroke="#74c0fc" stroke-width="2.5"/><path d="M184,62L194,18" stroke="#74c0fc" stroke-width="2.5"/><path d="M194,18L122,14" stroke="#74c0fc" stroke-width="2.5"/><circle cx="0" cy="0" r="5" fill="#fff"/><circle cx="44" cy="-14" r="5" fill="#fff"/><circle cx="84" cy="0" r="5" fill="#fff"/><circle cx="122" cy="14" r="5" fill="#fff"/><circle cx="126" cy="58" r="5" fill="#fff"/><circle cx="184" cy="62" r="5" fill="#fff"/><circle cx="194" cy="18" r="5" fill="#fff"/></g></g><rect x="0" y="310" width="620" height="50" fill="#1f3f33" /><g transform="translate(560 322) rotate(0) scale(1.5)"><rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-17" cy="-44" r="17" fill="#40a35a"/><circle cx="17" cy="-44" r="17" fill="#40a35a"/></g><g transform="translate(330 340) rotate(0) scale(1.4)"><path d="M-7 0V-22M7 0V-22" stroke="#495057" stroke-width="8" stroke-linecap="round"/><path d="M-12 -44L-22 -24M12 -46L26 -68" stroke="#f1c39b" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="-14" y="-52" width="28" height="34" rx="9" fill="#5f3dc4"/><circle cy="-68" r="17" fill="#f1c39b"/><path d="M-17 -68a17 17 0 0 1 34 0c-8 -9 -26 -9 -34 0Z" fill="#3b2a1a"/><circle cx="-6" cy="-65" r="2" fill="#222"/><circle cx="6" cy="-65" r="2" fill="#222"/><path d="M-5 -58q5 5 10 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(378 224) rotate(0) scale(1)"><circle r="30" fill="#e7f0ff" stroke="#5f3dc4" stroke-width="5"/><path d="M-14 -8L0 6L14 -12" stroke="#1c4fa0" stroke-width="3" fill="none"/><circle cx="-14" cy="-8" r="3"/><circle cy="6" r="3"/><circle cx="14" cy="-12" r="3"/></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">ว 3.1 ป.5/2</span></div>
+        <h3><small>บทที่ 6.1</small>กลุ่มดาวเป็นรูปร่างได้อย่างไร</h3>
+        <p>โยงดาวเป็นรูป หมุนดูว่าดาวอยู่ไกลไม่เท่ากัน และรู้จักชื่อไทยกับชื่อสากล</p>
+        <p class="an">ภาพเคลื่อนไหว: แตะดาวโยงเส้น กลุ่มดาวนายพรานที่หมุนไปมองด้านข้าง รูปเต่ากับนายพราน และท้องฟ้าจริงของกรุงเทพฯ</p>
+        <div class="st"><a href="01-star-patterns.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">ว 3.1 ป.5/2</span></div>
+        <h3><small>บทที่ 6.2</small>ใช้แผนที่ดาว</h3>
+        <p>วัดมุมเงยด้วยกำปั้น บอกทิศ หมุนแผ่นแผนที่ดาว และเทียบกับท้องฟ้าจริง</p>
+        <p class="an">ภาพเคลื่อนไหว: กำปั้นซ้อนกันวัดมุมเงย วงทิศกับมุมเงย แผ่นดาวที่หมุนตามวันและเวลา และแผนที่คู่กับท้องฟ้า</p>
+        <div class="st"><a href="02-star-map.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">ว 3.1 ป.5/2</span></div>
+        <h3><small>บทที่ 6.3</small>กลุ่มดาวในคืนหนึ่งและในรอบปี</h3>
+        <p>ดูกลุ่มดาวขึ้นและตกในคืนเดียว อ่านกราฟเวลาขึ้น และหาเดือนที่เห็นแต่ละกลุ่ม</p>
+        <p class="an">ภาพเคลื่อนไหว: ดาวเต่าเคลื่อนข้ามท้องฟ้า เทียบสามคืน กราฟเวลาขึ้น และตารางสิบสองเดือน</p>
+        <div class="st"><a href="03-yearly-pattern.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>การหาทิศ และการหมุนรอบตัวเองของโลก จาก ป.3</p></div>
+      <div><h3>ความปลอดภัย</h3><p>ดูดาวกลางคืนต้องมีผู้ปกครองไปด้วย</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ทรงกลมฟ้า ในชั้นมัธยม</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 6 ของชุดวิทยาศาสตร์โลกและอวกาศ ป.5 · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ป.5</a></div></footer>
+</body>
+</html>
