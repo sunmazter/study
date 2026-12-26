@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิทยาศาสตร์โลกและอวกาศ ม.6</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ มัธยมศึกษาปีที่ 6 มี 9 หน่วย 28 บทเรียน เอกภพและกาแล็กซี สมบัติของดาวฤกษ์ กำเนิดและวิวัฒนาการของดาวฤกษ์ ระบบสุริยะ เทคโนโลยีอวกาศและการประยุกต์ ทรงกลมฟ้า เวลา ตำแหน่งปรากฏของดาวเคราะห์ ออกแบบกิจกรรมดูดาว ทุกบทมีภาพเคลื่อนไหวและแบบฝึกคิด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ</a>
+      <h1 style="font-size:clamp(30px,4.6vw,46px)">วิทยาศาสตร์โลกและอวกาศ ม.6</h1>
+      <p class="lead">เอกภพ ดาวฤกษ์ ระบบสุริยะ เทคโนโลยีอวกาศ ทรงกลมฟ้า เวลา และการดูดาว ทุกบทปรับค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-universe-galaxies/01-big-bang.html">เริ่มบทที่ 1.1: กำเนิดและวิวัฒนาการของเอกภพ</a>
+      <div class="facts">
+        <div><b>9</b>หน่วย</div>
+        <div><b>28</b>บทเรียน</div>
+        <div><b>112</b>ภาพเคลื่อนไหว</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 430" role="img" aria-label="ภายในดวงอาทิตย์แบ่งเป็นชั้น"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="430" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="430" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="430.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><rect x="0.0" y="0.0" width="680.0" height="430.0" fill="#10173a"></rect><circle cx="276.7" cy="54.9" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="536.3" cy="269.6" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="654.0" cy="357.5" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="500.0" cy="21.8" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="372.2" cy="246.7" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="236.9" cy="197.3" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="663.4" cy="367.2" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="320.3" cy="286.8" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="264.9" cy="23.1" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="158.5" cy="54.9" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="107.1" cy="106.6" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="348.6" cy="223.0" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="459.1" cy="127.4" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="579.4" cy="25.6" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="554.7" cy="177.5" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="367.0" cy="315.6" r="0.8" fill="#fff" opacity="0.8"></circle><circle cx="12.2" cy="93.7" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="667.4" cy="248.2" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="664.8" cy="24.9" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="643.8" cy="170.7" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="641.3" cy="159.9" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="387.0" cy="311.4" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="50.4" cy="266.6" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="147.6" cy="101.2" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="461.4" cy="290.4" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="368.3" cy="26.6" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="365.1" cy="53.4" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="392.3" cy="43.2" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="337.1" cy="99.5" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="396.4" cy="120.0" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="381.9" cy="150.1" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="427.2" cy="400.6" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="412.8" cy="264.5" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="425.3" cy="190.9" r="1.5" fill="#fff" opacity="0.8"></circle><circle cx="19.8" cy="74.3" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="514.8" cy="28.2" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="553.3" cy="143.0" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="266.5" cy="193.3" r="1.4" fill="#fff" opacity="0.8"></circle><circle cx="585.2" cy="124.6" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="206.3" cy="297.2" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="588.5" cy="40.9" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="348.1" cy="333.0" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="9.5" cy="83.4" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="449.1" cy="18.1" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="666.0" cy="149.8" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="247.7" cy="288.5" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="380.1" cy="337.5" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="274.3" cy="319.0" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="86.1" cy="34.7" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="625.0" cy="233.8" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="666.6" cy="120.3" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="457.1" cy="215.3" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="549.8" cy="53.7" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="618.3" cy="201.8" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="155.9" cy="8.6" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="130.2" cy="352.8" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="70.3" cy="365.2" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="480.3" cy="190.6" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="50.0" cy="202.8" r="1.3" fill="#fff" opacity="0.8"></circle><circle cx="131.2" cy="326.3" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="473.1" cy="124.4" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="237.0" cy="11.9" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="195.4" cy="382.5" r="1.5" fill="#fff" opacity="0.8"></circle><circle cx="665.3" cy="405.9" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="342.2" cy="152.4" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="19.4" cy="258.8" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="480.8" cy="25.6" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="84.0" cy="263.9" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="361.1" cy="366.6" r="1.6" fill="#fff" opacity="0.8"></circle><circle cx="174.1" cy="219.3" r="1.7" fill="#fff" opacity="0.8"></circle><circle cx="212.1" cy="171.6" r="1.7" fill="#fff" opacity="0.8"></circle><circle cx="426.3" cy="382.5" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="431.7" cy="295.2" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="226.1" cy="385.7" r="1.2" fill="#fff" opacity="0.8"></circle><circle cx="180.4" cy="153.1" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="95.9" cy="413.7" r="0.8" fill="#fff" opacity="0.8"></circle><circle cx="54.5" cy="159.5" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="178.2" cy="306.8" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="662.2" cy="97.1" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="427.6" cy="40.6" r="0.9" fill="#fff" opacity="0.8"></circle><circle cx="475.5" cy="126.7" r="2.0" fill="#fff" opacity="0.8"></circle><circle cx="191.7" cy="301.5" r="1.9" fill="#fff" opacity="0.8"></circle><circle cx="137.2" cy="91.3" r="1.1" fill="#fff" opacity="0.8"></circle><circle cx="535.1" cy="279.4" r="1.0" fill="#fff" opacity="0.8"></circle><circle cx="250.0" cy="215.0" r="204.8" fill="#ff6b1f" opacity="0.35"></circle><g><circle cx="250.0" cy="215.0" r="195.0" fill="#ff922b" stroke="none" stroke-width="5"></circle></g><g><circle cx="250.0" cy="215.0" r="136.5" fill="#ffd43b" stroke="none" stroke-width="5"></circle></g><g><circle cx="250.0" cy="215.0" r="48.8" fill="#fff3bf" stroke="#fff" stroke-width="5"></circle></g><g transform="translate(415.8 215.0) rotate(90.0) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(399.3 286.9) rotate(115.7) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(353.3 344.6) rotate(141.4) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(286.9 376.6) rotate(167.1) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(213.1 376.6) rotate(192.9) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(146.7 344.6) rotate(218.6) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(100.7 286.9) rotate(244.3) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(84.3 215.0) rotate(270.0) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(100.7 143.1) rotate(295.7) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(146.6 85.4) rotate(321.4) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(213.1 53.4) rotate(347.1) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(286.9 53.4) rotate(372.8) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(353.3 85.4) rotate(398.6) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><g transform="translate(399.3 143.1) rotate(424.3) scale(1.000)" pointer-events="none"><path d="M-9 19.5V-11.7Q-9 -23.4 0 -23.4T9 -11.7V15.6" fill="none" stroke="#b5360a" stroke-width="3"></path><path d="M3 9.75L9 23.4L15 9.75Z" fill="#b5360a"></path></g><path d="M250.0 215.0L243.4 202.9L230.9 205.0L240.8 194.2L228.4 196.7L242.1 200.9L256.6 200.1L262.7 212.0L258.0 198.8L254.7 211.1L243.7 217.2L231.2 218.9L222.6 228.1L230.6 239.1L244.4 242.8L233.8 249.7L238.7 262.0L237.9 274.9L229.3 284.1" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linejoin="round" pointer-events="none"></path><g><rect x="538.0303115844727" y="178.0" width="63.93937683105469" height="34.0" fill="#c92a2a" rx="17"></rect><text x="570.0" y="202.0" class="tx" style="font-size:20px;fill:#fff;text-anchor:middle">แก่น</text></g><text x="570.0" y="239.0" class="tx" style="font-size:16px;fill:#dee2e6;text-anchor:middle">ถึง 0.25 ของรัศมี</text></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 9 หน่วย</h2>
+    <p>เรียงตามเล่มของรายวิชาเพิ่มเติมโลก ดาราศาสตร์ และอวกาศ ป้าย “พื้นฐาน + เพิ่มเติม” 15 บทใช้ได้ทั้งสองรายวิชา ป้าย “เพิ่มเติม” 13 บทสำหรับแผนที่เรียนรายวิชาเพิ่มเติม · “สาระ” บนการ์ดคือสาระโลก ดาราศาสตร์ และอวกาศ</p>
+    <p class="warn">ห้ามส่องกล้องไปที่ดวงอาทิตย์ถ้าไม่มีแผ่นกรองมาตรฐานปิดหน้ากล้อง และดูดาวกลางคืนต้องมีผู้ใหญ่ไปด้วย</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 1–3</span></div>
+        <h3><small>หน่วยที่ 1 · 4 บทเรียน</small>เอกภพและกาแล็กซี</h3>
+        <p>เอกภพขยายตัวจากสภาพร้อนและหนาแน่น เรารู้ได้จากกาแล็กซีและไมโครเวฟพื้นหลัง</p>
+        <p class="an">ภาพเคลื่อนไหว: เส้นเวลาบิกแบง เส้นสเปกตรัมเลื่อน กราฟฮับเบิล และทางช้างเผือก</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">1.1</span><a class="t" href="01-universe-galaxies/01-big-bang.html">กำเนิดและวิวัฒนาการของเอกภพ</a></li>
+          <li><span class="n">1.2</span><a class="t" href="01-universe-galaxies/02-hubble-law.html">หลักฐาน: กาแล็กซีเคลื่อนห่าง</a></li>
+          <li><span class="n">1.3</span><a class="t" href="01-universe-galaxies/03-cmb.html">หลักฐาน: ไมโครเวฟพื้นหลัง</a></li>
+          <li><span class="n">1.4</span><a class="t" href="01-universe-galaxies/04-milky-way.html">กาแล็กซีทางช้างเผือก</a></li>
+        </ul>
+        <div class="st"><a href="01-universe-galaxies/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 6–9</span></div>
+        <h3><small>หน่วยที่ 2 · 4 บทเรียน</small>สมบัติของดาวฤกษ์</h3>
+        <p>วัดความสว่าง ระยะทาง สี และสเปกตรัม แล้ววางดาวลงบนแผนภาพเดียว</p>
+        <p class="an">ภาพเคลื่อนไหว: โชติมาตร แพรัลแลกซ์ เส้นดูดกลืน และแผนภาพเฮิร์ตซปรุง-รัสเซลล์</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span> <span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">2.1</span><a class="t" href="02-star-properties/01-brightness-magnitude.html">ความส่องสว่างและโชติมาตร</a></li>
+          <li><span class="n">2.2</span><a class="t" href="02-star-properties/02-parallax.html">หาระยะทางด้วยแพรัลแลกซ์</a></li>
+          <li><span class="n">2.3</span><a class="t" href="02-star-properties/03-color-spectrum.html">สี อุณหภูมิผิว และสเปกตรัม</a></li>
+          <li><span class="n">2.4</span><a class="t" href="02-star-properties/04-hr-diagram.html">แผนภาพเฮิร์ตซปรุง-รัสเซลล์</a></li>
+        </ul>
+        <div class="st"><a href="02-star-properties/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 4, 5, 9</span></div>
+        <h3><small>หน่วยที่ 3 · 3 บทเรียน</small>กำเนิดและวิวัฒนาการของดาวฤกษ์</h3>
+        <p>แรงโน้มถ่วงกับแรงดันสู้กันตลอดชีวิตของดาว มวลตั้งต้นกำหนดจุดจบ</p>
+        <p class="an">ภาพเคลื่อนไหว: เนบิวลายุบตัว ลูกโซ่โปรตอน วัฏจักรคาร์บอน และจุดจบสามแบบ</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span> <span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">3.1</span><a class="t" href="03-star-evolution/01-star-birth.html">กำเนิดดาวฤกษ์</a></li>
+          <li><span class="n">3.2</span><a class="t" href="03-star-evolution/02-fusion.html">แหล่งพลังงานของดาวฤกษ์</a></li>
+          <li><span class="n">3.3</span><a class="t" href="03-star-evolution/03-life-cycle.html">วิวัฒนาการตามมวลตั้งต้น</a></li>
+        </ul>
+        <div class="st"><a href="03-star-evolution/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 10–12</span></div>
+        <h3><small>หน่วยที่ 4 · 5 บทเรียน</small>ระบบสุริยะ</h3>
+        <p>จากเมฆฝุ่นเป็นดาวเคราะห์ กฎการโคจร และดวงอาทิตย์ที่ส่งผลถึงโลก</p>
+        <p class="an">ภาพเคลื่อนไหว: แนวหิมะ เขตเอื้ออาศัย กฎเคพเลอร์ ชั้นของดวงอาทิตย์ และพายุสุริยะ</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span> <span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">4.1</span><a class="t" href="04-solar-system/01-formation-zones.html">กำเนิดและการแบ่งเขตบริวาร</a></li>
+          <li><span class="n">4.2</span><a class="t" href="04-solar-system/02-habitable-zone.html">ดาวเคราะห์ที่เอื้อต่อชีวิต</a></li>
+          <li><span class="n">4.3</span><a class="t" href="04-solar-system/03-kepler-newton.html">กฎเคพเลอร์และกฎความโน้มถ่วง</a></li>
+          <li><span class="n">4.4</span><a class="t" href="04-solar-system/04-sun-structure.html">โครงสร้างของดวงอาทิตย์</a></li>
+          <li><span class="n">4.5</span><a class="t" href="04-solar-system/05-solar-wind.html">ลมสุริยะ พายุสุริยะ และโลก</a></li>
+        </ul>
+        <div class="st"><a href="04-solar-system/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 18</span></div>
+        <h3><small>หน่วยที่ 5 · 3 บทเรียน</small>เทคโนโลยีอวกาศและการประยุกต์</h3>
+        <p>กล้องหลายช่วงคลื่น ดาวเทียม และสถานีอวกาศ ให้ความรู้และของใช้บนโลก</p>
+        <p class="an">ภาพเคลื่อนไหว: หน้าต่างบรรยากาศ ความเร็วโคจร รอยทางดาวเทียม และขยะอวกาศ</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">5.1</span><a class="t" href="05-space-technology/01-telescopes.html">กล้องโทรทรรศน์หลายช่วงคลื่น</a></li>
+          <li><span class="n">5.2</span><a class="t" href="05-space-technology/02-spacecraft.html">ดาวเทียม ยานอวกาศ และสถานีอวกาศ</a></li>
+          <li><span class="n">5.3</span><a class="t" href="05-space-technology/03-applications.html">ประยุกต์ใช้บนโลก</a></li>
+        </ul>
+        <div class="st"><a href="05-space-technology/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 13–14</span></div>
+        <h3><small>หน่วยที่ 6 · 3 บทเรียน</small>ทรงกลมฟ้า</h3>
+        <p>บอกตำแหน่งดาวได้สองระบบ และทำนายเส้นทางขึ้นตกจากละติจูดของผู้สังเกต</p>
+        <p class="an">ภาพเคลื่อนไหว: มุมทิศ มุมเงย ไรต์แอสเซนชัน เดคลิเนชัน และเส้นทางดาวทั้งคืน</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">6.1</span><a class="t" href="06-celestial-sphere/01-horizontal-coordinates.html">พิกัดขอบฟ้า</a></li>
+          <li><span class="n">6.2</span><a class="t" href="06-celestial-sphere/02-equatorial-coordinates.html">พิกัดศูนย์สูตร</a></li>
+          <li><span class="n">6.3</span><a class="t" href="06-celestial-sphere/03-daily-paths.html">เส้นทางขึ้นตกของดวงอาทิตย์และดาว</a></li>
+        </ul>
+        <div class="st"><a href="06-celestial-sphere/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 15–16</span></div>
+        <h3><small>หน่วยที่ 7 · 2 บทเรียน</small>เวลา</h3>
+        <p>นาฬิกาแดดกับนาฬิกาข้อมือไม่ตรงกัน เพราะวงโคจรรี แกนเอียง และเขตเวลา</p>
+        <p class="an">ภาพเคลื่อนไหว: วันดาราคติ สมการเวลา อะนาเล็มมา และเขตเวลาของโลก</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">7.1</span><a class="t" href="07-time/01-apparent-solar-time.html">เวลาสุริยคติปรากฏ</a></li>
+          <li><span class="n">7.2</span><a class="t" href="07-time/02-mean-time-zones.html">เวลาปานกลางและเขตเวลา</a></li>
+        </ul>
+        <div class="st"><a href="07-time/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 17</span></div>
+        <h3><small>หน่วยที่ 8 · 3 บทเรียน</small>ตำแหน่งปรากฏของดาวเคราะห์</h3>
+        <p>มุมห่างจากดวงอาทิตย์บอกได้ว่าจะเห็นดาวเคราะห์ดวงใด เวลาใด และนานเท่าใด</p>
+        <p class="an">ภาพเคลื่อนไหว: มุมห่าง เฟสของดาวศุกร์ การเคลื่อนถอยหลัง และช่วงใกล้ตรงข้าม</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">8.1</span><a class="t" href="08-planet-positions/01-elongation.html">มุมห่าง</a></li>
+          <li><span class="n">8.2</span><a class="t" href="08-planet-positions/02-inner-planets.html">ดาวเคราะห์วงใน</a></li>
+          <li><span class="n">8.3</span><a class="t" href="08-planet-positions/03-outer-planets.html">ดาวเคราะห์วงนอก</a></li>
+        </ul>
+        <div class="st"><a href="08-planet-positions/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">สาระ 3 ข้อ 19</span></div>
+        <h3><small>หน่วยที่ 9</small>ออกแบบกิจกรรมดูดาว</h3>
+        <p>เลือกคืนจากเฟสดวงจันทร์ เลือกวัตถุ เลือกกล้อง และจัดตารางดูดาวหนึ่งคืน</p>
+        <p class="an">ภาพเคลื่อนไหว: จำนวนดาวที่เห็น กราฟมุมเงย ภาพในกล้อง และตารางกิจกรรม</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="09-skywatching.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ทำนายก่อน</h3><p>บอกว่าคิดว่าจะเกิดอะไร พร้อมเหตุผล ก่อนกดปุ่มหรือเลื่อนแถบ</p></div>
+      <div><h3>เปลี่ยนทีละค่า</h3><p>ปรับตัวแปรครั้งละหนึ่งค่า จดผล แล้วสรุปความสัมพันธ์</p></div>
+      <div><h3>เทียบกับข้อมูลจริง</h3><p>ส่วนสำหรับครูบอกแหล่งข้อมูลและสิ่งที่แบบจำลองละไว้</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">ชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ ม.6 · <a href="../10-m5/" style="color:inherit;font-weight:700">← ชั้น ม.5</a></div></footer>
+</body>
+</html>

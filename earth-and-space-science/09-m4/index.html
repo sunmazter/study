@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิทยาศาสตร์โลกและอวกาศ ม.4</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ มัธยมศึกษาปีที่ 4 มี 8 หน่วย 30 บทเรียน โครงสร้างโลก การแปรสัณฐานของแผ่นธรณี ธรณีพิบัติภัย การลำดับเหตุการณ์ทางธรณีวิทยา ทรัพยากรแร่ ทรัพยากรหิน ปิโตรเลียมและถ่านหิน แผนที่ภูมิประเทศและแผนที่ธรณีวิทยา ทุกบทมีภาพเคลื่อนไหวและแบบฝึกคิด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ</a>
+      <h1 style="font-size:clamp(30px,4.6vw,46px)">วิทยาศาสตร์โลกและอวกาศ ม.4</h1>
+      <p class="lead">โครงสร้างโลก แผ่นธรณี ธรณีพิบัติภัย ธรณีประวัติ แร่ หิน ปิโตรเลียม และแผนที่ ทุกบทปรับค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-earth-structure/01-evidence.html">เริ่มบทที่ 1.1: เราศึกษาภายในโลกจากอะไร</a>
+      <div class="facts">
+        <div><b>8</b>หน่วย</div>
+        <div><b>30</b>บทเรียน</div>
+        <div><b>120</b>ภาพเคลื่อนไหว</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 400" role="img" aria-label="ภูเขาไฟกรวยสลับชั้นผ่าให้เห็นข้างใน"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="400" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="400" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="400.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><rect x="0.0" y="0.0" width="680.0" height="400.0" fill="#d4ecff"></rect><rect x="0.0" y="350.0" width="680.0" height="50.0" fill="#7fae62"></rect><path d="M115.6 350Q259.216 275.6 328 102H352Q420.784 275.6 564.4 350Z" fill="#5c6770" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M138.04 350Q267.2944 283.03999999999996 328 126.79999999999998H352Q412.7056 283.03999999999996 541.96 350Z" fill="#b08968" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M160.48 350Q275.3728 290.48 328 151.6H352Q404.6272 290.48 519.52 350Z" fill="#5c6770" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M182.92000000000002 350Q283.45120000000003 297.92 328 176.4H352Q396.54879999999997 297.92 497.08 350Z" fill="#b08968" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M205.36 350Q291.5296 305.36 328 201.20000000000002H352Q388.4704 305.36 474.64 350Z" fill="#5c6770" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M227.8 350Q299.608 312.8 328 226H352Q380.392 312.8 452.2 350Z" fill="#b08968" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M250.24 350Q307.6864 320.24 328 250.8H352Q372.3136 320.24 429.76 350Z" fill="#5c6770" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M272.68 350Q315.7648 327.68 328 275.6H352Q364.2352 327.68 407.32 350Z" fill="#b08968" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M295.12 350Q323.8432 335.12 328 300.4H352Q356.1568 335.12 384.88 350Z" fill="#5c6770" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M317.56 350Q331.9216 342.56 328 325.2H352Q348.0784 342.56 362.44 350Z" fill="#b08968" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><rect x="335.0" y="102.0" width="10.0" height="248.0" fill="#ff6b35"></rect><text x="340.0" y="36.0" class="tx" style="font-size:24px;fill:#22313f;text-anchor:middle">กรวยสลับชั้น</text></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 8 หน่วย</h2>
+    <p>เรียงตามเล่มของรายวิชาเพิ่มเติมโลก ดาราศาสตร์ และอวกาศ ป้าย “พื้นฐาน + เพิ่มเติม” 13 บทใช้ได้ทั้งสองรายวิชา ป้าย “เพิ่มเติม” 17 บทสำหรับแผนที่เรียนรายวิชาเพิ่มเติม · “สาระ” บนการ์ดคือสาระโลก ดาราศาสตร์ และอวกาศ</p>
+    <p class="warn">ไม่ทุบหินโดยไม่มีแว่นนิรภัย ไม่เก็บหินหรือซากดึกดำบรรพ์จากอุทยาน และออกภาคสนามกับครูเสมอ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 1</span></div>
+        <h3><small>หน่วยที่ 1 · 3 บทเรียน</small>โครงสร้างโลก</h3>
+        <p>คลื่นไหวสะเทือนและหินแปลกปลอมบอกได้ว่าลึกลงไปมีอะไร แม้เจาะไปไม่ถึง</p>
+        <p class="an">ภาพเคลื่อนไหว: คลื่น P และ S เขตอับคลื่น ความเร็วกับความลึก และการแบ่งชั้นสองแบบ</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">1.1</span><a class="t" href="01-earth-structure/01-evidence.html">เราศึกษาภายในโลกจากอะไร</a></li>
+          <li><span class="n">1.2</span><a class="t" href="01-earth-structure/02-seismic-waves.html">คลื่นไหวสะเทือนในโลก</a></li>
+          <li><span class="n">1.3</span><a class="t" href="01-earth-structure/03-layers.html">แบ่งชั้นโลกสองแบบ</a></li>
+        </ul>
+        <div class="st"><a href="01-earth-structure/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 2–3</span></div>
+        <h3><small>หน่วยที่ 2 · 5 บทเรียน</small>การแปรสัณฐานของแผ่นธรณี</h3>
+        <p>ทวีปเคลื่อน พื้นสมุทรแผ่ขยาย และแผ่นธรณีชน แยก หรือเฉือนกันอยู่ตลอดเวลา</p>
+        <p class="an">ภาพเคลื่อนไหว: ทวีปต่อกัน แถบแม่เหล็ก แรงดึงแผ่น รอยต่อสามแบบ และรอยเลื่อน</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">2.1</span><a class="t" href="02-plate-tectonics/01-continental-drift.html">ทวีปเลื่อน</a></li>
+          <li><span class="n">2.2</span><a class="t" href="02-plate-tectonics/02-seafloor-spreading.html">การแผ่ขยายพื้นสมุทร</a></li>
+          <li><span class="n">2.3</span><a class="t" href="02-plate-tectonics/03-plate-motion.html">แผ่นธรณีเคลื่อนที่ได้อย่างไร</a></li>
+          <li><span class="n">2.4</span><a class="t" href="02-plate-tectonics/04-boundaries.html">แนวรอยต่อสามแบบ</a></li>
+          <li><span class="n">2.5</span><a class="t" href="02-plate-tectonics/05-geologic-structures.html">ธรณีโครงสร้าง</a></li>
+        </ul>
+        <div class="st"><a href="02-plate-tectonics/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k haz">ภัยและสิ่งแวดล้อม</span><span class="lv">สาระ 1 ข้อ 5–7</span></div>
+        <h3><small>หน่วยที่ 3 · 5 บทเรียน</small>ธรณีพิบัติภัย</h3>
+        <p>เข้าใจภูเขาไฟ แผ่นดินไหว และสึนามิ เพื่อประเมินความเสี่ยงและเตรียมตัว</p>
+        <p class="an">ภาพเคลื่อนไหว: หินหนืด กรวยภูเขาไฟ รอยเลื่อนในไทย ขนาดกับความรุนแรง และคลื่นสึนามิ</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">3.1</span><a class="t" href="03-geohazards/01-volcanoes.html">ภูเขาไฟเกิดขึ้นอย่างไร</a></li>
+          <li><span class="n">3.2</span><a class="t" href="03-geohazards/02-volcano-types.html">ความรุนแรง รูปร่าง และการรับมือ</a></li>
+          <li><span class="n">3.3</span><a class="t" href="03-geohazards/03-earthquakes.html">แผ่นดินไหวเกิดขึ้นอย่างไร</a></li>
+          <li><span class="n">3.4</span><a class="t" href="03-geohazards/04-magnitude-intensity.html">ขนาด ความรุนแรง และการป้องกัน</a></li>
+          <li><span class="n">3.5</span><a class="t" href="03-geohazards/05-tsunami.html">สึนามิ</a></li>
+        </ul>
+        <div class="st"><a href="03-geohazards/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 4</span></div>
+        <h3><small>หน่วยที่ 4 · 4 บทเรียน</small>การลำดับเหตุการณ์ทางธรณีวิทยา</h3>
+        <p>ชั้นหิน ซากดึกดำบรรพ์ และธาตุกัมมันตรังสี ช่วยเล่าประวัติของโลกตามลำดับ</p>
+        <p class="an">ภาพเคลื่อนไหว: ลำดับชั้นหิน รอยชั้นไม่ต่อเนื่อง ครึ่งชีวิต และมาตราธรณีกาล</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">4.1</span><a class="t" href="04-geologic-history/01-relative-dating.html">ลำดับชั้นหินและอายุเปรียบเทียบ</a></li>
+          <li><span class="n">4.2</span><a class="t" href="04-geologic-history/02-unconformities.html">รอยชั้นไม่ต่อเนื่อง</a></li>
+          <li><span class="n">4.3</span><a class="t" href="04-geologic-history/03-absolute-dating.html">อายุสัมบูรณ์และมาตราธรณีกาล</a></li>
+          <li><span class="n">4.4</span><a class="t" href="04-geologic-history/04-correlation.html">เทียบสัมพันธ์ชั้นหินและธรณีประวัติ</a></li>
+        </ul>
+        <div class="st"><a href="04-geologic-history/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 8</span></div>
+        <h3><small>หน่วยที่ 5 · 2 บทเรียน</small>ทรัพยากรแร่</h3>
+        <p>ทดสอบความแข็ง สีผง และความหนาแน่น เพื่อระบุแร่ แล้วตามไปดูว่าแร่กลายเป็นของใช้ได้อย่างไร</p>
+        <p class="an">ภาพเคลื่อนไหว: ขูดทดสอบ ชั่งในน้ำ จากสินแร่ถึงโลหะ และแหล่งแร่ในไทย</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">5.1</span><a class="t" href="05-minerals/01-identify-minerals.html">ตรวจสอบสมบัติของแร่</a></li>
+          <li><span class="n">5.2</span><a class="t" href="05-minerals/02-using-minerals.html">ประโยชน์ของทรัพยากรแร่</a></li>
+        </ul>
+        <div class="st"><a href="05-minerals/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 9</span></div>
+        <h3><small>หน่วยที่ 6 · 4 บทเรียน</small>ทรัพยากรหิน</h3>
+        <p>เนื้อหินบอกที่มา อ่านขนาดผลึก เม็ดตะกอน และริ้วขนาน แล้วระบุชื่อหินได้</p>
+        <p class="an">ภาพเคลื่อนไหว: ผลึกโตเมื่อเย็นช้า ตะกอนเรียงขนาด หินแปรตามความลึก และเลือกหินใช้งาน</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">6.1</span><a class="t" href="06-rocks/01-igneous.html">หินอัคนี</a></li>
+          <li><span class="n">6.2</span><a class="t" href="06-rocks/02-sedimentary.html">หินตะกอน</a></li>
+          <li><span class="n">6.3</span><a class="t" href="06-rocks/03-metamorphic.html">หินแปร</a></li>
+          <li><span class="n">6.4</span><a class="t" href="06-rocks/04-identify-use-rocks.html">ระบุชื่อหินและใช้ประโยชน์</a></li>
+        </ul>
+        <div class="st"><a href="06-rocks/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 10–11</span></div>
+        <h3><small>หน่วยที่ 7 · 3 บทเรียน</small>ปิโตรเลียมและถ่านหิน</h3>
+        <p>ปิโตรเลียมต้องมีครบทั้งหินต้นกำเนิด หินกักเก็บ หินปิดกั้น และกับดัก</p>
+        <p class="an">ภาพเคลื่อนไหว: ช่วงเกิดน้ำมัน การสะสมในกับดัก คลื่นสะท้อน หลุมเจาะ และถ่านหิน</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">7.1</span><a class="t" href="07-petroleum-coal/01-petroleum-system.html">ระบบปิโตรเลียม</a></li>
+          <li><span class="n">7.2</span><a class="t" href="07-petroleum-coal/02-exploration.html">การสำรวจ</a></li>
+          <li><span class="n">7.3</span><a class="t" href="07-petroleum-coal/03-coal-products.html">ถ่านหินและการใช้ประโยชน์</a></li>
+        </ul>
+        <div class="st"><a href="07-petroleum-coal/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 12</span></div>
+        <h3><small>หน่วยที่ 8 · 4 บทเรียน</small>แผนที่ภูมิประเทศและแผนที่ธรณีวิทยา</h3>
+        <p>อ่านเส้นชั้นความสูงและสีของหมวดหิน แล้วใช้แผนที่ตัดสินใจเรื่องจริง</p>
+        <p class="an">ภาพเคลื่อนไหว: พิกัด เส้นชั้นความสูง ภาพตัดขวาง และแผนที่เสี่ยงดินถล่ม</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <ul class="ls">
+          <li><span class="n">8.1</span><a class="t" href="08-maps/01-map-basics.html">องค์ประกอบของแผนที่</a></li>
+          <li><span class="n">8.2</span><a class="t" href="08-maps/02-contours.html">เส้นชั้นความสูง</a></li>
+          <li><span class="n">8.3</span><a class="t" href="08-maps/03-geologic-maps.html">แผนที่ธรณีวิทยา</a></li>
+          <li><span class="n">8.4</span><a class="t" href="08-maps/04-using-maps.html">ใช้แผนที่ตัดสินใจ</a></li>
+        </ul>
+        <div class="st"><a href="08-maps/">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ทำนายก่อน</h3><p>บอกว่าคิดว่าจะเกิดอะไร พร้อมเหตุผล ก่อนกดปุ่มหรือเลื่อนแถบ</p></div>
+      <div><h3>เปลี่ยนทีละค่า</h3><p>ปรับตัวแปรครั้งละหนึ่งค่า จดผล แล้วสรุปความสัมพันธ์</p></div>
+      <div><h3>เทียบกับข้อมูลจริง</h3><p>ส่วนสำหรับครูบอกแหล่งข้อมูลและสิ่งที่แบบจำลองละไว้</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">ชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ ม.4 · <a href="../10-m5/" style="color:inherit;font-weight:700">ต่อชั้น ม.5 →</a> · <a href="../08-m3/" style="color:inherit;font-weight:700">← ชั้น ม.3</a></div></footer>
+</body>
+</html>

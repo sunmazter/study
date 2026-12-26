@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิทยาศาสตร์โลกและอวกาศ ป.3</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ ประถมศึกษาปีที่ 3 มี 5 หน่วย 8 บทเรียน อากาศรอบตัวเรา มลพิษทางอากาศ ลมเกิดขึ้นได้อย่างไร ประโยชน์และโทษของลม เส้นทางขึ้นและตกของดวงอาทิตย์ โลกหมุนรอบตัวเอง กลางวันและกลางคืน กำหนดทิศจากดวงอาทิตย์ ดวงอาทิตย์สำคัญอย่างไร ทุกบทมีภาพเคลื่อนไหวและเกม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ</a>
+      <h1 style="font-size:clamp(30px,4.6vw,46px)">วิทยาศาสตร์โลกและอวกาศ ป.3</h1>
+      <p class="lead">อากาศและมลพิษ ลม การหมุนของโลก และประโยชน์ของดวงอาทิตย์ ทุกบทลองปรับค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-air.html">เริ่มหน่วยที่ 1: อากาศรอบตัวเรา</a>
+      <div class="facts">
+        <div><b>5</b>หน่วย</div>
+        <div><b>8</b>บทเรียน</div>
+        <div><b>32</b>ภาพเคลื่อนไหว</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 360" role="img" aria-label="กังหันลม ต้นไม้ เด็ก และโลกที่สว่างครึ่งหนึ่ง"><defs><clipPath id="hc"><rect width="620" height="360" rx="26"/></clipPath></defs><g clip-path="url(#hc)"><rect x="0" y="0" width="620" height="360" fill="#5fb3f7" /><path d="M40 60h70" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M90 95h70" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M140 130h70" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="0" y="280" width="620" height="80" fill="#7fb77e" /><g transform="translate(330 80) rotate(0) scale(1)"><path d="M43.0 0.0L52.0 0.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M37.2 21.5L45.0 26.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M21.5 37.2L26.0 45.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M0.0 43.0L0.0 52.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-21.5 37.2L-26.0 45.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-37.2 21.5L-45.0 26.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-43.0 0.0L-52.0 0.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-37.2 -21.5L-45.0 -26.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-21.5 -37.2L-26.0 -45.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-0.0 -43.0L-0.0 -52.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M21.5 -37.2L26.0 -45.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M37.2 -21.5L45.0 -26.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><circle r="36" fill="#ffd43b" stroke="#ffa94d" stroke-width="3"/></g><g transform="translate(140 316) rotate(0) scale(1.15)"><path d="M-9 0L-4 -190H4L9 0Z" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/><g transform="translate(0 -190) rotate(18) scale(1)"><path transform="rotate(0)" d="M0 0Q16 -30 5 -92Q-6 -40 -5 0Z" fill="#fff" stroke="#868e96" stroke-width="2"/><path transform="rotate(120)" d="M0 0Q16 -30 5 -92Q-6 -40 -5 0Z" fill="#fff" stroke="#868e96" stroke-width="2"/><path transform="rotate(240)" d="M0 0Q16 -30 5 -92Q-6 -40 -5 0Z" fill="#fff" stroke="#868e96" stroke-width="2"/><circle r="9" fill="#868e96"/></g></g><g transform="translate(270 300) rotate(6) scale(1.5)"><rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-17" cy="-44" r="17" fill="#40a35a"/><circle cx="17" cy="-44" r="17" fill="#40a35a"/></g><g transform="translate(500 170) rotate(0) scale(1)"><circle r="104" fill="#10173a"/><circle cx="0.0" cy="8.0" r="1.4" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.7" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.9" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.4" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.6" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.1" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.8" fill="#fff"/><circle cx="0.0" cy="8.0" r="0.9" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.6" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.3" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.3" fill="#fff"/><circle cx="0.0" cy="8.0" r="0.8" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.4" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.4" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.1" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.5" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.2" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.3" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.6" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.4" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.6" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.4" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.6" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.1" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.9" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.3" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.7" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.6" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.3" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.5" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.1" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.1" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.8" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.2" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.7" fill="#fff"/><circle cx="0.0" cy="8.0" r="1.1" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.0" fill="#fff"/><circle cx="0.0" cy="8.0" r="2.2" fill="#fff"/></g><g transform="translate(500 170) rotate(-8) scale(1)"><circle r="80" fill="#3b8fd9"/><path d="M-60 -40Q-20 -76 10 -60Q4 -30 -16 -22Q-20 6 -40 0Q-66 -8 -60 -40ZM14 -10Q50 -26 66 0Q58 40 30 50Q14 30 14 -10ZM-40 30Q-14 22 -10 46Q-24 66 -40 54Z" fill="#5aa85f"/><path d="M0 -80A80 80 0 0 1 0 80Z" fill="#0b1437" opacity=".6"/><path d="M0 -96V-80M0 80V96" stroke="#adb5bd" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(360 324) rotate(0) scale(1.3)"><path d="M-7 0V-22M7 0V-22" stroke="#495057" stroke-width="8" stroke-linecap="round"/><path d="M-12 -44L-22 -24M12 -44L22 -24" stroke="#f1c39b" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="-14" y="-52" width="28" height="34" rx="9" fill="#e8590c"/><circle cy="-68" r="17" fill="#f1c39b"/><path d="M-17 -68a17 17 0 0 1 34 0c-8 -9 -26 -9 -34 0Z" fill="#3b2a1a"/><circle cx="-6" cy="-65" r="2" fill="#222"/><circle cx="6" cy="-65" r="2" fill="#222"/><path d="M-5 -58q5 5 10 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 5 หน่วย</h2>
+    <p>เรียงตามตัวชี้วัดของหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560) สาระที่ 3 วิทยาศาสตร์โลกและอวกาศ</p>
+    <p class="warn">ห้ามมองดวงอาทิตย์โดยตรง แม้ใส่แว่นกันแดด เพราะทำร้ายตาได้ ให้ดูแสงและเงาแทน</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">ว 3.2 ป.3/1</span></div>
+        <h3><small>หน่วยที่ 1</small>อากาศรอบตัวเรา</h3>
+        <p>หาหลักฐานว่าอากาศมีจริง รู้จักแก๊ส ไอน้ำ และฝุ่นในอากาศ และความสำคัญของอากาศ</p>
+        <p class="an">ภาพเคลื่อนไหว: กดแก้วคว่ำลงน้ำแล้วกระดาษไม่เปียก ช่องร้อยช่องแทนแก๊สในอากาศ เทียนในครอบแก้วสองขนาด และอากาศของสี่สถานที่</p>
+        <div class="st"><a href="01-air.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k haz">ภัยและสิ่งแวดล้อม</span><span class="lv">ว 3.2 ป.3/1–2</span></div>
+        <h3><small>หน่วยที่ 2</small>มลพิษทางอากาศ</h3>
+        <p>แหล่งที่มาของฝุ่นและควัน ผลต่อร่างกาย การอ่านสีคุณภาพอากาศ และวิธีช่วยลดมลพิษ</p>
+        <p class="an">ภาพเคลื่อนไหว: เปิดปิดแหล่งกำเนิดในเมือง ฝุ่นสามขนาดเข้าไปในร่างกาย ป้ายคุณภาพอากาศห้าสี และเมืองที่ฟ้าใสขึ้น</p>
+        <div class="st"><a href="02-air-pollution.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">ว 3.2 ป.3/3–4</span></div>
+        <h3><small>หน่วยที่ 3 · 2 บทเรียน</small>ลม</h3>
+        <p>ลมเกิดขึ้นได้อย่างไร และลมให้ทั้งประโยชน์และโทษอย่างไร</p>
+        <p class="an">ภาพเคลื่อนไหว: กล่องลม จุดอากาศร้อนลอยขึ้น กังหันลมผลิตไฟฟ้า และลมห้าระดับ</p>
+        <ul class="ls">
+          <li><span class="n">3.1</span><a class="t" href="03-wind/01-how-wind-forms.html">ลมเกิดขึ้นได้อย่างไร</a></li>
+          <li><span class="n">3.2</span><a class="t" href="03-wind/02-wind-uses-harms.html">ประโยชน์และโทษของลม</a></li>
+        </ul>
+        <div class="st"><a href="03-wind/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">ว 3.1 ป.3/1–2</span></div>
+        <h3><small>หน่วยที่ 4 · 3 บทเรียน</small>ดวงอาทิตย์กับการหมุนของโลก</h3>
+        <p>ดวงอาทิตย์ขึ้นและตกทุกวันเพราะโลกหมุนรอบตัวเอง เราใช้สิ่งนี้บอกกลางวันกลางคืนและทิศได้</p>
+        <p class="an">ภาพเคลื่อนไหว: ดวงอาทิตย์เคลื่อนข้ามฟ้า โลกหมุนเข้าหาแสง และหาทิศด้วยการยื่นแขน</p>
+        <ul class="ls">
+          <li><span class="n">4.1</span><a class="t" href="04-sun-and-earth/01-sunrise-sunset.html">เส้นทางขึ้นและตกของดวงอาทิตย์</a></li>
+          <li><span class="n">4.2</span><a class="t" href="04-sun-and-earth/02-day-and-night.html">โลกหมุนรอบตัวเอง กลางวันและกลางคืน</a></li>
+          <li><span class="n">4.3</span><a class="t" href="04-sun-and-earth/03-directions.html">กำหนดทิศจากดวงอาทิตย์</a></li>
+        </ul>
+        <div class="st"><a href="04-sun-and-earth/">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k sky">ท้องฟ้า</span><span class="lv">ว 3.1 ป.3/3</span></div>
+        <h3><small>หน่วยที่ 5</small>ดวงอาทิตย์สำคัญอย่างไร</h3>
+        <p>แสงและความร้อนจากดวงอาทิตย์ช่วยให้พืชสร้างอาหาร ให้ความอบอุ่น และใช้ทำงานได้หลายอย่าง</p>
+        <p class="an">ภาพเคลื่อนไหว: ต่อเส้นทางอาหารจากแสงอาทิตย์ เทียบอุณหภูมิกลางแดดกับในร่ม นาเกลือ กล้วยตาก เซลล์สุริยะ และลดแสงอาทิตย์ลง</p>
+        <div class="st"><a href="05-sun-benefits.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ทายก่อน</h3><p>ให้เด็กบอกว่าคิดว่าจะเกิดอะไรขึ้น ก่อนกดปุ่มหรือเลื่อนแถบ</p></div>
+      <div><h3>ลองแล้วเล่า</h3><p>ลองเปลี่ยนค่า ดูผล แล้วเล่าด้วยคำของตัวเองว่าเห็นอะไร</p></div>
+      <div><h3>ทำของจริง</h3><p>ท้ายบทมีกิจกรรมนอกจอที่ใช้ของใกล้ตัว ทำกับครูหรือผู้ปกครอง</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">ชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ ป.3 · <a href="../03-p4/" style="color:inherit;font-weight:700">ต่อชั้น ป.4 →</a> · <a href="../01-p2/" style="color:inherit;font-weight:700">← ชั้น ป.2</a></div></footer>
+</body>
+</html>

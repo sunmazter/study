@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิทยาศาสตร์โลกและอวกาศ ป.2</title>
+<meta name="claude:search" content="หน้ารวมชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ ประถมศึกษาปีที่ 2 มี 3 หน่วย 3 บทเรียน ในดินมีอะไร ดินร่วน ดินเหนียว ดินทราย ประโยชน์ของดิน ทุกบทมีภาพเคลื่อนไหวและเกม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ</a>
+      <h1 style="font-size:clamp(30px,4.6vw,46px)">วิทยาศาสตร์โลกและอวกาศ ป.2</h1>
+      <p class="lead">ส่องดูว่าในดินมีอะไร แยกดินร่วน ดินเหนียว ดินทราย และใช้ดินให้เหมาะกับงาน ทุกบทลองปรับค่าแล้วเห็นผลทันที</p>
+      <a class="go" href="01-soil-components.html">เริ่มหน่วยที่ 1: ในดินมีอะไร</a>
+      <div class="facts">
+        <div><b>3</b>หน่วย</div>
+        <div><b>3</b>บทเรียน</div>
+        <div><b>12</b>ภาพเคลื่อนไหว</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 360" role="img" aria-label="ภาพผ่าดินสามชั้น มีต้นพืช ไส้เดือน และมด"><defs><clipPath id="hc"><rect width="620" height="360" rx="26"/></clipPath></defs><g clip-path="url(#hc)"><rect x="0" y="0" width="620" height="150" fill="#74c0fc" /><g transform="translate(395 48) rotate(0) scale(1)"><path d="M33.0 0.0L42.0 0.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M28.6 16.5L36.4 21.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M16.5 28.6L21.0 36.4" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M0.0 33.0L0.0 42.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-16.5 28.6L-21.0 36.4" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-28.6 16.5L-36.4 21.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-33.0 0.0L-42.0 0.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-28.6 -16.5L-36.4 -21.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-16.5 -28.6L-21.0 -36.4" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M-0.0 -33.0L-0.0 -42.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M16.5 -28.6L21.0 -36.4" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><path d="M28.6 -16.5L36.4 -21.0" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><circle r="26" fill="#ffd43b" stroke="#ffa94d" stroke-width="3"/></g><g transform="translate(140 64) rotate(0) scale(1)"><path d="M-42 14a16 16 0 0 1 4-31a24 24 0 0 1 44-7a19 19 0 0 1 30 14a13 13 0 0 1 2 24Z" fill="#fff"/></g><rect x="0" y="150" width="620" height="70" fill="#5c3a20" /><rect x="0" y="220" width="620" height="75" fill="#8a5a34" /><rect x="0" y="295" width="620" height="65" fill="#c9a468" /><ellipse cx="32.3" cy="163.6" rx="2.8" ry="2.8" fill="#7a4e2d"/><ellipse cx="134.0" cy="211.1" rx="3.9" ry="1.6" fill="#3d2413"/><ellipse cx="124.6" cy="212.0" rx="4.0" ry="3.6" fill="#94673f"/><ellipse cx="15.0" cy="178.6" rx="5.2" ry="2.1" fill="#7a4e2d"/><ellipse cx="444.5" cy="211.1" rx="4.3" ry="2.5" fill="#3d2413"/><ellipse cx="611.8" cy="191.7" rx="4.0" ry="2.3" fill="#94673f"/><ellipse cx="130.2" cy="172.0" rx="2.3" ry="3.1" fill="#7a4e2d"/><ellipse cx="75.7" cy="179.3" rx="2.2" ry="2.7" fill="#3d2413"/><ellipse cx="105.7" cy="161.4" rx="3.9" ry="2.3" fill="#94673f"/><ellipse cx="135.5" cy="206.1" rx="5.3" ry="2.9" fill="#7a4e2d"/><ellipse cx="400.7" cy="214.1" rx="3.1" ry="4.2" fill="#3d2413"/><ellipse cx="290.8" cy="170.7" rx="3.7" ry="4.3" fill="#94673f"/><ellipse cx="208.0" cy="176.8" rx="4.8" ry="1.9" fill="#7a4e2d"/><ellipse cx="372.7" cy="174.5" rx="2.9" ry="3.7" fill="#3d2413"/><ellipse cx="175.0" cy="173.9" rx="2.9" ry="3.2" fill="#94673f"/><ellipse cx="90.3" cy="204.7" rx="5.6" ry="2.5" fill="#7a4e2d"/><ellipse cx="554.4" cy="211.3" rx="5.5" ry="1.9" fill="#3d2413"/><ellipse cx="54.0" cy="172.5" rx="4.1" ry="3.4" fill="#94673f"/><ellipse cx="587.1" cy="184.9" rx="4.9" ry="4.3" fill="#7a4e2d"/><ellipse cx="590.7" cy="161.1" rx="3.5" ry="3.0" fill="#3d2413"/><ellipse cx="488.0" cy="191.4" rx="5.8" ry="3.5" fill="#94673f"/><ellipse cx="566.3" cy="166.2" rx="4.3" ry="4.1" fill="#7a4e2d"/><ellipse cx="72.8" cy="213.1" rx="2.5" ry="1.9" fill="#3d2413"/><ellipse cx="476.9" cy="194.7" rx="3.3" ry="2.3" fill="#94673f"/><ellipse cx="389.7" cy="211.3" rx="5.9" ry="2.6" fill="#7a4e2d"/><ellipse cx="313.9" cy="215.3" rx="3.0" ry="4.5" fill="#3d2413"/><ellipse cx="391.1" cy="174.4" rx="2.6" ry="4.1" fill="#94673f"/><ellipse cx="448.1" cy="166.2" rx="3.5" ry="4.1" fill="#7a4e2d"/><ellipse cx="530.8" cy="180.1" rx="4.0" ry="2.7" fill="#3d2413"/><ellipse cx="197.5" cy="172.3" rx="5.3" ry="3.8" fill="#94673f"/><ellipse cx="506.0" cy="201.0" rx="5.8" ry="2.3" fill="#7a4e2d"/><ellipse cx="313.7" cy="177.8" rx="5.6" ry="3.4" fill="#3d2413"/><ellipse cx="293.3" cy="206.8" rx="2.7" ry="2.9" fill="#94673f"/><ellipse cx="355.3" cy="165.7" rx="4.6" ry="4.4" fill="#7a4e2d"/><ellipse cx="555.2" cy="183.2" rx="2.8" ry="2.0" fill="#3d2413"/><ellipse cx="468.4" cy="169.2" rx="2.7" ry="1.7" fill="#94673f"/><ellipse cx="324.5" cy="186.4" rx="4.1" ry="2.0" fill="#7a4e2d"/><ellipse cx="53.6" cy="213.4" rx="5.0" ry="3.8" fill="#3d2413"/><ellipse cx="291.9" cy="194.3" rx="2.7" ry="3.5" fill="#94673f"/><ellipse cx="445.5" cy="187.3" rx="2.1" ry="1.7" fill="#7a4e2d"/><ellipse cx="154.0" cy="210.4" rx="3.7" ry="3.4" fill="#3d2413"/><ellipse cx="556.5" cy="200.9" rx="5.8" ry="4.0" fill="#94673f"/><ellipse cx="218.9" cy="166.8" rx="2.1" ry="2.6" fill="#7a4e2d"/><ellipse cx="108.4" cy="188.9" rx="4.0" ry="4.3" fill="#3d2413"/><ellipse cx="64.0" cy="168.6" rx="5.1" ry="2.2" fill="#94673f"/><ellipse cx="363.6" cy="171.3" rx="3.5" ry="4.4" fill="#7a4e2d"/><ellipse cx="325.1" cy="185.2" rx="3.2" ry="3.5" fill="#3d2413"/><ellipse cx="513.3" cy="173.2" rx="4.8" ry="3.3" fill="#94673f"/><ellipse cx="444.4" cy="200.9" rx="5.5" ry="3.5" fill="#7a4e2d"/><ellipse cx="469.3" cy="166.5" rx="2.6" ry="4.3" fill="#3d2413"/><ellipse cx="342.8" cy="161.1" rx="4.3" ry="3.7" fill="#94673f"/><ellipse cx="445.5" cy="188.2" rx="3.6" ry="3.3" fill="#7a4e2d"/><ellipse cx="599.8" cy="171.3" rx="5.0" ry="1.5" fill="#3d2413"/><ellipse cx="564.1" cy="202.2" rx="4.8" ry="2.1" fill="#94673f"/><ellipse cx="374.4" cy="181.5" rx="6.0" ry="2.1" fill="#7a4e2d"/><ellipse cx="112.2" cy="178.0" rx="2.1" ry="3.9" fill="#3d2413"/><ellipse cx="77.1" cy="160.5" rx="4.9" ry="3.0" fill="#94673f"/><ellipse cx="589.0" cy="206.8" rx="5.6" ry="3.0" fill="#7a4e2d"/><ellipse cx="47.2" cy="160.8" rx="2.9" ry="4.5" fill="#3d2413"/><ellipse cx="588.3" cy="182.0" rx="3.6" ry="4.3" fill="#94673f"/><ellipse cx="186.8" cy="193.4" rx="5.8" ry="1.9" fill="#7a4e2d"/><ellipse cx="541.6" cy="173.6" rx="4.4" ry="3.2" fill="#3d2413"/><ellipse cx="581.6" cy="198.8" rx="2.3" ry="3.5" fill="#94673f"/><ellipse cx="174.3" cy="160.3" rx="2.2" ry="4.4" fill="#7a4e2d"/><ellipse cx="357.4" cy="190.4" rx="5.6" ry="1.7" fill="#3d2413"/><ellipse cx="506.3" cy="175.3" rx="5.0" ry="1.6" fill="#94673f"/><ellipse cx="290.4" cy="185.8" rx="4.7" ry="3.5" fill="#7a4e2d"/><ellipse cx="345.4" cy="198.2" rx="5.7" ry="2.7" fill="#3d2413"/><ellipse cx="241.1" cy="191.6" rx="5.9" ry="4.1" fill="#94673f"/><ellipse cx="535.2" cy="172.2" rx="4.0" ry="1.6" fill="#7a4e2d"/><ellipse cx="393.8" cy="211.1" rx="3.0" ry="2.9" fill="#3d2413"/><ellipse cx="111.8" cy="173.0" rx="5.2" ry="4.5" fill="#94673f"/><ellipse cx="394.8" cy="174.7" rx="3.7" ry="4.4" fill="#7a4e2d"/><ellipse cx="121.3" cy="182.1" rx="2.7" ry="2.1" fill="#3d2413"/><ellipse cx="239.6" cy="167.9" rx="2.5" ry="2.1" fill="#94673f"/><ellipse cx="282.6" cy="201.8" rx="6.0" ry="2.3" fill="#7a4e2d"/><ellipse cx="603.7" cy="199.6" rx="5.4" ry="1.9" fill="#3d2413"/><ellipse cx="277.3" cy="207.1" rx="3.2" ry="2.3" fill="#94673f"/><ellipse cx="10.4" cy="208.9" rx="3.1" ry="2.9" fill="#7a4e2d"/><ellipse cx="63.1" cy="202.8" rx="5.1" ry="3.6" fill="#3d2413"/><ellipse cx="221.5" cy="160.7" rx="6.0" ry="1.9" fill="#94673f"/><ellipse cx="380.1" cy="167.0" rx="3.2" ry="1.5" fill="#7a4e2d"/><ellipse cx="363.0" cy="204.8" rx="3.6" ry="2.2" fill="#3d2413"/><ellipse cx="206.8" cy="204.8" rx="4.5" ry="3.4" fill="#94673f"/><ellipse cx="204.8" cy="165.0" rx="2.0" ry="3.5" fill="#7a4e2d"/><ellipse cx="7.2" cy="168.5" rx="5.1" ry="4.2" fill="#3d2413"/><ellipse cx="468.4" cy="190.0" rx="3.0" ry="3.1" fill="#94673f"/><ellipse cx="432.8" cy="200.8" rx="2.5" ry="4.1" fill="#7a4e2d"/><ellipse cx="174.3" cy="190.0" rx="4.3" ry="3.0" fill="#3d2413"/><ellipse cx="462.4" cy="194.9" rx="5.9" ry="1.8" fill="#94673f"/><ellipse cx="252.0" cy="233.3" rx="3.9" ry="3.9" fill="#a2734a"/><ellipse cx="390.2" cy="236.7" rx="5.9" ry="4.0" fill="#6b4426"/><ellipse cx="258.3" cy="273.4" rx="2.1" ry="4.4" fill="#a2734a"/><ellipse cx="339.5" cy="262.9" rx="3.6" ry="2.5" fill="#6b4426"/><ellipse cx="284.0" cy="242.6" rx="5.9" ry="4.1" fill="#a2734a"/><ellipse cx="305.3" cy="256.1" rx="4.7" ry="4.4" fill="#6b4426"/><ellipse cx="241.2" cy="228.3" rx="4.7" ry="2.2" fill="#a2734a"/><ellipse cx="74.8" cy="269.7" rx="2.6" ry="2.2" fill="#6b4426"/><ellipse cx="311.0" cy="258.8" rx="4.1" ry="2.8" fill="#a2734a"/><ellipse cx="419.1" cy="244.5" rx="3.7" ry="4.1" fill="#6b4426"/><ellipse cx="31.9" cy="249.7" rx="5.3" ry="2.7" fill="#a2734a"/><ellipse cx="514.3" cy="260.6" rx="5.0" ry="1.5" fill="#6b4426"/><ellipse cx="9.8" cy="239.3" rx="5.9" ry="4.5" fill="#a2734a"/><ellipse cx="358.7" cy="256.9" rx="6.0" ry="1.6" fill="#6b4426"/><ellipse cx="333.1" cy="287.3" rx="3.6" ry="2.6" fill="#a2734a"/><ellipse cx="585.8" cy="249.5" rx="3.0" ry="3.2" fill="#6b4426"/><ellipse cx="451.5" cy="285.0" rx="2.3" ry="3.4" fill="#a2734a"/><ellipse cx="611.1" cy="239.5" rx="2.9" ry="1.7" fill="#6b4426"/><ellipse cx="421.1" cy="269.7" rx="2.6" ry="3.1" fill="#a2734a"/><ellipse cx="33.3" cy="285.3" rx="4.2" ry="1.8" fill="#6b4426"/><ellipse cx="544.9" cy="263.0" rx="2.3" ry="2.3" fill="#a2734a"/><ellipse cx="307.3" cy="240.1" rx="3.0" ry="3.3" fill="#6b4426"/><ellipse cx="170.5" cy="231.0" rx="4.3" ry="2.5" fill="#a2734a"/><ellipse cx="195.0" cy="266.4" rx="5.8" ry="2.2" fill="#6b4426"/><ellipse cx="376.6" cy="265.6" rx="4.0" ry="3.4" fill="#a2734a"/><ellipse cx="274.7" cy="264.6" rx="2.1" ry="2.0" fill="#6b4426"/><ellipse cx="307.6" cy="274.8" rx="2.2" ry="2.5" fill="#a2734a"/><ellipse cx="505.3" cy="246.9" rx="5.8" ry="2.7" fill="#6b4426"/><ellipse cx="278.1" cy="255.7" rx="5.5" ry="2.3" fill="#a2734a"/><ellipse cx="579.5" cy="245.1" rx="4.8" ry="4.1" fill="#6b4426"/><ellipse cx="537.6" cy="231.1" rx="3.1" ry="3.0" fill="#a2734a"/><ellipse cx="483.3" cy="235.4" rx="2.0" ry="2.0" fill="#6b4426"/><ellipse cx="415.7" cy="268.5" rx="2.1" ry="2.1" fill="#a2734a"/><ellipse cx="608.5" cy="247.9" rx="3.8" ry="2.6" fill="#6b4426"/><ellipse cx="418.0" cy="289.5" rx="4.2" ry="3.9" fill="#a2734a"/><ellipse cx="75.3" cy="251.7" rx="5.0" ry="3.5" fill="#6b4426"/><ellipse cx="77.5" cy="230.1" rx="4.7" ry="4.3" fill="#a2734a"/><ellipse cx="337.5" cy="289.4" rx="6.0" ry="2.3" fill="#6b4426"/><ellipse cx="568.2" cy="269.3" rx="4.0" ry="2.6" fill="#a2734a"/><ellipse cx="502.1" cy="233.1" rx="2.3" ry="4.3" fill="#6b4426"/><ellipse cx="290.6" cy="253.9" rx="2.9" ry="1.5" fill="#a2734a"/><ellipse cx="585.4" cy="237.8" rx="5.3" ry="2.7" fill="#6b4426"/><ellipse cx="63.1" cy="281.2" rx="4.8" ry="3.6" fill="#a2734a"/><ellipse cx="274.1" cy="242.8" rx="2.3" ry="2.9" fill="#6b4426"/><ellipse cx="252.5" cy="237.9" rx="5.1" ry="4.1" fill="#a2734a"/><ellipse cx="431.9" cy="244.0" rx="4.8" ry="2.5" fill="#6b4426"/><ellipse cx="11.8" cy="285.3" rx="3.1" ry="4.2" fill="#a2734a"/><ellipse cx="367.3" cy="289.4" rx="5.8" ry="3.4" fill="#6b4426"/><ellipse cx="312.0" cy="248.3" rx="5.3" ry="1.6" fill="#a2734a"/><ellipse cx="374.3" cy="287.1" rx="4.8" ry="1.6" fill="#6b4426"/><ellipse cx="150.8" cy="233.3" rx="4.5" ry="1.8" fill="#a2734a"/><ellipse cx="329.3" cy="281.4" rx="4.5" ry="2.3" fill="#6b4426"/><ellipse cx="316.3" cy="271.8" rx="3.2" ry="2.7" fill="#a2734a"/><ellipse cx="442.7" cy="266.3" rx="5.6" ry="4.2" fill="#6b4426"/><ellipse cx="394.0" cy="270.4" rx="2.7" ry="2.5" fill="#a2734a"/><ellipse cx="560.6" cy="247.1" rx="3.0" ry="2.6" fill="#6b4426"/><ellipse cx="578.1" cy="234.5" rx="5.9" ry="1.6" fill="#a2734a"/><ellipse cx="48.6" cy="249.4" rx="5.7" ry="2.3" fill="#6b4426"/><ellipse cx="444.9" cy="277.9" rx="5.9" ry="2.1" fill="#a2734a"/><ellipse cx="151.4" cy="266.4" rx="2.3" ry="1.9" fill="#6b4426"/><ellipse cx="434.0" cy="244.3" rx="5.9" ry="2.3" fill="#a2734a"/><ellipse cx="437.0" cy="286.4" rx="2.8" ry="2.1" fill="#6b4426"/><ellipse cx="146.9" cy="276.8" rx="4.6" ry="2.0" fill="#a2734a"/><ellipse cx="437.1" cy="243.6" rx="3.6" ry="3.2" fill="#6b4426"/><ellipse cx="546.6" cy="246.7" rx="2.8" ry="4.3" fill="#a2734a"/><ellipse cx="335.5" cy="283.5" rx="2.6" ry="1.7" fill="#6b4426"/><ellipse cx="203.1" cy="235.0" rx="3.9" ry="2.4" fill="#a2734a"/><ellipse cx="556.6" cy="266.1" rx="4.6" ry="2.0" fill="#6b4426"/><ellipse cx="530.0" cy="252.6" rx="4.3" ry="4.4" fill="#a2734a"/><ellipse cx="292.1" cy="251.2" rx="3.0" ry="3.6" fill="#6b4426"/><ellipse cx="277.6" cy="318.1" rx="5.1" ry="3.1" fill="#e8cf9a"/><ellipse cx="359.6" cy="310.3" rx="2.9" ry="1.5" fill="#a98a4e"/><ellipse cx="43.9" cy="353.7" rx="2.0" ry="3.5" fill="#a9a59b"/><ellipse cx="493.6" cy="327.4" rx="5.2" ry="2.6" fill="#e8cf9a"/><ellipse cx="264.9" cy="343.6" rx="3.1" ry="3.5" fill="#a98a4e"/><ellipse cx="260.4" cy="338.7" rx="4.5" ry="1.5" fill="#a9a59b"/><ellipse cx="325.5" cy="332.9" rx="4.5" ry="3.2" fill="#e8cf9a"/><ellipse cx="184.3" cy="331.0" rx="2.6" ry="4.1" fill="#a98a4e"/><ellipse cx="121.8" cy="316.4" rx="5.7" ry="2.6" fill="#a9a59b"/><ellipse cx="154.2" cy="352.6" rx="3.2" ry="1.9" fill="#e8cf9a"/><ellipse cx="168.9" cy="326.8" rx="4.0" ry="2.9" fill="#a98a4e"/><ellipse cx="463.3" cy="303.6" rx="4.3" ry="1.9" fill="#a9a59b"/><ellipse cx="45.2" cy="321.5" rx="5.0" ry="4.4" fill="#e8cf9a"/><ellipse cx="144.5" cy="348.5" rx="3.3" ry="1.9" fill="#a98a4e"/><ellipse cx="377.2" cy="329.2" rx="2.6" ry="3.4" fill="#a9a59b"/><ellipse cx="334.9" cy="302.1" rx="2.4" ry="3.3" fill="#e8cf9a"/><ellipse cx="601.2" cy="334.4" rx="6.0" ry="2.9" fill="#a98a4e"/><ellipse cx="452.4" cy="338.7" rx="5.8" ry="2.7" fill="#a9a59b"/><ellipse cx="558.4" cy="355.5" rx="5.7" ry="1.9" fill="#e8cf9a"/><ellipse cx="26.9" cy="351.7" rx="4.5" ry="4.1" fill="#a98a4e"/><ellipse cx="244.0" cy="313.6" rx="5.1" ry="2.9" fill="#a9a59b"/><ellipse cx="222.8" cy="306.4" rx="4.2" ry="4.4" fill="#e8cf9a"/><ellipse cx="13.2" cy="315.3" rx="5.4" ry="2.4" fill="#a98a4e"/><ellipse cx="490.9" cy="318.5" rx="4.4" ry="3.3" fill="#a9a59b"/><ellipse cx="163.9" cy="335.1" rx="5.3" ry="4.0" fill="#e8cf9a"/><ellipse cx="105.0" cy="339.6" rx="5.3" ry="4.2" fill="#a98a4e"/><ellipse cx="515.0" cy="347.1" rx="3.1" ry="1.6" fill="#a9a59b"/><ellipse cx="94.0" cy="354.2" rx="3.4" ry="3.1" fill="#e8cf9a"/><ellipse cx="396.1" cy="355.3" rx="2.9" ry="1.7" fill="#a98a4e"/><ellipse cx="18.9" cy="303.0" rx="3.4" ry="4.5" fill="#a9a59b"/><ellipse cx="585.0" cy="343.8" rx="5.0" ry="3.1" fill="#e8cf9a"/><ellipse cx="433.8" cy="311.7" rx="4.6" ry="2.0" fill="#a98a4e"/><ellipse cx="377.4" cy="332.9" rx="3.3" ry="1.7" fill="#a9a59b"/><ellipse cx="158.5" cy="331.9" rx="3.3" ry="1.9" fill="#e8cf9a"/><ellipse cx="19.0" cy="322.7" rx="5.7" ry="3.5" fill="#a98a4e"/><ellipse cx="590.6" cy="306.8" rx="3.8" ry="2.1" fill="#a9a59b"/><ellipse cx="315.0" cy="335.7" rx="3.4" ry="3.8" fill="#e8cf9a"/><ellipse cx="237.7" cy="320.3" rx="2.1" ry="1.5" fill="#a98a4e"/><ellipse cx="403.1" cy="350.8" rx="2.7" ry="2.1" fill="#a9a59b"/><ellipse cx="311.6" cy="322.9" rx="3.5" ry="3.5" fill="#e8cf9a"/><ellipse cx="577.7" cy="331.3" rx="4.4" ry="3.5" fill="#a98a4e"/><ellipse cx="324.8" cy="345.8" rx="3.3" ry="2.6" fill="#a9a59b"/><ellipse cx="437.4" cy="336.9" rx="3.1" ry="2.2" fill="#e8cf9a"/><ellipse cx="522.7" cy="329.1" rx="2.2" ry="4.4" fill="#a98a4e"/><ellipse cx="9.5" cy="320.6" rx="4.5" ry="4.4" fill="#a9a59b"/><ellipse cx="341.2" cy="304.6" rx="4.2" ry="4.2" fill="#e8cf9a"/><ellipse cx="39.0" cy="315.5" rx="4.4" ry="2.3" fill="#a98a4e"/><ellipse cx="259.2" cy="355.2" rx="4.7" ry="4.1" fill="#a9a59b"/><ellipse cx="306.6" cy="312.8" rx="4.3" ry="3.6" fill="#e8cf9a"/><ellipse cx="203.1" cy="301.6" rx="3.5" ry="2.1" fill="#a98a4e"/><ellipse cx="442.1" cy="332.1" rx="2.7" ry="1.9" fill="#a9a59b"/><ellipse cx="72.9" cy="302.6" rx="5.2" ry="4.2" fill="#e8cf9a"/><ellipse cx="581.4" cy="309.6" rx="3.8" ry="2.9" fill="#a98a4e"/><ellipse cx="67.4" cy="314.8" rx="2.3" ry="4.1" fill="#a9a59b"/><ellipse cx="37.1" cy="354.7" rx="3.1" ry="3.0" fill="#e8cf9a"/><ellipse cx="17.3" cy="309.0" rx="3.2" ry="2.1" fill="#a98a4e"/><ellipse cx="31.3" cy="335.5" rx="2.9" ry="1.8" fill="#a9a59b"/><ellipse cx="536.2" cy="309.1" rx="5.5" ry="2.5" fill="#e8cf9a"/><ellipse cx="18.5" cy="307.9" rx="3.5" ry="1.7" fill="#a98a4e"/><ellipse cx="186.3" cy="337.6" rx="5.1" ry="2.2" fill="#a9a59b"/><ellipse cx="196.9" cy="333.2" rx="3.2" ry="2.8" fill="#e8cf9a"/><ellipse cx="390.9" cy="335.3" rx="2.4" ry="3.8" fill="#a98a4e"/><ellipse cx="296.1" cy="342.8" rx="2.0" ry="2.9" fill="#a9a59b"/><ellipse cx="141.0" cy="330.5" rx="4.6" ry="3.5" fill="#e8cf9a"/><ellipse cx="444.2" cy="317.6" rx="5.2" ry="3.3" fill="#a98a4e"/><ellipse cx="50.7" cy="311.3" rx="3.5" ry="1.9" fill="#a9a59b"/><ellipse cx="597.9" cy="354.8" rx="3.3" ry="2.8" fill="#e8cf9a"/><ellipse cx="569.4" cy="340.6" rx="5.0" ry="2.5" fill="#a98a4e"/><ellipse cx="466.4" cy="318.4" rx="3.2" ry="3.9" fill="#a9a59b"/><ellipse cx="453.2" cy="334.2" rx="4.2" ry="4.1" fill="#e8cf9a"/><ellipse cx="164.8" cy="334.7" rx="2.6" ry="1.6" fill="#a98a4e"/><ellipse cx="43.3" cy="354.0" rx="5.3" ry="3.9" fill="#a9a59b"/><ellipse cx="148.5" cy="341.9" rx="2.3" ry="3.1" fill="#e8cf9a"/><ellipse cx="396.8" cy="343.2" rx="2.2" ry="1.9" fill="#a98a4e"/><ellipse cx="252.8" cy="339.6" rx="2.8" ry="2.5" fill="#a9a59b"/><ellipse cx="19.7" cy="350.4" rx="2.9" ry="2.5" fill="#e8cf9a"/><ellipse cx="421.3" cy="346.7" rx="2.7" ry="3.2" fill="#a98a4e"/><ellipse cx="528.9" cy="344.2" rx="5.7" ry="1.8" fill="#a9a59b"/><ellipse cx="426.6" cy="303.7" rx="2.5" ry="1.9" fill="#e8cf9a"/><ellipse cx="253.9" cy="314.2" rx="4.4" ry="3.1" fill="#a98a4e"/><rect x="0" y="140" width="620" height="14" fill="#5aa85f" /><g transform="translate(90 144) rotate(0) scale(1.1)"><path d="M0 0V-50" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 -22q-22 -4 -26 -20q22 0 26 20M0 -32q22 -4 26 -20q-22 0 -26 20M0 -50q-12 -10 -4 -24q14 8 4 24" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(210 144) rotate(0) scale(1.5)"><path d="M0 0V-50" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 -22q-22 -4 -26 -20q22 0 26 20M0 -32q22 -4 26 -20q-22 0 -26 20M0 -50q-12 -10 -4 -24q14 8 4 24" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(330 144) rotate(0) scale(1.1)"><path d="M0 0V-50" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 -22q-22 -4 -26 -20q22 0 26 20M0 -32q22 -4 26 -20q-22 0 -26 20M0 -50q-12 -10 -4 -24q14 8 4 24" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(450 144) rotate(0) scale(1.5)"><path d="M0 0V-50" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 -22q-22 -4 -26 -20q22 0 26 20M0 -32q22 -4 26 -20q-22 0 -26 20M0 -50q-12 -10 -4 -24q14 8 4 24" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(560 148) rotate(0) scale(1.2)"><rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="#40a35a" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-17" cy="-44" r="17" fill="#40a35a"/><circle cx="17" cy="-44" r="17" fill="#40a35a"/></g><g transform="translate(170 190) rotate(0) scale(1.4)"><path d="M-24 4q8 -14 16 0t16 0t14 -4" fill="none" stroke="#e8908a" stroke-width="9" stroke-linecap="round"/><path d="M-14 -3v6M0 2v6M12 -1v6" stroke="#c9635c" stroke-width="2"/></g><g transform="translate(400 188) rotate(0) scale(1.3)"><g fill="#5c2e1a"><circle cx="-9" r="5"/><circle r="4"/><circle cx="8" r="4.5"/></g><path d="M-3 0l-5 9M0 0v10M3 0l5 9M10 -3l5 -5" stroke="#5c2e1a" stroke-width="1.8"/></g><g transform="translate(440 196) rotate(0) scale(1.3)"><g fill="#5c2e1a"><circle cx="-9" r="5"/><circle r="4"/><circle cx="8" r="4.5"/></g><path d="M-3 0l-5 9M0 0v10M3 0l5 9M10 -3l5 -5" stroke="#5c2e1a" stroke-width="1.8"/></g><g transform="translate(280 178) rotate(30) scale(1)"><path d="M-16 0Q0 -14 16 0Q0 14 -16 0ZM-16 0H16" fill="#a0692e" stroke="#6b4218" stroke-width="1.6"/></g><g transform="translate(510 190) rotate(-20) scale(1)"><path d="M-16 0Q0 -14 16 0Q0 14 -16 0ZM-16 0H16" fill="#c58b3a" stroke="#6b4218" stroke-width="1.6"/></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">เส้นทางการเรียน 3 หน่วย</h2>
+    <p>เรียงตามตัวชี้วัดของหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560) สาระที่ 3 วิทยาศาสตร์โลกและอวกาศ</p>
+    <p class="warn">เล่นกับดินแล้วล้างมือด้วยสบู่ทุกครั้ง งานที่ใช้ความร้อนให้ผู้ใหญ่ทำ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">ว 3.2 ป.2/1</span></div>
+        <h3><small>หน่วยที่ 1</small>ในดินมีอะไร</h3>
+        <p>หาเศษหิน ซากพืช ซากสัตว์ น้ำ และอากาศในดินด้วยการส่อง ใส่น้ำ และอุ่น</p>
+        <p class="an">ภาพเคลื่อนไหว: ลากแว่นขยายหาของในดิน ฟองอากาศผุดจากก้อนดินในน้ำ หยดน้ำเกาะในถุงที่วางกลางแดด และเติมส่วนประกอบทีละอย่าง</p>
+        <div class="st"><a href="01-soil-components.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">ว 3.2 ป.2/1</span></div>
+        <h3><small>หน่วยที่ 2</small>ดินร่วน ดินเหนียว ดินทราย</h3>
+        <p>แยกดินร่วน ดินเหนียว ดินทราย ด้วยเนื้อดินและการจับตัวเมื่อเปียก</p>
+        <p class="an">ภาพเคลื่อนไหว: ขยายเนื้อดินสามชนิด ปั้นดินชื้นเป็นก้อนและเส้น เทน้ำผ่านดินสามกระถาง และสืบหาดินปริศนา</p>
+        <div class="st"><a href="02-soil-types.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">ว 3.2 ป.2/2</span></div>
+        <h3><small>หน่วยที่ 3</small>ประโยชน์ของดิน</h3>
+        <p>เลือกดินให้เหมาะกับการปลูกพืช ปั้นหม้อ และก่อสร้าง รู้จักสิ่งมีชีวิตในดิน และช่วยดูแลดิน</p>
+        <p class="an">ภาพเคลื่อนไหว: ลองดินสามชนิดกับงานสามอย่าง ปั้นหม้อทีละขั้น ส่องสัตว์ใต้ดิน และฟื้นลานดินด้วยวิธีดูแล</p>
+        <div class="st"><a href="03-soil-uses.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ใช้บทเรียนอย่างไร</h2>
+    <div class="steps">
+      <div><h3>ทายก่อน</h3><p>ให้เด็กบอกว่าคิดว่าจะเกิดอะไรขึ้น ก่อนกดปุ่มหรือเลื่อนแถบ</p></div>
+      <div><h3>ลองแล้วเล่า</h3><p>ลองเปลี่ยนค่า ดูผล แล้วเล่าด้วยคำของตัวเองว่าเห็นอะไร</p></div>
+      <div><h3>ทำของจริง</h3><p>ท้ายบทมีกิจกรรมนอกจอที่ใช้ของใกล้ตัว ทำกับครูหรือผู้ปกครอง</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">ชุดบทเรียนวิทยาศาสตร์โลกและอวกาศ ป.2 · <a href="../02-p3/" style="color:inherit;font-weight:700">ต่อชั้น ป.3 →</a> · <a href="../00-p1/" style="color:inherit;font-weight:700">← ชั้น ป.1</a></div></footer>
+</body>
+</html>
