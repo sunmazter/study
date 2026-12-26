@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดาวเคราะห์และดาวฤกษ์ · วิทยาศาสตร์โลกและอวกาศ ป.5</title>
+<meta name="claude:search" content="บทเรียนวิทยาศาสตร์โลกและอวกาศ ป.5 หน่วยที่ 5 ดาวเคราะห์และดาวฤกษ์ จุดสว่างบนฟ้ายามค่ำมีทั้ง ดาวฤกษ์ และ ดาวเคราะห์ ดูคล้ายกันมาก แล้วเราจะแยกได้อย่างไร">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#2f6fdf,#74a7ff);--ok:light-dark(#2f9e44,#40c057);--no:light-dark(#e5383b,#ff6b6b);
+--stage:light-dark(#fff4e6,#241a10);--ramp:light-dark(#e3b77a,#7a5a30);--floor:light-dark(#f1dcc0,#3a2c1c);
+--paper:light-dark(#fff,#2a2218);--paperb:light-dark(#e8c9a0,#5c4630);--bin:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.fade{animation:fade .5s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+button svg{display:inline-block;vertical-align:middle}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:72px;border-radius:22px;padding:6px 14px}
+.choices svg{width:60px;height:56px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tx{font-family:Mali,"Noto Sans Thai",Thonburi,sans-serif;font-weight:700}
+.tap{cursor:pointer}.tap:focus-visible{outline:4px solid var(--accent);outline-offset:3px;border-radius:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.modes{margin-top:0}
+.rng{display:flex;flex-direction:column;gap:2px;font-weight:700;width:min(100%,520px)}.rng input{width:100%;height:44px;accent-color:var(--accent);margin:0}.rng small{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}.rng i{font-style:normal}
+.rd{min-height:44px;font-size:16px;padding:4px 16px;border-width:2px;margin-bottom:10px}
+.choices button{font-size:20px;min-height:64px}
+.fl{animation:fl .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fl{to{transform:scale(.86,1.12)}}
+:root{--accent:light-dark(#5f3dc4,#b197fc)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← วิทยาศาสตร์โลกและอวกาศ ป.5</a>
+    <h1>ดาวเคราะห์และดาวฤกษ์</h1>
+    <p class="lead">ประถมศึกษาปีที่ 5 · หน่วยที่ 5 · จุดสว่างบนฟ้ายามค่ำมีทั้ง <b>ดาวฤกษ์</b> และ <b>ดาวเคราะห์</b> ดูคล้ายกันมาก แล้วเราจะแยกได้อย่างไร</p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">แสงของตัวเองหรือแสงสะท้อน</h2>
+    <p>หลอดไฟแทนดาวฤกษ์ ลูกบอลแทนดาวเคราะห์ ทายก่อนว่าถ้าปิดหลอดไฟจะยังเห็นลูกบอลหรือไม่</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="group" aria-label="ห้องมืดมีหลอดไฟและลูกบอล"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <div class="ctl" id="c1"></div>
+    <div class="row"><button class="snd" id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">ดวงอาทิตย์ก็เป็นดาวฤกษ์</h2>
+    <p>ลองนั่งยานถอยห่างจากดวงอาทิตย์ แล้วดูว่าดวงอาทิตย์จะเหลือขนาดเท่าใด</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="group" aria-label="ดวงอาทิตย์เล็กลงเมื่อถอยห่างออกไป"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <div class="ctl" id="c2"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">กะพริบหรือแสงนิ่ง</h2>
+    <p>มองดาวสองดวงนี้สักครู่ ดวงใดกะพริบมากกว่า แล้วลองเอาบรรยากาศออก</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="group" aria-label="แสงดาวฤกษ์และดาวเคราะห์ผ่านบรรยากาศของโลก"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <div class="ctl" id="c3"></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ดาวดวงใดเปลี่ยนที่</h2>
+    <p>ภาพนี้คือกลุ่มดาวสิงโตระหว่าง 15 พ.ย. 2569 ถึง 13 มิ.ย. 2570 เลื่อนวันที่แล้วหาดวงที่ย้ายที่</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="group" aria-label="กลุ่มดาวสิงโตและดาวหนึ่งดวงที่เปลี่ยนตำแหน่ง"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <div class="ctl" id="c4"></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t8">
+  <div class="wrap">
+    <h2 id="t8">ฝึกคิด 8 ข้อ</h2>
+    <p>ดาวเคราะห์และดาวฤกษ์</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 210" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ตัวชี้วัดที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>ว 3.1 ป.5/1</b> เปรียบเทียบความแตกต่างของดาวเคราะห์และดาวฤกษ์จากแบบจำลอง</li>
+          <li>เกณฑ์แยกที่แน่นอนคือ<b>ดาวฤกษ์มีแสงในตัวเอง ดาวเคราะห์สะท้อนแสงดาวฤกษ์</b> การกะพริบเป็นเพียงแนวโน้ม ดาวเคราะห์ที่อยู่ใกล้ขอบฟ้าก็กะพริบได้</li>
+          <li>ดาวฤกษ์อยู่ไกลจนเห็นเป็นจุดเดียว อากาศที่ไหวจึงรบกวนแสงได้มาก ดาวเคราะห์เห็นเป็นแผ่นกลมเล็ก ๆ แสงจึงเฉลี่ยกันและดูนิ่งกว่า</li>
+          <li>แสงใช้เวลาจากดวงอาทิตย์ถึงโลกราว 8 นาที จากดาวฤกษ์ที่ใกล้รองลงมาคือพร็อกซิมาคนครึ่งม้าราว 4.2 ปี</li>
+          <li><b>ตำแหน่งดาวอังคารคำนวณ</b>จากค่าวงโคจรโดยประมาณของ JPL ตรงกับช่วงดาวอังคารอยู่ตรงข้ามดวงอาทิตย์ 19 ก.พ. 2570 ตำแหน่งดาวฤกษ์มาจากบัญชีดาว HYG</li>
+          <li>ช่วง 10 ม.ค. ถึง 1 เม.ย. 2570 ดาวอังคารดูเหมือนถอยหลัง เพราะโลกโคจรเร็วกว่าและกำลังแซง</li>
+          <li>ดวงอาทิตย์เป็นดาวฤกษ์ <b>ห้ามมองดวงอาทิตย์โดยตรง</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนเด็กคิด</h3>
+        <ul>
+          <li>ดาวศุกร์สว่างกว่าดาวฤกษ์ทุกดวงในเวลากลางคืน แต่เป็นดาวเคราะห์ เพราะอะไรจึงสว่าง</li>
+          <li>ถ้าเห็นจุดสว่างดวงใหม่ จะตรวจอย่างไรว่าเป็นดาวเคราะห์</li>
+          <li>ดวงจันทร์มีแสงในตัวเองหรือไม่</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ใช้ไฟฉายกับลูกบอลในห้องมืด ลองทำตามส่วนแรก</li>
+          <li>เลือกจุดสว่างหนึ่งดวง วาดตำแหน่งเทียบกับดาวรอบ ๆ ทุกสัปดาห์เป็นเวลาสองเดือน โดยมีผู้ปกครองอยู่ด้วย</li>
+          <li>ใช้แอปแผนที่ดาวตรวจคำตอบหลังจากทายแล้ว</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="04-water-cycle.html">← หน่วยที่ 4 วัฏจักรน้ำ</a><a href="index.html">หน้ารวม ป.5</a><a href="06-constellations/01-star-patterns.html">บทที่ 6.1 กลุ่มดาวเป็นรูปร่างได้อย่างไร →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=matchMedia('(max-width:560px)').matches,W=V?400:680;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a0=>{const a=[...a0];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2,f1=n=>(+n).toFixed(1);
+/* a fixed random sequence, so that a picture looks the same each time it is drawn */
+const seq=s=>()=>{s=(s*16807+11)%2147483647;return(s%10000)/10000};
+/* voice: Thai only, when the device has a Thai voice */
+let voice=null,soundOn=true,spoken=false;
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;document.querySelectorAll('.snd').forEach(b=>b.hidden=false)}}catch(e){}};
+const speak=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>{spoken=true},{once:true,capture:true});
+/* drawing */
+const E=(p,tag,a={},html)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(html!=null)e.innerHTML=html;p&&p.append(e);return e};
+const G=(p,html='',x=0,y=0,s=1,r=0)=>{const g=E(p,'g',{},html);g.m={x,y,s,r};put(g);return g};
+const put=(g,o)=>{Object.assign(g.m,o);const m=g.m;g.setAttribute('transform',`translate(${f1(m.x)} ${f1(m.y)}) rotate(${f1(m.r)}) scale(${(+m.s).toFixed(3)})`)};
+const INK='var(--ink)',SOFT='var(--soft)';
+const FS=V?15:17;
+const T=(p,x,y,s,o={})=>{const t=E(p,'text',{x:f1(x),y:f1(y),class:'tx',style:`font-size:${o.f||FS}px;fill:${o.c||INK};text-anchor:${o.a||'middle'}${o.h?`;paint-order:stroke;stroke:${o.h===1?'var(--stage)':o.h};stroke-width:5px;stroke-linejoin:round`:''}`});t.textContent=s;return t};
+const TL=(p,x,y,a,o={})=>a.map((s,i)=>T(p,x,y+i*(o.lh||(o.f||FS)*1.4),s,o));
+const R=(p,x,y,w,h,c,a={})=>E(p,'rect',{x:f1(x),y:f1(y),width:f1(w),height:f1(h),fill:c,...a});
+const C=(p,x,y,r,c,a={})=>E(p,'circle',{cx:f1(x),cy:f1(y),r:f1(r),fill:c,...a});
+const D=(p,d,c='none',a={})=>E(p,'path',{d,fill:c,...a});
+const LN=(p,a,b,c,d,col,w=3,o={})=>E(p,'line',{x1:f1(a),y1:f1(b),x2:f1(c),y2:f1(d),stroke:col,'stroke-width':w,'stroke-linecap':'round',...o});
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),clamp(t,0,1))).toString(16).padStart(2,'0')).join('');
+const arrow=(p,x1,y1,x2,y2,c,w=6)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.4,g=E(p,'g');LN(g,x1,y1,x2-Math.cos(a)*h*.8,y2-Math.sin(a)*h*.8,c,w);D(g,`M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a-.5))} ${f1(y2-h*Math.sin(a-.5))}L${f1(x2-h*Math.cos(a+.5))} ${f1(y2-h*Math.sin(a+.5))}Z`,c);return g};
+/* the CSS pop would override a transform attribute, so a placed group pops through an inner group */
+const pop=e=>{let t=e;if(e.getAttribute('transform')){if(e.tagName!=='g')return e;t=e.firstElementChild;if(!t||!t.classList.contains('pw')||e.childElementCount>1){t=document.createElementNS('http://www.w3.org/2000/svg','g');t.setAttribute('class','pw');t.append(...e.childNodes);e.append(t)}}t.classList.remove('pop');t.getBoundingClientRect();t.classList.add('pop');return e};
+const chip=(p,x,y,s,c='#2a2013',o={})=>{const f=o.f||FS,g=E(p,'g'),t=T(g,x,y+f*.35,s,{f,c:o.c||'#fff'}),b=t.getComputedTextLength?t.getComputedTextLength():s.length*f*.55;const r=R(g,x-b/2-10,y-f*.85,b+20,f*1.7,c,{rx:f*.85});g.prepend(r);const fit=()=>{const w=t.getComputedTextLength();r.setAttribute('width',w+20);r.setAttribute('x',x-w/2-10)};g.set=s=>{t.textContent=s;fit()};document.fonts&&document.fonts.ready.then(fit);return g};
+const tapable=(e,label,fn)=>{e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',label);e.classList.add('tap');e.addEventListener('click',fn);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn()}});return e};
+const ptIn=(svg,ev)=>{const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+/* drag something by pointer: fn(x,y,phase) */
+const drag=(svg,h,fn)=>{h.classList.add('tap');h.style.touchAction='none';let on=false;h.addEventListener('pointerdown',e=>{on=true;try{h.setPointerCapture(e.pointerId)}catch(x){}fn(...ptIn(svg,e),0);e.preventDefault()});h.addEventListener('pointermove',e=>{if(on)fn(...ptIn(svg,e),1)});for(const k of['pointerup','pointercancel'])h.addEventListener(k,e=>{if(on){on=false;fn(...ptIn(svg,e),2)}})};
+const anim=(al,ms,step)=>new Promise(r=>{if(reduce||!ms){if(al())step(1);r();return}const t0=performance.now(),f=n=>{if(!al())return r();const t=clamp((n-t0)/ms,0,1);step(t);t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+const wait=(al,ms)=>anim(al,ms,()=>{});
+const move=(al,g,x,y,ms=600,lift=0,s)=>{const a={...g.m};return anim(al,ms,t=>{const e=ease(t);put(g,{x:lerp(a.x,x,e),y:lerp(a.y,y,e)-Math.sin(Math.PI*e)*lift,s:s?lerp(a.s,s,e):a.s})})};
+/* keeps running while the section is on screen; still when motion is reduced */
+const loop=(S,fn)=>{let vis=false,t=0,l=0;const k=++S.lk;S.fn=fn;fn(reduce?.9:0,0);if(reduce)return;const f=n=>{if(k!==S.lk||!vis){l=0;return}const d=l?Math.min(50,n-l):16;l=n;t+=d;fn(t/1000,d/1000);requestAnimationFrame(f)};new IntersectionObserver(q=>{const v=q[q.length-1].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(f)}vis=v}).observe(S.svg)};
+/* one section */
+let nsec=0;
+function sec(h,hm,fn){const n=++nsec,svg=$('s'+n),ctl=$('c'+n),S={n,svg,ctl,W,H:V?hm:h,k:0,lk:0,vals:{}},still=()=>{if(reduce&&S.fn)S.fn(.9,0)};
+  svg.setAttribute('viewBox',`0 0 ${W} ${S.H}`);S.clear=()=>{S.fn=null;svg.innerHTML='';R(svg,0,0,W,S.H,'var(--stage)');S.g=E(svg,'g');return S.g};
+  S.say=(t,quiet)=>{$('say'+n).innerHTML=t;if(!quiet)speak(t)};
+  S.run=async f=>{const k=++S.k,al=()=>k===S.k;await f(al)};
+  S.btn=(t,f,main)=>{const b=document.createElement('button');b.innerHTML=t;if(main)b.className='main';b.addEventListener('click',()=>{f(b);still()});ctl.append(b);return b};
+  S.modes=(L,f)=>{const d=document.createElement('div');d.className='row modes';d.setAttribute('role','group');ctl.append(d);const B=L.map(([k,t])=>{const b=document.createElement('button');b.innerHTML=t;b.addEventListener('click',()=>{set(k);still()});d.append(b);return[k,b]});const set=(k,q)=>{S.mode=k;B.forEach(([a,b])=>b.setAttribute('aria-pressed',a===k));S.k++;f(k,q)};S.set=set;return set};
+  S.range=(t,a,b,st,v,f,ends)=>{const d=document.createElement('label');d.className='rng';d.innerHTML=`<span>${t}</span><input type="range" min="${a}" max="${b}" step="${st}" value="${v}">`+(ends?`<small><i>${ends[0]}</i><i>${ends[1]}</i></small>`:'');ctl.append(d);const i=d.querySelector('input');i.addEventListener('input',()=>{S.k++;f(+i.value);still()});return{get v(){return+i.value},set(x,q){i.value=x;if(!q)f(+x)},i}};
+  S.clear();fn(S)}
+/* cards that go one at a time into boxes: boxes [key,name,colour], cards {b:key,t:text,s:svg html,w:why} */
+function sorter(S,boxes,cards,ask){const nb=boxes.length,gap=V?8:16,bw=(W-gap*(nb+1))/nb,bh=V?168:170,by=S.H-bh-10,cy=(by-6)/2+4;let q,cur,ct,busy;
+  const cw=V?230:250,chh=V?92:96;
+  const next=()=>{if(!q.length){S.say('จัดครบแล้ว เก่งมาก ลองเล่นใหม่ได้อีก');cur=null;return}cur=q.shift();ct=G(S.g,'',W/2,cy);card(ct,cur);pop(ct);S.say(ask+' '+cur.t)};
+  const card=(g,c)=>{R(g,-cw/2,-chh/2,cw,chh,'var(--card)',{rx:18,stroke:'var(--line)','stroke-width':3});if(c.s)G(g,c.s,-cw/2+44,0,c.k||1);const L=[].concat(c.l||c.t),x=c.s?34:0;TL(g,x,6-(L.length-1)*(FS*.7),L,{f:FS})};
+  const go=i=>{if(!cur||busy)return;const[k,nm]=boxes[i],c=cur;if(k!==c.b){S.say('ลองคิดอีกที '+(c.h||c.w));const x0=W/2;S.run(al=>anim(al,420,t=>put(ct,{x:x0+Math.sin(t*18)*12*(1-t)})));return}
+    busy=true;const n=cnt[i]++,z=ep;S.say('ใช่แล้ว '+c.w);S.run(async()=>{const al=()=>true;const m=ct,per=V?1:2,L=c.l?c.l.join(''):c.t;await move(al,m,gap+i*(bw+gap)+bw/2,by+60,520,20,.3);if(z!==ep)return;m.remove();const t=T(S.g,gap+i*(bw+gap)+bw/2,by+(V?52:56)+n*(V?21:24),c.n||L,{f:V?(nb>2?12.5:13.5):15});const lim=bw-10,w=t.getComputedTextLength();if(w>lim)t.style.fontSize=Math.max(11,(V?13.5:15)*lim/w)+'px';pop(t);busy=false;setTimeout(()=>z===ep&&next(),reduce?0:1500)})};
+  let cnt,ep=0;const start=()=>{ep++;S.k++;busy=false;S.clear();cnt=boxes.map(()=>0);q=shuffle(cards);boxes.forEach(([k,nm,c],i)=>{const g=E(S.g,'g'),x=gap+i*(bw+gap);R(g,x,by,bw,bh,'var(--card)',{rx:18,stroke:c,'stroke-width':4});R(g,x,by,bw,34,c,{rx:16});R(g,x,by+18,bw,16,c);T(g,x+bw/2,by+23,nm,{f:V?(nb>2?13:15):17,c:'#fff'});tapable(g,'ใส่ในกลุ่ม '+nm,()=>go(i))});next()};
+  S.modesOff=true;boxes.forEach(([k,nm],i)=>S.btn(nm,()=>go(i),true));S.btn('เริ่มใหม่',start);start();S.auto=()=>{while(cur&&!busy)go(boxes.findIndex(b=>b[0]===cur.b))}}
+/* a magnifier the learner drags: big(g) draws the enlarged world, k is the magnification */
+function lens(S,r,k,big,onMove,x0,y0){const id='lz'+S.n,df=E(S.g,'defs'),cp=E(df,'clipPath',{id}),cc=C(cp,0,0,r,'#000');const gl=E(S.g,'g'),h=E(gl,'g');LN(h,r*.7,r*.7,r*1.5,r*1.5,'#8d5524',14);const cl=E(gl,'g',{'clip-path':`url(#${id})`});C(cl,0,0,r,'var(--stage)');const wd=E(cl,'g');big(wd);C(gl,0,0,r,'rgba(255,255,255,.06)',{stroke:'#495057','stroke-width':7});
+  gl.setAttribute('tabindex','0');gl.setAttribute('role','slider');gl.setAttribute('aria-label','แว่นขยาย ลากหรือใช้ปุ่มลูกศร');gl.setAttribute('aria-valuenow','0');let x,y;
+  const at=(a,b,q)=>{x=clamp(a,r*.5,W-r*.5);y=clamp(b,r*.5,S.H-r*.5);gl.setAttribute('transform',`translate(${f1(x)} ${f1(y)})`);wd.setAttribute('transform',`translate(${f1(-x*k)} ${f1(-y*k)}) scale(${k})`);onMove&&onMove(x,y,q)};
+  drag(S.svg,gl,at);gl.addEventListener('keydown',e=>{const d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(d){e.preventDefault();at(x+d[0],y+d[1],2)}});at(x0,y0);return{at,get x(){return x},get y(){return y},go(al,a,b,ms=700){const p=x,q=y;return anim(al,ms,t=>at(lerp(p,a,ease(t)),lerp(q,b,ease(t)),t===1?2:1))}}}
+/* game of eight: each item returns {ask, o:[right, wrong…], pic(g,done), why} */
+function quiz(Q,H=210){const g=$('g');let i=0,sc=0,q,done;g.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const dr=d=>{g.innerHTML='';R(g,0,0,W,H,'var(--stage)');q.pic&&q.pic(E(g,'g'),d)};
+  const ask=()=>{done=false;q=Q[i]();$('ask').textContent=q.ask;$('qn').textContent=i+1;$('score').textContent=sc;$('fb').textContent='';$('next').disabled=true;$('next').textContent=i===7?'ดูคะแนน':'ข้อต่อไป';dr(false);const c=$('choices');c.innerHTML='';shuffle(q.o.map((t,k)=>({t,ok:!k}))).forEach(o=>{const b=document.createElement('button');b.innerHTML=o.t;if(o.ok)b.dataset.ok=1;b.addEventListener('click',()=>{if(done)return;done=true;if(o.ok){sc++;b.classList.add('ok')}else{b.classList.add('no');c.querySelector('[data-ok]').classList.add('ok')}c.querySelectorAll('button').forEach(z=>z.disabled=true);$('score').textContent=sc;const m=(o.ok?'ถูกต้อง ':'ยังไม่ใช่ ')+q.why;$('fb').textContent=m;speak(m);dr(true);$('next').disabled=false});c.append(b)});if(i||sc)speak(q.ask)};
+  $('next').addEventListener('click',()=>{if($('next').dataset.end){delete $('next').dataset.end;i=0;sc=0;ask();return}if(i===7){$('ask').textContent=sc>=7?'ยอดเยี่ยมมาก':sc>=5?'ทำได้ดีมาก':'กลับไปลองเล่นด้านบนอีกครั้ง แล้วมาทำใหม่ได้เสมอ';$('fb').textContent=`ตอบถูก ${sc} จาก 8 ข้อ`;$('choices').innerHTML='';g.innerHTML='';R(g,0,0,W,H,'var(--stage)');for(let k=0;k<8;k++)G(g,star5(k<sc?'#ffcc2e':'#dee2e6'),W/2+(k-3.5)*(V?44:64),H/2,V?.8:1.2);$('next').textContent='เล่นอีกครั้ง';$('next').dataset.end=1;return}i++;ask()});ask()}
+const star5=(c='#ffcc2e')=>{let d='';for(let i=0;i<10;i++){const r=i%2?9:22,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return`<path d="${d}Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/>`};
+const tick=(p,x,y,s=1)=>pop(G(p,'<circle r="17" fill="#2f9e44"/><path d="M-8 0l6 7L9 -7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',x,y,s).firstChild.parentNode);
+const cross=(p,x,y,s=1)=>G(p,'<circle r="17" fill="#e5383b"/><path d="M-7 -7L7 7M7 -7L-7 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',x,y,s);
+const boot=()=>{for(const e of document.querySelectorAll('.rd'))e.addEventListener('click',()=>{const w=soundOn;soundOn=true;speak(e.closest('section').querySelector('p').textContent);soundOn=w});const b=$('say');b&&b.addEventListener('click',()=>{soundOn=!soundOn;b.setAttribute('aria-pressed',soundOn);b.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด');if(!soundOn)speechSynthesis.cancel()});if('speechSynthesis'in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}};
+/* pictures: each returns svg drawn around (0,0) */
+const O='stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const sunA=(r=26,rays=1)=>{let s='';if(rays)for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M${f1((r+7)*Math.cos(a))} ${f1((r+7)*Math.sin(a))}L${f1((r+16)*Math.cos(a))} ${f1((r+16)*Math.sin(a))}" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/>`}return s+`<circle r="${r}" fill="#ffd43b" stroke="#ffa94d" stroke-width="3"/>`};
+/* moon: k = lit share 0..1, side 1 = lit on the right */
+const moonA=(r=22,k=1,side=1,dark='rgba(90,100,130,.55)')=>{const rx=Math.abs(1-2*k)*r,sw=k>.5?(side>0?1:0):(side>0?0:1);return`<circle r="${r}" fill="${dark}"/><path d="M0 ${-r}A${r} ${r} 0 0 ${side>0?1:0} 0 ${r}A${f1(rx)} ${r} 0 0 ${sw} 0 ${-r}Z" fill="#fff3bf"/>`+(k>.9?`<circle cx="${-r*.3}" cy="${-r*.2}" r="${r*.18}" fill="#e9dca0"/><circle cx="${r*.25}" cy="${r*.3}" r="${r*.24}" fill="#e9dca0"/><circle cx="${r*.35}" cy="${-r*.4}" r="${r*.12}" fill="#e9dca0"/>`:'')};
+const cloudA=(c='#fff')=>`<path d="M-42 14a16 16 0 0 1 4-31a24 24 0 0 1 44-7a19 19 0 0 1 30 14a13 13 0 0 1 2 24Z" fill="${c}"/>`;
+const treeA=(c='#40a35a')=>`<rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="${c}" ${O}/><circle cx="-17" cy="-44" r="17" fill="${c}"/><circle cx="17" cy="-44" r="17" fill="${c}"/>`;
+const houseA=(w='#ffe8cc',lit=0)=>`<rect x="-34" y="-44" width="68" height="44" fill="${w}" ${O}/><path d="M-44 -44L0 -78L44 -44Z" fill="#e8590c" ${O}/><rect x="-9" y="-26" width="18" height="26" fill="#8d5524"/><rect x="-28" y="-34" width="14" height="13" fill="${lit?'#ffe066':'#a5d8ff'}" ${O}/><rect x="15" y="-34" width="14" height="13" fill="${lit?'#ffe066':'#a5d8ff'}" ${O}/>`;
+const kidA=(sh='#2f6fdf',hair='#3b2a1a',arms='')=>`<path d="M-7 0V-22M7 0V-22" stroke="#495057" stroke-width="8" stroke-linecap="round"/><path d="${arms||'M-12 -44L-22 -24M12 -44L22 -24'}" stroke="#f1c39b" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="-14" y="-52" width="28" height="34" rx="9" fill="${sh}"/><circle cy="-68" r="17" fill="#f1c39b"/><path d="M-17 -68a17 17 0 0 1 34 0c-8 -9 -26 -9 -34 0Z" fill="${hair}"/><circle cx="-6" cy="-65" r="2" fill="#222"/><circle cx="6" cy="-65" r="2" fill="#222"/><path d="M-5 -58q5 5 10 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const plantA=(h=1,c='#40a35a')=>`<path d="M0 0V${-50*h}" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 ${-22*h}q-22 -4 -26 -20q22 0 26 20M0 ${-32*h}q22 -4 26 -20q-22 0 -26 20M0 ${-50*h}q-12 -10 -4 -24q14 8 4 24" fill="${c}" ${O}/>`;
+const leafA=(c='#a0692e')=>`<path d="M-16 0Q0 -14 16 0Q0 14 -16 0ZM-16 0H16" fill="${c}" stroke="#6b4218" stroke-width="1.6"/>`;
+const wormA=()=>`<path d="M-24 4q8 -14 16 0t16 0t14 -4" fill="none" stroke="#e8908a" stroke-width="9" stroke-linecap="round"/><path d="M-14 -3v6M0 2v6M12 -1v6" stroke="#c9635c" stroke-width="2"/>`;
+const antA=()=>`<g fill="#5c2e1a"><circle cx="-9" r="5"/><circle r="4"/><circle cx="8" r="4.5"/></g><path d="M-3 0l-5 9M0 0v10M3 0l5 9M10 -3l5 -5" stroke="#5c2e1a" stroke-width="1.8"/>`;
+const candleA=(on=1)=>`<rect x="-9" y="-46" width="18" height="46" rx="3" fill="#ffe3e3" ${O}/><path d="M0 -46v-8" stroke="#333" stroke-width="2.5"/>`+(on?'<path class="fl" d="M0 -84q14 20 0 30q-14 -10 0 -30" fill="#ff922b"/><path d="M0 -70q6 10 0 15q-6 -5 0 -15" fill="#ffe066"/>':'');
+const thermA=(t,a=0,b=50,h=110)=>{const y=-18-(h-30)*clamp((t-a)/(b-a),0,1);return`<rect x="-9" y="${-h}" width="18" height="${h-8}" rx="9" fill="#fff" ${O}/><circle r="14" fill="#e5383b" ${O}/><rect x="-4" y="${f1(y)}" width="8" height="${f1(-y)}" fill="#e5383b"/>`};
+/* sky by the clock: h in hours; m = moon hour of rising (null = no moon) */
+const skyC=h=>{h=(h+24)%24;const K=[[0,'#0b1437','#1b2a5e'],[4.8,'#0b1437','#1b2a5e'],[5.8,'#4a5a9e','#ffb48a'],[7,'#7cc4f5','#ffe0b8'],[9,'#4dabf7','#cfeaff'],[15.5,'#4dabf7','#cfeaff'],[17.4,'#6aa9e0','#ffd8a8'],[18.4,'#5a4a8e','#ff9a6b'],[19.4,'#141d4a','#3a3f7a'],[24,'#0b1437','#1b2a5e']];let i=0;while(K[i+1][0]<h)i++;const t=(h-K[i][0])/(K[i+1][0]-K[i][0]);return[mix(K[i][1],K[i+1][1],t),mix(K[i][2],K[i+1][2],t)]};
+const light=h=>{h=(h+24)%24;return clamp(h<12?(h-5)/1.6:(19-h)/1.6,0,1)};
+const STARS=(()=>{const r=seq(77);return Array.from({length:70},()=>[r(),r(),.8+r()*1.8])})();
+function Sky(p,x,y,w,h,o={}){const id='sk'+Math.random().toString(36).slice(2,8),df=E(p,'defs'),lg=E(df,'linearGradient',{id,x1:0,y1:0,x2:0,y2:1}),a=E(lg,'stop',{offset:0}),b=E(lg,'stop',{offset:1});R(p,x,y,w,h,`url(#${id})`,o.rx?{rx:o.rx}:{});const st=E(p,'g'),S=STARS.slice(0,o.n??70).map(([u,v,r])=>C(st,x+8+u*(w-16),y+6+v*(h*.82),r,'#fff'));const k={st,S,col(c,d){a.setAttribute('stop-color',c);b.setAttribute('stop-color',d)},stars(v){st.setAttribute('opacity',v)},time(t){k.col(...skyC(t));k.stars(clamp(1-light(t)*1.8,0,1))}};return k}
+const hills=(p,x,y,w,h,c1='#69b86f',c2='#4f9d58')=>{D(p,`M${x} ${y+h}V${y+h*.35}Q${x+w*.2} ${y-h*.1} ${x+w*.45} ${y+h*.35}T${x+w} ${y+h*.2}V${y+h}Z`,c1);D(p,`M${x} ${y+h}V${y+h*.7}Q${x+w*.3} ${y+h*.35} ${x+w*.6} ${y+h*.65}T${x+w} ${y+h*.55}V${y+h}Z`,c2)};
+const speck=(p,n,box,s=3,sz=[2,6],cols=['#6b4426','#8a5a34','#54351d','#a2734a'])=>{const q=seq(s);let h='';for(let i=0;i<n;i++)h+=`<ellipse cx="${f1(box[0]+q()*box[2])}" cy="${f1(box[1]+q()*box[3])}" rx="${f1(lerp(...sz,q()))}" ry="${f1(lerp(sz[0],sz[1]*.75,q()))}" fill="${cols[i%cols.length]}"/>`;return E(p,'g',{},h)};
+/* a coarse globe: land as [lon,lat] points, seen from the side or from above the north pole */
+const LAND=[[[-17,15],[-10,33],[10,37],[32,31],[43,12],[51,11],[40,-5],[36,-20],[27,-34],[18,-34],[12,-15],[9,4],[-8,5]],[[-9,37],[-9,43],[0,49],[8,55],[6,61],[20,70],[45,67],[75,73],[105,77],[140,73],[179,68],[162,60],[156,52],[140,54],[135,44],[128,37],[121,30],[110,20],[107,10],[104,1],[99,8],[94,17],[88,22],[80,8],[73,20],[62,25],[56,26],[58,20],[44,13],[35,29],[36,36],[27,37],[22,38],[15,40],[8,44]],[[-168,66],[-155,71],[-125,70],[-95,72],[-82,64],[-93,58],[-80,52],[-78,60],[-62,58],[-55,50],[-66,44],[-76,35],[-81,26],[-90,30],[-97,26],[-95,17],[-84,10],[-79,8],[-105,20],[-117,33],[-125,45],[-135,58],[-155,58]],[[-78,8],[-60,10],[-50,0],[-35,-7],[-40,-22],[-55,-35],[-67,-54],[-74,-45],[-71,-18],[-81,-5]],[[114,-22],[130,-12],[137,-15],[142,-11],[153,-27],[147,-38],[131,-32],[115,-34]],[[-55,60],[-22,70],[-20,80],[-60,82],[-70,76]],[[130,32],[141,36],[142,45],[139,42],[136,37]],[[-5,50],[1,52],[-3,58],[-7,57]],[[95,5],[106,-6],[104,-5],[98,2]],[[109,1],[118,6],[117,-3],[110,-3]]].map(P=>P.flatMap((a,i)=>{const b=P[(i+1)%P.length];return Array.from({length:6},(_,k)=>[lerp(a[0],b[0],k/6),lerp(a[1],b[1],k/6)])}));
+const D2=Math.PI/180;
+/* side view, north up; set(lon0) turns it so that lon0 faces us */
+const ptG=(lon,lat,l0,r)=>{const a=(lon-l0)*D2,b=lat*D2;return[r*Math.cos(b)*Math.sin(a),-r*Math.sin(b),Math.cos(b)*Math.cos(a)]};
+function Globe(p,x,y,r){const g=G(p,`<circle r="${r}" fill="#3b8fd9"/>`,x,y),ls=LAND.map(()=>E(g,'path',{fill:'#5aa85f'}));E(g,'path',{d:`M0 ${-r-14}V${-r}M0 ${r}V${r+14}`,stroke:'#868e96','stroke-width':4,'stroke-linecap':'round'});g.set=l0=>{LAND.forEach((P,i)=>{let d='',f=0;P.forEach(([a,b],j)=>{let[u,v,w]=ptG(a,b,l0,r);if(w>0)f=1;else{const m=Math.hypot(u,v)||1;u*=r/m;v*=r/m}d+=(j?'L':'M')+f1(u)+' '+f1(v)});ls[i].setAttribute('d',f?d+'Z':'')})};g.set(100);return g}
+/* from above the north pole: turning is anticlockwise, the sun is on the left */
+function Pole(p,x,y,r){const o=G(p,'',x,y),t=E(o,'g'),pt=(lon,lat)=>{const k=r*Math.cos(Math.max(0,lat)*D2);return[k*Math.cos(lon*D2),-k*Math.sin(lon*D2)]};C(t,0,0,r,'#3b8fd9');LAND.forEach(P=>{if(P.every(q=>q[1]<0))return;D(t,P.map(([a,b],j)=>{const[u,v]=pt(a,b);return(j?'L':'M')+f1(u)+' '+f1(v)}).join('')+'Z','#5aa85f')});C(t,0,0,4,'#fff');const nt=D(o,`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z`,'#0b1437',{opacity:.62});C(o,0,0,r,'none',{stroke:'rgba(0,0,0,.35)','stroke-width':2});o.at=(lon,lat,rot,k=1)=>{const a=(lon+rot)*D2,q=r*Math.cos(lat*D2)*k;return[q*Math.cos(a),-q*Math.sin(a)]};o.turn=f=>t.setAttribute('transform',`rotate(${f1(-f)})`);return o}
+/* clock time on a longitude when the globe has turned by rot; and the turn that gives a time there */
+const hourAt=(lon,rot)=>(((12+(lon+rot-180)/15)%24)+24)%24,rotAt=(lon,h)=>(h-12)*15+180-lon;
+const hm=h=>{h=((h%24)+24)%24;let a=Math.floor(h+1e-6),b=Math.round((h-a)*60);if(b===60){a=(a+1)%24;b=0}return`${String(a).padStart(2,'0')}.${String(b).padStart(2,'0')} น.`};
+/* place of the sun in a scene facing south: east on the left */
+const sunXY=(h,x,y,w,ht)=>{const u=(h-6)/12;return[x+w*(.5-.44*Math.cos(Math.PI*u)),y-Math.sin(Math.PI*u)*ht]};
+/* space: shared by the lessons on the moon, the planets and the stars */
+const TH=101,space=(p,x,y,w,h,o={})=>{R(p,x,y,w,h,'#10173a',o);const q=seq(5);for(let i=0;i<w*h/3500;i++)C(p,x+8+q()*(w-16),y+8+q()*(h-16),.8+q()*1.2,'#fff',{opacity:.8})};
+const rays=(p,x0,x1,y,n,gap)=>{for(let i=0;i<n;i++){const v=y+(i-(n-1)/2)*gap;arrow(p,x0,v,x1,v,'#ffd43b',4)}};
+const pin=(p,c='#e5383b')=>G(p,`<path d="M0 0C-12 -14 -10 -28 0 -28S12 -14 0 0Z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>`);
+const torchA=()=>`<rect x="-66" y="-14" width="70" height="28" rx="8" fill="#e5383b" ${O}/><path d="M4 -14L30 -26V26L4 14Z" fill="#adb5bd" ${O}/>`;
+/* the moon by its age in days: 0 new, about 15 full */
+const SY=29.53,lit=d=>(1-Math.cos(2*Math.PI*d/SY))/2,wax=d=>((d%SY)+SY)%SY<SY/2?1:-1,moonD=(r,d,dk='#3b4263')=>moonA(r,clamp(lit(d),.001,.999),wax(d),dk);
+const ageOf=n=>n*SY/30,khuen=n=>n<=15?`ขึ้น ${n} ค่ำ`:`แรม ${n-15} ค่ำ`;
+const riseOf=d=>6+24*d/SY;
+/* half-lit ball, light from the left */
+const ballA=(r,c='#e9ecef',dk='#343a56')=>`<circle r="${r}" fill="${dk}"/><path d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z" fill="${c}"/>`;
+/* place of the moon seen from above the north pole, sun on the left */
+const moonPt=(d,r)=>{const a=Math.PI+2*Math.PI*d/SY;return[r*Math.cos(a),-r*Math.sin(a)]};
+/* planets: name, colour, diameter km, distance million km, period days, period text */
+const PL=[['ดาวพุธ','#a59b91',4879,57.9,88,'88 วัน'],['ดาวศุกร์','#e3b566',12104,108.2,224.7,'225 วัน'],['โลก','#3b8fd9',12756,149.6,365.2,'365 วัน'],['ดาวอังคาร','#cf5a34',6792,228,687,'687 วัน'],['ดาวพฤหัสบดี','#d8a878',142984,778.5,4331,'12 ปี'],['ดาวเสาร์','#e6cf94',120536,1432,10747,'29 ปี'],['ดาวยูเรนัส','#9fdfe3',51118,2867,30589,'84 ปี'],['ดาวเนปจูน','#4568d8',49528,4515,59800,'164 ปี']];
+const planetA=(i,r,o={})=>{const c=PL[i][1],k=r/40,id='pc'+Math.random().toString(36).slice(2,8);let s='';
+  if(i===0)s=[[-14,-10,7],[12,8,9],[-4,18,5],[16,-16,5],[-24,8,4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#877d74"/>`).join('');
+  if(i===1)s='<path d="M-44 -18Q0 -30 44 -14M-44 4Q0 -8 44 8M-44 22Q0 12 44 26" stroke="#f3d596" stroke-width="7" fill="none"/>';
+  if(i===2)s='<path d="M-32 -22Q-10 -40 6 -28Q2 -12 -10 -8Q-14 6 -22 2Q-36 -4 -32 -22ZM10 -4Q28 -12 34 2Q30 22 16 26Q6 14 10 -4ZM-20 16Q-6 12 -6 26Q-14 34 -20 28Z" fill="#5aa85f"/><path d="M-30 -6q14 -8 28 0M4 -24q14 -6 24 2" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>';
+  if(i===3)s='<path d="M-30 6Q-6 -8 26 8Q6 18 -30 6Z" fill="#a2411f"/><ellipse cy="-37" rx="14" ry="6" fill="#fff"/>';
+  if(i===4)s='<path d="M-44 -22H44M-44 -4H44M-44 24H44" stroke="#b4774a" stroke-width="7"/><path d="M-44 -13H44M-44 10H44" stroke="#f1dcc0" stroke-width="5"/><ellipse cx="14" cy="14" rx="10" ry="6" fill="#c1440e"/>';
+  if(i===5)s='<path d="M-44 -16H44M-44 6H44" stroke="#cdb06c" stroke-width="6"/>';
+  if(i===7)s='<ellipse cx="-8" cy="6" rx="9" ry="5" fill="#2d479f"/><path d="M4 -16h20M-22 20h18" stroke="#dbe4ff" stroke-width="3"/>';
+  const ring=f=>`<path d="M-72 0A72 18 0 0 ${f} 72 0" transform="rotate(-14)" fill="none" stroke="#cbb27a" stroke-width="9"/>`;
+  return`<g transform="scale(${k.toFixed(4)})">${i===5&&!o.nr?ring(1):''}${i===6&&!o.nr?'<ellipse rx="10" ry="56" transform="rotate(8)" fill="none" stroke="#b9d7da" stroke-width="2"/>':''}<clipPath id="${id}"><circle r="40"/></clipPath><circle r="40" fill="${c}"/><g clip-path="url(#${id})">${s}${o.dark?`<rect x="0" y="-40" width="40" height="80" fill="#0b1437" opacity=".55"/>`:''}</g>${i===5&&!o.nr?ring(0):''}</g>`};
+/* a panel with rounded corners that clips what is inside */
+const panel=(S,x,y,w,h,i=0)=>{const id='pn'+S.n+'_'+i+'_'+Math.random().toString(36).slice(2,6);E(E(E(S.g,'defs'),'clipPath',{id}),'rect',{x,y,width:w,height:h,rx:18});return E(S.g,'g',{'clip-path':`url(#${id})`})};
+/* choose one of a few answers with buttons: returns set(labels, right index, fn) */
+const choose=(S,n,fn)=>{const B=Array.from({length:n},(_,i)=>S.btn('',()=>fn(i),true));return L=>L.forEach((t,i)=>B[i].innerHTML=t)};
+/* a lit ball seen from angle a: 0 = from the light's side; the seat goes anticlockwise as drawn */
+const ballSeen=(r,a)=>{const k=clamp((1+Math.cos(a*D2))/2,.001,.999),sd=Math.sin(a*D2)>=0?-1:1;return moonA(r,k,sd,'#343a56').replaceAll('#fff3bf','#e9ecef').replaceAll('#e9dca0','#e9ecef')};
+/* water and weather pictures */
+const dropA=(c='#4dabf7',s=1)=>`<path transform="scale(${s})" d="M0 -14Q11 1 11 6A11 11 0 0 1 -11 6Q-11 1 0 -14Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`;
+/* vapour: faint dots that wander inside a box; they stand for a gas nobody can see */
+const vap=(p,n,b,s=5,c='#7cc0ff')=>{const q=seq(s);return Array.from({length:n},()=>{const e=C(p,0,0,3.2,c,{opacity:.75});return{e,x:q(),y:q(),a:q()*6.3,b}})};
+const drift=(L,t,k=1)=>L.forEach((v,i)=>{const[x,y,w,h]=v.b;v.px=x+w*clamp(v.x+.05*Math.sin(t*k*.7+v.a),0,1);v.py=y+h*clamp(v.y+.06*Math.cos(t*k*.6+v.a*2),0,1);v.e.setAttribute('cx',f1(v.px));v.e.setAttribute('cy',f1(v.py))});
+const fluffA=(c='#fff',o=1)=>`<g fill="${c}" opacity="${o}"><circle cx="-46" cy="6" r="26"/><circle cx="-14" cy="-14" r="34"/><circle cx="24" cy="-8" r="30"/><circle cx="52" cy="8" r="23"/><rect x="-62" y="4" width="128" height="28" rx="14"/></g>`;
+/* the real sky: right ascension (hours), declination, magnitude, from the HYG star catalogue */
+const CN={"ori":{"s":[[5.92,7.41,0.5],[5.419,6.35,1.6],[5.533,-0.3,2.2],[5.604,-1.2,1.7],[5.679,-1.94,1.7],[5.242,-8.2,0.2],[5.796,-9.67,2.1],[5.586,9.93,3.4],[5.591,-5.91,2.8]],"l":[[0,1],[0,4],[1,2],[2,3],[3,4],[2,5],[4,6],[5,6],[0,7],[1,7],[3,8]],"n":"นายพราน","t":"ดาวเต่า"},"uma":{"s":[[11.062,61.75,1.8],[11.031,56.38,2.3],[11.897,53.69,2.4],[12.257,57.03,3.3],[12.9,55.96,1.8],[13.399,54.93,2.2],[13.792,49.31,1.9]],"l":[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]],"n":"หมีใหญ่","t":"ดาวจระเข้"},"cas":{"s":[[0.153,59.15,2.3],[0.675,56.54,2.2],[0.945,60.72,2.1],[1.43,60.24,2.7],[1.907,63.67,3.4]],"l":[[0,1],[1,2],[2,3],[3,4]],"n":"แคสซิโอเปีย","t":"ดาวค้างคาว"},"cru":{"s":[[12.443,-63.1,0.8],[12.795,-59.69,1.2],[12.519,-57.11,1.6],[12.252,-58.75,2.8]],"l":[[0,2],[1,3]],"n":"กางเขนใต้","t":""},"sco":{"s":[[16.091,-19.81,2.6],[16.006,-22.62,2.3],[15.981,-26.11,2.9],[16.353,-25.59,2.9],[16.49,-26.43,1.1],[16.598,-28.22,2.8],[16.836,-34.29,2.3],[16.865,-38.05,3.0],[16.91,-42.36,3.6],[17.203,-43.24,3.3],[17.622,-43.0,1.9],[17.793,-40.13,3.0],[17.708,-39.03,2.4],[17.56,-37.1,1.6]],"l":[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13]],"n":"แมงป่อง","t":""},"leo":{"s":[[10.14,11.97,1.4],[10.122,16.76,3.5],[10.333,19.84,2.0],[10.278,23.42,3.4],[9.879,26.01,3.9],[9.764,23.77,3.0],[11.235,20.52,2.6],[11.237,15.43,3.3],[11.818,14.57,2.1]],"l":[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,8],[8,7],[7,6],[7,0]],"n":"สิงโต","t":""},"tau":{"s":[[4.599,16.51,0.9],[4.478,15.87,3.4],[4.33,15.63,3.6],[4.382,17.54,3.8],[4.477,19.18,3.5],[5.438,28.61,1.6],[5.627,21.14,3.0],[3.791,24.11,2.9],[4.011,12.49,3.4]],"l":[[0,1],[1,2],[2,3],[3,4],[4,5],[0,6],[2,8]],"n":"วัว","t":""},"gem":{"s":[[7.577,31.89,1.6],[7.755,28.03,1.2],[6.629,16.4,1.9],[6.383,22.51,2.9],[6.732,25.13,3.1],[7.335,21.98,3.5],[7.068,20.57,4.0],[6.248,22.51,3.3]],"l":[[0,1],[0,4],[4,3],[3,7],[1,5],[5,6],[6,2]],"n":"คนคู่","t":""},"cma":{"s":[[6.752,-16.72,-1.4],[6.378,-17.96,2.0],[7.14,-26.39,1.8],[6.977,-28.97,1.5],[7.402,-29.3,2.5],[7.05,-23.83,3.0]],"l":[[0,1],[0,5],[5,2],[2,3],[2,4]],"n":"หมาใหญ่","t":""},"cyg":{"s":[[20.691,45.28,1.2],[20.37,40.26,2.2],[19.512,27.96,3.0],[20.77,33.97,2.5],[19.75,45.13,2.9]],"l":[[0,1],[1,2],[1,3],[1,4]],"n":"หงส์","t":""},"sgr":{"s":[[19.044,-29.88,2.6],[19.116,-27.67,3.3],[18.921,-26.3,2.0],[18.761,-26.99,3.2],[18.35,-29.83,2.7],[18.403,-34.38,1.8],[18.097,-30.42,3.0],[18.466,-25.42,2.8]],"l":[[0,1],[1,2],[2,3],[3,0],[3,7],[7,4],[4,3],[4,6],[6,5],[5,4],[5,0]],"n":"คนยิงธนู","t":""},"umi":{"s":[[2.53,89.26,2.0],[17.537,86.59,4.3],[16.766,82.04,4.2],[15.734,77.79,4.3],[14.845,74.16,2.1],[15.345,71.83,3.0],[16.292,75.76,5.0]],"l":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],"n":"หมีเล็ก","t":""}},BG=[[0.14,29.09,2.1],[0.221,15.18,2.8],[0.428,-77.25,2.8],[0.438,-42.31,2.4],[0.726,-17.99,2.0],[1.162,35.62,2.1],[1.629,-57.24,0.5],[1.911,20.81,2.6],[1.979,-61.57,2.9],[2.065,42.33,2.1],[2.12,23.46,2.0],[2.159,34.99,3.0],[2.971,-40.3,2.9],[3.038,4.09,2.5],[3.08,53.51,2.9],[3.136,40.96,2.1],[3.405,49.86,1.8],[3.715,47.79,3.0],[3.902,31.88,2.8],[3.964,40.01,2.9],[3.967,-13.51,3.0],[4.95,33.17,2.7],[5.033,43.82,3.0],[5.131,-5.09,2.8],[5.278,46.0,0.1],[5.471,-20.76,2.8],[5.546,-17.82,2.6],[5.661,-34.07,2.6],[5.992,44.95,1.9],[5.995,37.21,2.6],[6.339,-30.06,3.0],[6.399,-52.7,-0.6],[6.832,-50.61,2.9],[7.286,-37.1,2.7],[7.453,8.29,2.9],[7.655,5.22,0.4],[8.06,-40.0,2.2],[8.126,-24.3,2.8],[8.159,-47.34,1.8],[8.375,-59.51,1.9],[8.745,-54.71,1.9],[9.133,-43.43,2.2],[9.22,-69.72,1.7],[9.285,-59.28,2.2],[9.369,-55.01,2.5],[9.46,-8.66,2.0],[9.785,-65.07,2.9],[10.716,-64.39,2.7],[10.779,-49.42,2.7],[11.161,44.5,3.0],[12.139,-50.72,2.6],[12.169,-22.62,3.0],[12.263,-17.54,2.6],[12.498,-16.52,2.9],[12.573,-23.4,2.6],[12.62,-69.14,2.7],[12.692,-48.96,2.2],[12.694,-1.45,2.7],[12.771,-68.11,3.0],[12.934,38.32,2.9],[13.036,10.96,2.9],[13.315,-23.17,3.0],[13.343,-36.71,2.8],[13.42,-11.16,1.0],[13.665,-53.47,2.3],[13.911,18.4,2.7],[13.926,-47.29,2.5],[14.064,-60.37,0.6],[14.111,-36.37,2.1],[14.261,19.18,-0.1],[14.535,38.31,3.0],[14.592,-42.16,2.3],[14.66,-60.84,1.4],[14.661,-60.83,-0.0],[14.699,-47.39,2.3],[14.75,27.07,2.4],[14.848,-16.04,2.8],[14.976,-43.13,2.7],[15.283,-9.38,2.6],[15.315,-68.68,2.9],[15.578,26.71,2.2],[15.586,-41.17,2.8],[15.738,6.43,2.6],[15.919,-63.43,2.8],[16.239,-3.69,2.7],[16.4,61.51,2.7],[16.504,21.49,2.8],[16.619,-10.57,2.5],[16.688,31.6,2.8],[16.811,-69.03,1.9],[17.173,-15.72,2.4],[17.244,14.39,2.8],[17.422,-55.53,2.8],[17.507,52.3,2.8],[17.513,-37.3,2.7],[17.531,-49.88,2.8],[17.582,12.56,2.1],[17.725,4.57,2.8],[17.943,51.49,2.2],[18.616,38.78,0.0],[19.09,13.86,3.0],[19.163,-21.02,2.9],[19.771,10.61,2.7],[19.846,8.87,0.8],[20.427,-56.74,1.9],[21.31,62.59,2.5],[21.526,-5.57,2.9],[21.736,9.88,2.4],[21.784,-16.13,2.9],[21.899,-37.36,3.0],[22.096,-0.32,3.0],[22.137,-46.96,1.7],[22.308,-60.26,2.9],[22.711,-46.88,2.1],[22.717,30.22,2.9],[22.961,-29.62,1.2],[23.063,28.08,2.4],[23.079,15.21,2.5],[5.278,46.0,1.0],[7.577,31.89,2.9]];
+/* seen from Bangkok; day n of 2027 (1 = 1 January), h = Thai clock time */
+const SLAT=13.75,SLON=100.5,lstOf=(n,h)=>{const d=9861.5+n-1+(h-7)/24;return(((18.697374558+24.06570982441908*d+SLON/15)%24)+24)%24};
+const altaz=(ra,de,l)=>{const H=(l-ra)*15*D2,d=de*D2,f=SLAT*D2,s=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H);return[Math.asin(s)/D2,((Math.atan2(-Math.cos(d)*Math.sin(H),Math.cos(f)*Math.sin(d)-Math.sin(f)*Math.cos(d)*Math.cos(H))/D2)+360)%360]};
+const MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MD=[31,28,31,30,31,30,31,31,30,31,30,31],dayOf=(m,d)=>MD.slice(0,m).reduce((a,b)=>a+b,0)+d,dnm=n=>{n=((n-1)%365+365)%365+1;let m=0;while(n>MD[m])n-=MD[m++];return n+' '+MO[m]};
+const srad=m=>clamp(3.7-m*.85,1.1,4.8);
+/* draws every star with a projection pr(ra,dec) -> [x,y] or null; o.cn lists the figures to join by lines */
+const starsOn=(p,pr,o={})=>{const g=E(p,'g'),k=o.k||1;BG.forEach(s=>{const q=pr(s[0],s[1]);if(q)C(g,q[0],q[1],srad(s[2])*k,'#cfd8ff',{opacity:.75})});for(const c in CN){const a=CN[c],P=a.s.map(s=>pr(s[0],s[1])),on=!o.cn||o.cn.includes(c);if(on)a.l.forEach(([i,j])=>{if(P[i]&&P[j]&&Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])<(o.mx||150))LN(g,...P[i],...P[j],o.col||'#ffd43b',o.w||1.8,{opacity:.85})});P.forEach((q,i)=>q&&C(g,q[0],q[1],srad(a.s[i][2])*k,'#fff'))}return g};
+/* whole sky as a circle held overhead: north up, east on the left */
+const skyMap=(x,y,r,l,rot=0)=>(ra,de)=>{const[a,z]=altaz(ra,de,l);if(a<0)return null;const q=r*(90-a)/90,t=(z+rot)*D2;return[x-q*Math.sin(t),y-q*Math.cos(t)]};
+/* the sky dome seen from its north side, looking south: east on the left */
+const skyDome=(x,y,r)=>l=>(ra,de)=>{const[a,z]=altaz(ra,de,l);if(a<0)return null;return[x-r*Math.cos(a*D2)*Math.sin(z*D2),y-r*Math.sin(a*D2)]};
+const midOf=c=>{const s=CN[c].s,n=s.length;let x=0,y=0,d=0;s.forEach(a=>{x+=Math.cos(a[0]*15*D2);y+=Math.sin(a[0]*15*D2);d+=a[1]});return[((Math.atan2(y,x)/D2/15)+24)%24,d/n]};
+/* a small flat map around a point: north up, east on the left */
+const flat=(ra0,de0,x,y,k)=>(ra,de)=>{const a=(ra-ra0)*15*D2,d=de*D2,e=de0*D2,c=Math.sin(e)*Math.sin(d)+Math.cos(e)*Math.cos(d)*Math.cos(a);if(c<.4)return null;return[x-k*Math.cos(d)*Math.sin(a)/c,y-k*(Math.cos(e)*Math.sin(d)-Math.sin(e)*Math.cos(d)*Math.cos(a))/c]};
+
+/* ---------- 5 ---------- */
+const MARS=[[9.88,14.91],[10.16,13.68],[10.404,12.6],[10.606,11.74],[10.757,11.2],[10.846,11.03],[10.861,11.32],[10.794,12.07],[10.643,13.25],[10.423,14.66],[10.168,16.04],[9.925,17.12],[9.736,17.73],[9.626,17.85],[9.602,17.54],[9.655,16.87],[9.773,15.89],[9.945,14.66],[10.158,13.2],[10.404,11.53],[10.675,9.69],[10.966,7.68]];
+/* 1 */
+sec(300,400,S=>{let on=1;const bx=V?90:170,by=V?120:140,px=V?290:480,py=V?250:150,r=V?46:56;const dr=q=>{const g=S.clear();R(g,0,0,W,S.H,on?'#232946':'#0a0d1c');if(on)[150,105,66].forEach((a,i)=>C(g,bx,by,a,'#ffe066',{opacity:.1+i*.08}));G(g,`<rect x="-13" y="30" width="26" height="20" rx="4" fill="#868e96"/><path d="M-13 32Q-34 12 -30 -8A30 30 0 0 1 30 -8Q34 12 13 32Z" fill="${on?'#ffe066':'#30364f'}" stroke="${on?'#ffa94d':'#3f4666'}" stroke-width="3"/>`,bx,by);if(on)arrow(g,bx+48,by+(py-by)*.18,px-r-10,py-(py-by)*.12,'#ffd43b',4);const a=Math.atan2(py-by,px-bx)/D2;G(g,on?ballA(r,'#74c0fc','#1c2340'):`<circle r="${r}" fill="#0f1326"/>`,px,py,1,a);T(g,bx,by+(V?86:92),on?'หลอดไฟ':'หลอดไฟ (ปิด)',{c:'#fff'});T(g,bx,by+(V?108:116),'แทนดาวฤกษ์',{c:'#ffe066',f:15});T(g,px,py+r+28,on?'ลูกบอล':'ลูกบอลอยู่ตรงนี้',{c:'#fff'});T(g,px,py+r+50,'แทนดาวเคราะห์',{c:'#a5d8ff',f:15});S.say(on?'ลูกบอลสว่างเฉพาะ<b>ด้านที่หันเข้าหาแสง</b> เพราะสะท้อนแสงจากหลอดไฟ':'ปิดแล้วมองไม่เห็นลูกบอล เพราะลูกบอล<b>ไม่มีแสงในตัวเอง</b>',q)};S.modes([['1','เปิดหลอดไฟ'],['0','ปิดหลอดไฟ']],(k,q)=>{on=+k;dr(q)})('1',1)});
+/* 2 */
+sec(330,410,S=>{const ST=[['อยู่ที่โลก','8 นาที',56,'เห็นดวงอาทิตย์เป็นดวงกลม ให้แสงและความร้อนมาก'],['อยู่ที่ดาวพฤหัสบดี','43 นาที',22,'ไกลกว่าโลกราว 5 เท่า ดวงอาทิตย์เล็กลงราว 5 เท่า'],['อยู่ที่ดาวเนปจูน','4 ชั่วโมง',9,'ไกลกว่าโลกราว 30 เท่า ดวงอาทิตย์เกือบเป็นจุด'],['อยู่ใกล้ดาวฤกษ์ดวงถัดไป','4.2 ปี',3,'ดวงอาทิตย์กลายเป็น<b>จุดสว่างเหมือนดาวดวงอื่น</b> ดวงอาทิตย์จึงเป็นดาวฤกษ์ที่อยู่ใกล้เราที่สุด']];let k=0;space(S.g,0,0,W,S.H);const qs=seq(21);BG.slice(0,40).forEach(s=>C(S.g,qs()*W,qs()*(S.H-110)+10,srad(s[2])*.8,'#fff'));const cx=W/2,cy=S.H*.38,gl=C(S.g,cx,cy,0,'#ffd43b',{opacity:.22}),su=C(S.g,cx,cy,0,'#ffe066'),rg=C(S.g,cx,cy,20,'none',{stroke:'#ffd43b','stroke-width':2.5,'stroke-dasharray':'4 5',opacity:0}),t1=T(S.g,cx,S.H-62,'',{f:20,c:'#fff'}),t2=T(S.g,cx,S.H-30,'',{c:'#ffe066'});let r0=56;const go=q=>S.run(async al=>{const n=k,a=r0;S.say(ST[n][3],q);t1.textContent=ST[n][0];t2.textContent='แสงจากดวงอาทิตย์เดินทางมา '+ST[n][1];rg.setAttribute('opacity',n===3?1:0);await anim(al,1300,t=>{r0=lerp(a,ST[n][2],ease(t));su.setAttribute('r',f1(r0));gl.setAttribute('r',f1(r0*1.7))})});S.btn('ถอยห่างออกไปอีก',()=>{k=Math.min(3,k+1);go()},true);S.btn('กลับมาที่โลก',()=>{k=0;go()});go(1)});
+/* 3 */
+sec(350,440,S=>{let air=1;space(S.g,0,0,W,S.H);const xs=[W*.28,W*.72],ay=S.H*.42,ah=S.H*.26,ar=E(S.g,'g');R(ar,0,ay,W,ah,'#4dabf7',{opacity:.28});const wv=[0,1,2].map(i=>D(ar,'','none',{stroke:'#a5d8ff','stroke-width':2.5,opacity:.6}));T(ar,W/2,ay+ah/2+6,'บรรยากาศของโลก',{c:'#fff',f:15});G(S.g,'<circle r="7" fill="#fff"/>',xs[0],54);G(S.g,planetA(4,24),xs[1],54);T(S.g,xs[0],96,'ดาวฤกษ์ ไกลมาก',{c:'#fff',f:15});T(S.g,xs[1],96,'ดาวเคราะห์ ใกล้กว่า',{c:'#fff',f:15});const LS=[E(S.g,'g'),E(S.g,'g')],l1=[D(LS[0],'','none',{stroke:'#fff','stroke-width':2.5})],l2=[-12,-4,4,12].map(()=>D(LS[1],'','none',{stroke:'#ffe0b8','stroke-width':2}));R(S.g,0,S.H-86,W,86,'#0b1027');const e1=C(S.g,xs[0],S.H-54,8,'#fff'),e2=C(S.g,xs[1],S.H-54,10,'#ffe0b8');TL(S.g,xs[0],S.H-16,['ตาเห็นดาวฤกษ์'],{c:'#fff',f:15});T(S.g,xs[1],S.H-16,'ตาเห็นดาวเคราะห์',{c:'#fff',f:15});
+  const ln=(x,o,t,m)=>{let d=`M${f1(x+o)} ${110}V${f1(ay)}`;for(let i=1;i<=6;i++)d+=`L${f1(x+o+(air?Math.sin(t*5+i*1.7+o)*m*(i/6):0))} ${f1(ay+ah*i/6)}`;return d+`L${f1(x+o*.3+(air?Math.sin(t*5+10+o)*m:0))} ${S.H-68}`};
+  loop(S,t=>{wv.forEach((w,i)=>{let d='';for(let x=0;x<=W;x+=20)d+=(x?'L':'M')+x+' '+f1(ay+ah*(.2+i*.32)+Math.sin(x*.03+t*2+i)*5);w.setAttribute('d',d)});l1[0].setAttribute('d',ln(xs[0],0,t,7));l2.forEach((e,i)=>e.setAttribute('d',ln(xs[1],-12+i*8,t,5)));const n=air?Math.sin(t*9)*Math.sin(t*5.3+1):0;e1.setAttribute('opacity',(.62+.38*(air?n:1)).toFixed(2));e1.setAttribute('r',f1(8+(air?n*3:0)));e2.setAttribute('opacity',(.94+.06*(air?n:1)).toFixed(2))});
+  const set=S.modes([['1','มีบรรยากาศ'],['0','ไม่มีบรรยากาศ']],(k,q)=>{air=+k;ar.setAttribute('opacity',air);S.say(air?'อากาศที่ไหวทำให้แสงจากจุดเล็กของดาวฤกษ์สั่น จึง<b>มักกะพริบ</b> ดาวเคราะห์<b>มักแสงนิ่งกว่า</b>':'ในอวกาศไม่มีอากาศรบกวน ดาวฤกษ์ก็<b>ไม่กะพริบ</b> ดาวไม่ได้กะพริบเอง',q)});set('1',1)});
+/* 4 */
+sec(400,420,S=>{let n=0,found=0;const pr=flat(10.35,13.2,W*(V?.5:.46),S.H*.46,V?500:720),cl=panel(S,0,0,W,S.H-44);R(cl,0,0,W,S.H-44,'#10173a');R(S.g,0,S.H-46,W,46,'var(--stage)');BG.forEach(s=>{const q=pr(s[0],s[1]);if(q)C(cl,q[0],q[1],srad(s[2])*1.4,'#fff')});const lg=E(cl,'g',{opacity:0});CN.leo.l.forEach(([a,b])=>LN(lg,...pr(...CN.leo.s[a]),...pr(...CN.leo.s[b]),'#8fa0ff',2));T(lg,V?200:290,V?40:44,'กลุ่มดาวสิงโต',{c:'#c5cdff',f:15});const tr=D(cl,'','none',{stroke:'#ff8a5c','stroke-width':3,'stroke-dasharray':'2 7','stroke-linecap':'round'}),SS=CN.leo.s.map((s,i)=>{const q=pr(...s),g=G(cl,`<circle r="20" fill="transparent"/><circle r="${f1(srad(s[2])*1.6)}" fill="#fff"/>`,...q);tapable(g,'ดาวดวงที่ '+(i+1),()=>S.say('ดวงนี้อยู่ที่เดิมเทียบกับดาวรอบ ๆ เป็นดาวฤกษ์ ลองเลื่อนวันแล้วดูอีกครั้ง'));return g}),M=G(cl,'<circle r="20" fill="transparent"/><circle r="6.5" fill="#ffd9c7"/>',0,0),ml=T(cl,0,0,'ดาวอังคาร',{c:'#ffb596',f:15});ml.setAttribute('opacity',0);tapable(M,'ดาวดวงที่ 10',()=>{found=1;lg.setAttribute('opacity',1);ml.setAttribute('opacity',1);M.lastChild.setAttribute('fill','#ff6b3d');dr(1);S.say('ใช่แล้ว ดวงนี้คือ<b>ดาวอังคาร</b> เปลี่ยนตำแหน่งเทียบกับกลุ่มดาว จึงเป็นดาวเคราะห์')});const lb=chip(S.g,W/2,S.H-22,'','#10243a');
+  const at=u=>{const i=Math.min(MARS.length-2,Math.floor(u)),f=u-i;return pr(lerp(MARS[i][0],MARS[i+1][0],f),lerp(MARS[i][1],MARS[i+1][1],f))};const dr=q=>{const[x,y]=at(n);put(M,{x,y});ml.setAttribute('x',f1(x+(V?0:14)));ml.setAttribute('y',f1(y-14));let d='';if(found)for(let u=0;u<=n+.01;u+=.25){const[a,b]=at(Math.min(u,n));d+=(u?'L':'M')+f1(a)+' '+f1(b)}tr.setAttribute('d',d);const t=new Date(Date.UTC(2026,10,15+Math.round(n*10)));lb.set(`${t.getUTCDate()} ${MO[t.getUTCMonth()]} ${t.getUTCFullYear()+543}`);if(!q)S.say(found?'ดาวฤกษ์ทุกดวงคงรูปกลุ่มเดิม มีแต่ดาวอังคารที่เคลื่อนผ่าน':'มีหนึ่งดวงที่ย้ายที่ แตะดวงนั้น')};
+  const r=S.range('วันที่',0,MARS.length-1,.1,0,v=>{n=v;dr(1)},['พ.ย. 2569','มิ.ย. 2570']);S.btn('เล่นเจ็ดเดือน',()=>S.run(async al=>{await anim(al,7000,t=>{n=t*(MARS.length-1);r.set(n,1);dr(1)});if(al())dr()}),true);S.btn('เฉลย',()=>M.dispatchEvent(new Event('click')));dr(1);S.say('มีหนึ่งดวงที่ย้ายที่ ลองเลื่อนวันที่แล้วแตะดวงนั้น',1)});
+const sky2=g=>space(g,0,0,W,210);
+quiz([
+ ()=>({ask:'ดาวแบบใดมีแสงในตัวเอง',o:['ดาวฤกษ์','ดาวเคราะห์','ดวงจันทร์'],pic:g=>{sky2(g);G(g,sunA(38),W/2,105)},why:'ดาวฤกษ์ให้แสงของตัวเอง เช่น ดวงอาทิตย์'}),
+ ()=>({ask:'เราเห็นดาวเคราะห์ได้เพราะอะไร',o:['สะท้อนแสงดวงอาทิตย์','มีไฟอยู่ข้างใน','เรืองแสงเอง'],pic:g=>{sky2(g);G(g,sunA(26),W*.18,105);arrow(g,W*.3,105,W*.55,105,'#ffd43b',5);G(g,ballA(40,'#d8a878'),W*.72,105)},why:'ด้านที่หันเข้าหาดวงอาทิตย์จึงสว่าง'}),
+ ()=>({ask:'ดาวฤกษ์ที่อยู่ใกล้โลกที่สุดคือดวงใด',o:['ดวงอาทิตย์','ดาวศุกร์','ดาวเหนือ'],pic:g=>{sky2(g);G(g,planetA(2,24),W*.75,105);G(g,sunA(46),W*.25,105)},why:'ดวงอาทิตย์เป็นดาวฤกษ์ แสงมาถึงโลกในราว 8 นาที'}),
+ ()=>({ask:'ทำไมดวงอาทิตย์จึงดูใหญ่กว่าดาวฤกษ์ดวงอื่น',o:['อยู่ใกล้โลกกว่ามาก','ใหญ่ที่สุดในเอกภพ','เป็นดาวเคราะห์'],pic:g=>{sky2(g);C(g,W*.3,105,50,'#ffe066');[.55,.66,.77,.88].forEach((x,i)=>C(g,W*x,70+i%2*60,3,'#fff'))},why:'ดาวฤกษ์ดวงอื่นหลายดวงใหญ่กว่า แต่อยู่ไกลจนเห็นเป็นจุด'}),
+ ()=>({ask:'ดาวฤกษ์กะพริบเพราะอะไร',o:['แสงผ่านอากาศที่ไหว','ดาวเปิดปิดแสง','ดาวหมุนเร็ว'],pic:g=>{sky2(g);C(g,W/2,30,6,'#fff');R(g,0,80,W,70,'#4dabf7',{opacity:.3});D(g,`M${W/2} 38V80L${W/2+9} 95L${W/2-8} 115L${W/2+8} 135L${W/2} 150V195`,'none',{stroke:'#fff','stroke-width':3})},why:'บรรยากาศของโลกรบกวนแสงจากจุดเล็ก ๆ'}),
+ ()=>({ask:'ภาพสองคืนนี้ ดวงใดเป็นดาวเคราะห์',o:['ดวงที่เปลี่ยนตำแหน่ง','ดวงที่อยู่ที่เดิม','ทุกดวง'],pic:g=>{[0,1].forEach(i=>{const x=W/2*i;R(g,x+4,6,W/2-8,198,i?'#1a2352':'#10173a',{rx:12});[[.2,.3],[.4,.2],[.35,.55],[.65,.7]].forEach(([a,b])=>C(g,x+W/2*a,200*b+6,4,'#fff'));C(g,x+W/2*(i?.78:.56),i?66:92,5.5,'#ff8a5c');T(g,x+W/4,196,i?'อีกหนึ่งเดือน':'คืนแรก',{c:'#fff',f:14})})},why:'ดาวเคราะห์เปลี่ยนตำแหน่งเทียบกับดาวฤกษ์รอบ ๆ'}),
+ ()=>({ask:'ถ้าปิดไฟฉายในห้องมืด ลูกบอลจะเป็นอย่างไร',o:['มองไม่เห็น','สว่างเท่าเดิม','สว่างขึ้น'],pic:g=>{R(g,0,0,W,210,'#0a0d1c');G(g,torchA(),W*.3,105);C(g,W*.7,105,44,'#11162b')},why:'ลูกบอลไม่มีแสงในตัวเอง'}),
+ ()=>({ask:'ข้อใดเป็นเกณฑ์ที่แน่นอนที่สุดในการแยกดาวสองชนิด',o:['มีแสงในตัวเองหรือไม่','สว่างมากหรือน้อย','เห็นตอนหัวค่ำหรือไม่'],pic:g=>{sky2(g);G(g,sunA(30),W*.3,105);G(g,ballA(30,'#74c0fc'),W*.7,105)},why:'ดาวเคราะห์บางดวงสว่างกว่าดาวฤกษ์ ความสว่างจึงใช้แยกไม่ได้'})]);
+boot();
+}
+</script>
+</body>
+</html>
