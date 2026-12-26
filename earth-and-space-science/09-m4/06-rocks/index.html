@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 ทรัพยากรหิน · วิทยาศาสตร์โลกและอวกาศ ม.4</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 6 ทรัพยากรหิน วิทยาศาสตร์โลกและอวกาศ ม.4 มี 4 บทเรียน หินอัคนี หินตะกอน หินแปร ระบุชื่อหินและใช้ประโยชน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ม.4</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 6 ทรัพยากรหิน</h1>
+      <p class="lead">เนื้อหินบอกที่มา อ่านขนาดผลึก เม็ดตะกอน และริ้วขนาน แล้วระบุชื่อหินได้</p>
+      <a class="go" href="01-igneous.html">เริ่มบทที่ 6.1: หินอัคนี</a>
+      <div class="facts">
+        <div><b>4</b>บทเรียน</div>
+        <div><b>16</b>ภาพเคลื่อนไหว</div>
+        <div><b>32</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 430" role="img" aria-label="หินอัคนีแทรกซอนและหินภูเขาไฟเกิดคนละตำแหน่ง"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="430" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="430" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="430.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><rect x="0.0" y="0.0" width="680.0" height="197.8" fill="#d4ecff"></rect><g><path d="M0 197.8H680V255.85000000000002H0Z" fill="#e9c46a" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0 197.8H680V255.85000000000002H0Z" fill="url(#li1sand)" stroke="none"></path></g><g><path d="M0 255.85000000000002H680V313.9H0Z" fill="#8f9ba5" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0 255.85000000000002H680V313.9H0Z" fill="url(#li1shale)" stroke="none"></path></g><g><path d="M0 313.9H680V371.95H0Z" fill="#a9cfe4" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0 313.9H680V371.95H0Z" fill="url(#li1lime)" stroke="none"></path></g><g><path d="M0 371.95H680V430H0Z" fill="#b9a3d0" stroke="rgba(0,0,0,.45)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0 371.95H680V430H0Z" fill="url(#li1meta)" stroke="none"></path></g><path d="M81.6 430Q102 301 292.4 301Q394.4 309.59999999999997 401.2 430Z" fill="#f0aaa6" stroke="#8b3a34" stroke-width="3"></path><path d="M297 305.3L300 55.9H312L315 305.3Z" fill="#e8590c"></path><path d="M360.4 326.8L475.99999999999994 203.8H491.99999999999994L382.4 339.7Z" fill="#5c4742" stroke="#22130a" stroke-width="2"></path><path d="M129.2 197.8Q276 129 292 51.6H320Q336 129 482.8 197.8Z" fill="#7b6a5e" stroke="#3b2a1a" stroke-width="2.5"></path><path d="M301 197.8V51.6H311V197.8Z" fill="#e8590c"></path><path d="M314 51.6Q350 137.6 455.6 187.8H680V201.8H442Q336 154.79999999999998 310 60.2Z" fill="#3f444b"></path><g><circle cx="224.4" cy="361.2" r="24.0" fill="#fff" stroke="#5f3dc4" stroke-width="4"></circle><text x="224.4" y="368.2" class="tx" style="font-size:20px;fill:#5f3dc4;text-anchor:middle">1</text></g><g><circle cx="448.8" cy="266.6" r="24.0" fill="#fff" stroke="#5f3dc4" stroke-width="4"></circle><text x="448.8" y="273.6" class="tx" style="font-size:20px;fill:#5f3dc4;text-anchor:middle">2</text></g><g><circle cx="564.4" cy="189.2" r="24.0" fill="#fff" stroke="#5f3dc4" stroke-width="4"></circle><text x="564.4" y="196.2" class="tx" style="font-size:20px;fill:#5f3dc4;text-anchor:middle">3</text></g><g><circle cx="115.6" cy="129.0" r="24.0" fill="#fff" stroke="#5f3dc4" stroke-width="4"></circle><text x="115.6" y="136.0" class="tx" style="font-size:20px;fill:#5f3dc4;text-anchor:middle">4</text></g></g><defs><pattern id="li1sand" width="14" height="14" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><circle cx="3" cy="4" r="1.3"></circle><circle cx="10" cy="11" r="1.3"></circle></g></pattern></defs><defs><pattern id="li1shale" width="20" height="20" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><path d="M2 5H12M10 14H20"></path></g></pattern></defs><defs><pattern id="li1lime" width="24" height="24" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><path d="M0 1H24M0 13H24M6 1V13M18 13V25"></path></g></pattern></defs><defs><pattern id="li1meta" width="22" height="22" patternUnits="userSpaceOnUse"><g stroke="#000" fill="#000" stroke-width="1.4" opacity=".38"><path d="M0 6Q6 0 11 6T22 6M0 17Q6 11 11 17T22 17" fill="none"></path></g></pattern></defs></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 9</span></div>
+        <h3><small>บทที่ 6.1</small>หินอัคนี</h3>
+        <p>เทียบอัตราเย็นตัว อ่านแผนภูมิแร่ ใช้ตารางจำแนก และดูตำแหน่งที่เกิด</p>
+        <p class="an">ภาพเคลื่อนไหว: ผลึกโตตามอัตราเย็นตัว แผนภูมิซิลิกากับแร่ ตารางจำแนก และภาพตัดขวางภูเขาไฟ</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="01-igneous.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 9</span></div>
+        <h3><small>บทที่ 6.2</small>หินตะกอน</h3>
+        <p>ตามเม็ดตะกอน ดูการกลายเป็นหิน อ่านทิศกระแสน้ำ และใช้ตารางจำแนก</p>
+        <p class="an">ภาพเคลื่อนไหว: เม็ดตะกอนกับระยะทาง การอัดและเชื่อมประสาน โครงสร้างตะกอน และตารางจำแนก</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="02-sedimentary.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 9</span></div>
+        <h3><small>บทที่ 6.3</small>หินแปร</h3>
+        <p>ดูหินดินดานแปรตามความลึก ริ้วขนาน สถานที่แปร และจับคู่หินเดิม</p>
+        <p class="an">ภาพเคลื่อนไหว: แปรตามความลึก แร่แผ่นหมุนตามแรงอัด แปรสัมผัสและไพศาล และคู่หินเดิมกับหินแปร</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="03-metamorphic.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k soil">หิน ดิน</span><span class="lv">สาระ 1 ข้อ 9</span></div>
+        <h3><small>บทที่ 6.4</small>ระบุชื่อหินและใช้ประโยชน์</h3>
+        <p>ใช้คีย์จำแนก ระบุหินปริศนา เลือกหินให้เหมาะกับงาน และลดผลกระทบเหมืองหิน</p>
+        <p class="an">ภาพเคลื่อนไหว: คีย์จำแนกหิน เกมหินปริศนา การเลือกใช้หิน และแบบจำลองเหมืองหิน</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="04-identify-use-rocks.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>แร่ จากหน่วยที่ 5</p></div>
+      <div><h3>ความปลอดภัย</h3><p>ไม่ทุบหินโดยไม่มีแว่นนิรภัยและครูดูแล</p></div>
+      <div><h3>ใช้ต่อ</h3><p>ปิโตรเลียมและถ่านหิน ในหน่วยที่ 7</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 6 ของชุดวิทยาศาสตร์โลกและอวกาศ ม.4 · <a href="../07-petroleum-coal/" style="color:inherit;font-weight:700">หน่วยที่ 7 ปิโตรเลียมและถ่านหิน →</a> · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.4</a></div></footer>
+</body>
+</html>

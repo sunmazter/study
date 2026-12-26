@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบุชื่อหินและใช้ประโยชน์ · วิทยาศาสตร์โลกและอวกาศ ม.4</title>
+<meta name="claude:search" content="บทเรียนวิทยาศาสตร์โลกและอวกาศ ม.4 หน่วยที่ 6 ระบุชื่อหินและใช้ประโยชน์ รู้จักหินทั้งสามประเภทแล้ว ลองทำงานแบบนักธรณีวิทยา คือสังเกต ใช้คีย์ ระบุชื่อ แล้วเลือกใช้ให้เหมาะ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);--accent:light-dark(#2f6fdf,#74a7ff);--ok:light-dark(#2f9e44,#40c057);--no:light-dark(#e5383b,#ff6b6b);
+--stage:light-dark(#fff4e6,#241a10);--ramp:light-dark(#e3b77a,#7a5a30);--floor:light-dark(#f1dcc0,#3a2c1c);
+--paper:light-dark(#fff,#2a2218);--paperb:light-dark(#e8c9a0,#5c4630);--bin:light-dark(#fff,#2a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);padding-bottom:20px}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.25;margin:10px 0 6px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:18px}
+svg{display:block;width:100%;height:auto}
+.scene{border-radius:24px;overflow:hidden}
+.stage{fill:var(--stage)}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.fade{animation:fade .5s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sub{color:var(--soft);font-size:18px;min-height:1.6em}
+.say1{font-size:clamp(21px,3.2vw,26px);font-weight:700;line-height:1.35;min-height:1.4em;margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:600 18px Mali,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+button svg{display:inline-block;vertical-align:middle}
+.alt{background:var(--card);border-top:3px solid var(--line)}
+.game{background:var(--bg);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.ask{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.4;margin:12px 0 10px;min-height:1.3em}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.choices button{font-size:24px;min-width:96px;min-height:72px;border-radius:22px;padding:6px 14px}
+.choices svg{width:60px;height:56px}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.choices button.no{border-style:dashed}
+.status{font-size:20px;font-weight:600;min-height:1.6em;margin:6px 0 12px}
+.score b{color:var(--accent);font-size:24px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:21px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin-bottom:6px}
+footer{background:var(--sun)}
+footer .row{justify-content:space-between;margin:0}
+footer a{color:inherit;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tx{font-family:Mali,"Noto Sans Thai",Thonburi,sans-serif;font-weight:700}
+.tap{cursor:pointer}.tap:focus-visible{outline:4px solid var(--accent);outline-offset:3px;border-radius:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.modes{margin-top:0}
+.rng{display:flex;flex-direction:column;gap:2px;font-weight:700;width:min(100%,520px)}.rng input{width:100%;height:44px;accent-color:var(--accent);margin:0}.rng small{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}.rng i{font-style:normal}
+.rd{min-height:44px;font-size:16px;padding:4px 16px;border-width:2px;margin-bottom:10px}
+.choices button{font-size:20px;min-height:64px}
+.fl{animation:fl .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fl{to{transform:scale(.86,1.12)}}
+:root{--accent:light-dark(#c2410c,#ff9a5c)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← หน่วยที่ 6 ทรัพยากรหิน</a>
+    <h1>ระบุชื่อหินและใช้ประโยชน์</h1>
+    <p class="lead">มัธยมศึกษาปีที่ 4 · เพิ่มเติม · หน่วยที่ 6 · บทที่ 6.4 · รู้จักหินทั้งสามประเภทแล้ว ลองทำงานแบบนักธรณีวิทยา คือ<b>สังเกต ใช้คีย์ ระบุชื่อ แล้วเลือกใช้ให้เหมาะ</b></p>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">เดินตามคีย์จำแนกหิน</h2>
+    <p>ดูหินในภาพ แล้วตอบคำถามทีละข้อ</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s1" viewBox="0 0 680 300" role="group" aria-label="คำถามใช่หรือไม่ทีละข้อจนได้ชื่อหิน"></svg></div>
+    <p class="say1" id="say1" aria-live="polite"></p>
+    <div class="ctl" id="c1"></div>
+    <div class="row"><button class="snd" id="say" aria-pressed="true" hidden>เสียงพูด: เปิด</button></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">หินปริศนาหกก้อน</h2>
+    <p>แตะชื่อที่ตรงกับหิน</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s2" viewBox="0 0 680 300" role="group" aria-label="หินหกก้อนพร้อมผลสังเกตให้ระบุชื่อ"></svg></div>
+    <p class="say1" id="say2" aria-live="polite"></p>
+    <div class="ctl" id="c2"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">เลือกหินให้เหมาะกับงาน</h2>
+    <p>งานนี้ต้องการสมบัติอะไร แล้วหินใดเหมาะ</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s3" viewBox="0 0 680 300" role="group" aria-label="งานก่อสร้างกับหินให้เลือก"></svg></div>
+    <p class="say1" id="say3" aria-live="polite"></p>
+    <div class="ctl" id="c3"></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">ผลกระทบของเหมืองหิน</h2>
+    <p>เปิดมาตรการทีละข้อ แล้วดูฝุ่นและเสียงลดลง</p>
+    <button class="rd snd" type="button" hidden>ฟังคำอธิบาย</button>
+    <div class="scene"><svg id="s4" viewBox="0 0 680 300" role="group" aria-label="ภาพเหมืองหินกับมาตรการลดผลกระทบ"></svg></div>
+    <p class="say1" id="say4" aria-live="polite"></p>
+    <div class="ctl" id="c4"></div>
+  </div>
+</section>
+
+<section class="band game" aria-labelledby="t8">
+  <div class="wrap">
+    <h2 id="t8">ฝึกคิด 8 ข้อ</h2>
+    <p>ระบุชื่อหินและใช้ประโยชน์</p>
+    <p class="ask" id="ask" aria-live="polite"></p>
+    <div class="scene"><svg id="g" viewBox="0 0 680 210" role="img" aria-label="ภาพประกอบคำถาม"></svg></div>
+    <div class="choices" id="choices"></div>
+    <p id="fb" class="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="next">ข้อต่อไป</button>
+      <span class="score">ข้อที่ <b id="qn">1</b> จาก 8 · ตอบถูก <b id="score">0</b> ข้อ</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="t9">
+  <div class="wrap">
+    <h2 id="t9">สำหรับครูและผู้ปกครอง</h2>
+    <div class="notes">
+      <div>
+        <h3>ผลการเรียนรู้ที่เกี่ยวข้อง</h3>
+        <ul>
+          <li><b>สาระโลก ดาราศาสตร์ และอวกาศ 1 ข้อ 9</b> ตรวจสอบ จำแนกประเภท และระบุชื่อหิน รวมทั้งวิเคราะห์สมบัติและนำเสนอการใช้ประโยชน์ของทรัพยากรหินที่เหมาะสม</li>
+          <li>คีย์นี้ครอบคลุมเฉพาะหินที่พบบ่อยในบทเรียน ไม่ใช่คีย์สมบูรณ์</li>
+          <li>ค่าฝุ่นและเสียงในส่วนที่ 4 เป็น<b>ค่าดัชนีสมมติ</b> เพื่อเปรียบเทียบ ไม่ใช่ค่ามาตรฐาน</li>
+          <li>หินปูนในไทยใช้ทำปูนซีเมนต์มากที่สุด ภูเขาหินปูนเป็นที่อยู่ของพืชและสัตว์เฉพาะถิ่นและเก็บน้ำใต้ดินด้วย</li>
+          <li>หินอ่อนถูกฝนกรดกัดได้ จึงควรเลือกใช้ในร่ม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ชวนคิด</h3>
+        <ul>
+          <li>ภูเขาหินปูนลูกหนึ่ง ควรระเบิดทำปูนหรือเก็บไว้ ใครควรตัดสินใจ</li>
+          <li>ทำไมครกจึงทำจากแกรนิต ไม่ใช่หินปูน</li>
+          <li>วัสดุรีไซเคิลแทนหินในคอนกรีตได้หรือไม่</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำต่อนอกจอ</h3>
+        <ul>
+          <li>ทำคีย์จำแนกหินของตัวเองจากหินหกก้อนที่เก็บได้</li>
+          <li>สำรวจอาคารในชุมชนว่าใช้หินอะไรตรงไหน</li>
+          <li>สัมภาษณ์คนในชุมชนที่อยู่ใกล้โรงโม่หิน แล้วสรุปหลายมุมมอง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap row"><a href="03-metamorphic.html">← บทที่ 6.3 หินแปร</a><a href="index.html">หน้ารวมหน่วยที่ 6</a><a href="../index.html">หน้ารวม ม.4</a><a href="../07-petroleum-coal/01-petroleum-system.html">บทที่ 7.1 ระบบปิโตรเลียม →</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=matchMedia('(max-width:560px)').matches,W=V?400:680;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a0=>{const a=[...a0];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2,f1=n=>(+n).toFixed(1);
+/* a fixed random sequence, so that a picture looks the same each time it is drawn */
+const seq=s=>()=>{s=(s*16807+11)%2147483647;return(s%10000)/10000};
+/* voice: Thai only, when the device has a Thai voice */
+let voice=null,soundOn=true,spoken=false;
+const findVoice=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v){voice=v;document.querySelectorAll('.snd').forEach(b=>b.hidden=false)}}catch(e){}};
+const speak=t=>{if(!soundOn||!voice||!spoken)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>{spoken=true},{once:true,capture:true});
+/* drawing */
+const E=(p,tag,a={},html)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(html!=null)e.innerHTML=html;p&&p.append(e);return e};
+const G=(p,html='',x=0,y=0,s=1,r=0)=>{const g=E(p,'g',{},html);g.m={x,y,s,r};put(g);return g};
+const put=(g,o)=>{Object.assign(g.m,o);const m=g.m;g.setAttribute('transform',`translate(${f1(m.x)} ${f1(m.y)}) rotate(${f1(m.r)}) scale(${(+m.s).toFixed(3)})`)};
+const INK='var(--ink)',SOFT='var(--soft)';
+const FS=V?15:17;
+const T=(p,x,y,s,o={})=>{const t=E(p,'text',{x:f1(x),y:f1(y),class:'tx',style:`font-size:${o.f||FS}px;fill:${o.c||INK};text-anchor:${o.a||'middle'}${o.h?`;paint-order:stroke;stroke:${o.h===1?'var(--stage)':o.h};stroke-width:5px;stroke-linejoin:round`:''}`});t.textContent=s;return t};
+const TL=(p,x,y,a,o={})=>a.map((s,i)=>T(p,x,y+i*(o.lh||(o.f||FS)*1.4),s,o));
+const R=(p,x,y,w,h,c,a={})=>E(p,'rect',{x:f1(x),y:f1(y),width:f1(w),height:f1(h),fill:c,...a});
+const C=(p,x,y,r,c,a={})=>E(p,'circle',{cx:f1(x),cy:f1(y),r:f1(r),fill:c,...a});
+const D=(p,d,c='none',a={})=>E(p,'path',{d,fill:c,...a});
+const LN=(p,a,b,c,d,col,w=3,o={})=>E(p,'line',{x1:f1(a),y1:f1(b),x2:f1(c),y2:f1(d),stroke:col,'stroke-width':w,'stroke-linecap':'round',...o});
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),clamp(t,0,1))).toString(16).padStart(2,'0')).join('');
+const arrow=(p,x1,y1,x2,y2,c,w=6)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.4,g=E(p,'g');LN(g,x1,y1,x2-Math.cos(a)*h*.8,y2-Math.sin(a)*h*.8,c,w);D(g,`M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a-.5))} ${f1(y2-h*Math.sin(a-.5))}L${f1(x2-h*Math.cos(a+.5))} ${f1(y2-h*Math.sin(a+.5))}Z`,c);return g};
+/* the CSS pop would override a transform attribute, so a placed group pops through an inner group */
+const pop=e=>{let t=e;if(e.getAttribute('transform')){if(e.tagName!=='g')return e;t=e.firstElementChild;if(!t||!t.classList.contains('pw')||e.childElementCount>1){t=document.createElementNS('http://www.w3.org/2000/svg','g');t.setAttribute('class','pw');t.append(...e.childNodes);e.append(t)}}t.classList.remove('pop');t.getBoundingClientRect();t.classList.add('pop');return e};
+const chip=(p,x,y,s,c='#2a2013',o={})=>{const f=o.f||FS,g=E(p,'g'),t=T(g,x,y+f*.35,s,{f,c:o.c||'#fff'}),b=t.getComputedTextLength?t.getComputedTextLength():s.length*f*.55;const r=R(g,x-b/2-10,y-f*.85,b+20,f*1.7,c,{rx:f*.85});g.prepend(r);const fit=()=>{const w=t.getComputedTextLength();r.setAttribute('width',w+20);r.setAttribute('x',x-w/2-10)};g.set=s=>{t.textContent=s;fit()};document.fonts&&document.fonts.ready.then(fit);return g};
+const tapable=(e,label,fn)=>{e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',label);e.classList.add('tap');e.addEventListener('click',fn);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn()}});return e};
+const ptIn=(svg,ev)=>{const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+/* drag something by pointer: fn(x,y,phase) */
+const drag=(svg,h,fn)=>{h.classList.add('tap');h.style.touchAction='none';let on=false;h.addEventListener('pointerdown',e=>{on=true;try{h.setPointerCapture(e.pointerId)}catch(x){}fn(...ptIn(svg,e),0);e.preventDefault()});h.addEventListener('pointermove',e=>{if(on)fn(...ptIn(svg,e),1)});for(const k of['pointerup','pointercancel'])h.addEventListener(k,e=>{if(on){on=false;fn(...ptIn(svg,e),2)}})};
+const anim=(al,ms,step)=>new Promise(r=>{if(reduce||!ms){if(al())step(1);r();return}const t0=performance.now(),f=n=>{if(!al())return r();const t=clamp((n-t0)/ms,0,1);step(t);t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+const wait=(al,ms)=>anim(al,ms,()=>{});
+const move=(al,g,x,y,ms=600,lift=0,s)=>{const a={...g.m};return anim(al,ms,t=>{const e=ease(t);put(g,{x:lerp(a.x,x,e),y:lerp(a.y,y,e)-Math.sin(Math.PI*e)*lift,s:s?lerp(a.s,s,e):a.s})})};
+/* keeps running while the section is on screen; still when motion is reduced */
+const loop=(S,fn)=>{let vis=false,t=0,l=0;const k=++S.lk;S.fn=fn;fn(reduce?.9:0,0);if(reduce)return;const f=n=>{if(k!==S.lk||!vis){l=0;return}const d=l?Math.min(50,n-l):16;l=n;t+=d;fn(t/1000,d/1000);requestAnimationFrame(f)};new IntersectionObserver(q=>{const v=q[q.length-1].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(f)}vis=v}).observe(S.svg)};
+/* one section */
+let nsec=0;
+function sec(h,hm,fn){const n=++nsec,svg=$('s'+n),ctl=$('c'+n),S={n,svg,ctl,W,H:V?hm:h,k:0,lk:0,vals:{}},still=()=>{if(reduce&&S.fn)S.fn(.9,0)};
+  svg.setAttribute('viewBox',`0 0 ${W} ${S.H}`);S.clear=()=>{S.fn=null;svg.innerHTML='';R(svg,0,0,W,S.H,'var(--stage)');S.g=E(svg,'g');return S.g};
+  S.say=(t,quiet)=>{t=String(t).replace(/\d+\.\d{5,}/g,m=>+m<.1?String(+(+m).toPrecision(2)):String(+(+m).toFixed(1)));$('say'+n).innerHTML=t;if(!quiet)speak(t)};
+  S.run=async f=>{const k=++S.k,al=()=>k===S.k;await f(al)};
+  S.btn=(t,f,main)=>{const b=document.createElement('button');b.innerHTML=t;if(main)b.className='main';b.addEventListener('click',()=>{f(b);still()});ctl.append(b);return b};
+  S.modes=(L,f)=>{const d=document.createElement('div');d.className='row modes';d.setAttribute('role','group');ctl.append(d);const B=L.map(([k,t])=>{const b=document.createElement('button');b.innerHTML=t;b.addEventListener('click',()=>{set(k);still()});d.append(b);return[k,b]});const set=(k,q)=>{S.mode=k;B.forEach(([a,b])=>b.setAttribute('aria-pressed',a===k));S.k++;f(k,q)};S.set=set;return set};
+  S.range=(t,a,b,st,v,f,ends)=>{const d=document.createElement('label');d.className='rng';d.innerHTML=`<span>${t}</span><input type="range" min="${a}" max="${b}" step="${st}" value="${v}">`+(ends?`<small><i>${ends[0]}</i><i>${ends[1]}</i></small>`:'');ctl.append(d);const i=d.querySelector('input');i.addEventListener('input',()=>{S.k++;f(+i.value);still()});return{get v(){return+i.value},set(x,q){i.value=x;if(!q)f(S.snap?+i.value:S.fix>=0?+(+x).toFixed(S.fix):+x)},i}};
+  S.clear();fn(S)}
+/* cards that go one at a time into boxes: boxes [key,name,colour], cards {b:key,t:text,s:svg html,w:why} */
+function sorter(S,boxes,cards,ask){const nb=boxes.length,gap=V?8:16,bw=(W-gap*(nb+1))/nb,bh=V?168:170,by=S.H-bh-10,cy=(by-6)/2+4;let q,cur,ct,busy;
+  const cw=V?230:250,chh=V?92:96;
+  const next=()=>{if(!q.length){S.say('จัดครบแล้ว เก่งมาก ลองเล่นใหม่ได้อีก');cur=null;return}cur=q.shift();ct=G(S.g,'',W/2,cy);card(ct,cur);pop(ct);S.say(ask+' '+cur.t)};
+  const card=(g,c)=>{R(g,-cw/2,-chh/2,cw,chh,'var(--card)',{rx:18,stroke:'var(--line)','stroke-width':3});if(c.s)G(g,c.s,-cw/2+44,0,c.k||1);let L=[].concat(c.l||c.t);const x=c.s?34:0,mw=cw-(c.s?92:24);if(!c.l&&c.t.includes(' ')){const p=T(g,0,0,c.t,{f:FS}),w=p.getComputedTextLength();p.remove();if(w>mw){const m=c.t.length/2;let b=-1;[...c.t].forEach((q,i)=>{if(q===' '&&(b<0||Math.abs(i-m)<Math.abs(b-m)))b=i});L=[c.t.slice(0,b),c.t.slice(b+1)]}}const z=L.map((t,i)=>T(g,x,6-(L.length-1)*(FS*.7)+i*FS*1.4,t,{f:FS}));const mx=Math.max(...z.map(e=>e.getComputedTextLength()));if(mx>mw)z.forEach(e=>e.style.fontSize=Math.max(12,FS*mw/mx)+'px')};
+  const go=i=>{if(!cur||busy)return;const[k,nm]=boxes[i],c=cur;if(k!==c.b){S.say('ลองคิดอีกที '+(c.h||c.w));const x0=W/2;S.run(al=>anim(al,420,t=>put(ct,{x:x0+Math.sin(t*18)*12*(1-t)})));return}
+    busy=true;const n=cnt[i]++,z=ep;S.say('ใช่แล้ว '+c.w);S.run(async()=>{const al=()=>true;const m=ct,per=V?1:2,L=c.l?c.l.join(''):c.t;await move(al,m,gap+i*(bw+gap)+bw/2,by+60,520,20,.3);if(z!==ep)return;m.remove();const t=T(S.g,gap+i*(bw+gap)+bw/2,by+(V?52:56)+n*(V?21:24),c.n||L,{f:V?(nb>2?12.5:13.5):15});const lim=bw-10,w=t.getComputedTextLength();if(w>lim)t.style.fontSize=Math.max(11,(V?13.5:15)*lim/w)+'px';pop(t);busy=false;setTimeout(()=>z===ep&&next(),reduce?0:1500)})};
+  let cnt,ep=0;const start=()=>{ep++;S.k++;busy=false;S.clear();cnt=boxes.map(()=>0);q=shuffle(cards);boxes.forEach(([k,nm,c],i)=>{const g=E(S.g,'g'),x=gap+i*(bw+gap);R(g,x,by,bw,bh,'var(--card)',{rx:18,stroke:c,'stroke-width':4});R(g,x,by,bw,34,c,{rx:16});R(g,x,by+18,bw,16,c);T(g,x+bw/2,by+23,nm,{f:V?(nb>2?13:15):17,c:'#fff'});tapable(g,'ใส่ในกลุ่ม '+nm,()=>go(i))});next()};
+  S.modesOff=true;boxes.forEach(([k,nm],i)=>S.btn(nm,()=>go(i),true));S.btn('เริ่มใหม่',start);start();S.auto=()=>{while(cur&&!busy)go(boxes.findIndex(b=>b[0]===cur.b))}}
+/* a magnifier the learner drags: big(g) draws the enlarged world, k is the magnification */
+function lens(S,r,k,big,onMove,x0,y0){const id='lz'+S.n,df=E(S.g,'defs'),cp=E(df,'clipPath',{id}),cc=C(cp,0,0,r,'#000');const gl=E(S.g,'g'),h=E(gl,'g');LN(h,r*.7,r*.7,r*1.5,r*1.5,'#8d5524',14);const cl=E(gl,'g',{'clip-path':`url(#${id})`});C(cl,0,0,r,'var(--stage)');const wd=E(cl,'g');big(wd);C(gl,0,0,r,'rgba(255,255,255,.06)',{stroke:'#495057','stroke-width':7});
+  gl.setAttribute('tabindex','0');gl.setAttribute('role','slider');gl.setAttribute('aria-label','แว่นขยาย ลากหรือใช้ปุ่มลูกศร');gl.setAttribute('aria-valuenow','0');let x,y;
+  const at=(a,b,q)=>{x=clamp(a,r*.5,W-r*.5);y=clamp(b,r*.5,S.H-r*.5);gl.setAttribute('transform',`translate(${f1(x)} ${f1(y)})`);wd.setAttribute('transform',`translate(${f1(-x*k)} ${f1(-y*k)}) scale(${k})`);onMove&&onMove(x,y,q)};
+  drag(S.svg,gl,at);gl.addEventListener('keydown',e=>{const d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(d){e.preventDefault();at(x+d[0],y+d[1],2)}});at(x0,y0);return{at,get x(){return x},get y(){return y},go(al,a,b,ms=700){const p=x,q=y;return anim(al,ms,t=>at(lerp(p,a,ease(t)),lerp(q,b,ease(t)),t===1?2:1))}}}
+/* game of eight: each item returns {ask, o:[right, wrong…], pic(g,done), why} */
+function quiz(Q,H=210){const g=$('g');let i=0,sc=0,q,done;g.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const dr=d=>{g.innerHTML='';R(g,0,0,W,H,'var(--stage)');q.pic&&q.pic(E(g,'g'),d)};
+  const ask=()=>{done=false;q=Q[i]();$('ask').textContent=q.ask;$('qn').textContent=i+1;$('score').textContent=sc;$('fb').textContent='';$('next').disabled=true;$('next').textContent=i===7?'ดูคะแนน':'ข้อต่อไป';dr(false);const c=$('choices');c.innerHTML='';shuffle(q.o.map((t,k)=>({t,ok:!k}))).forEach(o=>{const b=document.createElement('button');b.innerHTML=o.t;if(o.ok)b.dataset.ok=1;b.addEventListener('click',()=>{if(done)return;done=true;if(o.ok){sc++;b.classList.add('ok')}else{b.classList.add('no');c.querySelector('[data-ok]').classList.add('ok')}c.querySelectorAll('button').forEach(z=>z.disabled=true);$('score').textContent=sc;const m=(o.ok?'ถูกต้อง ':'ยังไม่ใช่ ')+q.why;$('fb').textContent=m;speak(m);dr(true);$('next').disabled=false});c.append(b)});if(i||sc)speak(q.ask)};
+  $('next').addEventListener('click',()=>{if($('next').dataset.end){delete $('next').dataset.end;i=0;sc=0;ask();return}if(i===7){$('ask').textContent=sc>=7?'ยอดเยี่ยมมาก':sc>=5?'ทำได้ดีมาก':'กลับไปลองเล่นด้านบนอีกครั้ง แล้วมาทำใหม่ได้เสมอ';$('fb').textContent=`ตอบถูก ${sc} จาก 8 ข้อ`;$('choices').innerHTML='';g.innerHTML='';R(g,0,0,W,H,'var(--stage)');for(let k=0;k<8;k++)G(g,star5(k<sc?'#ffcc2e':'#dee2e6'),W/2+(k-3.5)*(V?44:64),H/2,V?.8:1.2);$('next').textContent='เล่นอีกครั้ง';$('next').dataset.end=1;return}i++;ask()});ask()}
+const star5=(c='#ffcc2e')=>{let d='';for(let i=0;i<10;i++){const r=i%2?9:22,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return`<path d="${d}Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/>`};
+const tick=(p,x,y,s=1)=>pop(G(p,'<circle r="17" fill="#2f9e44"/><path d="M-8 0l6 7L9 -7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',x,y,s).firstChild.parentNode);
+const cross=(p,x,y,s=1)=>G(p,'<circle r="17" fill="#e5383b"/><path d="M-7 -7L7 7M7 -7L-7 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',x,y,s);
+const boot=()=>{for(const e of document.querySelectorAll('.rd'))e.addEventListener('click',()=>{const w=soundOn;soundOn=true;speak(e.closest('section').querySelector('p').textContent);soundOn=w});const b=$('say');b&&b.addEventListener('click',()=>{soundOn=!soundOn;b.setAttribute('aria-pressed',soundOn);b.textContent='เสียงพูด: '+(soundOn?'เปิด':'ปิด');if(!soundOn)speechSynthesis.cancel()});if('speechSynthesis'in window){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}};
+/* pictures: each returns svg drawn around (0,0) */
+const O='stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const sunA=(r=26,rays=1)=>{let s='';if(rays)for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M${f1((r+7)*Math.cos(a))} ${f1((r+7)*Math.sin(a))}L${f1((r+16)*Math.cos(a))} ${f1((r+16)*Math.sin(a))}" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/>`}return s+`<circle r="${r}" fill="#ffd43b" stroke="#ffa94d" stroke-width="3"/>`};
+/* moon: k = lit share 0..1, side 1 = lit on the right */
+const moonA=(r=22,k=1,side=1,dark='rgba(90,100,130,.55)')=>{const rx=Math.abs(1-2*k)*r,sw=k>.5?(side>0?1:0):(side>0?0:1);return`<circle r="${r}" fill="${dark}"/><path d="M0 ${-r}A${r} ${r} 0 0 ${side>0?1:0} 0 ${r}A${f1(rx)} ${r} 0 0 ${sw} 0 ${-r}Z" fill="#fff3bf"/>`+(k>.9?`<circle cx="${-r*.3}" cy="${-r*.2}" r="${r*.18}" fill="#e9dca0"/><circle cx="${r*.25}" cy="${r*.3}" r="${r*.24}" fill="#e9dca0"/><circle cx="${r*.35}" cy="${-r*.4}" r="${r*.12}" fill="#e9dca0"/>`:'')};
+const cloudA=(c='#fff')=>`<path d="M-42 14a16 16 0 0 1 4-31a24 24 0 0 1 44-7a19 19 0 0 1 30 14a13 13 0 0 1 2 24Z" fill="${c}"/>`;
+const treeA=(c='#40a35a')=>`<rect x="-6" y="-34" width="12" height="36" rx="3" fill="#8d5524"/><circle cy="-58" r="28" fill="${c}" ${O}/><circle cx="-17" cy="-44" r="17" fill="${c}"/><circle cx="17" cy="-44" r="17" fill="${c}"/>`;
+const houseA=(w='#ffe8cc',lit=0)=>`<rect x="-34" y="-44" width="68" height="44" fill="${w}" ${O}/><path d="M-44 -44L0 -78L44 -44Z" fill="#e8590c" ${O}/><rect x="-9" y="-26" width="18" height="26" fill="#8d5524"/><rect x="-28" y="-34" width="14" height="13" fill="${lit?'#ffe066':'#a5d8ff'}" ${O}/><rect x="15" y="-34" width="14" height="13" fill="${lit?'#ffe066':'#a5d8ff'}" ${O}/>`;
+const kidA=(sh='#2f6fdf',hair='#3b2a1a',arms='')=>`<path d="M-7 0V-22M7 0V-22" stroke="#495057" stroke-width="8" stroke-linecap="round"/><path d="${arms||'M-12 -44L-22 -24M12 -44L22 -24'}" stroke="#f1c39b" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="-14" y="-52" width="28" height="34" rx="9" fill="${sh}"/><circle cy="-68" r="17" fill="#f1c39b"/><path d="M-17 -68a17 17 0 0 1 34 0c-8 -9 -26 -9 -34 0Z" fill="${hair}"/><circle cx="-6" cy="-65" r="2" fill="#222"/><circle cx="6" cy="-65" r="2" fill="#222"/><path d="M-5 -58q5 5 10 0" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const plantA=(h=1,c='#40a35a')=>`<path d="M0 0V${-50*h}" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><path d="M0 ${-22*h}q-22 -4 -26 -20q22 0 26 20M0 ${-32*h}q22 -4 26 -20q-22 0 -26 20M0 ${-50*h}q-12 -10 -4 -24q14 8 4 24" fill="${c}" ${O}/>`;
+const leafA=(c='#a0692e')=>`<path d="M-16 0Q0 -14 16 0Q0 14 -16 0ZM-16 0H16" fill="${c}" stroke="#6b4218" stroke-width="1.6"/>`;
+const wormA=()=>`<path d="M-24 4q8 -14 16 0t16 0t14 -4" fill="none" stroke="#e8908a" stroke-width="9" stroke-linecap="round"/><path d="M-14 -3v6M0 2v6M12 -1v6" stroke="#c9635c" stroke-width="2"/>`;
+const antA=()=>`<g fill="#5c2e1a"><circle cx="-9" r="5"/><circle r="4"/><circle cx="8" r="4.5"/></g><path d="M-3 0l-5 9M0 0v10M3 0l5 9M10 -3l5 -5" stroke="#5c2e1a" stroke-width="1.8"/>`;
+const candleA=(on=1)=>`<rect x="-9" y="-46" width="18" height="46" rx="3" fill="#ffe3e3" ${O}/><path d="M0 -46v-8" stroke="#333" stroke-width="2.5"/>`+(on?'<path class="fl" d="M0 -84q14 20 0 30q-14 -10 0 -30" fill="#ff922b"/><path d="M0 -70q6 10 0 15q-6 -5 0 -15" fill="#ffe066"/>':'');
+const thermA=(t,a=0,b=50,h=110)=>{const y=-18-(h-30)*clamp((t-a)/(b-a),0,1);return`<rect x="-9" y="${-h}" width="18" height="${h-8}" rx="9" fill="#fff" ${O}/><circle r="14" fill="#e5383b" ${O}/><rect x="-4" y="${f1(y)}" width="8" height="${f1(-y)}" fill="#e5383b"/>`};
+/* sky by the clock: h in hours; m = moon hour of rising (null = no moon) */
+const skyC=h=>{h=(h+24)%24;const K=[[0,'#0b1437','#1b2a5e'],[4.8,'#0b1437','#1b2a5e'],[5.8,'#4a5a9e','#ffb48a'],[7,'#7cc4f5','#ffe0b8'],[9,'#4dabf7','#cfeaff'],[15.5,'#4dabf7','#cfeaff'],[17.4,'#6aa9e0','#ffd8a8'],[18.4,'#5a4a8e','#ff9a6b'],[19.4,'#141d4a','#3a3f7a'],[24,'#0b1437','#1b2a5e']];let i=0;while(K[i+1][0]<h)i++;const t=(h-K[i][0])/(K[i+1][0]-K[i][0]);return[mix(K[i][1],K[i+1][1],t),mix(K[i][2],K[i+1][2],t)]};
+const light=h=>{h=(h+24)%24;return clamp(h<12?(h-5)/1.6:(19-h)/1.6,0,1)};
+const STARS=(()=>{const r=seq(77);return Array.from({length:70},()=>[r(),r(),.8+r()*1.8])})();
+function Sky(p,x,y,w,h,o={}){const id='sk'+Math.random().toString(36).slice(2,8),df=E(p,'defs'),lg=E(df,'linearGradient',{id,x1:0,y1:0,x2:0,y2:1}),a=E(lg,'stop',{offset:0}),b=E(lg,'stop',{offset:1});R(p,x,y,w,h,`url(#${id})`,o.rx?{rx:o.rx}:{});const st=E(p,'g'),S=STARS.slice(0,o.n??70).map(([u,v,r])=>C(st,x+8+u*(w-16),y+6+v*(h*.82),r,'#fff'));const k={st,S,col(c,d){a.setAttribute('stop-color',c);b.setAttribute('stop-color',d)},stars(v){st.setAttribute('opacity',v)},time(t){k.col(...skyC(t));k.stars(clamp(1-light(t)*1.8,0,1))}};return k}
+const hills=(p,x,y,w,h,c1='#69b86f',c2='#4f9d58')=>{D(p,`M${x} ${y+h}V${y+h*.35}Q${x+w*.2} ${y-h*.1} ${x+w*.45} ${y+h*.35}T${x+w} ${y+h*.2}V${y+h}Z`,c1);D(p,`M${x} ${y+h}V${y+h*.7}Q${x+w*.3} ${y+h*.35} ${x+w*.6} ${y+h*.65}T${x+w} ${y+h*.55}V${y+h}Z`,c2)};
+const speck=(p,n,box,s=3,sz=[2,6],cols=['#6b4426','#8a5a34','#54351d','#a2734a'])=>{const q=seq(s);let h='';for(let i=0;i<n;i++)h+=`<ellipse cx="${f1(box[0]+q()*box[2])}" cy="${f1(box[1]+q()*box[3])}" rx="${f1(lerp(...sz,q()))}" ry="${f1(lerp(sz[0],sz[1]*.75,q()))}" fill="${cols[i%cols.length]}"/>`;return E(p,'g',{},h)};
+/* a coarse globe: land as [lon,lat] points, seen from the side or from above the north pole */
+const LAND=[[[-17,15],[-10,33],[10,37],[32,31],[43,12],[51,11],[40,-5],[36,-20],[27,-34],[18,-34],[12,-15],[9,4],[-8,5]],[[-9,37],[-9,43],[0,49],[8,55],[6,61],[20,70],[45,67],[75,73],[105,77],[140,73],[179,68],[162,60],[156,52],[140,54],[135,44],[128,37],[121,30],[110,20],[107,10],[104,1],[99,8],[94,17],[88,22],[80,8],[73,20],[62,25],[56,26],[58,20],[44,13],[35,29],[36,36],[27,37],[22,38],[15,40],[8,44]],[[-168,66],[-155,71],[-125,70],[-95,72],[-82,64],[-93,58],[-80,52],[-78,60],[-62,58],[-55,50],[-66,44],[-76,35],[-81,26],[-90,30],[-97,26],[-95,17],[-84,10],[-79,8],[-105,20],[-117,33],[-125,45],[-135,58],[-155,58]],[[-78,8],[-60,10],[-50,0],[-35,-7],[-40,-22],[-55,-35],[-67,-54],[-74,-45],[-71,-18],[-81,-5]],[[114,-22],[130,-12],[137,-15],[142,-11],[153,-27],[147,-38],[131,-32],[115,-34]],[[-55,60],[-22,70],[-20,80],[-60,82],[-70,76]],[[130,32],[141,36],[142,45],[139,42],[136,37]],[[-5,50],[1,52],[-3,58],[-7,57]],[[95,5],[106,-6],[104,-5],[98,2]],[[109,1],[118,6],[117,-3],[110,-3]]].map(P=>P.flatMap((a,i)=>{const b=P[(i+1)%P.length];return Array.from({length:6},(_,k)=>[lerp(a[0],b[0],k/6),lerp(a[1],b[1],k/6)])}));
+const D2=Math.PI/180;
+/* side view, north up; set(lon0) turns it so that lon0 faces us */
+const ptG=(lon,lat,l0,r)=>{const a=(lon-l0)*D2,b=lat*D2;return[r*Math.cos(b)*Math.sin(a),-r*Math.sin(b),Math.cos(b)*Math.cos(a)]};
+function Globe(p,x,y,r){const g=G(p,`<circle r="${r}" fill="#3b8fd9"/>`,x,y),ls=LAND.map(()=>E(g,'path',{fill:'#5aa85f'}));E(g,'path',{d:`M0 ${-r-14}V${-r}M0 ${r}V${r+14}`,stroke:'#868e96','stroke-width':4,'stroke-linecap':'round'});g.set=l0=>{LAND.forEach((P,i)=>{let d='',f=0;P.forEach(([a,b],j)=>{let[u,v,w]=ptG(a,b,l0,r);if(w>0)f=1;else{const m=Math.hypot(u,v)||1;u*=r/m;v*=r/m}d+=(j?'L':'M')+f1(u)+' '+f1(v)});ls[i].setAttribute('d',f?d+'Z':'')})};g.set(100);return g}
+/* from above the north pole: turning is anticlockwise, the sun is on the left */
+function Pole(p,x,y,r){const o=G(p,'',x,y),t=E(o,'g'),pt=(lon,lat)=>{const k=r*Math.cos(Math.max(0,lat)*D2);return[k*Math.cos(lon*D2),-k*Math.sin(lon*D2)]};C(t,0,0,r,'#3b8fd9');LAND.forEach(P=>{if(P.every(q=>q[1]<0))return;D(t,P.map(([a,b],j)=>{const[u,v]=pt(a,b);return(j?'L':'M')+f1(u)+' '+f1(v)}).join('')+'Z','#5aa85f')});C(t,0,0,4,'#fff');const nt=D(o,`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z`,'#0b1437',{opacity:.62});C(o,0,0,r,'none',{stroke:'rgba(0,0,0,.35)','stroke-width':2});o.at=(lon,lat,rot,k=1)=>{const a=(lon+rot)*D2,q=r*Math.cos(lat*D2)*k;return[q*Math.cos(a),-q*Math.sin(a)]};o.turn=f=>t.setAttribute('transform',`rotate(${f1(-f)})`);return o}
+/* clock time on a longitude when the globe has turned by rot; and the turn that gives a time there */
+const hourAt=(lon,rot)=>(((12+(lon+rot-180)/15)%24)+24)%24,rotAt=(lon,h)=>(h-12)*15+180-lon;
+const hm=h=>{h=((h%24)+24)%24;let a=Math.floor(h+1e-6),b=Math.round((h-a)*60);if(b===60){a=(a+1)%24;b=0}return`${String(a).padStart(2,'0')}.${String(b).padStart(2,'0')} น.`};
+/* place of the sun in a scene facing south: east on the left */
+const sunXY=(h,x,y,w,ht)=>{const u=(h-6)/12;return[x+w*(.5-.44*Math.cos(Math.PI*u)),y-Math.sin(Math.PI*u)*ht]};
+/* space: shared by the lessons on the moon, the planets and the stars */
+const TH=101,space=(p,x,y,w,h,o={})=>{R(p,x,y,w,h,'#10173a',o);const q=seq(5);for(let i=0;i<w*h/3500;i++)C(p,x+8+q()*(w-16),y+8+q()*(h-16),.8+q()*1.2,'#fff',{opacity:.8})};
+const rays=(p,x0,x1,y,n,gap)=>{for(let i=0;i<n;i++){const v=y+(i-(n-1)/2)*gap;arrow(p,x0,v,x1,v,'#ffd43b',4)}};
+const pin=(p,c='#e5383b')=>G(p,`<path d="M0 0C-12 -14 -10 -28 0 -28S12 -14 0 0Z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>`);
+const torchA=()=>`<rect x="-66" y="-14" width="70" height="28" rx="8" fill="#e5383b" ${O}/><path d="M4 -14L30 -26V26L4 14Z" fill="#adb5bd" ${O}/>`;
+/* the moon by its age in days: 0 new, about 15 full */
+const SY=29.53,lit=d=>(1-Math.cos(2*Math.PI*d/SY))/2,wax=d=>((d%SY)+SY)%SY<SY/2?1:-1,moonD=(r,d,dk='#3b4263')=>moonA(r,clamp(lit(d),.001,.999),wax(d),dk);
+const ageOf=n=>n*SY/30,khuen=n=>n<=15?`ขึ้น ${n} ค่ำ`:`แรม ${n-15} ค่ำ`;
+const riseOf=d=>6+24*d/SY;
+/* half-lit ball, light from the left */
+const ballA=(r,c='#e9ecef',dk='#343a56')=>`<circle r="${r}" fill="${dk}"/><path d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z" fill="${c}"/>`;
+/* place of the moon seen from above the north pole, sun on the left */
+const moonPt=(d,r)=>{const a=Math.PI+2*Math.PI*d/SY;return[r*Math.cos(a),-r*Math.sin(a)]};
+/* planets: name, colour, diameter km, distance million km, period days, period text */
+const PL=[['ดาวพุธ','#a59b91',4879,57.9,88,'88 วัน'],['ดาวศุกร์','#e3b566',12104,108.2,224.7,'225 วัน'],['โลก','#3b8fd9',12756,149.6,365.2,'365 วัน'],['ดาวอังคาร','#cf5a34',6792,228,687,'687 วัน'],['ดาวพฤหัสบดี','#d8a878',142984,778.5,4331,'12 ปี'],['ดาวเสาร์','#e6cf94',120536,1432,10747,'29 ปี'],['ดาวยูเรนัส','#9fdfe3',51118,2867,30589,'84 ปี'],['ดาวเนปจูน','#4568d8',49528,4515,59800,'164 ปี']];
+const planetA=(i,r,o={})=>{const c=PL[i][1],k=r/40,id='pc'+Math.random().toString(36).slice(2,8);let s='';
+  if(i===0)s=[[-14,-10,7],[12,8,9],[-4,18,5],[16,-16,5],[-24,8,4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#877d74"/>`).join('');
+  if(i===1)s='<path d="M-44 -18Q0 -30 44 -14M-44 4Q0 -8 44 8M-44 22Q0 12 44 26" stroke="#f3d596" stroke-width="7" fill="none"/>';
+  if(i===2)s='<path d="M-32 -22Q-10 -40 6 -28Q2 -12 -10 -8Q-14 6 -22 2Q-36 -4 -32 -22ZM10 -4Q28 -12 34 2Q30 22 16 26Q6 14 10 -4ZM-20 16Q-6 12 -6 26Q-14 34 -20 28Z" fill="#5aa85f"/><path d="M-30 -6q14 -8 28 0M4 -24q14 -6 24 2" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>';
+  if(i===3)s='<path d="M-30 6Q-6 -8 26 8Q6 18 -30 6Z" fill="#a2411f"/><ellipse cy="-37" rx="14" ry="6" fill="#fff"/>';
+  if(i===4)s='<path d="M-44 -22H44M-44 -4H44M-44 24H44" stroke="#b4774a" stroke-width="7"/><path d="M-44 -13H44M-44 10H44" stroke="#f1dcc0" stroke-width="5"/><ellipse cx="14" cy="14" rx="10" ry="6" fill="#c1440e"/>';
+  if(i===5)s='<path d="M-44 -16H44M-44 6H44" stroke="#cdb06c" stroke-width="6"/>';
+  if(i===7)s='<ellipse cx="-8" cy="6" rx="9" ry="5" fill="#2d479f"/><path d="M4 -16h20M-22 20h18" stroke="#dbe4ff" stroke-width="3"/>';
+  const ring=f=>`<path d="M-72 0A72 18 0 0 ${f} 72 0" transform="rotate(-14)" fill="none" stroke="#cbb27a" stroke-width="9"/>`;
+  return`<g transform="scale(${k.toFixed(4)})">${i===5&&!o.nr?ring(1):''}${i===6&&!o.nr?'<ellipse rx="10" ry="56" transform="rotate(8)" fill="none" stroke="#b9d7da" stroke-width="2"/>':''}<clipPath id="${id}"><circle r="40"/></clipPath><circle r="40" fill="${c}"/><g clip-path="url(#${id})">${s}${o.dark?`<rect x="0" y="-40" width="40" height="80" fill="#0b1437" opacity=".55"/>`:''}</g>${i===5&&!o.nr?ring(0):''}</g>`};
+/* a panel with rounded corners that clips what is inside */
+const panel=(S,x,y,w,h,i=0)=>{const id='pn'+S.n+'_'+i+'_'+Math.random().toString(36).slice(2,6);E(E(E(S.g,'defs'),'clipPath',{id}),'rect',{x,y,width:w,height:h,rx:18});return E(S.g,'g',{'clip-path':`url(#${id})`})};
+/* choose one of a few answers with buttons: returns set(labels, right index, fn) */
+const choose=(S,n,fn)=>{const B=Array.from({length:n},(_,i)=>S.btn('',()=>fn(i),true));return L=>L.forEach((t,i)=>B[i].innerHTML=t)};
+/* a lit ball seen from angle a: 0 = from the light's side; the seat goes anticlockwise as drawn */
+const ballSeen=(r,a)=>{const k=clamp((1+Math.cos(a*D2))/2,.001,.999),sd=Math.sin(a*D2)>=0?-1:1;return moonA(r,k,sd,'#343a56').replaceAll('#fff3bf','#e9ecef').replaceAll('#e9dca0','#e9ecef')};
+/* water and weather pictures */
+const dropA=(c='#4dabf7',s=1)=>`<path transform="scale(${s})" d="M0 -14Q11 1 11 6A11 11 0 0 1 -11 6Q-11 1 0 -14Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`;
+/* vapour: faint dots that wander inside a box; they stand for a gas nobody can see */
+const vap=(p,n,b,s=5,c='#7cc0ff')=>{const q=seq(s);return Array.from({length:n},()=>{const e=C(p,0,0,3.2,c,{opacity:.75});return{e,x:q(),y:q(),a:q()*6.3,b}})};
+const drift=(L,t,k=1)=>L.forEach((v,i)=>{const[x,y,w,h]=v.b;v.px=x+w*clamp(v.x+.05*Math.sin(t*k*.7+v.a),0,1);v.py=y+h*clamp(v.y+.06*Math.cos(t*k*.6+v.a*2),0,1);v.e.setAttribute('cx',f1(v.px));v.e.setAttribute('cy',f1(v.py))});
+const fluffA=(c='#fff',o=1)=>`<g fill="${c}" opacity="${o}"><circle cx="-46" cy="6" r="26"/><circle cx="-14" cy="-14" r="34"/><circle cx="24" cy="-8" r="30"/><circle cx="52" cy="8" r="23"/><rect x="-62" y="4" width="128" height="28" rx="14"/></g>`;
+/* arrow with a white edge, for busy pictures */
+const arw=(g,a,b,c,d,col,w=7)=>{const L=Math.hypot(c-a,d-b),k=1-w*2/L,q=E(g,'g');LN(q,a,b,a+(c-a)*k,b+(d-b)*k,'#fff',w+5);arrow(q,a,b,c,d,col,w).lastChild.setAttribute('style','stroke:#fff;stroke-width:2.5;paint-order:stroke;stroke-linejoin:round');return q};
+const boatA=(c='#e8590c')=>`<path d="M-34 -6H34L24 12H-24Z" fill="${c}" ${O}/><path d="M0 -8V-52" stroke="#8d5524" stroke-width="4"/><path d="M4 -50Q30 -34 4 -14Z" fill="#fff" ${O}/>`;
+const palmA=()=>`<path d="M0 0Q6 -30 -2 -62" stroke="#a9743f" stroke-width="9" fill="none" stroke-linecap="round"/>${[[-34,-50],[-26,-78],[4,-90],[30,-74],[34,-48]].map(([x,y])=>`<path d="M-2 -62Q${x*.5} ${y-12} ${x} ${y}" stroke="#2f9e44" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}`;
+/* two overlapping discs: what an eye sees when a dark disc (r2, offset dx) covers a bright one (r1) */
+const cover=(g,x,y,r1,r2,dx,o={})=>{const id='cv'+Math.random().toString(36).slice(2,8);if(o.halo)C(g,x,y,r1*1.5,o.halo,{opacity:.35});C(g,x,y,r1,o.c||'#ffd43b');E(E(E(g,'defs'),'clipPath',{id}),'circle',{cx:x,cy:y,r:o.all?r1*3:r1+.6});C(E(g,'g',{'clip-path':`url(#${id})`}),x+dx,y,r2,o.d||'#2b3350')};
+const satA=(c='#1c7ed6')=>`<rect x="-62" y="-13" width="42" height="26" fill="${c}" stroke="#dbe4ff" stroke-width="2"/><rect x="20" y="-13" width="42" height="26" fill="${c}" stroke="#dbe4ff" stroke-width="2"/><path d="M-48 -13V13M-34 -13V13M34 -13V13M48 -13V13" stroke="#dbe4ff" stroke-width="1.5"/><path d="M-20 0H20" stroke="#ced4da" stroke-width="5"/><rect x="-15" y="-17" width="30" height="34" rx="4" fill="#ffd43b" stroke="rgba(0,0,0,.4)" stroke-width="2"/><path d="M-9 17Q0 30 9 17Z" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>`;
+
+/* secondary: graphs, steps, tables, streams */
+/* '|' breaks a line on a narrow screen only, '¦' breaks it always */
+const wrp=s=>(V?s.split(/[|¦]/):s.replaceAll('|','').split('¦')).map(x=>x.trim());
+const TX=(p,x,y,s,o={})=>{const L=wrp(s),lh=o.lh||(o.f||FS)*1.32;return TL(p,x,y-(o.top?0:(L.length-1)*lh/2),L,{...o,lh})};
+/* X, Y = [from, to, ticks, axis label, text of a tick]; from may be larger than to; o.lx o.ly for log scales */
+const plot=(p,x,y,w,h,X,Y,o={})=>{const lg=Math.log10,sx=o.lx?v=>x+w*(lg(v)-lg(X[0]))/(lg(X[1])-lg(X[0])):v=>x+w*(v-X[0])/(X[1]-X[0]),sy=o.ly?v=>y+h-h*(lg(v)-lg(Y[0]))/(lg(Y[1])-lg(Y[0])):v=>y+h-h*(v-Y[0])/(Y[1]-Y[0]),f=o.f||(V?12.5:14.5);
+  R(p,x,y,w,h,o.bg||'var(--card)',{stroke:'var(--line)','stroke-width':2});
+  for(const v of X[2]||[]){LN(p,sx(v),y,sx(v),y+h,'var(--line)',1);T(p,sx(v),y+h+f*1.25,X[4]?X[4](v):String(v),{f})}
+  for(const v of Y[2]||[]){LN(p,x,sy(v),x+w,sy(v),'var(--line)',1);T(p,x-6,sy(v)+f*.35,Y[4]?Y[4](v):String(v),{f,a:'end'})}
+  if(X[3])T(p,x+w/2,y+h+f*2.6,X[3],{f:f+1,c:SOFT});if(Y[3])T(p,o.yl!=null?o.yl:x-(V?28:34),y-9,Y[3],{f:f+1,c:SOFT,a:'start'});
+  const P=L=>'M'+L.map(([a,b])=>f1(sx(a))+' '+f1(sy(b))).join('L');
+  return{X:sx,Y:sy,x,y,w,h,line:(L,c,k=4,a={})=>D(p,P(L),'none',{stroke:c,'stroke-width':k,'stroke-linejoin':'round','stroke-linecap':'round',...a}),fn:(q,a,b,c,k=4,e={})=>D(p,P(Array.from({length:81},(_,i)=>[lerp(a,b,i/80),q(lerp(a,b,i/80))])),'none',{stroke:c,'stroke-width':k,'stroke-linejoin':'round',...e}),area:(L,c,a={})=>D(p,P(L)+'Z',c,a),dot:(a,b,c,r=6)=>C(p,sx(a),sy(b),r,c,{stroke:'#fff','stroke-width':2}),path:P,inv:q=>X[0]+(q-x)/w*(X[1]-X[0])}};
+/* value between points of a table */
+const interp=(L,v)=>{if(v<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(v<=L[i][0]){const[a,b]=L[i-1],[c,d]=L[i];return b+(d-b)*(v-a)/(c-a)}return L[L.length-1][1]};
+/* step by step: L = [draw(g, alive), text] */
+const steps=(S,L,nm='ขั้นต่อไป')=>{let i=0;const go=q=>S.run(async al=>{const g=S.clear();S.say(L[i][1],q);await L[i][0](g,al)});S.btn(nm,()=>{i=(i+1)%L.length;go()},true);S.btn('เริ่มใหม่',()=>{i=0;go()});go(1);S.step=k=>{i=k;go()};return S};
+/* one of several pictures: L = [button, draw(g, alive), text] */
+const tabs=(S,L)=>{S.modes(L.map((a,i)=>[i,a[0]]),(i,q)=>S.run(async al=>{const g=S.clear();S.say(L[i][2],q);await L[i][1](g,al)}));S.set(0,1);return S};
+/* slider that draws at once; play = label of a button that runs it from end to end */
+const slide=(S,t,a,b,st,v,f,ends,play,ms=5000)=>{const say=S.say,g=(x,k)=>{S.say=k?say:s=>say(s,1);f(x);S.say=say},r=S.range(t,a,b,st,v,x=>g(x),ends);if(play)S.btn(play,()=>S.run(al=>anim(al,ms,k=>r.set(k===1?b:a+(b-a)*k))),true);g(v);return r};
+/* table: c = widths (share), h = heads, r = [cells…, what to say]; tap a row or press the button */
+const table=(S,c,h,r,o={})=>{const tw=W-12,s=c.reduce((a,b)=>a+b),X=c.map((v,i)=>6+tw*c.slice(0,i).reduce((a,b)=>a+b,0)/s),wd=c.map(v=>tw*v/s),hh=V?44:42,rh=(S.H-hh-16)/r.length,f=o.f||(V?13.5:16);const dr=(k,q)=>{const g=S.clear();R(g,6,6,tw,hh,o.c||'var(--accent)',{rx:10});h.forEach((t,i)=>TX(g,X[i]+(i?wd[i]/2:10),6+hh/2+5,t,{c:'light-dark(#fff,#10173a)',f,a:i?'middle':'start',lh:16}));r.forEach((a,i)=>{const y=hh+10+i*rh,e=E(g,'g');R(e,6,y,tw,rh-5,i===k?'rgba(95,61,196,.2)':'var(--card)',{rx:10,stroke:i===k?'var(--accent)':'var(--line)','stroke-width':i===k?3:1.5});a.slice(0,c.length).forEach((t,j)=>TX(e,X[j]+(j?wd[j]/2:10),y+(rh-5)/2+5,t,{f,a:j?'middle':'start',lh:f*1.25}));tapable(e,a[0].replace(/[|¦]/g,' '),()=>dr(i))});S.say(k<0?(o.ask||'แตะแถวที่อยากรู้'):r[k][c.length],q)};let i=-1;S.btn('แถวต่อไป',()=>{i=(i+1)%r.length;dr(i)},true);dr(-1,1)};
+/* dots that run along lines [[x,y]…] */
+const stream=(g,Q,c,n=8,r=4,sp=.14)=>{const A=[];Q.forEach((q,i)=>{for(let j=0;j<n;j++)A.push({q,o:j/n+i*.07,e:C(g,0,0,r,typeof c==='function'?c(i):c,{stroke:'#fff','stroke-width':1.2})})});const at=(q,t)=>{const m=q.length-1,u=t*m,i=Math.min(m-1,Math.floor(u)),f=u-i;return[lerp(q[i][0],q[i+1][0],f),lerp(q[i][1],q[i+1][1],f)]};return t=>A.forEach(a=>{const u=(a.o+t*sp)%1,[x,y]=at(a.q,u);a.e.setAttribute('cx',f1(x));a.e.setAttribute('cy',f1(y));a.e.setAttribute('opacity',f1(Math.min(1,u*8,(1-u)*8)))})};
+/* points on an arc */
+const arcP=(x,y,rx,ry,a,b,n=24)=>Array.from({length:n+1},(_,i)=>{const t=lerp(a,b,i/n)*D2;return[x+rx*Math.cos(t),y+ry*Math.sin(t)]});
+/* horizontal bar with a value */
+const gauge=(p,x,y,w,c,nm)=>{const f=V?14:16,g=E(p,'g');if(nm)T(g,x,y-7,nm,{f,a:'start'});R(g,x,y,w,18,'var(--line)',{rx:9});const b=R(g,x,y,1,18,c,{rx:9}),t=T(g,x+w,y-7,'',{f,a:'end'});g.set=(k,s)=>{b.setAttribute('width',f1(Math.max(1,w*clamp(k,0,1))));t.textContent=s||''};return g};
+/* pictures for the game */
+const ps=(s,k=1,dy=0)=>g=>G(g,s,W/2,105+dy,k),pr=(L,k=1,dy=0)=>g=>L.forEach((s,i)=>G(g,s,W/2+(i-(L.length-1)/2)*(V?96:150),105+dy,k)),pt=(a,b)=>g=>{T(g,W/2,b?98:114,a,{f:V?25:34});b&&TX(g,W/2,142,b,{f:V?15:18,c:SOFT})};
+const cm=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',');
+const sD=a=>Math.sin(a*D2),cD=a=>Math.cos(a*D2);
+const clipG=(p,d)=>{const id='cg'+Math.random().toString(36).slice(2,8);D(E(E(p,'defs'),'clipPath',{id}),d,'#000');return E(p,'g',{'clip-path':`url(#${id})`})};
+/* rocks: a texture fills a box w x h; blob cuts it to the outline of a stone */
+const TXC={};
+const mosaic=(w,h,n,cols,s,st='rgba(0,0,0,.18)')=>{const q=seq(s),m=Math.max(1,Math.round(n*h/w)),a=w/n,b=h/m,P=[];for(let j=0;j<=m;j++){P[j]=[];for(let i=0;i<=n;i++)P[j][i]=[i*a+(i&&i<n?(q()-.5)*a*.85:0),j*b+(j&&j<m?(q()-.5)*b*.85:0)]}let o='';for(let j=0;j<m;j++)for(let i=0;i<n;i++){const k=Math.floor(q()*cols.length),c=cols[k];o+=`<path data-c="${c}" d="M${[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]].map(p=>p.map(f1).join(' ')).join('L')}Z" fill="${c}" stroke="${st}" stroke-width="1"/>`}return o};
+const grains=(w,h,n,cols,s,bg,sz=[.5,.75],sq=0)=>{const q=seq(s),m=Math.max(1,Math.round(n*h/w)),a=w/n,b=h/m;let o=`<rect width="${w}" height="${h}" fill="${bg}"/>`;for(let j=0;j<m;j++)for(let i=0;i<n;i++)o+=`<ellipse cx="${f1(a*(i+.5+(q()-.5)*.35+(j%2)*.25))}" cy="${f1(b*(j+.5+(q()-.5)*.35))}" rx="${f1(a*lerp(...sz,q()))}" ry="${f1(b*lerp(...sz,q())*(1-sq))}" fill="${cols[Math.floor(q()*cols.length)]}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`;return o};
+const bands=(w,h,n,cols,s,amp,wd=1)=>{let o=`<rect width="${w}" height="${h}" fill="${cols[0]}"/>`;const q=seq(s);for(let i=0;i<n;i++){const y=h*(i+.5)/n;let d='';for(let x=0;x<=w;x+=w/10)d+=(x?'L':'M')+f1(x)+' '+f1(y+Math.sin(x/w*7+i*.35)*amp+(q()-.5)*amp*.3);o+=`<path d="${d}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="${f1(h/n*wd*(.7+q()*.6))}"/>`}return o};
+const RK={granite:['หินแกรนิต',(w,h,k,s)=>mosaic(w,h,Math.round(11/k),['#d9dee2','#c4ccd2','#e8b9a0','#efcdb9','#33363b'],s)],
+basalt:['หินบะซอลต์',(w,h,k,s)=>mosaic(w,h,Math.round(34/k),['#3c4046','#4a4f56','#33373c','#565c63'],s,'rgba(0,0,0,.1)')],
+pumice:['หินพัมมิซ',(w,h,k,s)=>grains(w,h,Math.round(12/k),['#8f887c','#a39b8e','#7c766b'],s,'#d8d1c4',[.22,.46])],
+obsidian:['หินออบซิเดียน',(w,h)=>`<rect width="${w}" height="${h}" fill="#17181c"/><path d="M${w*.1} ${h*.75}Q${w*.35} ${h*.2} ${w*.9} ${h*.3}M${w*.2} ${h*.85}Q${w*.45} ${h*.4} ${w*.95} ${h*.5}" fill="none" stroke="#5b6270" stroke-width="${w*.025}" opacity=".8"/><path d="M${w*.24} ${h*.3}L${w*.42} ${h*.16}L${w*.37} ${h*.34}Z" fill="#aab4c4" opacity=".7"/>`],
+sandstone:['หินทราย',(w,h,k,s)=>grains(w,h,Math.round(17/k),['#d9a066','#e2b47e','#c98d52','#ecc896'],s,'#b07a45')],
+shale:['หินดินดาน',(w,h,k,s)=>bands(w,h,Math.round(20/k),['#6f7378','#7e8388','#63676c'],s,1)],
+limestone:['หินปูน',(w,h,k,s)=>grains(w,h,Math.round(24/k),['#d3cfc2','#dcd8cc','#c7c2b4'],s,'#cdc8ba')+[[.3,.35,0],[.66,.6,40],[.42,.78,-20],[.75,.25,15]].map(([x,y,r])=>`<path transform="translate(${w*x} ${h*y}) rotate(${r}) scale(${w/150/k})" d="M-14 8Q0 -22 14 8ZM-7 6L-2 -8M0 7V-10M7 6L2 -8" fill="#f1eee4" stroke="#968f7c" stroke-width="2"/>`).join('')],
+conglomerate:['หินกรวดมน',(w,h,k,s)=>grains(w,h,Math.round(6/k),['#b98a5e','#8c7a68','#d6c2a4','#a35f45','#77808a'],s,'#c9a778',[.38,.6])],
+marble:['หินอ่อน',(w,h,k,s)=>mosaic(w,h,Math.round(13/k),['#f6f6f4','#ecebe8','#fbfbfa','#e2e2e0'],s,'rgba(0,0,0,.08)')+`<path d="M0 ${h*.3}Q${w*.4} ${h*.2} ${w*.55} ${h*.55}T${w} ${h*.8}" fill="none" stroke="#9aa0a6" stroke-width="${w*.02}" opacity=".7"/>`],
+slate:['หินชนวน',(w,h,k,s)=>bands(w,h,Math.round(13/k),['#39424d','#465260','#2f3740'],s,0,.8)],
+gneiss:['หินไนส์',(w,h,k,s)=>bands(w,h,Math.round(9/k),['#d9d4cd','#3f4247','#e6c3ad','#c9ccd0','#4b4e54'],s,h*.05,1.1)],
+quartzite:['หินควอร์ตไซต์',(w,h,k,s)=>mosaic(w,h,Math.round(15/k),['#efe0cf','#e8d3bd','#f5ebdf','#e2c7ac'],s,'rgba(120,80,40,.25)')],
+salt:['เกลือหิน',(w,h,k,s)=>mosaic(w,h,Math.round(9/k),['#f7fbff','#e6f0f8','#eef6fc'],s,'#a9c0d2')]};
+const tex=(k,w,h,z=1,s=7)=>RK[k][1](w,h,z,s);
+const BLOB=['M-46 24Q-60 -2 -40 -26Q-20 -46 10 -40Q44 -38 54 -10Q60 18 36 32Q-4 44 -46 24Z','M-52 20L-44 -18L-18 -40L24 -36L52 -12L46 24L10 38L-30 36Z'];
+/* a stone about 110 wide, centred on 0,0 */
+const rockA=(k,b=0,s=7)=>{const id='rk'+Math.random().toString(36).slice(2,8);return`<clipPath id="${id}"><path d="${BLOB[b]}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(-62 -48)">${tex(k,124,96,1,s)}</g></g><path d="${BLOB[b]}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="3"/>`};
+/* what a magnifier shows, radius r */
+const magA=(k,r,z=.6,s=7)=>{const id='mg'+Math.random().toString(36).slice(2,8);return`<path d="M${r*.7} ${r*.7}L${r*1.35} ${r*1.35}" stroke="#8d5524" stroke-width="13" stroke-linecap="round"/><clipPath id="${id}"><circle r="${r}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(${-r} ${-r})">${tex(k,2*r,2*r,1/z,s)}</g></g><circle r="${r}" fill="none" stroke="#495057" stroke-width="7"/>`};
+/* rock patterns and beds for cross sections */
+const LI={sand:['หินทราย','#e9c46a'],shale:['หินดินดาน','#8f9ba5'],lime:['หินปูน','#a9cfe4'],cong:['หินกรวดมน','#d7996f'],gran:['หินแกรนิต','#f0aaa6'],bas:['หินบะซอลต์','#5c6770'],coal:['ถ่านหิน','#343a40'],salt:['เกลือหิน','#e4e9f7'],meta:['หินแปร','#b9a3d0'],mud:['หินโคลน','#a58b73'],soil:['ดิน','#8a6240'],water:['น้ำ','#74b9ea']};
+const LIP={sand:[14,'<circle cx="3" cy="4" r="1.3"/><circle cx="10" cy="11" r="1.3"/>'],shale:[20,'<path d="M2 5H12M10 14H20"/>'],lime:[24,'<path d="M0 1H24M0 13H24M6 1V13M18 13V25"/>'],cong:[26,'<circle cx="8" cy="8" r="5" fill="none"/><circle cx="20" cy="19" r="4" fill="none"/>'],gran:[22,'<path d="M3 6H9M6 3V9M14 17H20M17 14V20"/>'],bas:[16,'<path d="M3 3L7 9M11 8L14 14"/>'],salt:[18,'<path d="M4 4H12V12H4Z" fill="none"/>'],meta:[22,'<path d="M0 6Q6 0 11 6T22 6M0 17Q6 11 11 17T22 17" fill="none"/>'],mud:[18,'<path d="M2 5H9M10 13H16"/>']};
+let liN=0;const liP=(p,k)=>{if(!LIP[k])return null;const r=p.ownerSVGElement||p;if(!r.dataset.li)r.dataset.li=++liN;const id='li'+r.dataset.li+k;if(!r.querySelector('#'+id)){const[n,d]=LIP[k],q=E(E(r,'defs'),'pattern',{id,width:n,height:n,patternUnits:'userSpaceOnUse'});q.innerHTML=`<g stroke="${k==='bas'?'#fff':'#000'}" fill="${k==='bas'?'#fff':'#000'}" stroke-width="1.4" opacity=".38">${d}</g>`}return`url(#${id})`};
+/* fill any path with a rock */
+const rockD=(p,d,k,o={})=>{const g=E(p,'g');D(g,d,LI[k][1],{stroke:'rgba(0,0,0,.45)','stroke-width':1.5,'stroke-linejoin':'round',...o});const u=liP(p,k);if(u)D(g,d,u,{stroke:'none'});return g};
+/* a bed between two curves (numbers or functions of x) */
+const bed=(p,a,b,top,bot,k,o)=>{const f=q=>typeof q==='function'?q:()=>q,t=f(top),u=f(bot),n=48,P=[];for(let i=0;i<=n;i++){const x=lerp(a,b,i/n);P.push([x,t(x)])}for(let i=n;i>=0;i--){const x=lerp(a,b,i/n);P.push([x,u(x)])}return rockD(p,'M'+P.map(q=>q.map(f1).join(' ')).join('L')+'Z',k,o)};
+/* legend: list of rocks */
+const liKey=(p,x,y,L,o={})=>L.forEach((k,i)=>{const n=o.n||L.length,a=x+(i%n)*(o.dx||110),b=y+Math.floor(i/n)*(o.dy||28);rockD(p,`M${a} ${b}h26v18h-26Z`,k);T(p,a+32,b+14,o.nm?o.nm[i]:LI[k][0],{a:'start',f:o.f||(V?13:15)})});
+/* stack of beds that follow a curve; L = [[rock, thickness]…]; returns function(i) = top of bed i */
+const stackS=(p,x,y,w,L,fn=()=>0,o={})=>{let t=0;const A=[0];L.forEach(([k,h])=>{const a=t,b=t+h;bed(p,x,x+w,q=>y+a+fn(q),q=>y+b+fn(q),k,o);t=b;A.push(t)});return i=>q=>y+A[i]+fn(q)};
+/* two blocks cut by a fault that dips to the right: right block moves down by d (d < 0: up) */
+const faultS=(p,x,y,w,h,L,d,o={})=>{const c=clipG(p,`M${x} ${y-60}H${x+w}V${y+h}H${x}Z`),xm=x+w*(o.at||.45),s=o.s||.55,X=yy=>xm+(yy-y)*s,far=y+h+200,up=y-200,A=clipG(c,`M${x-9} ${up}L${X(up)} ${up}L${X(far)} ${far}L${x-9} ${far}Z`),B=clipG(c,`M${x+w+9} ${up}L${X(up)} ${up}L${X(far)} ${far}L${x+w+9} ${far}Z`),f=o.fn||(()=>0),dx=d*s,H=L.reduce((a,b)=>a+b[1],0),LL=L.concat([[L[L.length-1][0],h+120]]);stackS(A,x-20,y,w+40,LL,f);stackS(B,x-20-Math.abs(dx)-20,y+d,w+80+2*Math.abs(dx),LL,q=>f(q-dx));const e=LN(c,X(y-58),y-58,X(y+h),y+h,'#111',4);clipT(e,X,y,Math.min(0,d));return{c,X}};
+const clipT=(e,X,y,d)=>{const t=y+Math.min(0,d);e.setAttribute('x1',f1(X(t)));e.setAttribute('y1',f1(t))};
+/* four kinds of plate boundary in a 600 x 270 picture */
+const PB_OC='#5c6770',PB_CC='#c8a27a';
+const plateB=(p,k,x=0,y=0,z=1)=>{const g=G(p,'',x,y,z),c=clipG(g,'M0 0H600V270H0Z');R(c,0,0,600,270,'#e8a27c');const sea=()=>R(c,0,36,600,70,'#4a9fe0'),sky=()=>R(c,0,0,600,k==='rift'?104:68,'#d4ecff'),mag=(X,Y)=>{[[0,0,7],[5,18,5],[-6,30,6],[3,46,4]].forEach(([a,b,r])=>C(c,X+a,Y+b,r,'#ff6b35'))},vol=(X,Y,h=34,col='#7a5a44')=>{D(c,`M${X-30} ${Y}L${X-6} ${Y-h}H${X+6}L${X+30} ${Y}Z`,col,{stroke:'rgba(0,0,0,.4)','stroke-width':1.5});D(c,`M${X-6} ${Y-h}H${X+6}L${X+3} ${Y-h+9}L${X-4} ${Y-h+13}Z`,'#ff6b35')},st={stroke:'rgba(0,0,0,.4)','stroke-width':1.5},slab=(X,Y)=>D(c,`M0 ${Y}H${X-40}Q${X} ${Y} ${X+24} ${Y+44}L${X+110} 262L${X+80} 274L${X-6} ${Y+52}Q${X-20} ${Y+28} ${X-50} ${Y+28}H0Z`,PB_OC,st);sky();
+if(k==='div'){sea();D(c,'M0 104L230 92L288 66L300 76V120L240 128L0 136Z',PB_OC,st);D(c,'M600 104L370 92L312 66L300 76V120L360 128L600 136Z',PB_OC,st);D(c,'M284 270L298 74H302L316 270Z','#ff6b35');arw(g,210,166,130,166,'#fff',8);arw(g,390,166,470,166,'#fff',8)}
+if(k==='rift'){D(c,'M0 58H215L238 78L262 96L300 104L338 96L362 78L385 58H600V126H0Z',PB_CC,st);D(c,'M262 96L300 104L338 96','none',{stroke:'#4a9fe0','stroke-width':6});D(c,'M278 270L297 106H303L322 270Z','#ff6b35');arw(g,210,166,130,166,'#fff',8);arw(g,390,166,470,166,'#fff',8)}
+if(k==='oo'){sea();D(c,'M268 104Q300 86 340 90H600V122H330Q300 118 268 104Z','#74808a',st);slab(300,96);[[372,176]].forEach(q=>mag(...q));vol(392,92,72);arw(g,90,164,170,164,'#fff',8);arw(g,560,150,480,150,'#fff',8)}
+if(k==='oc'){R(c,0,36,322,70,'#4a9fe0');D(c,'M262 106Q300 60 350 58H600V150H380Q320 132 262 106Z',PB_CC,st);slab(300,96);mag(396,170);vol(404,60,46);vol(470,58,34,'#8d6e4f');arw(g,90,164,170,164,'#fff',8);arw(g,570,176,490,176,'#fff',8)}
+if(k==='cc'){D(c,'M0 66H190L240 40L270 48L300 10L332 44L362 32L410 66H600V140H420L360 214L300 236L240 210L180 140H0Z',PB_CC,st);D(c,'M190 100Q240 60 262 112T330 96T400 106M210 130Q250 96 280 146T350 130T390 140','none',{stroke:'#8a5a2b','stroke-width':4,opacity:.7});D(c,'M288 28L300 10L314 26L304 30L298 25Z','#fff');arw(g,60,176,140,176,'#fff',8);arw(g,540,176,460,176,'#fff',8)}
+return g};
+/* rock section as columns of cells: lay, bend, slide, intrude, wear away. c[x] = kinds from the bottom up */
+const Sect=(nx=120,ny=60)=>{const M={nx,ny,c:Array.from({length:nx},()=>Array(8).fill('gran')),ev:[],
+top:()=>Math.max(...M.c.map(a=>a.length)),
+lay:(k,n)=>{const t=M.top()+n;M.c.forEach(a=>{while(a.length<t)a.push(k)});return M},
+layTo:(k,t)=>{M.c.forEach(a=>{while(a.length<t)a.push(k)});return M},
+bend:(A,w=1.5,p=0)=>{M.c.forEach((a,x)=>{let d=Math.round(A*Math.sin((x/nx*w+p)*2*Math.PI));if(d>0)a.unshift(...Array(d).fill(a[0]));else while(d++<0&&a.length>3)a.shift()});return M},
+tilt:A=>{M.c.forEach((a,x)=>{let d=Math.round(A*(x/nx-.5));if(d>0)a.unshift(...Array(d).fill(a[0]));else while(d++<0&&a.length>3)a.shift()});return M},
+slip:(u,d)=>{const xf=Math.round(nx*u);M.c.forEach((a,x)=>{if(x<xf)return;if(d>0)a.splice(0,Math.min(d,a.length-3));else a.unshift(...Array(-d).fill(a[0]))});M.fl=(M.fl||[]).concat([[xf,M.top()]]);return M},
+dike:(u,w,k='bas',s=.35,t=1e9)=>{M.c.forEach((a,x)=>{for(let y=0;y<Math.min(a.length,t);y++)if(Math.abs(x-nx*u-y*s)<w/2)a[y]=k});return M},
+sill:(y0,h,k='bas')=>{M.c.forEach(a=>{for(let y=y0;y<Math.min(a.length,y0+h);y++)a[y]=k});return M},
+cut:(t,r=1)=>{M.c.forEach((a,x)=>{const y=Math.max(3,Math.round(t+r*Math.sin(x*.17)+r*.7*Math.sin(x*.41+1)));if(a.length>y)a.length=y});if(M.fl)M.fl.forEach(q=>{q[1]=Math.min(q[1],t)});return M},
+copy:()=>{const N=Sect(nx,ny);N.c=M.c.map(a=>a.slice());N.fl=M.fl&&M.fl.map(q=>q.slice());return N},
+draw:(p,x,y,w,h,o={})=>{const g=E(p,'g'),cw=w/nx,ch=h/ny,P={};if(o.sky!==0)R(g,x,y,w,h,o.sky||'#dff0ff');const X=i=>f1(x+i*cw),Yy=j=>f1(y+h-j*ch);const RUN=M.c.map(a=>{const r=[];let j0=0;for(let j=1;j<=Math.min(a.length,ny);j++)if(j===Math.min(a.length,ny)||a[j]!==a[j0]){r.push([a[j0],j0,j]);j0=j}return r});RUN.forEach((r,i)=>r.forEach(([k,a,b])=>{P[k]=(P[k]||'')+`M${X(i)} ${Yy(a)}H${f1(x+(i+1)*cw+.4)}V${Yy(b)}H${X(i)}Z`}));for(const k in P){D(g,P[k],LI[k][1]);const u=liP(p,k);if(u)D(g,P[k],u)}let e='';RUN.forEach((r,i)=>r.forEach(([k,a,b])=>{e+=`M${X(i)} ${Yy(b)}H${X(i+1)}`}));for(let i=1;i<nx;i++){const A=M.c[i-1],B=M.c[i];let on=-1;const m=Math.min(ny,Math.max(A.length,B.length));for(let j=0;j<=m;j++){const df=j<m&&A[j]!==B[j]&&(A[j]==='bas'||B[j]==='bas'||(M.fl||[]).some(q=>q[0]===i));if(df&&on<0)on=j;if(!df&&on>=0){e+=`M${X(i)} ${Yy(on)}V${Yy(j)}`;on=-1}}}D(g,e,'none',{stroke:'rgba(0,0,0,.5)','stroke-width':1.2});(M.fl||[]).forEach(([q,t])=>LN(g,x+q*cw,y+h,x+q*cw,y+h-Math.min(ny,t)*ch,'#111',3.5));return{g,X:u=>x+u*nx*cw,Y:j=>y+h-j*ch}}};return M};
+
+/* ---------- 6.4 ---------- */
+const KEY={a:['เห็นผลึกหรือเม็ดด้วยตาเปล่าหรือไม่','b','e'],b:['เม็ดเกาะกันเหมือนทรายหรือกรวดหรือไม่','c','d'],c:['เม็ดใหญ่กว่า 2 มม. หรือไม่','=conglomerate','=sandstone'],d:['แร่เรียงเป็นแถบหรือไม่','=gneiss','f'],f:['เกิดฟองกับกรดหรือไม่','=marble','=granite'],e:['แตกเป็นแผ่นหรือไม่','h','i'],h:['เคาะแล้วเสียงกังวาน แผ่นแข็งเรียบหรือไม่','=slate','=shale'],i:['ผิวเหมือนแก้วหรือไม่','=obsidian','j'],j:['เกิดฟองกับกรดหรือไม่','=limestone','=basalt']},AN={granite:'YNNN',conglomerate:'YYY',sandstone:'YYN',gneiss:'YNY',marble:'YNNY',slate:'NYY',shale:'NYN',obsidian:'NNY',limestone:'NNNY',basalt:'NNNN'};
+sec(410,470,S=>{const H=S.H,K=shuffle(Object.keys(AN));let i=0,n='a',p='',msg='';const dr=q=>{const g=S.clear(),k=K[i],X=V?W/2:140;G(g,rockA(k),X,V?84:140,V?1.4:1.8);const done=n[0]==='=',hint=[`ผลสังเกต ${{granite:'ผลึกหยาบ ไม่มีแถบ ไม่ฟอง',conglomerate:'กรวดในเนื้อทราย',sandstone:'เม็ดทราย สากมือ',gneiss:'ผลึกเป็นแถบสลับสี',marble:'ผลึกขาว ฟองกับกรด',slate:'แผ่นแข็งเรียบ กังวาน',shale:'แผ่นเปราะ เนื้อดิน',obsidian:'ดำเงาเหมือนแก้ว',limestone:'เนื้อแน่น ฟองกับกรด',basalt:'เนื้อแน่น เข้ม ไม่ฟอง'}[k]}`];T(g,X,V?168:250,hint[0].replace('ผลสังเกต ',''),{f:V?16:17,c:SOFT});const x=V?14:290,w=V?W-28:W-306,y=V?200:60;R(g,x,y,w,V?110:130,done?'#2b8a3e':'#5f3dc4',{rx:18});TX(g,x+w/2,y+(V?60:72),done?RK[n.slice(1)][0]:KEY[n][0].replace('หรือไม่','¦หรือไม่'),{f:done?26:(V?17:20),c:'#fff'});p.split('').forEach((c,j)=>chip(g,x+30+j*62,y+(V?146:170),c==='Y'?'ใช่':'ไม่ใช่',c==='Y'?'#1864ab':'#868e96',{f:14}));S.say(msg||(done?`หินก้อนนี้คือ <b>${RK[n.slice(1)][0]}</b>`:'ตอบคำถามโดยดูจากหินและผลสังเกต'),q);msg=''},an=c=>()=>{if(n[0]==='=')return;const w=AN[K[i]][p.length];if(c!==w){msg='ลองดูผลสังเกตใต้หินอีกครั้ง';dr();return}n=KEY[n][c==='Y'?1:2];p+=c;dr()};S.btn('ใช่',an('Y'),true);S.btn('ไม่ใช่',an('N'),true);S.btn('หินก้อนต่อไป',()=>{i=(i+1)%K.length;n='a';p='';dr()});dr(1)});
+const SIX=[['granite','ผลึกหยาบ แข็ง ไม่ฟอง'],['marble','ขาว ฟองกับกรด'],['slate','แยกเป็นแผ่นเรียบ'],['sandstone','เม็ดทราย สากมือ'],['basalt','เข้ม เนื้อละเอียด'],['conglomerate','กรวดกลมในเนื้อทราย']];
+sec(480,600,S=>{const H=S.H;let sel=0,ok=[];const O=shuffle(SIX.map(a=>a[0]));const dr=(m,q)=>{const g=S.clear();SIX.forEach(([k,t],i)=>{const c=i%3,r=i/3|0,cw=W/3,x=cw*(c+.5),y=(V?62:70)+r*(V?140:150),b=E(g,'g'),dn=ok.includes(k);R(b,x-cw/2+5,y-(V?54:62),cw-10,V?132:142,dn?'light-dark(#d3f9d8,#1f4a2c)':'var(--card)',{rx:14,stroke:i===sel?'#5f3dc4':'var(--line)','stroke-width':i===sel?5:2});G(b,rockA(k),x,y-4,V?.8:1);T(b,x,y+(V?66:72),dn?RK[k][0]:`ก้อนที่ ${i+1}`,{f:V?14:17});tapable(b,'ก้อนที่ '+(i+1),()=>{sel=i;dr(SIX[i][1]+' คือหินใด')})});O.forEach((k,j)=>{const nc=V?2:3,w=W/nc,x=(j%nc)*w+6,y=(V?300:324)+(j/nc|0)*(V?62:70),b=E(g,'g'),dn=ok.includes(k);R(b,x,y,w-12,V?50:56,dn?'#adb5bd':'#5f3dc4',{rx:12});T(b,x+w/2-6,y+(V?31:35),RK[k][0],{f:V?16:18,c:'#fff'});tapable(b,RK[k][0],()=>{if(dn)return;if(k===SIX[sel][0]){ok.push(k);const nx=SIX.findIndex(a=>!ok.includes(a[0]));if(nx>=0){sel=nx;dr('ถูกต้อง ก้อนต่อไป '+SIX[nx][1])}else dr('ครบหกก้อน เก่งมาก')}else dr('ยังไม่ใช่ ก้อนนี้'+SIX[sel][1])})});S.say(m,q)};S.btn('เริ่มใหม่',()=>{ok=[];sel=0;dr(SIX[0][1]+' คือหินใด')});dr(SIX[0][1]+' คือหินใด',1)});
+const JB=[['หินโรยทางรถไฟ','แข็ง เหลี่ยม ระบายน้ำ',['basalt','shale','marble'],'บะซอลต์หรือแกรนิต<b>แข็งและทนการกระแทก</b> ก้อนเหลี่ยมขัดกันแน่น'],['ทำปูนซีเมนต์','มีแคลเซียมคาร์บอเนต',['limestone','granite','sandstone'],'หินปูนเผากับดินเหนียวได้<b>ปูนเม็ด</b> และปล่อยคาร์บอนไดออกไซด์มากด้วย'],['พื้นห้องโถงในร่ม','สวย ขัดมันได้',['marble','shale','pumice'],'หินอ่อน<b>ขัดมันสวย</b> แต่ไม่ทนกรดและฝนกรด'],['แผ่นมุงหลังคา','แยกเป็นแผ่น กันน้ำ',['slate','conglomerate','basalt'],'หินชนวน<b>แยกเป็นแผ่นบางเรียบ</b> น้ำซึมยาก'],['ครกและพื้นภายนอก','แข็ง ทนกรดอาหาร',['granite','limestone','shale'],'แกรนิต<b>แข็งและทนกรดมะนาว</b>ได้ดีกว่าหินปูน']];
+sec(380,420,S=>{const H=S.H;let i=0;const dr=(m,hit,q)=>{const g=S.clear(),[t,n,o]=JB[i];T(g,W/2,V?48:52,t,{f:V?24:30});T(g,W/2,V?80:92,'ต้องการ '+n,{f:V?16:20,c:SOFT});const L=[o[i%3],o[(i+1)%3],o[(i+2)%3]];L.forEach((k,j)=>{const cw=W/3,x=cw*(j+.5),b=E(g,'g');R(b,x-cw/2+6,120,cw-12,V?210:220,'var(--card)',{rx:18,stroke:hit===k?(k===o[0]?'#2b8a3e':'#c92a2a'):'var(--line)','stroke-width':hit===k?6:2});G(b,rockA(k),x,V?200:210,V?.95:1.4);T(b,x,V?300:310,RK[k][0],{f:V?15:20});tapable(b,RK[k][0],()=>dr(k===o[0]?JB[i][3]:`${RK[k][0]}ยังไม่เหมาะ งานนี้ต้องการหินที่${n}`,k))});S.say(m||'แตะหินที่เหมาะกับงานนี้',q)};S.btn('งานต่อไป',()=>{i=(i+1)%JB.length;dr()},true);dr('','',1)});
+sec(420,470,S=>{const H=S.H,M=[['พรมน้ำ',.45,0],['แนวต้นไม้',.2,.25],['ระเบิดตามเวลา',0,.35],['คลุมรถบรรทุก',.2,0]],on=new Set();let B=[];const dr=q=>{const g=S.clear(),gy=V?270:270;R(g,0,0,W,gy,'#d4ecff');R(g,0,gy,W,H-gy,'#e6dcc3');D(g,`M0 ${gy}V70L${W*.16} 40L${W*.3} 90H${W*.34}V140H${W*.42}V200H${W*.5}V${gy}Z`,'#b8b2a4',{stroke:'#6c675c','stroke-width':3});if(on.has(1))for(let i=0;i<(V?3:4);i++)G(g,treeA(),W*(.6+i*(V?.065:.05)),gy,V?.8:.95);G(g,houseA(),W*.9,gy-4,V?.75:.9);const u=[...on].reduce((a,i)=>a+M[i][1],0),v=[...on].reduce((a,i)=>a+M[i][2],0),n=Math.round(60*(1-u)),s=seq(4),A=Array.from({length:n},()=>[s(),s(),C(g,0,0,3+s()*7,'#9a8f7a',{opacity:.5})]);if(on.has(0))for(let i=0;i<3;i++)D(g,`M${W*(.3+i*.06)} ${gy-6}q-14 -40 -30 -26M${W*(.3+i*.06)} ${gy-6}q14 -40 30 -26`,'none',{stroke:'#339af0','stroke-width':3.5});if(on.has(3)){const X=W*.46;R(g,X,gy-34,56,22,'#e8590c');D(g,`M${X-3} ${gy-34}Q${X+28} ${gy-56} ${X+59} ${gy-34}Z`,'#2f6fdf');R(g,X+58,gy-30,20,18,'#ffd43b');C(g,X+14,gy-8,8,'#222');C(g,X+62,gy-8,8,'#222')}gauge(g,24,H-(V?140:104),V?W-48:290,'#c2703d','ฝุ่นที่หมู่บ้าน').set(1-u,Math.round(100*(1-u))+'');gauge(g,V?24:366,H-(V?70:104),V?W-48:290,'#5f3dc4','เสียงและแรงสั่น').set(1-v,Math.round(100*(1-v))+'');loop(S,t=>A.forEach(([a,b,e])=>{const k=(a+t*.09)%1;e.setAttribute('cx',f1(W*(.36+k*.6)));e.setAttribute('cy',f1(gy-30-b*110-Math.sin(k*3)*40))}));S.say(on.size?(on.size===4?'ใช้ครบทุกมาตรการ ผลกระทบ<b>ลดลงมาก แต่ไม่เป็นศูนย์</b> จึงต้องตรวจวัดและฟังชุมชนต่อเนื่อง':'เปิดอยู่ '+[...on].map(i=>M[i][0]).join(' ')+' ลองเพิ่มอีก'):'ยังไม่มีมาตรการ ฝุ่นและเสียงถึงหมู่บ้านเต็มที่ (ดัชนีสมมติ 100)',q);B.forEach((b,i)=>b.className=on.has(i)?'main':'')};B=M.map(([t],i)=>S.btn(t,()=>{on.has(i)?on.delete(i):on.add(i);dr()}));dr(1)});
+quiz([
+()=>({ask:'หินผลึกหยาบ ไม่มีแถบ ไม่ฟองกับกรด คือหินใด',o:['แกรนิต','หินอ่อน','หินทราย'],pic:ps(rockA('granite'),1.4),why:'หินอ่อนจะเกิดฟอง'}),
+()=>({ask:'หินขาวสองก้อน จะแยกหินอ่อนออกอย่างไร',o:['หยดกรดเจือจางในห้องปฏิบัติการ','ดมกลิ่น','ดูว่าก้อนไหนใหญ่กว่า'],pic:pr([rockA('marble'),rockA('quartzite')],1.1),why:'หินอ่อนเกิดฟอง'}),
+()=>({ask:'ปูนซีเมนต์ทำจากหินใดเป็นหลัก',o:['หินปูน','แกรนิต','บะซอลต์'],pic:pt('ปูนซีเมนต์'),why:'ใช้แคลเซียมจากหินปูน'}),
+()=>({ask:'ทำไมไม่ใช้หินดินดานโรยทางรถไฟ',o:['เปราะ แตกเป็นแผ่น','สีไม่สวย','หนักเกินไป'],pic:ps(rockA('shale'),1.4),why:'ต้องใช้หินแข็งทนแรงกระแทก'}),
+()=>({ask:'หินชนวนเหมาะทำแผ่นปูหรือมุงหลังคาเพราะอะไร',o:['แยกเป็นแผ่นเรียบได้','ลอยน้ำได้','ละลายน้ำได้'],pic:ps(rockA('slate'),1.4),why:'มีริ้วขนานชัด'}),
+()=>({ask:'รูปปั้นหินอ่อนกลางแจ้งสึกเร็วเพราะอะไร',o:['ฝนกรดทำปฏิกิริยากับแคลไซต์','แดดหลอมหิน','นกจิก'],pic:ps(rockA('marble'),1.4),why:'แคลไซต์ทำปฏิกิริยากับกรด'}),
+()=>({ask:'มาตรการใดลดฝุ่นได้ตรงที่สุด',o:['พรมน้ำ','ระเบิดถี่ขึ้น','ตัดต้นไม้'],pic:g=>{const s=seq(3);for(let i=0;i<40;i++)C(g,W/2-120+s()*240,40+s()*130,3+s()*6,'#9a8f7a',{opacity:.6})},why:'ฝุ่นเปียกหนักขึ้นจึงไม่ลอย'}),
+()=>({ask:'ก่อนใช้คีย์จำแนกหินควรทำอะไร',o:['สังเกตหน้าหินที่แตกใหม่','ทาสีหิน','เดาชื่อก่อน'],pic:pt('สังเกต → ถาม → ระบุ'),why:'ผิวเก่าอาจผุพังจนสีเปลี่ยน'})]);
+boot();
+}
+</script>
+</body>
+</html>
