@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 ข้อมูลอุตุนิยมวิทยากับการใช้ประโยชน์ · วิทยาศาสตร์โลกและอวกาศ ม.5</title>
+<meta name="claude:search" content="หน้ารวมหน่วยที่ 6 ข้อมูลอุตุนิยมวิทยากับการใช้ประโยชน์ วิทยาศาสตร์โลกและอวกาศ ม.5 มี 4 บทเรียน แผนที่อากาศผิวพื้น ภาพถ่ายดาวเทียม เรดาร์ตรวจอากาศ คาดการณ์และวางแผน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16120b);--ink:light-dark(#2a2013,#fbf1dc);--soft:light-dark(#6b5a40,#c9b896);
+--sun:light-dark(#ffcc2e,#3b2f08);--card:light-dark(#fff,#221c12);--line:light-dark(#efe3c6,#3a3020);
+--btn:light-dark(#2a2013,#ffcc2e);--btnink:light-dark(#fffaf0,#1b1408);
+--num:#e5383b;--geo:#2f6fdf;--mea:#e8590c;--pat:#0c9b74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mali,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--sun)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,6.5vw,56px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:19px}
+.up{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;margin-top:6px}
+a:focus-visible{outline:4px solid var(--num);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.blk{transform-box:fill-box;transform-origin:bottom;animation:rise .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lbl{font:700 22px Mali,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbs{font:600 17px Mali,sans-serif;fill:var(--soft);text-anchor:middle}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px}
+.facts div{font-size:16px;color:var(--soft)}
+.facts b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.term{font-size:22px;margin:30px 0 0;color:var(--soft)}
+.units{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.units li{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.units li.ready{border-color:var(--num)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.k{padding:2px 12px;border-radius:999px;color:#fff}
+.k.num{background:var(--num)}.k.geo{background:var(--geo)}.k.mea{background:var(--mea)}.k.pat{background:var(--pat)}.k.dat{background:#7048e8}.k.prb{background:#c2255c}
+.lv{color:var(--soft)}
+.units h3{font-size:22px;line-height:1.25;margin:4px 0 0}
+.units h3 small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.units p{font-size:16px;margin:0}
+.units .an{color:var(--soft)}
+.st{margin-top:auto;padding-top:8px;font-weight:700;font-size:16px}
+.st a{color:var(--num)}
+.st span{color:var(--soft);font-weight:600}
+.how{background:var(--card);border-top:3px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:20px;margin:0 0 4px}
+.steps p{font-size:16px}
+footer{background:var(--sun);font-size:15px}
+a.go.soon,span.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:999px;border:3px dashed var(--ink);font-weight:700;margin-top:6px;opacity:.75}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(0)}to{transform:scale(1)}}
+.arm{transform-origin:310px 270px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(-128deg)}}
+.cell{animation:fi .2s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sec{animation:gr 1s ease-out both}@keyframes gr{from{stroke-dasharray:0 1000}}
+.tr{fill:#fff;stroke:#2a2013;stroke-width:4;stroke-linejoin:round}.sqa{fill:#2f6fdf}.sqb{fill:#e8590c}.sqc{fill:#0c9b74}.sqs{stroke:#2a2013;stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:pp .6s ease-out both}.ax{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gr{stroke:var(--line);stroke-width:1.5}.ln{fill:none;stroke:#e5383b;stroke-width:5;stroke-linecap:round;stroke-dasharray:640;animation:dr 1.6s ease-out .2s both}@keyframes dr9{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes dr{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}.dt{fill:#2f6fdf;stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.blk,.pop,.arm,.cell,.sec,.ln,.sqs{animation:none}}
+.tk{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.tk.b{color:#0c9b74}.tk.a{color:#7048e8}.tk.ba{color:#e8590c}
+.ls{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ls li{display:flex;flex-direction:row;gap:8px;align-items:baseline;border:0;padding:0;border-radius:0;background:none}
+.ls .n{font-weight:700;color:var(--soft);min-width:2.2em}
+.ls .t{flex:1}
+.ls .s{color:var(--soft);font-size:14px;white-space:nowrap}
+.ls a{color:inherit;font-weight:700;text-decoration-color:var(--num);text-underline-offset:3px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths div{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px}
+.paths h3{margin:0 0 4px;font-size:20px}.paths p{font-size:16px;margin:0}
+.vA{fill:rgba(47,111,223,.18);stroke:#2f6fdf;stroke-width:5}.vB{fill:rgba(229,56,59,.15);stroke:#e5383b;stroke-width:5}
+.vI{fill:#7048e8;opacity:.75;animation:fi 1s ease-out .9s both}.vU{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.el{font:700 17px Mali,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+@media(prefers-reduced-motion:reduce){.vI{animation:none}}
+.vC3{fill:rgba(12,155,116,.15);stroke:#0c9b74;stroke-width:5}
+.k.soil{background:#c2410c}.k.air{background:#2f6fdf}.k.sky{background:#5f3dc4}.k.haz{background:#c92a2a}
+.warn{border:3px solid var(--num);border-radius:18px;padding:12px 18px;background:var(--card);font-weight:600;max-width:none}
+.k{white-space:nowrap}.tr{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="up" href="../index.html">← วิทยาศาสตร์โลกและอวกาศ ม.5</a>
+      <h1 style="font-size:clamp(28px,4vw,42px)">หน่วยที่ 6 ข้อมูลอุตุนิยมวิทยากับการใช้ประโยชน์</h1>
+      <p class="lead">อ่านแผนที่อากาศ ภาพดาวเทียม และเรดาร์ แล้วใช้ตัดสินใจจริง</p>
+      <a class="go" href="01-surface-maps.html">เริ่มบทที่ 6.1: แผนที่อากาศผิวพื้น</a>
+      <div class="facts">
+        <div><b>4</b>บทเรียน</div>
+        <div><b>16</b>ภาพเคลื่อนไหว</div>
+        <div><b>32</b>ข้อฝึกคิด</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 680 470" role="img" aria-label="แผนที่อากาศบริเวณประเทศไทย มีหย่อมความกดอากาศต่ำและแนวปะทะ"><style>.hs text{font-family:inherit;font-weight:700}</style><defs><clipPath id="hc0"><rect width="680" height="470" rx="28"/></clipPath></defs><g clip-path="url(#hc0)" class="hs"><rect width="680" height="470" fill="#fff3e4"/><rect x="0.0" y="0.0" width="680.0" height="470.0" fill="light-dark(#fff4e6,#241a10)"></rect><g><defs><clipPath id="cgwcbtf2"><path d="M0 0H680V470H0Z" fill="#000"></path></clipPath></defs><g clip-path="url(#cgwcbtf2)"><rect x="0.0" y="0.0" width="680.0" height="470.0" fill="#cfe6f7"></rect><path d="M-316.8 678.0L-313.3 703.4L-321.5 703.4L-320.4 717.9L-340.3 779.6L-396.7 779.6L-383.8 756.6L-386.1 743.3L-388.5 723.9L-383.8 709.4L-361.5 704.6L-345.0 690.1L-327.4 658.6Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M781.8 680.4L785.3 688.8L793.5 685.2L803.0 694.9L814.7 743.3L842.9 760.2L852.3 779.6L434.0 779.6L465.7 763.9L515.1 751.8L539.8 711.8L544.5 722.7L550.3 720.3L545.6 714.3L549.1 708.2L555.0 710.6L571.5 685.2L587.9 680.4L603.2 693.7L617.3 694.9L615.0 687.6L629.0 664.6L652.5 659.8L643.2 650.1L684.3 661.0L698.4 657.4L704.3 663.4L692.5 674.3L686.6 694.9L741.8 727.6L750.1 723.9L759.5 694.9L764.2 646.5L768.9 642.9L772.4 648.9Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M556.2 635.6L545.6 636.8L551.5 625.9L573.8 615.0L590.3 615.0Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M370.5 595.7L392.9 596.9L396.4 592.0L454.0 615.0L441.0 619.9L394.0 611.4L333.0 596.9L341.2 584.8Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M880.5 579.9L853.5 589.6L837.0 582.3L854.7 579.9L857.0 573.9L866.4 579.9L875.8 571.4L874.6 564.2L881.7 563.0Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M893.4 567.8L889.9 571.4L885.2 559.3L865.2 546.0L867.6 543.6Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M670.2 527.9L673.7 547.2L686.6 554.5L696.0 541.2L719.5 533.9L793.5 560.6L810.0 579.9L828.8 587.2L832.3 593.2L821.8 594.4L824.1 602.9L841.7 623.5L866.4 638.0L857.0 642.9L832.3 635.6L810.0 611.4L794.7 605.3L778.3 612.6L779.5 622.3L770.0 625.9L728.9 611.4L711.3 615.0L724.2 601.7L714.8 578.7L665.5 555.7L657.3 563.0L645.5 547.2L665.5 540.0L647.8 540.0L627.9 524.2L650.2 518.2Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M565.6 496.4L548.0 510.9L506.9 510.9L504.5 519.4L515.1 530.3L543.3 520.6L522.1 536.4L542.1 577.5L530.4 577.5L536.2 567.8L522.1 569.0L516.3 544.8L508.0 548.5L509.2 579.9L497.5 578.7L498.6 555.7L490.4 547.2L504.5 506.1L515.1 497.6L538.6 502.5Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M337.6 584.8L324.7 584.8L300.0 564.2L253.0 491.6L215.5 452.8L214.3 446.8L240.1 450.4L276.5 487.9L289.5 487.9L314.1 512.1L309.5 521.8L341.2 550.9Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M479.8 491.6L492.8 502.5L478.6 503.7L475.1 523.0L464.5 531.5L458.7 561.8L457.5 558.1L444.6 563.0L425.8 550.9L411.7 555.7L407.0 549.7L389.4 548.5L375.3 508.5L383.5 489.2L391.7 492.8L401.1 490.4L403.5 480.7L422.3 475.8L465.7 429.9L495.1 448.0L472.8 474.6Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M579.7 411.7L580.9 426.2L577.4 437.1L572.6 425.0L568.0 431.1L568.0 445.6L553.9 438.3L553.9 423.8L546.8 419.0L537.4 422.6L529.2 429.9L531.5 416.5L569.1 404.4L568.0 394.8L577.4 400.8Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M48.6 438.3L38.0 440.7L33.3 431.1L35.7 394.8L43.9 400.8L55.6 422.6Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M486.9 400.8L471.6 411.7L492.8 387.5L498.6 375.4L501.0 385.1Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M519.8 289.5L530.4 289.5L533.9 306.4L524.5 320.9L524.5 340.3L551.5 346.3L552.7 362.1L543.3 356.0L538.6 348.8L536.2 353.6L528.0 346.3L511.5 345.1L516.3 337.9L505.7 331.8L503.3 314.9L508.0 319.7L512.7 289.5Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M390.5 287.0L381.1 293.1L371.7 289.5L370.5 278.6L389.4 270.1L398.8 274.9Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M518.6 237.4L512.7 247.1L506.9 237.4L512.7 216.8L522.1 207.2L528.0 210.8Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M751.3 64.4L743.0 88.6L706.6 94.6L690.2 107.9L681.9 104.3L681.9 94.6L633.8 103.1L645.5 112.8L630.2 138.2L624.3 133.3L626.7 122.4L615.0 110.3L652.5 84.9L689.0 83.7L700.7 61.9L709.0 68.0L732.5 51.0L743.0 14.7L756.0 12.3L761.8 29.3Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M785.3 -21.6L801.8 -24.0L804.1 -10.7L787.7 -7.1L777.1 5.1L758.3 -3.4L752.4 9.9L739.5 9.9L737.2 -2.2L743.0 -10.7L756.0 -11.9L763.0 -38.5Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M781.8 -100.2L794.7 -79.7L777.1 -83.3L770.0 -66.4L780.6 -53.0L780.6 -44.6L771.2 -51.8L764.2 -43.4L764.2 -86.9L758.3 -114.8L759.5 -131.7L767.7 -140.2L773.6 -136.5Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M951.0 -140.2L951.0 -113.6L936.9 -103.9L925.2 -140.2L706.6 -140.2L741.8 -140.2L754.8 -129.3L740.7 -72.4L679.6 -11.9L663.1 -4.6L649.0 -10.7L622.0 6.3L618.5 18.4L592.6 31.7L591.5 38.9L616.1 68.0L611.4 88.6L580.9 97.0L576.2 69.2L585.6 66.8L577.4 57.1L559.7 52.3L566.8 34.1L555.0 30.5L517.4 42.6L530.4 24.4L523.3 18.4L475.1 45.0L501.0 63.1L513.9 54.7L532.7 59.5L533.9 66.8L517.4 69.2L495.1 91.0L506.9 97.0L526.8 129.7L526.8 139.4L519.8 141.8L529.2 152.7L524.5 172.1L517.4 173.3L489.2 216.8L456.3 237.4L396.4 254.4L391.7 267.7L385.8 267.7L385.8 254.4L369.4 250.7L338.8 273.7L336.5 282.2L374.1 328.2L378.8 351.2L377.6 371.8L330.6 409.3L329.4 393.5L310.6 385.1L300.0 365.7L278.9 360.9L281.3 351.2L270.7 351.2L260.1 402.0L268.3 402.0L275.4 423.8L304.8 446.8L318.9 497.6L310.6 498.8L286.0 479.5L270.7 434.7L251.9 411.7L249.5 419.0L255.4 375.4L236.6 308.8L215.5 323.3L201.4 319.7L202.5 293.1L168.5 237.4L157.9 237.4L155.5 249.5L116.8 253.2L110.9 268.9L94.4 277.4L60.4 312.5L38.0 320.9L33.3 387.5L5.1 416.5L-5.5 405.6L-41.9 319.7L-52.5 254.4L-77.1 260.4L-92.4 245.9L-87.7 241.1L-91.2 237.4L-104.1 226.5L-125.3 206.0L-182.9 209.6L-231.1 202.3L-241.6 185.4L-262.8 192.6L-276.9 189.0L-300.4 175.7L-316.8 149.1L-341.5 150.3L-332.1 178.1L-315.6 190.2L-308.6 213.2L-306.3 198.7L-299.2 201.1L-296.9 222.9L-271.0 221.7L-242.8 193.9L-238.1 220.5L-215.8 227.7L-202.9 243.5L-226.4 268.9L-227.5 284.6L-255.7 305.2L-289.8 314.9L-292.1 324.6L-333.3 343.9L-394.4 360.9L-404.9 329.4L-404.9 310.0L-446.1 255.6L-453.1 226.5L-464.9 219.3L-482.5 187.8L-482.5 238.6L-471.9 247.1L-464.9 288.3L-454.3 295.5L-443.7 320.9L-396.7 363.3L-403.8 371.8L-381.4 387.5L-305.1 371.8L-310.9 402.0L-334.4 449.2L-357.9 478.3L-432.0 544.8L-444.9 570.2L-449.6 592.0L-442.5 595.7L-444.9 616.2L-429.6 644.1L-426.1 691.3L-441.4 715.5L-482.5 740.9L-482.5 8.7L-455.5 18.4L-430.8 17.2L-415.5 5.1L-417.9 -2.2L-474.3 -33.7L-456.6 -45.8L-462.5 -50.6L-446.1 -59.1L-482.5 -51.8L-482.5 -36.1L-476.6 -37.3L-482.5 -32.5L-482.5 -140.2Z" fill="#f0e8c8" stroke-linejoin="round" stroke="rgba(0,0,0,.35)" stroke-width="1.2"></path><path d="M270.9 267.4L273.3 266.6L275.6 269.1L274.2 274.2L275.5 276.8L283.7 276.8L284.7 283.7L281.8 290.2L282.9 293.8L280.8 301.1L283.2 301.6L294.2 293.0L300.8 297.7L305.3 295.1L308.2 290.6L315.9 291.6L326.1 304.0L326.1 314.0L335.8 323.8L334.0 328.7L333.9 337.5L329.1 341.1L325.7 338.7L307.1 339.9L299.5 348.9L296.8 349.5L298.9 360.0L301.9 362.9L301.7 367.0L303.9 371.6L299.9 365.7L299.3 366.8L291.1 360.4L280.1 360.3L280.8 350.8L276.5 349.1L269.7 351.8L269.4 366.1L259.7 388.5L259.6 395.6L260.7 401.2L267.6 400.9L269.4 409.4L271.3 411.2L276.0 425.9L272.6 419.3L271.4 421.4L274.4 426.3L281.5 430.3L287.1 430.2L294.2 437.8L291.5 442.8L289.2 443.4L287.8 441.8L282.5 445.1L281.0 443.5L281.8 437.8L272.6 432.5L270.9 435.4L266.0 430.1L264.8 424.3L262.0 424.2L254.2 413.4L252.8 412.4L250.2 414.2L248.8 411.5L254.9 384.3L264.9 370.8L259.2 355.7L259.4 347.3L248.4 332.1L248.2 329.4L252.6 327.3L252.9 319.1L256.5 315.5L253.8 315.7L251.2 307.9L242.6 297.9L241.7 292.0L238.6 289.2L243.1 288.4L243.9 277.8L246.2 274.3L256.8 274.1L258.6 270.1L263.5 269.5L263.2 267.0L268.2 266.2Z" fill="#f4c56a" stroke-linejoin="round" stroke="#7a5230" stroke-width="1.8"></path><ellipse cx="351.75" cy="65.565" rx="52.875" ry="35.25" fill="none" stroke="#3b2a8c" stroke-width="2"></ellipse><ellipse cx="351.75" cy="65.565" rx="95.17500000000001" ry="63.45" fill="none" stroke="#3b2a8c" stroke-width="2"></ellipse><ellipse cx="351.75" cy="65.565" rx="141" ry="94" fill="none" stroke="#3b2a8c" stroke-width="2"></ellipse><circle cx="516.25" cy="307.615" r="14.1" fill="none" stroke="#3b2a8c" stroke-width="2"></circle><circle cx="516.25" cy="307.615" r="27.025" fill="none" stroke="#3b2a8c" stroke-width="2"></circle><circle cx="516.25" cy="307.615" r="42.3" fill="none" stroke="#3b2a8c" stroke-width="2"></circle><ellipse cx="116.75" cy="235" rx="30.55" ry="23.5" fill="none" stroke="#3b2a8c" stroke-width="2"></ellipse><ellipse cx="116.75" cy="235" rx="54.989999999999995" ry="42.3" fill="none" stroke="#3b2a8c" stroke-width="2"></ellipse><g><path d="M575.0 101.9L573.4 103.0L571.7 104.1L570.1 105.2L568.4 106.4L566.8 107.5L565.2 108.6L563.5 109.8L561.9 110.9L560.2 112.0L558.6 113.1L557.0 114.3L555.3 115.4L553.7 116.5L552.0 117.6L550.4 118.8L548.8 119.9L547.1 121.0L545.5 122.1L543.8 123.3L542.2 124.4L540.6 125.5L538.9 126.6L537.3 127.8L535.7 128.9L534.0 130.0L532.4 131.1L530.7 132.3L529.1 133.4L527.5 134.5L525.8 135.6L524.2 136.8L522.5 137.9L520.9 139.0L519.3 140.2L517.6 141.3L516.0 142.4L514.3 143.5L512.7 144.7L511.1 145.8L509.4 146.9L507.8 148.0L506.1 149.2L504.5 150.3L502.7 151.1L500.8 151.9L499.0 152.7L497.2 153.5L495.4 154.3L493.5 155.1L491.7 155.9L489.9 156.7L488.1 157.5L486.2 158.4L484.4 159.2L482.6 160.0L480.7 160.8L478.9 161.6L477.1 162.4L475.3 163.2L473.4 164.0L471.6 164.8L469.8 165.6L467.9 166.4L466.1 167.2L464.3 168.0L462.5 168.8L460.6 169.6L458.8 170.5L457.0 171.3L455.1 172.1L453.3 172.9L451.5 173.7L449.7 174.5L447.8 175.3L446.0 176.1L444.2 176.9L442.4 177.7L440.5 178.5L438.7 179.3L436.9 180.1L435.0 180.9L433.2 181.7L431.4 182.6L429.6 183.4L427.7 184.2L425.9 185.0L424.1 185.8L422.3 186.6L420.3 187.0L418.3 187.5L416.4 187.9L414.4 188.3L412.5 188.8L410.5 189.2L408.5 189.6L406.6 190.0L404.6 190.5L402.7 190.9L400.7 191.3L398.8 191.8L396.8 192.2L394.8 192.6L392.9 193.1L390.9 193.5L389.0 193.9L387.0 194.4L385.0 194.8L383.1 195.2L381.1 195.7L379.2 196.1L377.2 196.5L375.3 197.0L373.3 197.4L371.3 197.8L369.4 198.3L367.4 198.7L365.5 199.1L363.5 199.6L361.5 200.0L359.6 200.4L357.6 200.9L355.7 201.3L353.7 201.7L351.8 202.2L349.8 202.6L347.8 203.0L345.9 203.4L343.9 203.9L342.0 204.3L340.0 204.7" fill="none" stroke="#1c4fd6" stroke-width="4" stroke-linejoin="round"></path><path d="M560.8 111.6L546.5 121.4L561.6 128.0Z" fill="#1c4fd6"></path><path d="M526.4 135.2L512.1 145.1L527.2 151.7Z" fill="#1c4fd6"></path><path d="M490.5 156.5L474.6 163.5L488.2 172.8Z" fill="#1c4fd6"></path><path d="M452.1 173.4L436.2 180.4L449.8 189.7Z" fill="#1c4fd6"></path><path d="M413.1 188.6L396.1 192.4L407.6 204.2Z" fill="#1c4fd6"></path><path d="M372.0 197.7L355.0 201.4L366.5 213.2Z" fill="#1c4fd6"></path></g><path d="M152 365.707L234.25 360.866L316.5 348.7635L410.5 336.661" fill="none" stroke="#c92a2a" stroke-width="4" stroke-dasharray="12 8"></path><text x="351.8" y="81.6" class="tx" style="font-size:46px;fill:#1c4fd6;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">H</text><text x="116.8" y="251.0" class="tx" style="font-size:44px;fill:#c92a2a;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">L</text><g transform="translate(516.3 307.6) rotate(0.0) scale(1.000)"><path d="M12.74 -1.3Q14.3 -16.25 -1.3 -22.75Q7.15 -14.3 2.6 -11.700000000000001ZM-12.74 1.3Q-14.3 16.25 1.3 22.75Q-7.15 14.3 -2.6 11.700000000000001Z" fill="#c92a2a" transform="scale(-1 1)"></path><circle cx="0.0" cy="0.0" r="13.0" fill="#c92a2a" stroke="#c92a2a" stroke-width="3.9"></circle></g></g><circle cx="351.8" cy="65.6" r="38.0" fill="transparent" stroke="none" stroke-width="5"></circle><circle cx="116.8" cy="235.0" r="38.0" fill="transparent" stroke="none" stroke-width="5"></circle><circle cx="422.3" cy="186.6" r="38.0" fill="transparent" stroke="none" stroke-width="5"></circle><circle cx="234.3" cy="360.9" r="38.0" fill="transparent" stroke="none" stroke-width="5"></circle><circle cx="516.3" cy="307.6" r="38.0" fill="transparent" stroke="none" stroke-width="5"></circle></g></g></svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="path">
+  <div class="wrap">
+    <h2 id="path">บทเรียนในหน่วยนี้</h2>
+    <p>เรียนตามลำดับ</p>
+    <ol class="units">
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">สาระ 2 ข้อ 12</span></div>
+        <h3><small>บทที่ 6.1</small>แผนที่อากาศผิวพื้น</h3>
+        <p>อ่านข้อมูลสถานี ลากเส้นความกด ดูหย่อมสูงต่ำ และรู้จักสัญลักษณ์บนแผนที่</p>
+        <p class="an">ภาพเคลื่อนไหว: แบบแสดงข้อมูลสถานี เส้นความกด หย่อมความกด และแผนที่สัญลักษณ์</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="01-surface-maps.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">สาระ 2 ข้อ 13</span></div>
+        <h3><small>บทที่ 6.2</small>ภาพถ่ายดาวเทียม</h3>
+        <p>เทียบสองช่วงคลื่น แยกเมฆสูงต่ำ ติดตามพายุ และจับคู่ภาพกับแผนที่</p>
+        <p class="an">ภาพเคลื่อนไหว: ภาพสองช่วงคลื่น การแยกเมฆ การติดตามพายุ และรูปแบบเมฆ</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="02-satellite-images.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">สาระ 2 ข้อ 13</span></div>
+        <h3><small>บทที่ 6.3</small>เรดาร์ตรวจอากาศ</h3>
+        <p>ดูพัลส์สะท้อน อ่านสีความแรงฝน ติดตามกลุ่มฝน และรู้ข้อจำกัดของเรดาร์</p>
+        <p class="an">ภาพเคลื่อนไหว: พัลส์เรดาร์ แถบสี dBZ การติดตามกลุ่มฝน และลำคลื่นกับภูเขา</p>
+        <p><span class="tr">เพิ่มเติม</span></p>
+        <div class="st"><a href="03-radar.html">เข้าเรียน →</a></div>
+      </li>
+      <li class="ready">
+        <div class="top"><span class="k air">อากาศ น้ำ</span><span class="lv">สาระ 2 ข้อ 13</span></div>
+        <h3><small>บทที่ 6.4</small>คาดการณ์และวางแผน</h3>
+        <p>รวมสามแหล่งข้อมูล คาดการณ์ 24 ชั่วโมง วางแผนให้สามอาชีพ และตรวจความแม่น</p>
+        <p class="an">ภาพเคลื่อนไหว: แผนที่สามชั้น การคาดการณ์ แผนของสามอาชีพ และตารางตรวจความแม่น</p>
+        <p><span class="tr">พื้นฐาน + เพิ่มเติม</span></p>
+        <div class="st"><a href="04-planning.html">เข้าเรียน →</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="use">
+  <div class="wrap">
+    <h2 id="use">ก่อนเรียนหน่วยนี้</h2>
+    <div class="steps">
+      <div><h3>ทบทวนก่อนเรียน</h3><p>แนวปะทะอากาศ จากหน่วยที่ 4</p></div>
+      <div><h3>ใช้ข้อมูลจริง</h3><p>แผนที่ในแบบฝึกเป็นสถานการณ์สมมติ ใช้ประกาศทางการเมื่อวางแผนจริง</p></div>
+      <div><h3>ใช้ต่อ</h3><p>เทคโนโลยีอวกาศ ในชั้น ม.6</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">หน่วยที่ 6 ของชุดวิทยาศาสตร์โลกและอวกาศ ม.5 · <a href="../index.html" style="color:inherit;font-weight:700">กลับหน้ารวม ม.5</a></div></footer>
+</body>
+</html>
